@@ -78,8 +78,21 @@ theorem map_id (K : Subgroup G) : map (MonoidHom.id G) K = K := by
     refine ⟨x, hx, ?_⟩
     rw [MonoidHom.id_apply]
 
-theorem map_map (K : Subgroup G) (g : N →* P) (f : G →* N) : map g (map f K) = map (g ∘* f) K :=
-  sorry
+theorem map_map (K : Subgroup G) (g : N →* P) (f : G →* N) : map g (map f K) = map (g ∘* f) K := by
+  apply Subgroup.ext
+  intro z
+  apply Iff.intro
+  · intro ⟨y, hmem_y, hgy⟩
+    obtain ⟨x, hmem_x, hfx⟩ := hmem_y
+    refine ⟨x, hmem_x, ?_⟩
+    rw [← hfx] at hgy
+    rw [← MonoidHom.comp_apply] at hgy
+    exact hgy
+  · intro ⟨x, hmem_x, hgfx⟩
+    rw [MonoidHom.comp_apply] at hgfx
+    refine ⟨f x, ?_, hgfx⟩
+    refine ⟨x, hmem_x, ?_⟩
+    rfl
 
 theorem comap_comap (K : Subgroup P) (g : N →* P) (f : G →* N) :
     comap f (comap g K) = comap (g ∘* f) K :=
