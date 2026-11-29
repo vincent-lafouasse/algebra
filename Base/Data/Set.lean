@@ -4,9 +4,10 @@ import Base.Order.Defs.PartialOrder
 
 Mathlib: `Mathlib/Data/Set/Defs.lean`, `Mathlib/Data/Set/Basic.lean`.
 
-A set of elements of `α` is a predicate on `α`: `Set α := α → Prop`. Membership `a ∈ s`
-means `s a`, and `{x | p x}` is the set of those `x` with `p x`. Everything else is defined
-through these two, so use the `mem_` lemmas rather than unfolding.
+A set of elements of `α` is a predicate on `α`, wrapped in a structure: `Set.ofPred p` builds
+one, and the field `s.Mem` gets the predicate back. Being a structure (not `def Set := α → Prop`,
+Mathlib's shape before 2026), `Set α` does not unfold to a function: go through `a ∈ s` and
+`{x | p x}` (which is `ofPred`), and use the `mem_` lemmas.
 
 Images and preimages are in `Base/Data/Set/Image.lean`, functions between sets (`MapsTo`,
 `InjOn`, `BijOn`, …) in `Base/Data/Set/Function.lean`. -/
@@ -15,22 +16,19 @@ universe u
 
 namespace My
 
-def Set (α : Type u) : Type u :=
-  α → Prop
+-- (Mathlib renamed `setOf` to `ofPred` in 2026; older texts say `setOf`)
+structure Set (α : Type u) where
+  -- turn a predicate into a set, also written `{x | p x}`
+  ofPred ::
+  -- membership; write `a ∈ s` instead
+  protected Mem : α → Prop
 
 namespace Set
 
 variable {α : Type u}
 
-protected def Mem (s : Set α) (a : α) : Prop :=
-  s a
-
 instance : Membership α (Set α) :=
   sorry
-
--- (Mathlib renamed `setOf` to `ofPred` in 2026; older texts say `setOf`)
-def ofPred (p : α → Prop) : Set α :=
-  p
 
 /-- `{x | p x}` -/
 syntax "{" ident " | " term "}" : term
@@ -44,22 +42,18 @@ macro_rules
 
 -- the defining property of `{x | p x}` (an `=` of Props, so it `rw`s like an iff)
 theorem mem_ofPred_eq {x : α} {p : α → Prop} : (x ∈ {y | p y}) = p x :=
-  rfl
+  sorry
 
 theorem ext {s t : Set α} (h : ∀ x, x ∈ s ↔ x ∈ t) : s = t :=
-  funext λ x => propext (h x)
+  sorry
 
 -- `ext` and its converse: two sets are equal exactly when they have the same elements
-theorem ext_iff {s t : Set α} : s = t ↔ ∀ x, x ∈ s ↔ x ∈ t := by
-  refine ⟨?_, ext⟩
-  intro he
-  intro x
-  subst he
-  rfl
+theorem ext_iff {s t : Set α} : s = t ↔ ∀ x, x ∈ s ↔ x ∈ t :=
+  sorry
 
 -- named, as in Mathlib, so that `⊆` has a definition of its own (`Subset.refl` etc. are about it)
 protected def Subset (s₁ s₂ : Set α) : Prop :=
-  ∀ ⦃a⦄, a ∈ s₁ → a ∈ s₂
+  sorry
 
 -- `≤` first, then `⊆` as the same relation (Mathlib's order: it helps the unifier when lattice
 -- lemmas meet subset hypotheses). `s ≤ t` and `s ⊆ t` are interchangeable by `Iff.rfl`.
@@ -70,13 +64,13 @@ instance : HasSubset (Set α) :=
   sorry
 
 theorem subset_def {s t : Set α} : (s ⊆ t) = ∀ x, x ∈ s → x ∈ t :=
-  rfl
+  sorry
 
 theorem le_eq_subset : ((· ≤ ·) : Set α → Set α → Prop) = (· ⊆ ·) :=
-  rfl
+  sorry
 
 theorem le_iff_subset {s t : Set α} : s ≤ t ↔ s ⊆ t :=
-  Iff.rfl
+  sorry
 
 -- so the general order lemmas (`le_trans`, `le_antisymm`, `GaloisConnection`, …) apply to sets
 -- (Mathlib: from `Set.instBooleanAlgebra`, in `Mathlib/Order/BooleanAlgebra/Set.lean`)
@@ -87,23 +81,21 @@ instance : PartialOrder (Set α) :=
 instance : Singleton α (Set α) :=
   sorry
 
-theorem mem_singleton_iff {a b : α} : a ∈ ({b} : Set α) ↔ a = b := by
-  show a ∈ {x | x = b} ↔ a = b
-  rfl
+theorem mem_singleton_iff {a b : α} : a ∈ ({b} : Set α) ↔ a = b :=
+  sorry
 
 def univ : Set α :=
-  {_x | True}
+  sorry
 
 theorem mem_univ (x : α) : x ∈ (univ : Set α) :=
-  trivial
+  sorry
 
 -- `∅`
 instance : EmptyCollection (Set α) :=
   sorry
 
-theorem mem_empty_iff_false (x : α) : x ∈ (∅ : Set α) ↔ False := by
-  show x ∈ {_x | False} ↔ False
-  rfl
+theorem mem_empty_iff_false (x : α) : x ∈ (∅ : Set α) ↔ False :=
+  sorry
 
 /-! ### A set as a type
 
@@ -114,7 +106,7 @@ theorem mem_empty_iff_false (x : α) : x ∈ (∅ : Set α) ↔ False := by
 -- for subtypes (e.g. the order `Subtype.le`) apply to `↥s`.
 @[reducible]
 def Elem (s : Set α) : Type u :=
-  { x : α // x ∈ s }
+  sorry
 
 instance : CoeSort (Set α) (Type u) :=
   sorry
@@ -124,18 +116,21 @@ instance : CoeSort (Set α) (Type u) :=
 There is no dot notation on `h : s ⊆ t` (its head is `HasSubset.Subset`, not `Set`): write
 `Subset.trans h h'`. -/
 
-protected theorem Subset.refl (s : Set α) : s ⊆ s := λ _ h => h
+protected theorem Subset.refl (s : Set α) : s ⊆ s :=
+  sorry
 
-protected theorem Subset.trans {s t u : Set α} (hst : s ⊆ t) (htu : t ⊆ u) : s ⊆ u := λ _ h =>
-  h |> hst |> htu
+protected theorem Subset.trans {s t u : Set α} (hst : s ⊆ t) (htu : t ⊆ u) : s ⊆ u :=
+  sorry
 
 -- the way to prove two sets equal by double inclusion
 protected theorem Subset.antisymm {s t : Set α} (hst : s ⊆ t) (hts : t ⊆ s) : s = t :=
-  Set.ext λ _ => Iff.intro (λ h => hst h) (λ h => hts h)
+  sorry
 
-theorem subset_univ (s : Set α) : s ⊆ univ := λ x _ => mem_univ x
+theorem subset_univ (s : Set α) : s ⊆ univ :=
+  sorry
 
-theorem empty_subset (s : Set α) : ∅ ⊆ s := λ _ h_in_empty => False.elim h_in_empty
+theorem empty_subset (s : Set α) : ∅ ⊆ s :=
+  sorry
 
 /-! ### `∩`, `∪`, `\`
 
@@ -152,44 +147,44 @@ instance : SDiff (Set α) :=
 
 -- the interface: membership in `∩`, `∪`, `\`
 theorem mem_inter_iff (x : α) (s t : Set α) : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t :=
-  Iff.rfl
+  sorry
 
 theorem mem_union (x : α) (s t : Set α) : x ∈ s ∪ t ↔ x ∈ s ∨ x ∈ t :=
-  Iff.rfl
+  sorry
 
 -- (`mem_diff` until 2026)
 theorem mem_sdiff {s t : Set α} (x : α) : x ∈ s \ t ↔ x ∈ s ∧ x ∉ t :=
-  Iff.rfl
+  sorry
 
 -- `s ∩ t` is the largest set inside both
-theorem inter_subset_left {s t : Set α} : s ∩ t ⊆ s := λ _ hst => hst.left
+theorem inter_subset_left {s t : Set α} : s ∩ t ⊆ s :=
+  sorry
 
-theorem inter_subset_right {s t : Set α} : s ∩ t ⊆ t := λ _ hst => hst.right
+theorem inter_subset_right {s t : Set α} : s ∩ t ⊆ t :=
+  sorry
 
-theorem subset_inter {r s t : Set α} (hrs : r ⊆ s) (hrt : r ⊆ t) : r ⊆ s ∩ t := λ _ hr =>
-  And.intro (hrs hr) (hrt hr)
+theorem subset_inter {r s t : Set α} (hrs : r ⊆ s) (hrt : r ⊆ t) : r ⊆ s ∩ t :=
+  sorry
 
 -- `s ∪ t` is the smallest set containing both
-theorem subset_union_left {s t : Set α} : s ⊆ s ∪ t := λ _ hs => Or.inl hs
+theorem subset_union_left {s t : Set α} : s ⊆ s ∪ t :=
+  sorry
 
-theorem subset_union_right {s t : Set α} : t ⊆ s ∪ t := λ _ hs => Or.inr hs
+theorem subset_union_right {s t : Set α} : t ⊆ s ∪ t :=
+  sorry
 
-theorem union_subset {r s t : Set α} (hsr : s ⊆ r) (htr : t ⊆ r) : s ∪ t ⊆ r := by
-  intro x hst
-  cases hst with
-  | inl hs => exact hsr hs
-  | inr ht => exact htr ht
+theorem union_subset {r s t : Set α} (hsr : s ⊆ r) (htr : t ⊆ r) : s ∪ t ⊆ r :=
+  sorry
 
 theorem inter_comm (s t : Set α) : s ∩ t = t ∩ s :=
-  have h (a b : Set α) : a ∩ b ⊆ b ∩ a := subset_inter inter_subset_right inter_subset_left
-  Subset.antisymm (h s t) (h t s)
+  sorry
 
 theorem union_comm (s t : Set α) : s ∪ t = t ∪ s :=
-  have h (a b : Set α) : a ∪ b ⊆ b ∪ a := union_subset subset_union_right subset_union_left
-  Subset.antisymm (h s t) (h t s)
+  sorry
 
 -- (`diff_subset` until 2026)
-theorem sdiff_subset {s t : Set α} : s \ t ⊆ s := λ _ ⟨hs, _⟩ => hs
+theorem sdiff_subset {s t : Set α} : s \ t ⊆ s :=
+  sorry
 
 /-! ### Nonempty sets, pairwise relations
 
