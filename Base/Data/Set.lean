@@ -84,8 +84,13 @@ theorem le_iff_subset {s t : Set α} : s ≤ t ↔ s ⊆ t :=
 
 -- so the general order lemmas (`le_trans`, `le_antisymm`, `GaloisConnection`, …) apply to sets
 -- (Mathlib: from `Set.instBooleanAlgebra`, in `Mathlib/Order/BooleanAlgebra/Set.lean`)
-instance : PartialOrder (Set α) :=
-  sorry
+instance : PartialOrder (Set α) := by
+  have le_refl : ∀ a : (Set α), a ≤ a := sorry
+  have le_trans : ∀ a b c : (Set α), a ≤ b → b ≤ c → a ≤ c := sorry
+  have le_antisymm : ∀ a b : (Set α), a ≤ b → b ≤ a → a = b := sorry
+  let preorder : Preorder (Set α) := Preorder.mk le_refl le_trans
+  let partialorder := @PartialOrder.mk (Set α) preorder le_antisymm
+  exact partialorder
 
 -- `{a}`
 instance : Singleton α (Set α) :=
