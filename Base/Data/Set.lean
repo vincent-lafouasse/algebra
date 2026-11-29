@@ -157,14 +157,14 @@ instance : SDiff (Set α) :=
 
 -- the interface: membership in `∩`, `∪`, `\`
 theorem mem_inter_iff (x : α) (s t : Set α) : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t :=
-  sorry
+  Iff.rfl
 
 theorem mem_union (x : α) (s t : Set α) : x ∈ s ∪ t ↔ x ∈ s ∨ x ∈ t :=
-  sorry
+  Iff.rfl
 
 -- (`mem_diff` until 2026)
 theorem mem_sdiff {s t : Set α} (x : α) : x ∈ s \ t ↔ x ∈ s ∧ x ∉ t :=
-  sorry
+  Iff.rfl
 
 -- `s ∩ t` is the largest set inside both
 theorem inter_subset_left {s t : Set α} : s ∩ t ⊆ s :=
