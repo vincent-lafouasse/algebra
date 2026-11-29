@@ -137,10 +137,10 @@ instance : PartialOrder (Set α) := by
   exact @PartialOrder.mk (Set α) pre_order (@Subset.antisymm α)
 
 theorem subset_univ (s : Set α) : s ⊆ univ :=
-  sorry
+  λ x _ => mem_univ x
 
 theorem empty_subset (s : Set α) : ∅ ⊆ s :=
-  sorry
+  nofun
 
 /-! ### `∩`, `∪`, `\`
 
