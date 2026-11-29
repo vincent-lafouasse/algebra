@@ -32,8 +32,14 @@ instance : Bot (Subgroup G) := by
     exact mul_inv_cancel 1
   exact Bot.mk <| Subgroup.ofDiv carrier nonempty closed
 
-instance : Top (Subgroup G) :=
-  sorry
+instance : Top (Subgroup G) := by
+  let carrier : Set G := Set.univ
+  have this_one_mem : 1 ∈ carrier := sorry
+  have this_mul_mem : ∀ {a b : G}, a ∈ carrier → b ∈ carrier → a * b ∈ carrier :=
+    sorry
+  have this_inv_mem : ∀ {x : G}, x ∈ carrier → x⁻¹ ∈ carrier :=
+    sorry
+  refine Top.mk <| Subgroup.mk carrier this_mul_mem this_one_mem this_inv_mem
 
 instance : Min (Subgroup G) :=
   sorry
