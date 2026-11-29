@@ -42,7 +42,12 @@ instance : Top (Subgroup G) := by
     λ {_} _ => trivial
   refine Top.mk <| Subgroup.mk carrier this_mul_mem this_one_mem this_inv_mem
 
-instance : Min (Subgroup G) :=
+instance : Min (Subgroup G) := by
+  refine Min.mk ?_
+  intro H K
+  let carrier : Set G := H ∩ K
+  let this_one_mem : 1 ∈ carrier :=
+    (Set.mem_inter_iff 1 H K).mpr (And.intro H.one_mem K.one_mem)
   sorry
 
 theorem mem_bot {x : G} : x ∈ (⊥ : Subgroup G) ↔ x = 1 :=
