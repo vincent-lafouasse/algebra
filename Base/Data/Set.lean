@@ -16,11 +16,8 @@ universe u
 
 namespace My
 
--- (Mathlib renamed `setOf` to `ofPred` in 2026; older texts say `setOf`)
 structure Set (α : Type u) where
-  -- turn a predicate into a set, also written `{x | p x}`
   ofPred ::
-  -- membership; write `a ∈ s` instead
   protected Mem : α → Prop
 
 namespace Set
@@ -28,7 +25,7 @@ namespace Set
 variable {α : Type u}
 
 instance : Membership α (Set α) :=
-  sorry
+  Membership.mk Set.Mem
 
 /-- `{x | p x}` -/
 syntax "{" ident " | " term "}" : term
