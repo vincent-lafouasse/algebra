@@ -20,8 +20,14 @@ variable {G : Type u} [Group G]
 instance : Bot (Subgroup G) :=
   let this_carrier : Set G := {1}
   let this_mul_mem : 
-    ∀ {a b : G}, a ∈ this_carrier → b ∈ this_carrier → a * b ∈ this_carrier :=
-      sorry
+    ∀ {a b : G}, a ∈ this_carrier → b ∈ this_carrier → a * b ∈ this_carrier := by
+      intro a b ha hb
+      rw [Set.mem_singleton_iff]
+      rw [Set.mem_singleton_iff] at ha
+      rw [Set.mem_singleton_iff] at hb
+      subst ha
+      subst hb
+      exact one_mul 1
   let this_one_mem : (1 : G) ∈ this_carrier := rfl
   let this_inv_mem : ∀ {x : G}, x ∈ this_carrier → x⁻¹ ∈ this_carrier :=
     sorry
