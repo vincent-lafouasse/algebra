@@ -46,9 +46,13 @@ instance : Min (Subgroup G) := by
   refine Min.mk ?_
   intro H K
   let carrier : Set G := H ∩ K
-  let this_one_mem : 1 ∈ carrier :=
+  have this_one_mem : 1 ∈ carrier :=
     Set.mem_inter H.one_mem K.one_mem
-  sorry
+  have this_mul_mem {a b : G} : a ∈ carrier → b ∈ carrier → a * b ∈ carrier :=
+    sorry
+  have this_inv_mul {x : G} : x ∈ carrier → x⁻¹ ∈ carrier :=
+    sorry
+  exact Subgroup.mk carrier this_mul_mem this_one_mem this_inv_mul
 
 theorem mem_bot {x : G} : x ∈ (⊥ : Subgroup G) ↔ x = 1 :=
   Iff.rfl
