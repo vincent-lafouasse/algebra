@@ -148,13 +148,13 @@ instance : CoeSort (Subgroup G) (Type u) :=
   CoeSort.mk λ H => { x // x ∈ H }
 
 instance : Mul H :=
-  sorry
+  Mul.mk λ ⟨x, hx⟩ ⟨y, hy⟩ => ⟨x * y, H.mul_mem hx hy⟩
 
 instance : One H :=
-  sorry
+  One.mk ⟨1, H.one_mem⟩
 
 instance : Inv H :=
-  sorry
+  Inv.mk λ ⟨x, hx⟩ => ⟨x⁻¹, H.inv_mem hx⟩
 
 -- the three left axioms; `Group.ofLeftAxioms` proves `mul_one` and `mul_inv_cancel`
 instance toGroup : Group H :=
