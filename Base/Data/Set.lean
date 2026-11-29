@@ -212,7 +212,7 @@ Mathlib: `Mathlib/Data/Set/Defs.lean` (`Set.Nonempty`), `Mathlib/Logic/Pairwise.
 
 -- `s` has an element (Mathlib prefers it to `s ≠ ∅`: it is positive, and gives a witness)
 protected def Nonempty (s : Set α) : Prop :=
-  sorry
+  ∃ x : α, x ∈ s
 
 -- `r` holds between any two *distinct* elements of `s`
 protected def Pairwise (s : Set α) (r : α → α → Prop) : Prop :=
