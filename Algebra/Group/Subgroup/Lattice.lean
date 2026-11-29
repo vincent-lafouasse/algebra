@@ -40,7 +40,7 @@ instance : Top (Subgroup G) := by
     intro a b _ _
     exact Set.mem_univ (a * b)
   have this_inv_mem : ∀ {x : G}, x ∈ carrier → x⁻¹ ∈ carrier := by
-    intro x hx
+    intro x _
     exact Set.mem_univ x⁻¹
   refine Top.mk <| Subgroup.mk carrier this_mul_mem this_one_mem this_inv_mem
 
