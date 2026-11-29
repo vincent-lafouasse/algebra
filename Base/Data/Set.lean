@@ -74,10 +74,10 @@ instance : HasSubset (Set α) :=
   HasSubset.mk Set.Subset
 
 theorem subset_def {s t : Set α} : (s ⊆ t) = ∀ x, x ∈ s → x ∈ t :=
-  sorry
+  rfl
 
 theorem le_eq_subset : ((· ≤ ·) : Set α → Set α → Prop) = (· ⊆ ·) :=
-  sorry
+  rfl
 
 theorem le_iff_subset {s t : Set α} : s ≤ t ↔ s ⊆ t :=
   sorry
