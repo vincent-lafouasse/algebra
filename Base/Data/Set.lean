@@ -84,7 +84,7 @@ theorem le_iff_subset {s t : Set α} : s ≤ t ↔ s ⊆ t :=
 
 -- `{a}`
 instance : Singleton α (Set α) :=
-  sorry
+  Singleton.mk <| λ a => {x | x = a}
 
 theorem mem_singleton_iff {a b : α} : a ∈ ({b} : Set α) ↔ a = b :=
   sorry
