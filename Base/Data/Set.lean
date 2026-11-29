@@ -113,7 +113,7 @@ def Elem (s : Set α) : Type u :=
   { x // x ∈ s }
 
 instance : CoeSort (Set α) (Type u) :=
-  sorry
+  CoeSort.mk Elem
 
 /-! ### `⊆` is a partial order
 
