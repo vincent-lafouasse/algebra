@@ -31,7 +31,7 @@ namespace Subgroup
 variable {G : Type u} [Group G]
 
 instance : Membership G (Subgroup G) :=
-  sorry
+  Membership.mk Subgroup.carrier
 
 attribute [coe] Subgroup.carrier
 
