@@ -80,7 +80,7 @@ theorem le_eq_subset : ((· ≤ ·) : Set α → Set α → Prop) = (· ⊆ ·) 
   rfl
 
 theorem le_iff_subset {s t : Set α} : s ≤ t ↔ s ⊆ t :=
-  sorry
+  Iff.rfl
 
 -- so the general order lemmas (`le_trans`, `le_antisymm`, `GaloisConnection`, …) apply to sets
 -- (Mathlib: from `Set.instBooleanAlgebra`, in `Mathlib/Order/BooleanAlgebra/Set.lean`)
