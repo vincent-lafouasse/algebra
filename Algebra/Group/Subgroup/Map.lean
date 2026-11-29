@@ -27,8 +27,7 @@ def map (f : G →* N) (H : Subgroup G) : Subgroup N where
     refine ⟨xa * xb, H.mul_mem hxa hxb, ?_⟩
     rw [← hfa, ← hfb]
     exact f.map_mul xa xb
-  one_mem' :=
-    ⟨1, H.one_mem, f.map_one⟩
+  one_mem' := ⟨1, H.one_mem, f.map_one⟩
   inv_mem' := by
     intro y ⟨x, hx, hf⟩
     refine ⟨x⁻¹, H.inv_mem hx, ?_⟩
