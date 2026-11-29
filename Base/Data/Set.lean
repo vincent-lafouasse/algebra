@@ -216,14 +216,14 @@ protected def Nonempty (s : Set α) : Prop :=
 
 -- `r` holds between any two *distinct* elements of `s`
 protected def Pairwise (s : Set α) (r : α → α → Prop) : Prop :=
-  sorry
+  ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → x ≠ y → r x y
 
 theorem nonempty_def {s : Set α} : s.Nonempty ↔ ∃ x, x ∈ s :=
   Iff.rfl
 
 theorem pairwise_def {s : Set α} {r : α → α → Prop} :
     s.Pairwise r ↔ ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → x ≠ y → r x y :=
-  sorry
+  Iff.rfl
 
 end Set
 
