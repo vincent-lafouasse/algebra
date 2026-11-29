@@ -71,7 +71,7 @@ instance : LE (Set α) :=
   LE.mk Set.Subset
 
 instance : HasSubset (Set α) :=
-  sorry
+  HasSubset.mk Set.Subset
 
 theorem subset_def {s t : Set α} : (s ⊆ t) = ∀ x, x ∈ s → x ∈ t :=
   sorry
