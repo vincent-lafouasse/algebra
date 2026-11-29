@@ -144,14 +144,13 @@ instance : One (MulAut G) :=
 instance : Inv (MulAut G) :=
   Inv.mk MulEquiv.symm
 
--- the three left axioms; `Group.ofLeftAxioms` proves `mul_one` and `mul_inv_cancel`
 instance : Group (MulAut G) :=
   let this_mul_assoc :  ∀ a b c : MulAut G, a * b * c = a * (b * c) :=
-    sorry
+    λ _ _ _ => rfl
   let this_one_mul : ∀ x : MulAut G, 1 * x = x :=
-    sorry
+    λ _ => rfl
   let this_inv_mul_cancel : ∀ x : MulAut G, x⁻¹ * x = 1 :=
-    sorry
+    MulEquiv.self_trans_symm
   Group.ofLeftAxioms this_mul_assoc this_one_mul this_inv_mul_cancel
 
 theorem mul_def (e₁ e₂ : MulAut G) : e₁ * e₂ = MulEquiv.trans e₂ e₁ :=
