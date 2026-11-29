@@ -29,7 +29,7 @@ def npowRec : Nat → M → M
   | n + 1, g => npowRec n g * g
 
 instance : Pow M Nat :=
-  sorry
+  npowRec |> flip |> Pow.mk
 
 -- the two defining equations (`rfl`)
 theorem pow_zero (g : M) : g ^ (0 : Nat) = 1 :=
