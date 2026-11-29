@@ -82,16 +82,6 @@ theorem le_eq_subset : ((· ≤ ·) : Set α → Set α → Prop) = (· ⊆ ·) 
 theorem le_iff_subset {s t : Set α} : s ≤ t ↔ s ⊆ t :=
   Iff.rfl
 
--- so the general order lemmas (`le_trans`, `le_antisymm`, `GaloisConnection`, …) apply to sets
--- (Mathlib: from `Set.instBooleanAlgebra`, in `Mathlib/Order/BooleanAlgebra/Set.lean`)
-instance : PartialOrder (Set α) := by
-  have le_refl : ∀ a : (Set α), a ≤ a := sorry
-  have le_trans : ∀ a b c : (Set α), a ≤ b → b ≤ c → a ≤ c := sorry
-  have le_antisymm : ∀ a b : (Set α), a ≤ b → b ≤ a → a = b := sorry
-  let preorder : Preorder (Set α) := Preorder.mk le_refl le_trans
-  let partialorder := @PartialOrder.mk (Set α) preorder le_antisymm
-  exact partialorder
-
 -- `{a}`
 instance : Singleton α (Set α) :=
   sorry
@@ -140,6 +130,16 @@ protected theorem Subset.trans {s t u : Set α} (hst : s ⊆ t) (htu : t ⊆ u) 
 -- the way to prove two sets equal by double inclusion
 protected theorem Subset.antisymm {s t : Set α} (hst : s ⊆ t) (hts : t ⊆ s) : s = t :=
   sorry
+
+-- so the general order lemmas (`le_trans`, `le_antisymm`, `GaloisConnection`, …) apply to sets
+-- (Mathlib: from `Set.instBooleanAlgebra`, in `Mathlib/Order/BooleanAlgebra/Set.lean`)
+instance : PartialOrder (Set α) := by
+  have le_refl : ∀ a : (Set α), a ≤ a := sorry
+  have le_trans : ∀ a b c : (Set α), a ≤ b → b ≤ c → a ≤ c := sorry
+  have le_antisymm : ∀ a b : (Set α), a ≤ b → b ≤ a → a = b := sorry
+  let preorder : Preorder (Set α) := Preorder.mk le_refl le_trans
+  let partialorder := @PartialOrder.mk (Set α) preorder le_antisymm
+  exact partialorder
 
 theorem subset_univ (s : Set α) : s ⊆ univ :=
   sorry
