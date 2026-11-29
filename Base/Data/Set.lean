@@ -68,7 +68,7 @@ protected def Subset (s₁ s₂ : Set α) : Prop :=
 -- `≤` first, then `⊆` as the same relation (Mathlib's order: it helps the unifier when lattice
 -- lemmas meet subset hypotheses). `s ≤ t` and `s ⊆ t` are interchangeable by `Iff.rfl`.
 instance : LE (Set α) :=
-  sorry
+  LE.mk Set.Subset
 
 instance : HasSubset (Set α) :=
   sorry
