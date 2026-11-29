@@ -31,12 +31,12 @@ namespace Subgroup
 variable {G : Type u} [Group G]
 
 instance : Membership G (Subgroup G) :=
-  sorry
+  Membership.mk λ s => s.carrier.Mem
 
 attribute [coe] Subgroup.carrier
 
 instance : CoeTC (Subgroup G) (Set G) :=
-  sorry
+  CoeTC.mk Subgroup.carrier
 
 theorem mem_carrier {H : Subgroup G} {x : G} : x ∈ H.carrier ↔ x ∈ H :=
   Iff.rfl
