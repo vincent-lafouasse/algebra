@@ -42,17 +42,16 @@ instance : Top (Subgroup G) := by
     λ {_} _ => trivial
   refine Top.mk <| Subgroup.mk carrier this_mul_mem this_one_mem this_inv_mem
 
-instance : Min (Subgroup G) := by
-  refine Min.mk ?_
-  intro H K
-  let carrier : Set G := H ∩ K
-  have this_one_mem : 1 ∈ carrier :=
-    Set.mem_inter H.one_mem K.one_mem
-  have this_mul_mem {a b : G} : a ∈ carrier → b ∈ carrier → a * b ∈ carrier :=
-    sorry
-  have this_inv_mul {x : G} : x ∈ carrier → x⁻¹ ∈ carrier :=
-    sorry
-  exact Subgroup.mk carrier this_mul_mem this_one_mem this_inv_mul
+instance : Min (Subgroup G) :=
+  Min.mk λ H K =>
+    let carrier : Set G := H ∩ K
+    have this_one_mem : 1 ∈ carrier :=
+      Set.mem_inter H.one_mem K.one_mem
+    have this_mul_mem {a b : G} : a ∈ carrier → b ∈ carrier → a * b ∈ carrier :=
+      sorry
+    have this_inv_mul {x : G} : x ∈ carrier → x⁻¹ ∈ carrier :=
+      sorry
+    Subgroup.mk carrier this_mul_mem this_one_mem this_inv_mul
 
 theorem mem_bot {x : G} : x ∈ (⊥ : Subgroup G) ↔ x = 1 :=
   Iff.rfl
