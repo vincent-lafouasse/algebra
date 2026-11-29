@@ -111,7 +111,7 @@ theorem mem_empty_iff_false (x : α) : x ∈ (∅ : Set α) ↔ False :=
 -- for subtypes (e.g. the order `Subtype.le`) apply to `↥s`.
 @[reducible]
 def Elem (s : Set α) : Type u :=
-  sorry
+  {x // x ∈ s}
 
 instance : CoeSort (Set α) (Type u) :=
   sorry
