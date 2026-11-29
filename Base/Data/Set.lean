@@ -186,8 +186,12 @@ theorem subset_union_right {s t : Set α} : t ⊆ s ∪ t :=
 theorem union_subset {r s t : Set α} (hsr : s ⊆ r) (htr : t ⊆ r) : s ∪ t ⊆ r :=
   λ _ hst => Or.elim hst (λ hs => hsr hs) (λ ht => htr ht)
 
-theorem inter_comm (s t : Set α) : s ∩ t = t ∩ s :=
-  sorry
+theorem inter_comm (s t : Set α) : s ∩ t = t ∩ s := by
+  apply Set.ext
+  intro x
+  rw [mem_inter_iff]
+  rw [mem_inter_iff]
+  rw [And.comm]
 
 theorem union_comm (s t : Set α) : s ∪ t = t ∪ s :=
   sorry
