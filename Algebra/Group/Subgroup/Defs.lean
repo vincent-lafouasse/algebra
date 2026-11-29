@@ -179,7 +179,7 @@ theorem coe_one : ((1 : H) : G) = 1 :=
 
 -- the inclusion `↥H → G`, as a hom
 def subtype : H →* G where
-  toFun := λ ⟨x, _⟩ => x -- Kestrel
+  toFun := Subtype.val
   map_one' := rfl
   map_mul' := λ _ _ => rfl
 
