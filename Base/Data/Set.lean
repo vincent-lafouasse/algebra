@@ -39,7 +39,7 @@ macro_rules
 
 -- the defining property of `{x | p x}` (an `=` of Props, so it `rw`s like an iff)
 theorem mem_ofPred_eq {x : α} {p : α → Prop} : (x ∈ {y | p y}) = p x :=
-  sorry
+  rfl
 
 theorem ext {s t : Set α} (h : ∀ x, x ∈ s ↔ x ∈ t) : s = t :=
   sorry
