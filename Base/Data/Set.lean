@@ -202,7 +202,7 @@ theorem union_comm (s t : Set α) : s ∪ t = t ∪ s := by
 
 -- (`diff_subset` until 2026)
 theorem sdiff_subset {s t : Set α} : s \ t ⊆ s :=
-  sorry
+  λ x h => h |> (x |> mem_sdiff |> Iff.mp) |> And.left
 
 /-! ### Nonempty sets, pairwise relations
 
