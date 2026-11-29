@@ -18,46 +18,13 @@ namespace Subgroup
 variable {G : Type u} [Group G]
 
 instance : Bot (Subgroup G) :=
-  ⟨{
-      carrier := {1}
-      mul_mem' := by
-        intro a b (ha : a = 1) (hb : b = 1)
-        show a * b = 1
-        rw [ha, hb]
-        exact mul_one 1
-      one_mem' := rfl
-      inv_mem' := by
-        intro x (hx : x = 1)
-        rw [← inv_eq_one] at hx
-        exact hx
-      }⟩
+  sorry
 
 instance : Top (Subgroup G) :=
-  ⟨{
-      carrier := Set.univ
-      mul_mem' := by
-        intro _ _ _ _
-        trivial
-      one_mem' := trivial
-      inv_mem' := by
-        intro _ _
-        trivial
-      }⟩
+  sorry
 
 instance : Min (Subgroup G) :=
-  ⟨λ H K =>
-    {
-      carrier := H ∩ K
-      mul_mem' := by
-        rintro a b
-        rintro ⟨hah, hak⟩ ⟨hbh, hbk⟩
-        show (a * b) ∈ H ∧ (a * b) ∈ K
-        exact ⟨H.mul_mem hah hbh, K.mul_mem hak hbk⟩
-      one_mem' := ⟨H.one_mem, K.one_mem⟩
-      inv_mem' := by
-        rintro _ ⟨hh, hk⟩
-        exact ⟨H.inv_mem hh, K.inv_mem hk⟩
-      }⟩
+  sorry
 
 theorem mem_bot {x : G} : x ∈ (⊥ : Subgroup G) ↔ x = 1 := by rfl
 

@@ -136,22 +136,17 @@ namespace MulAut
 variable {G : Type u} [Group G]
 
 instance : Mul (MulAut G) :=
-  ⟨λ e₁ e₂ => MulEquiv.trans e₂ e₁⟩
+  sorry
 
 instance : One (MulAut G) :=
-  ⟨MulEquiv.refl G⟩
+  sorry
 
 instance : Inv (MulAut G) :=
-  ⟨MulEquiv.symm⟩
+  sorry
 
 -- the three left axioms; `Group.ofLeftAxioms` proves `mul_one` and `mul_inv_cancel`
 instance : Group (MulAut G) :=
-  Group.ofLeftAxioms (λ _ _ _ => rfl)
-    (by
-      intro a
-      show a.trans (MulEquiv.refl G) = a
-      rfl)
-    MulEquiv.self_trans_symm
+  sorry
 
 theorem mul_def (e₁ e₂ : MulAut G) : e₁ * e₂ = MulEquiv.trans e₂ e₁ :=
   rfl

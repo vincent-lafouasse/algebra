@@ -26,7 +26,7 @@ variable {α : Sort u} {β : Sort v} {γ : Sort w}
 attribute [coe] Equiv.toFun
 
 instance : CoeFun (α ≃ β) (λ _ => α → β) :=
-  ⟨Equiv.toFun⟩
+  sorry
 
 /-- The permutations of `α`: bijections from `α` to itself. They form a group under
 composition (`Algebra/Group/End.lean`). -/

@@ -197,10 +197,8 @@ section Examples
 variable {G : Type u} [Group G]
 
 -- `G` acts on itself by left multiplication (Mathlib: `Monoid.toMulAction`)
-instance Group.toMulAction : MulAction G G where
-  smul g x := sorry
-  one_smul := sorry
-  mul_smul := sorry
+instance Group.toMulAction : MulAction G G :=
+  sorry
 
 theorem smul_eq_mul (g x : G) : g • x = g * x :=
   sorry
@@ -234,20 +232,16 @@ theorem MulAction.stabilizer_self_eq_bot (a : G) : MulAction.stabilizer G a = �
   sorry
 
 -- automorphisms act on `G` by evaluation (Mathlib: `MulAut.applyMulAction`)
-instance MulAut.applyMulAction : MulAction (MulAut G) G where
-  smul φ x := sorry
-  one_smul := sorry
-  mul_smul := sorry
+instance MulAut.applyMulAction : MulAction (MulAut G) G :=
+  sorry
 
 theorem MulAut.smul_def (φ : MulAut G) (x : G) : φ • x = φ x :=
   sorry
 
 -- a subgroup acts wherever `G` does, by restriction. With `G` acting on itself, the orbit of
 -- `x` under `H` is the right coset `H x`.
-instance Subgroup.mulAction {α : Type v} [MulAction G α] (H : Subgroup G) : MulAction H α where
-  smul h a := sorry
-  one_smul := sorry
-  mul_smul := sorry
+instance Subgroup.mulAction {α : Type v} [MulAction G α] (H : Subgroup G) : MulAction H α :=
+  sorry
 
 theorem Subgroup.smul_def {α : Type v} [MulAction G α] {H : Subgroup G} (h : H) (a : α) :
     h • a = h.val • a :=

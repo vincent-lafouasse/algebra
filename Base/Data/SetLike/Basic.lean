@@ -40,7 +40,7 @@ variable {A : Type u} {B : Type v} [SetLike A B]
 -- explicit `[SetLike A B]`: with a `sorry` body, the `variable` would be dropped, leaving
 -- nothing to determine `B`
 instance {A : Type u} {B : Type v} [SetLike A B] : CoeTC A (Set B) :=
-  ⟨SetLike.coe⟩
+  sorry
 
 instance (priority := 100) instMembership {A : Type u} {B : Type v} [SetLike A B] :
     Membership B A :=

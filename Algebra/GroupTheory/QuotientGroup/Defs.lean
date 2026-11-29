@@ -33,14 +33,14 @@ section Classes
 variable {G : Type u} [Group G]
 
 instance instHasQuotientSubgroup : HasQuotient G (Subgroup G) :=
-  ⟨λ H => Quotient (leftRel H)⟩
+  sorry
 
 @[coe]
 def mk {H : Subgroup G} (a : G) : G ⧸ H :=
   sorry
 
 instance {H : Subgroup G} : CoeTC G (G ⧸ H) :=
-  ⟨mk⟩
+  sorry
 
 variable {H : Subgroup G}
 
@@ -80,7 +80,7 @@ instance : Inv (G ⧸ N) :=
 
 -- the three left axioms; `Group.ofLeftAxioms` proves `mul_one` and `mul_inv_cancel`
 instance Quotient.group : Group (G ⧸ N) :=
-  Group.ofLeftAxioms sorry sorry sorry
+  sorry
 
 theorem mk_mul (a b : G) : ((a * b : G) : G ⧸ N) = (a : G ⧸ N) * (b : G ⧸ N) :=
   sorry

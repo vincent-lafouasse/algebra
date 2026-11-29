@@ -32,7 +32,7 @@ variable {G : Type u} {H : Type v} {K : Type w} [Group G] [Group H] [Group K]
 attribute [coe] MulEquiv.toEquiv
 
 instance : CoeFun (G ≃* H) (λ _ => G → H) :=
-  ⟨λ e => e.toEquiv⟩
+  sorry
 
 theorem ext {e e' : G ≃* H} (h : ∀ x, e x = e' x) : e = e' := by
   obtain ⟨inner_equiv, _hf_mul⟩ := e

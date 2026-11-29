@@ -49,7 +49,7 @@ def Out : Type u :=
 
 -- `Out G` is the quotient group, unfolded once (`inferInstanceAs` finds `Quotient.group`)
 instance : Group (Out G) :=
-  inferInstanceAs (Group (MulAut G ⧸ Inn G))
+  sorry
 
 /-- `G ⧸ Z(G) ≃* Inn(G)` (not in Mathlib under this name). The first isomorphism theorem
 applied to `MulAut.conj`, whose kernel is the center (`MulAut.ker_conj`). The two quotients

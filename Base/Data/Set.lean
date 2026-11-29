@@ -26,7 +26,7 @@ protected def Mem (s : Set α) (a : α) : Prop :=
   s a
 
 instance : Membership α (Set α) :=
-  ⟨Set.Mem⟩
+  sorry
 
 -- (Mathlib renamed `setOf` to `ofPred` in 2026; older texts say `setOf`)
 def ofPred (p : α → Prop) : Set α :=
@@ -64,10 +64,10 @@ protected def Subset (s₁ s₂ : Set α) : Prop :=
 -- `≤` first, then `⊆` as the same relation (Mathlib's order: it helps the unifier when lattice
 -- lemmas meet subset hypotheses). `s ≤ t` and `s ⊆ t` are interchangeable by `Iff.rfl`.
 instance : LE (Set α) :=
-  ⟨Set.Subset⟩
+  sorry
 
 instance : HasSubset (Set α) :=
-  ⟨Set.Subset⟩
+  sorry
 
 theorem subset_def {s t : Set α} : (s ⊆ t) = ∀ x, x ∈ s → x ∈ t :=
   rfl
@@ -80,17 +80,12 @@ theorem le_iff_subset {s t : Set α} : s ≤ t ↔ s ⊆ t :=
 
 -- so the general order lemmas (`le_trans`, `le_antisymm`, `GaloisConnection`, …) apply to sets
 -- (Mathlib: from `Set.instBooleanAlgebra`, in `Mathlib/Order/BooleanAlgebra/Set.lean`)
-instance : PartialOrder (Set α) where
-  le : Set α → Set α → Prop := λ s t => s ⊆ t
-  le_refl (a : Set α) : a ≤ a := λ _ h => h
-  le_trans (a b c : Set α) : a ≤ b → b ≤ c → a ≤ c := λ hab hbc _ hxa => hbc (hab hxa)
-  le_antisymm (a b : Set α) :
-    a ≤ b →
-      b ≤ a → a = b := λ hab hba => Set.ext (λ _ => Iff.intro (λ ha => hab ha) (λ hb => hba hb))
+instance : PartialOrder (Set α) :=
+  sorry
 
 -- `{a}`
 instance : Singleton α (Set α) :=
-  ⟨λ a => {x | x = a}⟩
+  sorry
 
 theorem mem_singleton_iff {a b : α} : a ∈ ({b} : Set α) ↔ a = b := by
   show a ∈ {x | x = b} ↔ a = b
@@ -104,7 +99,7 @@ theorem mem_univ (x : α) : x ∈ (univ : Set α) :=
 
 -- `∅`
 instance : EmptyCollection (Set α) :=
-  ⟨{_x | False}⟩
+  sorry
 
 theorem mem_empty_iff_false (x : α) : x ∈ (∅ : Set α) ↔ False := by
   show x ∈ {_x | False} ↔ False
@@ -122,7 +117,7 @@ def Elem (s : Set α) : Type u :=
   { x : α // x ∈ s }
 
 instance : CoeSort (Set α) (Type u) :=
-  ⟨Elem⟩
+  sorry
 
 /-! ### `⊆` is a partial order
 
@@ -147,13 +142,13 @@ theorem empty_subset (s : Set α) : ∅ ⊆ s := λ _ h_in_empty => False.elim h
 Core provides the notation classes `Inter`, `Union` and `SDiff`. -/
 
 instance : Inter (Set α) :=
-  ⟨λ s t => {x | x ∈ s ∧ x ∈ t}⟩
+  sorry
 
 instance : Union (Set α) :=
-  ⟨λ s t => {x | x ∈ s ∨ x ∈ t}⟩
+  sorry
 
 instance : SDiff (Set α) :=
-  ⟨λ s t => {x | x ∈ s ∧ x ∉ t}⟩
+  sorry
 
 -- the interface: membership in `∩`, `∪`, `\`
 theorem mem_inter_iff (x : α) (s t : Set α) : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t :=

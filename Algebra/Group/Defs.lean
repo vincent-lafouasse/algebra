@@ -54,7 +54,7 @@ theorem mul_one (a : M) : a * 1 = a :=
   Monoid.mul_one a
 
 instance Monoid.to_isAssociative : Std.Associative (λ (a b : M) => a * b) :=
-  ⟨mul_assoc⟩
+  sorry
 
 end Monoid
 
@@ -75,6 +75,6 @@ theorem mul_comm {M : Type u} [CommMonoid M] (a b : M) : a * b = b * a :=
 
 instance CommMonoid.to_isCommutative {M : Type u} [CommMonoid M] :
     Std.Commutative (λ (a b : M) => a * b) :=
-  ⟨CommMonoid.mul_comm⟩
+  sorry
 
 end My

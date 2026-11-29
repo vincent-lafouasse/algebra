@@ -31,12 +31,12 @@ namespace Subgroup
 variable {G : Type u} [Group G]
 
 instance : Membership G (Subgroup G) :=
-  Membership.mk Subgroup.carrier
+  sorry
 
 attribute [coe] Subgroup.carrier
 
 instance : CoeTC (Subgroup G) (Set G) :=
-  CoeTC.mk (λ subset => subset.carrier)
+  sorry
 
 theorem mem_carrier {H : Subgroup G} {x : G} : x ∈ H.carrier ↔ x ∈ H :=
   Iff.rfl
@@ -108,7 +108,7 @@ Mathlib gets `≤` from `H ⊆ K` on carriers and proves `le_refl` etc. once for
 order; here they are stated for subgroups only. -/
 
 instance : LE (Subgroup G) :=
-  LE.mk (λ a b => ∀ ⦃x⦄, x ∈ a → x ∈ b)
+  sorry
 
 theorem le_def {H K : Subgroup G} : H ≤ K ↔ ∀ ⦃x⦄, x ∈ H → x ∈ K :=
   Iff.rfl
@@ -134,11 +134,8 @@ protected theorem le_antisymm {H K : Subgroup G} (hHK : H ≤ K) (hKH : K ≤ H)
 
 -- the three lemmas above, packaged: subgroups form a partial order, so the general order
 -- lemmas (`le_trans`, `le_antisymm`, `Monotone`, `GaloisConnection`, …) apply to them
-instance : PartialOrder (Subgroup G) where
-  le : Subgroup G → Subgroup G → Prop := λ H K => H ≤ K
-  le_refl (H : Subgroup G) : H ≤ H := λ _ h => h
-  le_trans (H K L : Subgroup G) : H ≤ K → K ≤ L → H ≤ L := H.le_trans
-  le_antisymm (H K : Subgroup G) : H ≤ K → K ≤ H → H = K := λ hHK hKH => H.le_antisymm hHK hKH
+instance : PartialOrder (Subgroup G) :=
+  sorry
 
 /-! ### A subgroup as a group -/
 

@@ -32,7 +32,7 @@ variable {M : Type u} {N : Type v} {P : Type w} [Monoid M] [Monoid N] [Monoid P]
 attribute [coe] MonoidHom.toFun
 
 instance : CoeFun (M →* N) (λ _ => M → N) :=
-  ⟨MonoidHom.toFun⟩
+  sorry
 
 theorem ext {f g : M →* N} (h : ∀ x, f x = g x) : f = g := by
   obtain ⟨f, hf, hfmul⟩ := f

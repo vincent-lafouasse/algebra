@@ -29,7 +29,7 @@ def npowRec : Nat → M → M
   | n + 1, g => npowRec n g * g
 
 instance : Pow M Nat :=
-  ⟨λ g n => npowRec n g⟩
+  sorry
 
 -- the two defining equations (`rfl`)
 theorem pow_zero (g : M) : g ^ (0 : Nat) = 1 :=
@@ -183,7 +183,7 @@ def zpowRec : Int → G → G
   | Int.negSucc n, g => (g ^ (n + 1))⁻¹
 
 instance : Pow G Int :=
-  ⟨λ g k => zpowRec k g⟩
+  sorry
 
 -- the defining equations (`rfl`)
 theorem zpow_natCast (g : G) (n : Nat) : g ^ (n : Int) = g ^ n :=
