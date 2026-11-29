@@ -16,8 +16,7 @@ universe u
 
 namespace My
 
-structure Set (α : Type u) where
-  ofPred ::
+structure Set (α : Type u) where ofPred ::
   protected Mem : α → Prop
 
 namespace Set
@@ -57,8 +56,7 @@ theorem ext {s t : Set α} (h : ∀ x, x ∈ s ↔ x ∈ t) : s = t := by
 theorem ext_iff {s t : Set α} : s = t ↔ ∀ x, x ∈ s ↔ x ∈ t := by
   refine Iff.intro ?_ Set.ext
   intro he x
-  replace he : s.Mem = t.Mem :=
-    congrArg Set.Mem he
+  replace he : s.Mem = t.Mem := congrArg Set.Mem he
   exact Iff.of_eq <| congrFun he x
 
 -- named, as in Mathlib, so that `⊆` has a definition of its own (`Subset.refl` etc. are about it)
@@ -111,7 +109,7 @@ theorem mem_empty_iff_false (x : α) : x ∈ (∅ : Set α) ↔ False :=
 -- for subtypes (e.g. the order `Subtype.le`) apply to `↥s`.
 @[reducible]
 def Elem (s : Set α) : Type u :=
-  {x // x ∈ s}
+  { x // x ∈ s }
 
 instance : CoeSort (Set α) (Type u) :=
   sorry
