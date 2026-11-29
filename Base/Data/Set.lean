@@ -128,7 +128,7 @@ protected theorem Subset.trans {s t u : Set α} (hst : s ⊆ t) (htu : t ⊆ u) 
 
 -- the way to prove two sets equal by double inclusion
 protected theorem Subset.antisymm {s t : Set α} (hst : s ⊆ t) (hts : t ⊆ s) : s = t :=
-  sorry
+  Set.ext λ x => Iff.intro (@hst x) (@hts x)
 
 -- so the general order lemmas (`le_trans`, `le_antisymm`, `GaloisConnection`, …) apply to sets
 -- (Mathlib: from `Set.instBooleanAlgebra`, in `Mathlib/Order/BooleanAlgebra/Set.lean`)
