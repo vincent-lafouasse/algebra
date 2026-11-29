@@ -193,8 +193,12 @@ theorem inter_comm (s t : Set α) : s ∩ t = t ∩ s := by
   rw [mem_inter_iff]
   rw [And.comm]
 
-theorem union_comm (s t : Set α) : s ∪ t = t ∪ s :=
-  sorry
+theorem union_comm (s t : Set α) : s ∪ t = t ∪ s := by
+  apply Set.ext
+  intro x
+  rw [mem_union]
+  rw [mem_union]
+  rw [Or.comm]
 
 -- (`diff_subset` until 2026)
 theorem sdiff_subset {s t : Set α} : s \ t ⊆ s :=
