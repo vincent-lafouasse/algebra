@@ -102,6 +102,28 @@ theorem mul_mem_cancel_right (h : x ∈ H) : y * x ∈ H ↔ y ∈ H := by
 
 end Membership
 
+/-! ### The one-step subgroup test
+
+A nonempty set closed under `x * y⁻¹` is a subgroup: `1` comes from `x * x⁻¹`, then `y⁻¹` from
+`1 * y⁻¹`, then `x * y` from `x * (y⁻¹)⁻¹`. One closure proof instead of three, for building a
+subgroup from a bare carrier. -/
+
+-- (Mathlib: same name and shape; `ofDiv` because `x * y⁻¹` is `x / y` there)
+def ofDiv (s : Set G) (hsn : s.Nonempty) (hs : ∀ x ∈ s, ∀ y ∈ s, x * y⁻¹ ∈ s) : Subgroup G :=
+  have this_one_mem : (1 : G) ∈ s := by
+    let ⟨x, hx⟩ := hsn
+    have h := hs x hx x hx
+    rw [mul_inv_cancel] at h
+    exact h
+  let this_mul_mem : ∀ {a b : G}, a ∈ s → b ∈ s → a * b ∈ s := sorry
+  let this_inv_mem : ∀ {x : G}, x ∈ s → x⁻¹ ∈ s := sorry
+  Subgroup.mk s this_mul_mem this_one_mem this_inv_mem
+
+-- (not in Mathlib, where membership in `ofDiv` unfolds by `Iff.rfl`)
+theorem mem_ofDiv {s : Set G} {hsn : s.Nonempty} {hs : ∀ x ∈ s, ∀ y ∈ s, x * y⁻¹ ∈ s} {x : G} :
+    x ∈ ofDiv s hsn hs ↔ x ∈ s :=
+  sorry
+
 /-! ### Inclusion `H ≤ K`
 
 Mathlib gets `≤` from `H ⊆ K` on carriers and proves `le_refl` etc. once for every partial
