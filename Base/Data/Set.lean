@@ -90,10 +90,10 @@ theorem mem_singleton_iff {a b : α} : a ∈ ({b} : Set α) ↔ a = b :=
   sorry
 
 def univ : Set α :=
-  sorry
+  Set.ofPred <| λ _ => True
 
 theorem mem_univ (x : α) : x ∈ (univ : Set α) :=
-  sorry
+  trivial
 
 -- `∅`
 instance : EmptyCollection (Set α) :=
