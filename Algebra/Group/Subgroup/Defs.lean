@@ -36,7 +36,7 @@ instance : Membership G (Subgroup G) :=
 attribute [coe] Subgroup.carrier
 
 instance : CoeTC (Subgroup G) (Set G) :=
-  sorry
+  CoeTC.mk (λ subset => subset.carrier)
 
 theorem mem_carrier {H : Subgroup G} {x : G} : x ∈ H.carrier ↔ x ∈ H :=
   sorry
