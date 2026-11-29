@@ -106,8 +106,9 @@ theorem mem_empty_iff_false (x : α) : x ∈ (∅ : Set α) ↔ False :=
 (the same move as `↥H` for a subgroup). -/
 
 -- (Mathlib: `Set.Elem`, with the same coercion). Reducible, as in Mathlib, so that instances
--- for subtypes (e.g. the order `Subtype.le`) apply to `↥s`.
-@[reducible]
+-- for subtypes (e.g. the order `Subtype.le`) apply to `↥s`; `coe` makes goals print `↥s`
+-- instead of `Set.Elem s`.
+@[coe, reducible]
 def Elem (s : Set α) : Type u :=
   { x // x ∈ s }
 
