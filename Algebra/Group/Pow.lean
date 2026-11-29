@@ -183,7 +183,7 @@ def zpowRec : Int → G → G
   | Int.negSucc n, g => (g ^ (n + 1))⁻¹
 
 instance : Pow G Int :=
-  sorry
+  zpowRec |> flip |> Pow.mk
 
 -- the defining equations (`rfl`)
 theorem zpow_natCast (g : G) (n : Nat) : g ^ (n : Int) = g ^ n :=
