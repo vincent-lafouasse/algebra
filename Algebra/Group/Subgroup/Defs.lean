@@ -115,12 +115,12 @@ def ofDiv (s : Set G) (hsn : s.Nonempty) (hs : ∀ x ∈ s, ∀ y ∈ s, x * y�
     have h := hs x hx x hx
     rw [mul_inv_cancel] at h
     exact h
-  let this_inv_mem : ∀ {x : G}, x ∈ s → x⁻¹ ∈ s := by
+  have this_inv_mem : ∀ {x : G}, x ∈ s → x⁻¹ ∈ s := by
     intro x hx
     have h' := hs 1 this_one_mem x hx
     rw [one_mul] at h'
     exact h'
-  let this_mul_mem : ∀ {a b : G}, a ∈ s → b ∈ s → a * b ∈ s := by
+  have this_mul_mem : ∀ {a b : G}, a ∈ s → b ∈ s → a * b ∈ s := by
     intro a b ha hb
     have h' := hs a ha b⁻¹ (this_inv_mem hb)
     rw [inv_inv] at h'
