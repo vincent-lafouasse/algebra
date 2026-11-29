@@ -174,7 +174,7 @@ theorem inter_subset_right {s t : Set α} : s ∩ t ⊆ t :=
   λ _ h => h.right
 
 theorem subset_inter {r s t : Set α} (hrs : r ⊆ s) (hrt : r ⊆ t) : r ⊆ s ∩ t :=
-  sorry
+  λ _ hr => And.intro (hrs hr) (hrt hr)
 
 -- `s ∪ t` is the smallest set containing both
 theorem subset_union_left {s t : Set α} : s ⊆ s ∪ t :=
