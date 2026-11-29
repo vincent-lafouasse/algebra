@@ -147,13 +147,13 @@ theorem empty_subset (s : Set α) : ∅ ⊆ s :=
 Core provides the notation classes `Inter`, `Union` and `SDiff`. -/
 
 instance : Inter (Set α) :=
-  sorry
+  Inter.mk λ (s t : Set α) => {x | x ∈ s ∧ x ∈ t}
 
 instance : Union (Set α) :=
-  sorry
+  Union.mk λ (s t : Set α) => {x | x ∈ s ∨ x ∈ t}
 
 instance : SDiff (Set α) :=
-  sorry
+  SDiff.mk λ (s t : Set α) => {x | x ∈ s ∧ ¬x ∈ t}
 
 -- the interface: membership in `∩`, `∪`, `\`
 theorem mem_inter_iff (x : α) (s t : Set α) : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t :=
