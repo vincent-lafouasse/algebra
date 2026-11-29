@@ -63,7 +63,7 @@ theorem ext_iff {s t : Set α} : s = t ↔ ∀ x, x ∈ s ↔ x ∈ t := by
 
 -- named, as in Mathlib, so that `⊆` has a definition of its own (`Subset.refl` etc. are about it)
 protected def Subset (s₁ s₂ : Set α) : Prop :=
-  sorry
+  ∀ ⦃a⦄, a ∈ s₁ → a ∈ s₂
 
 -- `≤` first, then `⊆` as the same relation (Mathlib's order: it helps the unifier when lattice
 -- lemmas meet subset hypotheses). `s ≤ t` and `s ⊆ t` are interchangeable by `Iff.rfl`.
