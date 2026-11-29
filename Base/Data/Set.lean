@@ -87,7 +87,7 @@ instance : Singleton α (Set α) :=
   Singleton.mk <| λ a => {x | x = a}
 
 theorem mem_singleton_iff {a b : α} : a ∈ ({b} : Set α) ↔ a = b :=
-  sorry
+  Iff.rfl
 
 def univ : Set α :=
   Set.ofPred <| λ _ => True
