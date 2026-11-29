@@ -108,7 +108,7 @@ Mathlib gets `≤` from `H ⊆ K` on carriers and proves `le_refl` etc. once for
 order; here they are stated for subgroups only. -/
 
 instance : LE (Subgroup G) :=
-  sorry
+  LE.mk λ H K => ∀ ⦃x⦄, x ∈ H → x ∈ K
 
 theorem le_def {H K : Subgroup G} : H ≤ K ↔ ∀ ⦃x⦄, x ∈ H → x ∈ K :=
   Iff.rfl
