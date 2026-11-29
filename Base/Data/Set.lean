@@ -133,11 +133,8 @@ protected theorem Subset.antisymm {s t : Set α} (hst : s ⊆ t) (hts : t ⊆ s)
 -- so the general order lemmas (`le_trans`, `le_antisymm`, `GaloisConnection`, …) apply to sets
 -- (Mathlib: from `Set.instBooleanAlgebra`, in `Mathlib/Order/BooleanAlgebra/Set.lean`)
 instance : PartialOrder (Set α) := by
-  have le_refl : ∀ a : (Set α), a ≤ a := Subset.refl
-  have le_trans : ∀ a b c : (Set α), a ≤ b → b ≤ c → a ≤ c := @Subset.trans α
-  have le_antisymm : ∀ a b : (Set α), a ≤ b → b ≤ a → a = b := @Subset.antisymm α
-  let pre_order : Preorder (Set α) := Preorder.mk le_refl le_trans
-  exact @PartialOrder.mk (Set α) pre_order le_antisymm
+  let pre_order : Preorder (Set α) := Preorder.mk Subset.refl (@Subset.trans α)
+  exact @PartialOrder.mk (Set α) pre_order (@Subset.antisymm α)
 
 theorem subset_univ (s : Set α) : s ⊆ univ :=
   sorry
