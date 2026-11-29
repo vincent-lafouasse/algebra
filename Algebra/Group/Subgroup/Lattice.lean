@@ -18,7 +18,14 @@ namespace Subgroup
 variable {G : Type u} [Group G]
 
 instance : Bot (Subgroup G) :=
-  sorry
+  let this_carrier : Set G := {1}
+  let this_mul_mem : 
+    ∀ {a b : G}, a ∈ this_carrier → b ∈ this_carrier → a * b ∈ this_carrier :=
+      sorry
+  let this_one_mem : (1 : G) ∈ this_carrier := rfl
+  let this_inv_mem : ∀ {x : G}, x ∈ this_carrier → x⁻¹ ∈ this_carrier :=
+    sorry
+  Bot.mk <| Subgroup.mk this_carrier this_mul_mem this_one_mem this_inv_mem
 
 instance : Top (Subgroup G) :=
   sorry
