@@ -119,6 +119,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 
 | Topic | File | Status | Hard prerequisites |
 |---|---|---|---|
+| one-step subgroup test `ofDiv` | `Subgroup/Defs` | ○ | `Set.Nonempty`; → shortens `⊥`, `⊤`, `⊓` (`Subgroup/Lattice`) |
 | `closure`, `⊔`, complete lattice | `Subgroup/Closure` | ○ | — |
 | `Subgroup.gi` | `Subgroup/Closure` | ○ | `GaloisInsertion`, `closure_le`, `closure_eq` |
 | `Normal` | `Subgroup/Normal` | ○ | `MulAut.conj` for `normal_iff_map_conj_eq` |
