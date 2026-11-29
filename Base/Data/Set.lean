@@ -159,6 +159,10 @@ instance : SDiff (Set α) :=
 theorem mem_inter_iff (x : α) (s t : Set α) : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t :=
   Iff.rfl
 
+-- the introduction form: everything implicit, inferred from the two memberships
+theorem mem_inter {x : α} {a b : Set α} (ha : x ∈ a) (hb : x ∈ b) : x ∈ a ∩ b :=
+  mem_inter_iff x a b |> Iff.mpr <| And.intro ha hb
+
 theorem mem_union (x : α) (s t : Set α) : x ∈ s ∪ t ↔ x ∈ s ∨ x ∈ t :=
   Iff.rfl
 
