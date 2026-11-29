@@ -31,19 +31,19 @@ namespace Subgroup
 variable {G : Type u} [Group G]
 
 instance : Membership G (Subgroup G) :=
-  ⟨λ H x => x ∈ H.carrier⟩
+  sorry
 
 attribute [coe] Subgroup.carrier
 
 instance : CoeTC (Subgroup G) (Set G) :=
-  ⟨Subgroup.carrier⟩
+  sorry
 
 theorem mem_carrier {H : Subgroup G} {x : G} : x ∈ H.carrier ↔ x ∈ H :=
-  Iff.rfl
+  sorry
 
 -- (Mathlib: `SetLike.mem_coe`)
 theorem mem_coe {H : Subgroup G} {x : G} : x ∈ (H : Set G) ↔ x ∈ H :=
-  Iff.rfl
+  sorry
 
 -- two subgroups with the same elements are equal (the closure proofs don't matter)
 theorem ext {H K : Subgroup G} (h : ∀ x, x ∈ H ↔ x ∈ K) : H = K := by
@@ -108,7 +108,7 @@ Mathlib gets `≤` from `H ⊆ K` on carriers and proves `le_refl` etc. once for
 order; here they are stated for subgroups only. -/
 
 instance : LE (Subgroup G) :=
-  ⟨λ H K => ∀ ⦃x⦄, x ∈ H → x ∈ K⟩
+  sorry
 
 theorem le_def {H K : Subgroup G} : H ≤ K ↔ ∀ ⦃x⦄, x ∈ H → x ∈ K :=
   Iff.rfl
@@ -147,16 +147,16 @@ section AsGroup
 variable (H : Subgroup G)
 
 instance : CoeSort (Subgroup G) (Type u) :=
-  ⟨λ H => { x : G // x ∈ H }⟩
+  sorry
 
 instance : Mul H :=
-  ⟨λ a b => ⟨a.val * b.val, H.mul_mem a.property b.property⟩⟩
+  sorry
 
 instance : One H :=
-  ⟨⟨1, H.one_mem⟩⟩
+  sorry
 
 instance : Inv H :=
-  ⟨λ a => ⟨a.val⁻¹, H.inv_mem a.property⟩⟩
+  sorry
 
 -- the three left axioms; `Group.ofLeftAxioms` proves `mul_one` and `mul_inv_cancel`
 instance toGroup : Group H :=
@@ -189,7 +189,7 @@ theorem coe_one : ((1 : H) : G) = 1 :=
 
 -- the inclusion `↥H → G`, as a hom
 def subtype : H →* G where
-  toFun := Subtype.val
+  toFun := sorry
   map_one' := rfl
   map_mul' := λ _ _ => rfl
 
