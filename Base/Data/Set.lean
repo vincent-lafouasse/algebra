@@ -219,7 +219,7 @@ protected def Pairwise (s : Set α) (r : α → α → Prop) : Prop :=
   sorry
 
 theorem nonempty_def {s : Set α} : s.Nonempty ↔ ∃ x, x ∈ s :=
-  sorry
+  Iff.rfl
 
 theorem pairwise_def {s : Set α} {r : α → α → Prop} :
     s.Pairwise r ↔ ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → x ≠ y → r x y :=
