@@ -90,14 +90,14 @@ theorem mem_singleton_iff {a b : α} : a ∈ ({b} : Set α) ↔ a = b :=
   Iff.rfl
 
 def univ : Set α :=
-  Set.ofPred <| λ _ => True
+  {_x | True}
 
 theorem mem_univ (x : α) : x ∈ (univ : Set α) :=
   trivial
 
 -- `∅`
 instance : EmptyCollection (Set α) :=
-  sorry
+  EmptyCollection.mk {_x | False}
 
 theorem mem_empty_iff_false (x : α) : x ∈ (∅ : Set α) ↔ False :=
   sorry
