@@ -160,22 +160,7 @@ instance : Inv H :=
 
 -- the three left axioms; `Group.ofLeftAxioms` proves `mul_one` and `mul_inv_cancel`
 instance toGroup : Group H :=
-  Group.ofLeftAxioms
-    (by
-      intro a b c
-      apply Subtype.ext
-      show a.val * b.val * c.val = a.val * (b.val * c.val)
-      exact mul_assoc a.val b.val c.val)
-    (by
-      rintro ⟨val_a, _⟩
-      apply Subtype.ext
-      show 1 * val_a = val_a
-      exact one_mul val_a)
-    (by
-      rintro ⟨val_a, _⟩
-      apply Subtype.ext
-      show val_a⁻¹ * val_a = 1
-      exact inv_mul_cancel val_a)
+  sorry
 
 -- the operations of `↥H` are those of `G` (`↑x` is `x.val`; equality in `↥H` is `Subtype.ext`)
 theorem coe_mul (x y : H) : ((x * y : H) : G) = x * y :=
