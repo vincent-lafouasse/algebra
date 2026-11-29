@@ -100,7 +100,7 @@ instance : EmptyCollection (Set α) :=
   EmptyCollection.mk {_x | False}
 
 theorem mem_empty_iff_false (x : α) : x ∈ (∅ : Set α) ↔ False :=
-  sorry
+  Iff.rfl
 
 /-! ### A set as a type
 
