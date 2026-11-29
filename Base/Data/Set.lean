@@ -44,8 +44,14 @@ macro_rules
 theorem mem_ofPred_eq {x : α} {p : α → Prop} : (x ∈ {y | p y}) = p x :=
   rfl
 
-theorem ext {s t : Set α} (h : ∀ x, x ∈ s ↔ x ∈ t) : s = t :=
-  sorry
+theorem ext {s t : Set α} (h : ∀ x, x ∈ s ↔ x ∈ t) : s = t := by
+  obtain ⟨sp⟩ := s
+  obtain ⟨tp⟩ := t
+  have he : sp = tp := by
+    funext x
+    simp only [← mem_eq_mem] at h
+    exact propext (h x)
+  exact congrArg ofPred he
 
 -- `ext` and its converse: two sets are equal exactly when they have the same elements
 theorem ext_iff {s t : Set α} : s = t ↔ ∀ x, x ∈ s ↔ x ∈ t :=
