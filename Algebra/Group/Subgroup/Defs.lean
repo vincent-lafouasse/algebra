@@ -130,7 +130,7 @@ def ofDiv (s : Set G) (hsn : s.Nonempty) (hs : ∀ x ∈ s, ∀ y ∈ s, x * y�
 -- (not in Mathlib, where membership in `ofDiv` unfolds by `Iff.rfl`)
 theorem mem_ofDiv {s : Set G} {hsn : s.Nonempty} {hs : ∀ x ∈ s, ∀ y ∈ s, x * y⁻¹ ∈ s} {x : G} :
     x ∈ ofDiv s hsn hs ↔ x ∈ s :=
-  sorry
+  Iff.rfl
 
 /-! ### Inclusion `H ≤ K`
 
