@@ -27,6 +27,9 @@ variable {α : Type u}
 instance : Membership α (Set α) :=
   Membership.mk Set.Mem
 
+theorem mem_eq_mem {s : Set α} {a : α} : s.Mem a = (a ∈ s) :=
+  rfl
+
 /-- `{x | p x}` -/
 syntax "{" ident " | " term "}" : term
 
