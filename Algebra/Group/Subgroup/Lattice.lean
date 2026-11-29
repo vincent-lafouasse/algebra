@@ -19,9 +19,17 @@ variable {G : Type u} [Group G]
 
 instance : Bot (Subgroup G) := by
   let carrier : Set G := {1}
-  have nonempty : carrier.Nonempty := sorry
-  have closed : ∀ (x : G), x ∈ carrier → ∀ (y : G), y ∈ carrier → x * y⁻¹ ∈ carrier :=
-    sorry
+  have nonempty : carrier.Nonempty := by
+    refine ⟨1, ?_⟩
+    rw [Set.mem_singleton_iff]
+  have closed : ∀ (x : G), x ∈ carrier → ∀ (y : G), y ∈ carrier → x * y⁻¹ ∈ carrier := by
+    intro x hx y hy
+    rw [Set.mem_singleton_iff]
+    rw [Set.mem_singleton_iff] at hx
+    rw [Set.mem_singleton_iff] at hy
+    subst hx
+    subst hy
+    exact mul_inv_cancel 1
   exact Bot.mk <| Subgroup.ofDiv carrier nonempty closed
 
 instance : Top (Subgroup G) :=
