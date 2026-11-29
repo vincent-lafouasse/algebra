@@ -36,12 +36,10 @@ instance : Top (Subgroup G) := by
   let carrier : Set G := Set.univ
   have this_one_mem : 1 ∈ carrier :=
     trivial
-  have this_mul_mem : ∀ {a b : G}, a ∈ carrier → b ∈ carrier → a * b ∈ carrier := by
-    intro _ _ _ _
-    trivial
-  have this_inv_mem : ∀ {x : G}, x ∈ carrier → x⁻¹ ∈ carrier := by
-    intro _ _
-    trivial
+  have this_mul_mem : ∀ {a b : G}, a ∈ carrier → b ∈ carrier → a * b ∈ carrier :=
+    λ {_ _} _ _ => trivial
+  have this_inv_mem : ∀ {x : G}, x ∈ carrier → x⁻¹ ∈ carrier :=
+    λ {_} _ => trivial
   refine Top.mk <| Subgroup.mk carrier this_mul_mem this_one_mem this_inv_mem
 
 instance : Min (Subgroup G) :=
