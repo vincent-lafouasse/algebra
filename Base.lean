@@ -3,6 +3,7 @@ import Base.Logic.Function.Conjugate
 import Base.Logic.Equiv
 import Base.Logic.SchroederBernstein
 import Base.Data.Set
+import Base.Data.SetLike.Basic
 import Base.Data.Int
 import Base.Order.Notation
 import Base.Data.Set.Image

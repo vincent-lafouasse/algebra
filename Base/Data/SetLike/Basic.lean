@@ -1,0 +1,79 @@
+import Base.Data.Set
+
+/-! # Set-like structures
+
+Mathlib: `Mathlib/Basic/SetLike/Basic.lean` (until 2026-09: `Mathlib/Data/SetLike/Basic.lean`).
+
+A `SetLike A B` instance says: an `A` is a set of `B`s with extra structure, and the extra
+structure is a property, not data. Two `A`s with the same carrier are equal
+(`coe_injective`). `Subgroup G`, `Submonoid M`, `Ideal R`, `Submodule R M` and
+`IntermediateField K L` are all instances, and each gets `∈`, `↑s : Set B`, `↥s` and the
+lemmas below once, instead of copying them structure by structure.
+
+The payoff for statements like `map_map`: two subobjects are equal as soon as their carriers
+are (`ext'`), so an equation of subgroups can be proved as an equation of sets.
+
+Not here yet: the order. Mathlib defines `≤` through membership and records that with a class
+`IsMemLE A B` (`p ≤ q ↔ ∀ x, x ∈ p → x ∈ q`), then proves `coe_subset_coe` and friends for any
+such `A`; `PartialOrder.ofSetLike` builds the order itself.
+
+`Subgroup` is not an instance yet: it has its own `∈`, `↑` and `↥`, and a second set of
+instances would make two different `∈` on subgroups. Switching it over is a decision of its own
+(see `ROADMAP.md`).
+
+Waiting on the `CoeSort` body: `coe_mem (x : p) : (x : B) ∈ p` and
+`coe_eq_coe {x y : p} : (x : B) = y ↔ x = y`. Both read an element of `↥p` as a `B`, which only
+typechecks once `↥p` is known to be the subtype `{x : B // x ∈ p}`. -/
+
+universe u v
+
+namespace My
+
+class SetLike (A : Type u) (B : outParam (Type v)) where
+  protected coe : A → Set B
+  coe_injective : Function.Injective coe
+
+namespace SetLike
+
+variable {A : Type u} {B : Type v} [SetLike A B]
+
+-- explicit `[SetLike A B]`: with a `sorry` body, the `variable` would be dropped, leaving
+-- nothing to determine `B`
+instance {A : Type u} {B : Type v} [SetLike A B] : CoeTC A (Set B) :=
+  sorry
+
+instance (priority := 100) instMembership {A : Type u} {B : Type v} [SetLike A B] :
+    Membership B A :=
+  sorry
+
+instance (priority := 100) {A : Type u} {B : Type v} [SetLike A B] : CoeSort A (Type v) :=
+  sorry
+
+variable {p q : A}
+
+theorem coe_set_eq : (p : Set B) = q ↔ p = q :=
+  sorry
+
+-- equal carriers, equal subobjects
+theorem ext' (h : (p : Set B) = q) : p = q :=
+  sorry
+
+theorem ext'_iff : p = q ↔ (p : Set B) = q :=
+  sorry
+
+-- the same, through membership (each instance restates it with `@[ext]`)
+theorem ext (h : ∀ x, x ∈ p ↔ x ∈ q) : p = q :=
+  sorry
+
+theorem ext_iff : p = q ↔ ∀ x, x ∈ p ↔ x ∈ q :=
+  sorry
+
+theorem mem_coe {x : B} : x ∈ (p : Set B) ↔ x ∈ p :=
+  sorry
+
+theorem mem_of_subset {s : Set B} (hp : s ⊆ (p : Set B)) {x : B} (hx : x ∈ s) : x ∈ p :=
+  sorry
+
+end SetLike
+
+end My
