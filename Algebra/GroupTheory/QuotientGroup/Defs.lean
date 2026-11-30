@@ -87,7 +87,11 @@ instance Quotient.group : Group (G ⧸ N) :=
     rw [mul_assoc]
   let this_one_mul : ∀ qx : G ⧸ N, 1 * qx = qx := by
     intro qx
-    sorry
+    let ⟨x, hx⟩ := mk_surjective qx
+    rw [← hx]
+    rw [← mk_one]
+    rw [← mk_mul]
+    rw [one_mul]
   let this_inv_mul_cancel : ∀ qx : G ⧸ N, qx⁻¹ * qx = 1 := by
     intro qx
     sorry
