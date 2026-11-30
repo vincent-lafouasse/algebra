@@ -144,8 +144,12 @@ end Subgroup
 
 namespace MonoidHom
 
-theorem comap_bot (f : G →* N) : Subgroup.comap f ⊥ = f.ker :=
-  sorry
+theorem comap_bot (f : G →* N) : Subgroup.comap f ⊥ = f.ker := by
+  apply Subgroup.ext
+  intro x
+  rw [@Subgroup.mem_comap]
+  rw [@Subgroup.mem_bot]
+  rw [@mem_ker]
 
 theorem range_eq_map (f : G →* N) : f.range = Subgroup.map f ⊤ :=
   sorry
