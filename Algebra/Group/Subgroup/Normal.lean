@@ -124,8 +124,18 @@ variable {N : Type v} [Group N]
 
 -- the image of a normal subgroup is normal *in the range*; under a surjective hom, in N
 theorem Normal.map {H : Subgroup G} (h : H.Normal) (f : G →* N) (hf : Function.Surjective f) :
-    (map f H).Normal :=
-  sorry
+    (map f H).Normal := by
+  apply Normal.mk
+  intro n hn g
+  obtain ⟨m, ⟨hm, hfm⟩⟩ := hn
+  obtain ⟨a, hfa⟩ := hf g
+  rw [mem_map]
+  have hmc := h.conj_mem m hm a
+  refine ⟨a * m * a⁻¹, ⟨hmc, ?_⟩⟩
+  rw [MonoidHom.map_mul]
+  rw [MonoidHom.map_mul]
+  rw [MonoidHom.map_inv]
+  rw [hfa, hfm]
 
 instance normal_comap {H : Subgroup N} [H.Normal] (f : G →* N) : (comap f H).Normal :=
   sorry
