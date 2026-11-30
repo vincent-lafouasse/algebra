@@ -60,10 +60,8 @@ theorem ext'_iff : p = q ↔ (p : Set B) = q :=
 theorem ext (h : ∀ x, x ∈ p ↔ x ∈ q) : p = q :=
   ext' (Set.ext h)
 
-theorem ext_iff : p = q ↔ ∀ x, x ∈ p ↔ x ∈ q := by
-  refine Iff.intro ?_ ext
-  intro h _
-  rw [h]
+theorem ext_iff : p = q ↔ ∀ x, x ∈ p ↔ x ∈ q :=
+  Iff.intro (λ h _ => h ▸ Iff.rfl) ext
 
 theorem mem_coe {x : B} : x ∈ (p : Set B) ↔ x ∈ p :=
   Iff.rfl
