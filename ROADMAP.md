@@ -30,7 +30,7 @@ Per-file proof counts live in `uv run scripts/check.py`; this file is about depe
 
 ### 1. Noether 1 — hard prerequisites
 
-- ⇒ `Subgroup.Normal`: `Normal.conj_mem'`, `MonoidHom.normal_ker` (`Subgroup/Normal`) ○
+- ⇒ `Subgroup.Normal`: `Normal.conj_mem'`, `MonoidHom.normal_ker` (`Subgroup/Normal`) ✓
 - ⇒ `G ⧸ N` as a group: `QuotientGroup.mk`, `eq`, `induction_on`, the instance (`QuotientGroup/Defs`) ○
   - ⇒ `leftRel`, `leftRel_apply` (`Coset`) ✓
   - ⇒ `Quotient.map₂`, `Quotient.out` (`Base/Data/Quot`) ✓
