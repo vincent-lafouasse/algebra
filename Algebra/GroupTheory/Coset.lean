@@ -198,8 +198,10 @@ theorem mk_surjective : Function.Surjective (mk : G → G ⧸ H) :=
 
 -- to prove something for every element of the quotient, prove it for every `↑a`
 -- (Mathlib calls the hypothesis `H`; here that is the subgroup)
-theorem induction_on {C : G ⧸ H → Prop} (q : G ⧸ H) (h : ∀ a : G, C a) : C q :=
-  sorry
+theorem induction_on {C : G ⧸ H → Prop} (q : G ⧸ H) (h : ∀ a : G, C a) : C q := by
+  let ⟨a, ha⟩ := Quotient.exists_rep q
+  rw [← ha]
+  exact h a
 
 -- the class of `g` is the coset `g • H`
 theorem eq_class_eq_leftCoset (H : Subgroup G) (g : G) :
