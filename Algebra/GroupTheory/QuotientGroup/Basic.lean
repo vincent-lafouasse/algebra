@@ -96,6 +96,8 @@ theorem rangeKerLift_injective : Function.Injective (rangeKerLift φ) := by
   rw [← ha, ← hb] at he
   show ⟦a⟧ = ⟦b⟧
   rw [← @MonoidHom.ker_rangeRestrict]
+  rw [Subtype.ext_iff] at he
+  rw [← rangeKerLift_mk, ← rangeKerLift_mk] at he
   sorry
 
 -- *theorem* **MonoidHom.rangeRestrict_surjective** `(f : G →* H)` : **`Function.Surjective f.rangeRestrict`**
