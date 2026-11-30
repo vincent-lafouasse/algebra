@@ -62,8 +62,8 @@ theorem ext (h : ∀ x, x ∈ p ↔ x ∈ q) : p = q :=
 
 theorem ext_iff : p = q ↔ ∀ x, x ∈ p ↔ x ∈ q := by
   refine Iff.intro ?_ ext
-  rw [← coe_set_eq]
-  sorry
+  intro h _
+  rw [h]
 
 theorem mem_coe {x : B} : x ∈ (p : Set B) ↔ x ∈ p :=
   Iff.rfl
