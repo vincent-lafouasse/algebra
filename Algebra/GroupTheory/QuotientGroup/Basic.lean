@@ -66,7 +66,13 @@ def kerLift : G ⧸ φ.ker →* H :=
 theorem kerLift_mk (g : G) : kerLift φ g = φ g :=
   lift_mk φ.ker (Subgroup.le_refl φ.ker) g
 
-theorem kerLift_injective : Function.Injective (kerLift φ) :=
+theorem kerLift_injective : Function.Injective (kerLift φ) := by
+  intro qa qb he
+  obtain ⟨a, ha⟩ := mk_surjective qa
+  obtain ⟨b, hb⟩ := mk_surjective qb
+  rw [← ha, ← hb]
+  rw [← ha, ← hb] at he
+  rw [kerLift_mk, kerLift_mk] at he
   sorry
 
 -- the same map, with its codomain cut down to the range
