@@ -85,6 +85,9 @@ def rangeKerLift : G ⧸ φ.ker →* φ.range :=
     exact Subgroup.le_refl φ.ker
   lift φ.ker ψ le
 
+theorem rangeKerLift_mk (a : G) : (rangeKerLift φ ⟦a⟧).val = φ a :=
+  rfl
+
 theorem rangeKerLift_injective : Function.Injective (rangeKerLift φ) :=
   sorry
 
