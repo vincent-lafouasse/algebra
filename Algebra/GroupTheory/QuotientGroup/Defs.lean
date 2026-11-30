@@ -123,8 +123,11 @@ theorem mk'_apply (x : G) : mk' N x = x :=
 theorem mk'_surjective : Function.Surjective (mk' N) :=
   mk_surjective
 
-theorem ker_mk' : (mk' N).ker = N :=
-  sorry
+theorem ker_mk' : (mk' N).ker = N := by
+  apply Subgroup.ext
+  intro x
+  rw [MonoidHom.mem_ker]
+  exact eq_one_iff x
 
 end QuotientGroup
 
