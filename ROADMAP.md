@@ -58,9 +58,9 @@ Independent of Noether: only the coset relation `leftRel` and `G ⧸ H` *as a se
   - ⇒ `Quotient.out` ✓, `Equiv.mulLeft` (`Group/Units/Equiv`) ○
 - Gives: `Subgroup.card_subgroup_dvd_card`, `index_mul_card`, `orderOf_dvd_card` (needs `zpowers` ○).
 - Right after, with little more:
-  - **cyclic groups**: every cyclic group is ℤ or ℤ/n, subgroups of cyclic groups are cyclic, the
-    subgroups of ℤ/n match the divisors of `n` (⇒ `zpowers`, ℤ/n)
-  - **Fermat, Euler, Wilson**: Lagrange in `(ℤ/n)ˣ` (⇒ Units ·, an arithmetic layer: primes, gcd)
+  - **cyclic groups**: every cyclic group is ℤ or ℤ ⧸ nℤ, subgroups of cyclic groups are cyclic, the
+    subgroups of ℤ ⧸ nℤ match the divisors of `n` (⇒ `zpowers`, ℤ ⧸ nℤ)
+  - **Fermat, Euler, Wilson**: Lagrange in `(ℤ ⧸ nℤ)ˣ` (⇒ Units ·, an arithmetic layer: primes, gcd)
   - a subgroup of index 2 is normal
 
 ### 3. Noether 2, 3, correspondence — hard prerequisites
@@ -146,17 +146,17 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 | `Multiplicative α` | `Group/TypeTags/Basic` | ○ | — |
 | `Perm α`, `MulAut G` | `Group/End` | ◐ | `Equiv`, `MulEquiv` |
 | `N ⋊[φ] G` | `GroupTheory/SemidirectProduct` | ○ | `MulAut` (`End`), `MulAut.conj` |
-| `G ⧸ N` | `QuotientGroup/` | ○ | see milestone 1 |
+| `G ⧸ N` | `QuotientGroup/` | ◐ | see milestone 1 |
 | `Gᵃᵇ` | `GroupTheory/Abelianization` | ○ | `commutator G`, `QuotientGroup.lift` |
 | `FreeGroup α` | `GroupTheory/FreeGroup/` | ○ | `Relation` |
 | `⟨α \| rels⟩` | `GroupTheory/PresentedGroup` | ○ | `FreeGroup`, `normalClosure` |
-| dihedral, `ℤ/n` | · | · | ⇒ `ℤ/n` (as `ℤ ⧸ nℤ` or `Fin n`); → `⋊` or a presentation |
+| dihedral, `ℤ ⧸ nℤ` | · | · | ⇒ `ℤ ⧸ nℤ` (as a quotient, or `Fin n` by cases like `ZMod`); → `⋊` or a presentation |
 
 ### Inside a group
 
 | Topic | File | Status | Hard prerequisites |
 |---|---|---|---|
-| one-step subgroup test `ofDiv` | `Subgroup/Defs` | ○ | `Set.Nonempty`; → shortens `⊥`, `⊤`, `⊓` (`Subgroup/Lattice`) |
+| one-step subgroup test `ofDiv` | `Subgroup/Defs` | ✓ | `Set.Nonempty`; → shortens `⊥`, `⊤`, `⊓` (`Subgroup/Lattice`) |
 | `closure`, `⊔`, complete lattice | `Subgroup/Closure` | ○ | — |
 | `Subgroup.gi` | `Subgroup/Closure` | ○ | `GaloisInsertion`, `closure_le`, `closure_eq` |
 | `Normal` | `Subgroup/Normal` | ◐ | `normal_iff_map_conj_eq` ⇒ `normal_iff_map_conj_le` ○, `mem_map_equiv` ○ (`Subgroup/Map`), `MulAut.conj_symm_apply` ✓ |
@@ -190,7 +190,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
   from `SetLike` (`Base/Basic/SetLike/Basic` ◐); `≤` is still `Subgroup`'s own until
   `PartialOrder.ofSetLike`. → `map_map`-style proofs by equality of carriers (`ext'`).
 - **Units `Mˣ`** (Mathlib: `Algebra/Group/Units/Defs`): unblocked by `Monoid`, not stubbed yet.
-  Needed (hard) by the sign `Perm α →* ℤˣ` (or use `Multiplicative`/`Bool`), `(ℤ/n)ˣ`, Euler.
+  Needed (hard) by the sign `Perm α →* ℤˣ` (or use `Multiplicative`/`Bool`), `(ℤ ⧸ nℤ)ˣ`, Euler.
 - **`Nat` and `Int` as `My.Preorder`s.** Without them there's no `Monotone`/`Antitone` over `ℕ`
   (`derivedSeries_antitone` is stated by hand for now).
 - **`to_additive`** (·): halves every additive copy: additive groups, ℤ-modules, ideals, `∑`.
