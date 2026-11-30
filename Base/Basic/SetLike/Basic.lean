@@ -67,7 +67,7 @@ theorem mem_coe {x : B} : x ∈ (p : Set B) ↔ x ∈ p :=
   Iff.rfl
 
 theorem mem_of_subset {s : Set B} (hp : s ⊆ (p : Set B)) {x : B} (hx : x ∈ s) : x ∈ p :=
-  sorry
+  hp hx
 
 /-! ### Elements of `↥p`
 
