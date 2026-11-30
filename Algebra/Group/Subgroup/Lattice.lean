@@ -47,10 +47,13 @@ instance : Min (Subgroup G) :=
     let carrier : Set G := H ∩ K
     have this_one_mem : 1 ∈ carrier :=
       Set.mem_inter H.one_mem K.one_mem
-    have this_mul_mem {a b : G} : a ∈ carrier → b ∈ carrier → a * b ∈ carrier :=
-      sorry
+    have this_mul_mem {a b : G} : a ∈ carrier → b ∈ carrier → a * b ∈ carrier := by
+      intro ⟨haH, haK⟩ ⟨hbH, hbK⟩
+      have hH : a * b ∈ H := H.mul_mem haH hbH
+      have hK : a * b ∈ K := K.mul_mem haK hbK
+      exact Set.mem_inter hH hK
     have this_inv_mul {x : G} : x ∈ carrier → x⁻¹ ∈ carrier :=
-      sorry
+      λ ⟨hH, hK⟩ => Set.mem_inter (H.inv_mem hH) (K.inv_mem hK)
     Subgroup.mk carrier this_mul_mem this_one_mem this_inv_mul
 
 theorem mem_bot {x : G} : x ∈ (⊥ : Subgroup G) ↔ x = 1 :=
