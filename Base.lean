@@ -10,6 +10,7 @@ import Base.Data.Set.Image
 import Base.Data.Set.Function
 import Base.Data.Quot
 import Base.Order.Setoid.Basic
+import Base.Order.Setoid.Partition
 import Base.Order.Defs.PartialOrder
 import Base.Order.Monotone.Defs
 import Base.Order.GaloisConnection.Defs
@@ -19,6 +20,7 @@ import Base.Order.CompleteLattice.Defs
 import Base.Data.Set.Lattice
 import Base.Order.BooleanAlgebra.Defs
 import Base.Basic.Nontrivial.Defs
+import Base.Basic.ExistsUnique
 import Base.Logic.Relation
 import Base.Order.Max
 import Base.Order.Bounds.Defs

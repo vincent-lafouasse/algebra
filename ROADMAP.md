@@ -88,6 +88,7 @@ Quot (core) ─┬─ Base/Data/Quot ✓ ── Setoid.ker ◐ ── leftRel �
              │                                                      └── Solvable (quotients) ○
              └─ Base/Logic/Relation ○ (EqvGen, Quot.eq) ── FreeGroup ○ ── PresentedGroup ○
 Setoid.ker ── DoubleCoset.setoid ○
+Setoid ── classes ⇄ partitions (Base/Order/Setoid/Partition) ○ ⇐ ∃! (Base/Basic/ExistsUnique) ○
 ```
 
 - `Base/Logic/Relation`: ⇒ `Quot.lean` ✓. The proof of `Quot.eqvGen_exact` lifts into a second
@@ -95,6 +96,8 @@ Setoid.ker ── DoubleCoset.setoid ○
 - `FreeGroup/Basic`: ⇒ `Relation` (`ReflTransGen`, `Join`). `of_injective` ⇒ `church_rosser`, the
   hardest lemma in the file. `FreeGroup/Reduce` is the other route (unique reduced words).
 - `PresentedGroup`: ⇒ `FreeGroup`, `normalClosure` (`Subgroup/Basic`), `QuotientGroup.lift`.
+- `Setoid/Partition`: ⇒ `∃!` (`Base/Basic/ExistsUnique`) ○, `Set.Nonempty` ✓. → the textbook
+  Lagrange ("the cosets partition `G`"); the repo's route is the bijection `G ≃ (G ⧸ H) × H`.
 - `DoubleCoset`: ⇒ `Setoid.ker` ✓, `s * t` (`Group/Pointwise/Set`), `Disjoint` (`Base/Order/Disjoint`).
 
 ### Order
