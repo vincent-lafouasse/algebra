@@ -41,7 +41,13 @@ theorem Normal.mem_comm_iff {H : Subgroup G} (nH : H.Normal) {a b : G} : a * b �
   Iff.intro (Normal.mem_comm nH) (Normal.mem_comm nH)
 
 instance normal_bot : (⊥ : Subgroup G).Normal :=
-  have h : ∀ n, n ∈ ⊥ → ∀ g : G, g * n * g⁻¹ ∈ ⊥ := sorry
+  have h : ∀ n, n ∈ ⊥ → ∀ g : G, g * n * g⁻¹ ∈ ⊥ := by
+    intro n hn g
+    rw [mem_bot]
+    rw [mem_bot] at hn
+    subst hn
+    rw [mul_one]
+    exact mul_inv_cancel g
   Normal.mk h
 
 instance normal_top : (⊤ : Subgroup G).Normal :=
