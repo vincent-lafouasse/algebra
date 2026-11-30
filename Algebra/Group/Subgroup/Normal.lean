@@ -136,8 +136,15 @@ theorem Normal.map {H : Subgroup G} (h : H.Normal) (f : G →* N) (hf : Function
   rw [MonoidHom.map_inv]
   rw [hfa, hfm]
 
-instance normal_comap {H : Subgroup N} [H.Normal] (f : G →* N) : (comap f H).Normal :=
-  sorry
+instance normal_comap {H : Subgroup N} [H.Normal] (f : G →* N) : (comap f H).Normal := by
+  apply Normal.mk
+  intro n hn g
+  rw [mem_comap]
+  rw [mem_comap] at hn
+  rw [MonoidHom.map_mul]
+  rw [MonoidHom.map_mul]
+  rw [MonoidHom.map_inv]
+  exact Normal.conj_mem (f n) hn (f g)
 
 -- `N ∩ H` is normal in `H` when `N` is normal in `G` (a special case of `normal_comap`)
 instance normal_subgroupOf {H N : Subgroup G} [N.Normal] : (N.subgroupOf H).Normal :=
