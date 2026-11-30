@@ -19,11 +19,7 @@ such `A`; `PartialOrder.ofSetLike` builds the order itself.
 
 `Subgroup` is not an instance yet: it has its own `∈`, `↑` and `↥`, and a second set of
 instances would make two different `∈` on subgroups. Switching it over is a decision of its own
-(see `ROADMAP.md`).
-
-Waiting on the `CoeSort` body: `coe_mem (x : p) : (x : B) ∈ p` and
-`coe_eq_coe {x y : p} : (x : B) = y ↔ x = y`. Both read an element of `↥p` as a `B`, which only
-typechecks once `↥p` is known to be the subtype `{x : B // x ∈ p}`. -/
+(see `ROADMAP.md`). -/
 
 universe u v
 
@@ -72,6 +68,18 @@ theorem mem_coe {x : B} : x ∈ (p : Set B) ↔ x ∈ p :=
   sorry
 
 theorem mem_of_subset {s : Set B} (hp : s ⊆ (p : Set B)) {x : B} (hx : x ∈ s) : x ∈ p :=
+  sorry
+
+/-! ### Elements of `↥p`
+
+An element `x : ↥p` is a pair `⟨val, property⟩`; `(x : B)` is its `val`. -/
+
+-- an element of `↥p`, read as a `B`, is in `p`
+theorem coe_mem (x : p) : (x : B) ∈ p :=
+  sorry
+
+-- two elements of `↥p` are equal when their values in `B` are
+theorem coe_eq_coe {x y : p} : (x : B) = y ↔ x = y :=
   sorry
 
 end SetLike
