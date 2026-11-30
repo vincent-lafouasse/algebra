@@ -58,8 +58,7 @@ theorem ext'_iff : p = q ↔ (p : Set B) = q :=
 
 -- the same, through membership (each instance restates it with `@[ext]`)
 theorem ext (h : ∀ x, x ∈ p ↔ x ∈ q) : p = q :=
-  have h : (p : Set B) = q := Set.ext h
-  ext' h
+  ext' (Set.ext h)
 
 theorem ext_iff : p = q ↔ ∀ x, x ∈ p ↔ x ∈ q := by
   refine Iff.intro ?_ ext
