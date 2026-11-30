@@ -98,6 +98,8 @@ theorem rangeKerLift_surjective : Function.Surjective (rangeKerLift φ) :=
 /-! ### The theorem -/
 
 noncomputable def quotientKerEquivRange : G ⧸ φ.ker ≃* φ.range :=
+  let bijection : Function.Bijective (rangeKerLift φ) := ⟨rangeKerLift_injective φ, rangeKerLift_surjective φ⟩
+  let equiv : G ⧸ φ.ker ≃ φ.range := Equiv.ofBijective (rangeKerLift φ) bijection
   sorry
 
 -- a surjective hom: G ⧸ ker φ ≃* H
