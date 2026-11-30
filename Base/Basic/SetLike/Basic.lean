@@ -54,7 +54,7 @@ theorem ext' (h : (p : Set B) = q) : p = q :=
   SetLike.coe_injective h
 
 theorem ext'_iff : p = q ↔ (p : Set B) = q :=
-  sorry
+  iff_comm.mp coe_set_eq
 
 -- the same, through membership (each instance restates it with `@[ext]`)
 theorem ext (h : ∀ x, x ∈ p ↔ x ∈ q) : p = q :=
