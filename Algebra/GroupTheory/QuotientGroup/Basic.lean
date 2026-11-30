@@ -80,7 +80,9 @@ theorem kerLift_injective : Function.Injective (kerLift φ) := by
 
 -- the same map, with its codomain cut down to the range
 def rangeKerLift : G ⧸ φ.ker →* φ.range :=
-  sorry
+  let f : G ⧸ φ.ker → { x // x ∈ φ.range } := sorry
+  let h : ∀ (a b : G ⧸ φ.ker), f (a * b) = f a * f b := sorry
+  MonoidHom.mk' f h
 
 theorem rangeKerLift_injective : Function.Injective (rangeKerLift φ) :=
   sorry
