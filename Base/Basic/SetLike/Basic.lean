@@ -17,9 +17,8 @@ Not here yet: the order. Mathlib defines `≤` through membership and records th
 `IsMemLE A B` (`p ≤ q ↔ ∀ x, x ∈ p → x ∈ q`), then proves `coe_subset_coe` and friends for any
 such `A`; `PartialOrder.ofSetLike` builds the order itself.
 
-`Subgroup` is not an instance yet: it has its own `∈`, `↑` and `↥`, and a second set of
-instances would make two different `∈` on subgroups. Switching it over is a decision of its own
-(see `ROADMAP.md`). -/
+`Subgroup G` is an instance (`Algebra/Group/Subgroup/Defs.lean`), and gets its `∈`, `↑` and `↥`
+from here. -/
 
 universe u v
 

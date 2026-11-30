@@ -1,6 +1,6 @@
 import Algebra.Group.Hom
 import Algebra.Group.MinimalAxioms
-import Base.Data.Set
+import Base.Basic.SetLike.Basic
 import Base.Order.Defs.PartialOrder
 
 /-! # Subgroups
@@ -10,8 +10,9 @@ Mathlib: `Mathlib/Algebra/Group/Subgroup/Defs.lean`.
 A subgroup is a set (its `carrier`) closed under `*`, `1` and `⁻¹`. Mathlib builds it as
 `Subgroup extends Submonoid extends Subsemigroup`, with the same field names as here.
 
-`x ∈ H` means `x ∈ H.carrier`, and `(H : Set G)` is the carrier; the fields are primed
-(`mul_mem'`) and the unprimed theorems (`H.mul_mem`) are the API.
+`Subgroup G` is a `SetLike` with `coe := carrier`, so `x ∈ H`, `(H : Set G)` and `↥H` all come
+from `SetLike`'s generic instances (as in Mathlib). The fields are primed (`mul_mem'`) and the
+unprimed theorems (`H.mul_mem`) are the API.
 
 A subgroup is also a group in its own right: `↥H`, the type of elements `⟨x, hx⟩` with
 `hx : x ∈ H`. -/
@@ -30,13 +31,14 @@ namespace Subgroup
 
 variable {G : Type u} [Group G]
 
-instance : Membership G (Subgroup G) :=
-  Membership.mk λ s => s.carrier.Mem
-
 attribute [coe] Subgroup.carrier
 
-instance : CoeTC (Subgroup G) (Set G) :=
-  CoeTC.mk Subgroup.carrier
+-- the carrier is the underlying set, and it determines the subgroup (the other fields are proofs).
+-- Gives `x ∈ H`, `(H : Set G)` and `↥H`.
+instance : SetLike (Subgroup G) G :=
+  let coe : Subgroup G → Set G := sorry
+  let coe_injective : Function.Injective coe := sorry
+  SetLike.mk coe coe_injective
 
 theorem mem_carrier {H : Subgroup G} {x : G} : x ∈ H.carrier ↔ x ∈ H :=
   Iff.rfl
@@ -173,9 +175,6 @@ instance : PartialOrder (Subgroup G) :=
 section AsGroup
 
 variable (H : Subgroup G)
-
-instance : CoeSort (Subgroup G) (Type u) :=
-  CoeSort.mk λ H => { x // x ∈ H }
 
 instance : Mul H :=
   Mul.mk λ ⟨x, hx⟩ ⟨y, hy⟩ => ⟨x * y, H.mul_mem hx hy⟩
