@@ -36,7 +36,7 @@ attribute [coe] Subgroup.carrier
 -- the carrier is the underlying set, and it determines the subgroup (the other fields are proofs).
 -- Gives `x ∈ H`, `(H : Set G)` and `↥H`.
 instance : SetLike (Subgroup G) G :=
-  let coe : Subgroup G → Set G := sorry
+  let coe : Subgroup G → Set G := λ H => H.carrier
   let coe_injective : Function.Injective coe := sorry
   SetLike.mk coe coe_injective
 
