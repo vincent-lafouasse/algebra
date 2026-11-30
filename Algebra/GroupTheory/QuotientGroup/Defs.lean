@@ -51,7 +51,15 @@ instance : Inv (G ⧸ N) := by
   apply Inv.mk
   let r := leftRel N
   let inv : G → G := λ x => x⁻¹
-  have h : ∀ ⦃a b : G⦄, r a b → r (inv a) (inv b) := sorry
+  have h : ∀ ⦃a b : G⦄, r a b → r (inv a) (inv b) := by
+    intro a b he
+    unfold inv
+    rw [@leftRel_apply]
+    rw [@leftRel_apply] at he
+    apply Subgroup.Normal.mem_comm nH
+    rw [← mul_inv_rev]
+    rw [Subgroup.inv_mem_iff]
+    exact he
   exact Quotient.map inv h
 
 -- the three left axioms; `Group.ofLeftAxioms` proves `mul_one` and `mul_inv_cancel`
