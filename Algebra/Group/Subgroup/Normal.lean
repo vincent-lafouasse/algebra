@@ -73,8 +73,19 @@ theorem normal_of_isMulCommutative {G : Type u} [CommGroup G] (H : Subgroup G) :
 
 -- normal = `gHg⁻¹ ⊆ H` for every `g`: the definition, read on subgroups (not in Mathlib)
 theorem normal_iff_map_conj_le {H : Subgroup G} :
-    H.Normal ↔ ∀ g : G, map (MulEquiv.toMonoidHom (MulAut.conj g)) H ≤ H :=
-  sorry
+    H.Normal ↔ ∀ g : G, map (MulEquiv.toMonoidHom (MulAut.conj g)) H ≤ H := by
+  apply Iff.intro
+  · intro h_normal g
+    intro x ⟨n, hn, h⟩
+    rw [mem_coe] at hn
+    rw [MulEquiv.coe_toMonoidHom] at h
+    rw [MulAut.conj_apply] at h
+    rw [← h]
+    exact h_normal.conj_mem n hn g
+  · intro h
+    apply Normal.mk
+    intro n hn g
+    sorry
 
 -- normal = invariant under every inner automorphism
 theorem normal_iff_map_conj_eq {H : Subgroup G} :
