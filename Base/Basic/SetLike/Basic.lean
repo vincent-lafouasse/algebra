@@ -79,7 +79,7 @@ theorem coe_mem (x : p) : (x : B) ∈ p :=
 
 -- two elements of `↥p` are equal when their values in `B` are
 theorem coe_eq_coe {x y : p} : (x : B) = y ↔ x = y :=
-  sorry
+  Iff.symm Subtype.ext_iff
 
 end SetLike
 
