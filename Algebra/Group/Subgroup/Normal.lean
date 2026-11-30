@@ -51,7 +51,8 @@ instance normal_bot : (⊥ : Subgroup G).Normal :=
   Normal.mk h
 
 instance normal_top : (⊤ : Subgroup G).Normal :=
-  have h : ∀ n, n ∈ ⊤ → ∀ g : G, g * n * g⁻¹ ∈ ⊤ := sorry
+  have h : ∀ n, n ∈ ⊤ → ∀ g : G, g * n * g⁻¹ ∈ ⊤ :=
+    λ _ _ _ => mem_top _
   Normal.mk h
 
 instance normal_inf_normal (H K : Subgroup G) [H.Normal] [K.Normal] : (H ⊓ K).Normal :=
