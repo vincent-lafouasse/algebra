@@ -194,7 +194,7 @@ protected theorem eq {a b : G} : (a : G ⧸ H) = b ↔ a⁻¹ * b ∈ H := by
   exact My.Quotient.eq
 
 theorem mk_surjective : Function.Surjective (mk : G → G ⧸ H) :=
-  sorry
+  Quotient.mk_surjective
 
 -- to prove something for every element of the quotient, prove it for every `↑a`
 -- (Mathlib calls the hypothesis `H`; here that is the subgroup)
