@@ -262,11 +262,19 @@ Overlap: the Tao repo builds its own ℕ, ℤ, ℚ, ℝ as a closed study; a lin
 
 ## Decisions pending
 
-- **`npow` as a field of `Monoid`** (Mathlib's design). Today `^` is the free `npowRec` for every
-  monoid, and `pow_zero`/`pow_succ` are `rfl`. Needed (hard) once ℕ or ℤ become `My.Monoid`s:
-  core already has `Pow Nat Nat` and `Pow Int Nat`, and a second `^` on them would not be the
-  same term, so `rw` with the general lemmas would miss. Making it a field turns those two
-  `rfl`s into the field axioms.
+- **`npow`, `zpow`, `div` as fields** (Mathlib's design, "forgetful inheritance"): `Monoid` gets
+  `npow`, `npow_zero`, `npow_succ`; `Group` (Mathlib: via `DivInvMonoid`) gets `div`,
+  `div_eq_mul_inv`, `zpow`, `zpow_zero'`, `zpow_succ'`, `zpow_neg'`. Today `^` is the free
+  `npowRec`/`zpowRec` for every monoid or group, and their defining equations are `rfl`.
+  Needed (hard) once a type with its own operation becomes a `My` monoid or group: core's
+  `Pow Nat Nat`, `Pow Int Nat`, `Int.sub`, `Rat.div`. A second `^` or `-` on the same type would
+  not be the same term, so `rw` with the general lemmas would miss; with the fields, the instance
+  plugs in core's operation and proves the laws once. The trigger is the number-systems side
+  quest, stage 2a (`(ℤ, +)` meets `Int.sub`), so possibly before rings.
+  Cost: Mathlib gives each field a default (`npow := npowRec`, laws `by intros; rfl`), so
+  existing instances compile unchanged; `Pow.lean`'s defining equations stop being `rfl` and
+  become the field laws, and `MinimalAxioms`/`ofLeftAxioms` set the defaults. `div` comes last:
+  it waits for `to_additive` (see below), but its slot belongs in the class.
 - **`Subgroup` as a `SetLike`**: decided, switched (`Subgroup/Defs` ○). `∈`, `↑` and `↥` now come
   from `SetLike` (`Base/Basic/SetLike/Basic` ◐); `≤` is still `Subgroup`'s own until
   `PartialOrder.ofSetLike`. → `map_map`-style proofs by equality of carriers (`ext'`).
