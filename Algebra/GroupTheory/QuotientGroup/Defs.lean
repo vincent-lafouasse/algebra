@@ -94,7 +94,12 @@ instance Quotient.group : Group (G ⧸ N) :=
     rw [one_mul]
   let this_inv_mul_cancel : ∀ qx : G ⧸ N, qx⁻¹ * qx = 1 := by
     intro qx
-    sorry
+    let ⟨x, hx⟩ := mk_surjective qx
+    rw [← hx]
+    rw [← mk_inv]
+    rw [← mk_mul]
+    rw [inv_mul_cancel]
+    rw [mk_one]
   Group.ofLeftAxioms this_mul_assoc this_one_mul this_inv_mul_cancel
 
 theorem eq_one_iff {N : Subgroup G} [N.Normal] (x : G) : (x : G ⧸ N) = 1 ↔ x ∈ N :=
