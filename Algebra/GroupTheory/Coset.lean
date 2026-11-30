@@ -188,7 +188,8 @@ instance {H : Subgroup G} : CoeTC G (G ⧸ H) :=
 variable {H : Subgroup G}
 
 -- two cosets are equal iff the representatives differ by an element of `H`
-protected theorem eq {a b : G} : (a : G ⧸ H) = b ↔ a⁻¹ * b ∈ H :=
+protected theorem eq {a b : G} : (a : G ⧸ H) = b ↔ a⁻¹ * b ∈ H := by
+  rw [← leftRel_apply]
   sorry
 
 theorem mk_surjective : Function.Surjective (mk : G → G ⧸ H) :=
