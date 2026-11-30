@@ -143,7 +143,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 | one-step subgroup test `ofDiv` | `Subgroup/Defs` | ○ | `Set.Nonempty`; → shortens `⊥`, `⊤`, `⊓` (`Subgroup/Lattice`) |
 | `closure`, `⊔`, complete lattice | `Subgroup/Closure` | ○ | — |
 | `Subgroup.gi` | `Subgroup/Closure` | ○ | `GaloisInsertion`, `closure_le`, `closure_eq` |
-| `Normal` | `Subgroup/Normal` | ○ | `MulAut.conj` for `normal_iff_map_conj_eq` |
+| `Normal` | `Subgroup/Normal` | ◐ | `normal_iff_map_conj_eq` ⇒ `normal_iff_map_conj_le` ○, `mem_map_equiv` ○ (`Subgroup/Map`), `MulAut.conj_symm_apply` ✓ |
 | `normalClosure` | `Subgroup/Basic` | ○ | `closure`, `Normal` |
 | `H * N`, `H ⊔ N` with `N` normal | `Subgroup/Pointwise` | ○ | `s * t`, `closure_induction`, `Normal` |
 | center, centralizer | `GroupTheory/Center`, `Centralizer` | ○ | — |

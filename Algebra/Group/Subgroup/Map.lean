@@ -1,4 +1,5 @@
 import Algebra.Group.Subgroup.Ker
+import Algebra.Group.Equiv
 import Base.Order.GaloisConnection.Defs
 
 /-! # Image and preimage of a subgroup
@@ -40,6 +41,15 @@ theorem coe_map (f : G →* N) (K : Subgroup G) : (map f K : Set N) = f '' (K : 
 
 theorem mem_map {f : G →* N} {K : Subgroup G} {y : N} : y ∈ map f K ↔ ∃ x ∈ K, f x = y :=
   Iff.rfl
+
+-- the introduction form: `f x` is in the image of any subgroup containing `x`
+theorem mem_map_of_mem (f : G →* N) {K : Subgroup G} {x : G} (hx : x ∈ K) : f x ∈ map f K :=
+  sorry
+
+-- under an isomorphism, membership in the image is membership of the preimage point: no `∃`
+theorem mem_map_equiv {f : G ≃* N} {K : Subgroup G} {x : N} :
+    x ∈ map f.toMonoidHom K ↔ f.symm x ∈ K :=
+  sorry
 
 def comap (f : G →* N) (K : Subgroup N) : Subgroup G where
   carrier := f ⁻¹' (K : Set N)
