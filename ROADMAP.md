@@ -26,7 +26,7 @@ Per-file proof counts live in `uv run scripts/check.py`; this file is about depe
 | 9 | Rings, ideals, quotient rings, CRT, PID/UFD | · | |
 | 10 | Modules, bases, dimension, rank–nullity | · | |
 | 11 | **Structure theorem over a PID**: finite abelian groups, Jordan form | · | |
-| 12 | Polynomials, field extensions, **Galois**, Abel–Ruffini | · | |
+| 12 | Polynomials, symmetric polynomials, field extensions and their degree, **Galois**, Abel–Ruffini | · | |
 | 13 | Representations (optional): Schur's lemma, Maschke, Burnside's `pᵃqᵇ` | · | after 10 |
 | 14 | Lie algebras (optional): solvable, nilpotent, **Engel**, **Lie's theorem**, Killing form, Cartan's criterion | · | after 10 |
 
@@ -49,10 +49,10 @@ arithmetic in ℤ (primes, `ℤ ⧸ pℤ` a field) and in polynomial rings (irre
 `K[X] ⧸ (P)` a field when `P` is irreducible). (Mathlib's `EuclideanDomain` writes the quotient
 and remainder as `/` and `%`: see `to_additive` and division under Decisions pending.)
 
-All of this is the road to **Galois** (12), where the branches meet: `K[X]` and irreducibility
-(rings), the degree of an extension and the tower law (⇒ dimension, modules 10), automorphism
-groups and their fixed fields (groups, with Lagrange-style counting ⇒ 2), and Abel–Ruffini
-(solvable groups, `A₅`).
+All of this is the road to **Galois** (12), where the branches meet: `K[X]`, irreducibility and
+symmetric polynomials (rings, with `Perm` acting on variables), the degree of an extension and
+the tower law (⇒ dimension, modules 10), automorphism groups and their fixed fields (groups, with
+Lagrange-style counting ⇒ 2), and Abel–Ruffini (solvable groups, `A₅`).
 
 ### 1. Noether 1 — hard prerequisites
 
@@ -298,6 +298,19 @@ Overlap: the Tao repo builds its own ℕ, ℤ, ℚ, ℝ as a closed study; a lin
   maximal ideals by Zorn (`Base/Order/Zorn` ○).
 - 10–11: `Module`; **Cayley–Hamilton**; **Smith normal form** (the computational route to the
   structure theorem).
+- 10 → 12: **the degree of an extension**: `L` over `K` is a `K`-vector space, its degree
+  `[L : K]` is its dimension (Mathlib: `Module.finrank K L`, `LinearAlgebra/Dimension/Finrank`),
+  and the **tower law** `[M : K] = [M : L] [L : K]` (`Module.finrank_mul_finrank`,
+  `LinearAlgebra/Dimension/Free`). Needs only bases and dimension from 10, none of determinants
+  or eigenvalues. Gives `[K(α) : K] = deg` of the minimal polynomial, constructibility, and
+  `|Gal(L/K)| = [L : K]` for Galois extensions.
+- 9 → 12: **symmetric polynomials**: `MvPolynomial` (several variables), `IsSymmetric`, the
+  elementary symmetric polynomials `esymm`, the **fundamental theorem** (every symmetric
+  polynomial is a polynomial in the `esymm`: `esymmAlgEquiv`), Vieta (the coefficients of
+  `∏ (X - rᵢ)` are `± esymm` of the roots), Newton's identities. Mathlib:
+  `RingTheory/MvPolynomial/Symmetric/` (`Defs`, `FundamentalTheorem`, `NewtonIdentities`,
+  `Eval`). ⇒ `Perm σ` acting on variables (8), `∑`/`∏` (6). The classical road into Galois: how
+  a polynomial's coefficients relate to its roots.
 - 12: `Polynomial`, `Field`, `IntermediateField`, the Galois correspondence; **finite fields**
   (existence and uniqueness, cyclic group of units), the **primitive element theorem**,
   ruler-and-compass constructibility; the fundamental theorem of algebra via Artin (needs ℝ: an
