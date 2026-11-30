@@ -73,7 +73,10 @@ theorem kerLift_injective : Function.Injective (kerLift φ) := by
   rw [← ha, ← hb]
   rw [← ha, ← hb] at he
   rw [kerLift_mk, kerLift_mk] at he
-  sorry
+  rw [@QuotientGroup.eq]
+  rw [eq_comm] at he
+  rw [@MonoidHom.eq_iff] at he
+  exact he
 
 -- the same map, with its codomain cut down to the range
 def rangeKerLift : G ⧸ φ.ker →* φ.range :=
