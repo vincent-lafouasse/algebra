@@ -47,7 +47,7 @@ instance (priority := 100) instMembership {A : Type u} {B : Type v} [SetLike A B
   Membership.mk λ p => (SetLike.coe p).Mem
 
 instance (priority := 100) {A : Type u} {B : Type v} [SetLike A B] : CoeSort A (Type v) :=
-  sorry
+  CoeSort.mk λ (p : A) => {x : B // x ∈ p}
 
 variable {p q : A}
 
