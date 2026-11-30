@@ -45,7 +45,7 @@ instance : Mul (G ⧸ N) := by
   exact Quotient.map₂ mul h
 
 instance : One (G ⧸ N) :=
-  One.mk <| ⟦1⟧
+  One.mk ⟦1⟧
 
 instance : Inv (G ⧸ N) :=
   sorry
