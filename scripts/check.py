@@ -219,18 +219,22 @@ def main() -> None:
         elif status == "tainted":
             ntainted[path] += 1
 
-    width = max([len(p) for p in table] + [5])
+    # room after the name for " 🎉" (an emoji is two columns wide, one `str` character)
+    width = max([len(p) for p in table] + [5]) + 3
     print(paint(f"\n{'':<{width}}   theorems      defs", BOLD))
     totals = {"theorem": [0, 0], "def": [0, 0]}
     for path, kinds in table.items():
         t, d = kinds["theorem"], kinds["def"]
-        mark = paint("  ✓", GREEN) if t[0] == t[1] and d[0] == d[1] else ""
+        complete = t[0] == t[1] and d[0] == d[1]
+        mark = paint("  ✓", GREEN) if complete else ""
         if ntainted[path]:
             mark += paint(f"  {ntainted[path]} tainted", RED)
         if nchoice[path]:
             mark += paint(f"  {nchoice[path]} use choice", DIM)
         # the file name takes the color of its whole score, theorems and defs together
-        name = paint(f"{path:<{width}}", progress_color(t[0] + d[0], t[1] + d[1]))
+        tag, cols = (" 🎉", 3) if complete else ("", 0)
+        pad = " " * (width - len(path) - cols)
+        name = paint(path, progress_color(t[0] + d[0], t[1] + d[1])) + tag + pad
         print(f"{name}   {frac(*t)}   {frac(*d)}{mark}")
         for k in totals:
             totals[k][0] += kinds[k][0]
