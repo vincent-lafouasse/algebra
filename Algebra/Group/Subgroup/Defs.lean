@@ -36,8 +36,14 @@ attribute [coe] Subgroup.carrier
 -- the carrier is the underlying set, and it determines the subgroup (the other fields are proofs).
 -- Gives `x ∈ H`, `(H : Set G)` and `↥H`.
 instance : SetLike (Subgroup G) G :=
-  let coe : Subgroup G → Set G := λ H => H.carrier
-  let coe_injective : Function.Injective coe := sorry
+  let coe : Subgroup G → Set G := Subgroup.carrier
+  let coe_injective : Function.Injective coe := by
+    intro p q (he : coe p = coe q)
+    obtain ⟨carrier_p, _, _, _⟩ := p
+    obtain ⟨carrier_q, _, _, _⟩ := q
+    have h : carrier_p = carrier_q :=
+      sorry
+    sorry
   SetLike.mk coe coe_injective
 
 theorem mem_carrier {H : Subgroup G} {x : G} : x ∈ H.carrier ↔ x ∈ H :=
