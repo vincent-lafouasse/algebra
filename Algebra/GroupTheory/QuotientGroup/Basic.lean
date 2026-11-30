@@ -34,8 +34,7 @@ theorem eq_of_leftRel_of_le_ker {N : Subgroup G} {φ : G →* H} (HN : N ≤ φ.
 
 def lift (N : Subgroup G) [N.Normal] (φ : G →* H) (HN : N ≤ φ.ker) : G ⧸ N →* H :=
   let r := leftRel N
-  let h : ∀ (a b : G), r a b → φ a = φ b :=
-    eq_of_leftRel_of_le_ker HN
+  let h : ∀ (a b : G), r a b → φ a = φ b := eq_of_leftRel_of_le_ker HN
   let f : G ⧸ N → H := Quotient.lift φ h
   let this_map_mul : ∀ (qa qb : G ⧸ N), f (qa * qb) = f qa * f qb := by
     intro qa qb
@@ -52,8 +51,7 @@ def lift (N : Subgroup G) [N.Normal] (φ : G →* H) (HN : N ≤ φ.ker) : G ⧸
 theorem lift_mk (N : Subgroup G) [N.Normal] {φ : G →* H} (HN : N ≤ φ.ker) (g : G) :
     lift N φ HN g = φ g :=
   let r := leftRel N
-  let h : ∀ (a b : G), r a b → φ a = φ b :=
-    eq_of_leftRel_of_le_ker HN
+  let h : ∀ (a b : G), r a b → φ a = φ b := eq_of_leftRel_of_le_ker HN
   Quotient.lift_mk φ h g
 
 /-! ### Through the kernel -/
@@ -98,7 +96,8 @@ theorem rangeKerLift_surjective : Function.Surjective (rangeKerLift φ) :=
 /-! ### The theorem -/
 
 noncomputable def quotientKerEquivRange : G ⧸ φ.ker ≃* φ.range :=
-  let bijection : Function.Bijective (rangeKerLift φ) := ⟨rangeKerLift_injective φ, rangeKerLift_surjective φ⟩
+  let bijection : Function.Bijective (rangeKerLift φ) :=
+    ⟨rangeKerLift_injective φ, rangeKerLift_surjective φ⟩
   MulEquiv.ofBijective (rangeKerLift φ) bijection
 
 -- a surjective hom: G ⧸ ker φ ≃* H
