@@ -35,8 +35,8 @@ and **series** 3 → 4. Rings onwards (9–) build on the finite-groups branch.
 ### 1. Noether 1 — hard prerequisites
 
 - ⇒ `Subgroup.Normal`: `Normal.conj_mem'`, `MonoidHom.normal_ker` (`Subgroup/Normal`) ✓
-- ⇒ `G ⧸ N` as a group: the instance, `mk'`, `ker_mk'` (`QuotientGroup/Defs`) ○
-  - ⇒ `G ⧸ H` as a set: `QuotientGroup.mk`, `eq`, `induction_on` (`Coset`) ○
+- ⇒ `G ⧸ N` as a group: the instance, `mk'`, `ker_mk'` (`QuotientGroup/Defs`) ✓
+  - ⇒ `G ⧸ H` as a set: `QuotientGroup.mk`, `eq`, `induction_on` (`Coset`) ✓
   - ⇒ `leftRel`, `leftRel_apply` (`Coset`) ✓
   - ⇒ `Quotient.map₂`, `Quotient.out` (`Base/Data/Quot`) ✓
   - ⇒ `Group.ofLeftAxioms` (`MinimalAxioms`) ✓
@@ -46,8 +46,8 @@ and **series** 3 → 4. Rings onwards (9–) build on the finite-groups branch.
 
 ### 2. Lagrange — hard prerequisites
 
-Independent of Noether: only the coset relation `leftRel` (✓) and `G ⧸ H` *as a set* (○), both in
-`Coset`, for any subgroup, normal or not.
+Independent of Noether: only the coset relation `leftRel` and `G ⧸ H` *as a set*, both in
+`Coset` (✓), for any subgroup, normal or not.
 
 - ⇒ a cardinality layer ○: `Nat.card` (`Base/SetTheory/Cardinal/Finite`), same name, `0`
   convention and interface as Mathlib's, but defined from `Fin` instead of `Cardinal` (too heavy:
