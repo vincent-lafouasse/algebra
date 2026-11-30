@@ -29,8 +29,29 @@ Per-file proof counts live in `uv run scripts/check.py`; this file is about depe
 | 12 | Polynomials, field extensions, **Galois**, Abel–Ruffini | · | |
 | 13 | Representations (optional): Schur's lemma, Maschke, Burnside's `pᵃqᵇ` | · | after 10 |
 
-Two branches after 1, independent of each other: **finite groups** 2 → 5 → 6 → 7 → 8 (next, once 1 is done),
-and **series** 3 → 4. Rings onwards (9–) build on the finite-groups branch.
+Three branches after 1, independent of each other: **finite groups** 2 → 5 → 6 → 7 → 8 (next,
+once 1 is done), **series** 3 → 4, and **rings** 9 → 10 → 11 → 12. The rings branch needs only 1
+(quotient rings are quotient groups) and `to_additive`; what it takes from the others is
+per theorem: the correspondence for ideals (3), `∑` for the binomial theorem and polynomials (6),
+Lagrange for Euler and the units of `ℤ ⧸ nℤ` (2), the class equation for Wedderburn (7), cyclic
+groups for the cyclic group of units of a finite field (2), solvable groups (`Solvable` ○) and
+`A₅` simple (8) for Abel–Ruffini.
+
+The rings branch starts from **abelian groups** (`CommGroup`, additively `AddCommGroup`): a ring
+is an abelian group `(R, +)` with a multiplication, and a module (10) is an abelian group `(M, +)`
+with a scalar action of a ring. So abelian groups lead to both, and ℤ-modules are exactly abelian
+groups: the structure of finite abelian groups (11) is the structure theorem over the PID ℤ.
+
+Inside the rings branch, one theory serves two families: **Euclidean domains** (division with
+remainder, gcd, Bézout) ⇒ PID ⇒ UFD, and both ℤ and `K[X]` are Euclidean. So the same lemmas give
+arithmetic in ℤ (primes, `ℤ ⧸ pℤ` a field) and in polynomial rings (irreducible polynomials,
+`K[X] ⧸ (P)` a field when `P` is irreducible). (Mathlib's `EuclideanDomain` writes the quotient
+and remainder as `/` and `%`: see `to_additive` and division under Decisions pending.)
+
+All of this is the road to **Galois** (12), where the branches meet: `K[X]` and irreducibility
+(rings), the degree of an extension and the tower law (⇒ dimension, modules 10), automorphism
+groups and their fixed fields (groups, with Lagrange-style counting ⇒ 2), and Abel–Ruffini
+(solvable groups, `A₅`).
 
 ### 1. Noether 1 — hard prerequisites
 
@@ -270,9 +291,10 @@ Overlap: the Tao repo builds its own ℕ, ℤ, ℚ, ℝ as a closed study; a lin
   Frattini argument, `p`-groups are nilpotent, a finite nilpotent group is the product of its
   Sylow subgroups (`Nilpotent`, next to `Solvable` ○).
 - 8: cycles, `Equiv.swap`, `Perm.sign`, `alternatingGroup`, `A₅` simple.
-- 9: `Monoid` → `Ring`, `Ideal`, `ZMod`; **Wedderburn's little theorem** (a finite division ring is
-  a field: the class equation and cyclotomic polynomials), Gauss's lemma, Eisenstein's criterion,
-  **Hilbert's basis theorem**, maximal ideals by Zorn (`Base/Order/Zorn` ○).
+- 9: `Monoid` → `Ring`, `Ideal`, `ZMod`; Euclidean domains, PID, UFD (ℤ and `K[X]` both);
+  **Wedderburn's little theorem** (a finite division ring is a field: the class equation and
+  cyclotomic polynomials), Gauss's lemma, Eisenstein's criterion, **Hilbert's basis theorem**,
+  maximal ideals by Zorn (`Base/Order/Zorn` ○).
 - 10–11: `Module`; **Cayley–Hamilton**; **Smith normal form** (the computational route to the
   structure theorem).
 - 12: `Polynomial`, `Field`, `IntermediateField`, the Galois correspondence; **finite fields**
