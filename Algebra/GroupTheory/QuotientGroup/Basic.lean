@@ -88,7 +88,14 @@ def rangeKerLift : G ⧸ φ.ker →* φ.range :=
 theorem rangeKerLift_mk (a : G) : (rangeKerLift φ ⟦a⟧).val = φ a :=
   rfl
 
-theorem rangeKerLift_injective : Function.Injective (rangeKerLift φ) :=
+theorem rangeKerLift_injective : Function.Injective (rangeKerLift φ) := by
+  intro qa qb he
+  obtain ⟨a, ha⟩ := mk_surjective qa
+  obtain ⟨b, hb⟩ := mk_surjective qb
+  rw [← ha, ← hb]
+  rw [← ha, ← hb] at he
+  show ⟦a⟧ = ⟦b⟧
+  rw [← @MonoidHom.ker_rangeRestrict]
   sorry
 
 -- *theorem* **MonoidHom.rangeRestrict_surjective** `(f : G →* H)` : **`Function.Surjective f.rangeRestrict`**
