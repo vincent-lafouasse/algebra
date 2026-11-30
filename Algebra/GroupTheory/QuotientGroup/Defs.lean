@@ -77,10 +77,19 @@ theorem mk_inv (a : G) : ((a⁻¹ : G) : G ⧸ N) = (a : G ⧸ N)⁻¹ :=
 
 -- the three left axioms; `Group.ofLeftAxioms` proves `mul_one` and `mul_inv_cancel`
 instance Quotient.group : Group (G ⧸ N) :=
-  let this_mul_assoc : ∀ a b c : G ⧸ N, a * b * c = a * (b * c) :=
+  let this_mul_assoc : ∀ qa qb qc : G ⧸ N, qa * qb * qc = qa * (qb * qc) := by
+    intro qa qb qc
+    let ⟨a, ha⟩ := Quotient.exists_rep qa
+    let ⟨b, hb⟩ := Quotient.exists_rep qb
+    let ⟨c, hc⟩ := Quotient.exists_rep qc
+    rw [← ha, ← hb, ← hc]
     sorry
-  let this_one_mul : ∀ x : G ⧸ N, 1 * x = x := sorry
-  let this_inv_mul_cancel : ∀ x : G ⧸ N, x⁻¹ * x = 1 := sorry
+  let this_one_mul : ∀ qx : G ⧸ N, 1 * qx = qx := by
+    intro qx
+    sorry
+  let this_inv_mul_cancel : ∀ qx : G ⧸ N, qx⁻¹ * qx = 1 := by
+    intro qx
+    sorry
   Group.ofLeftAxioms this_mul_assoc this_one_mul this_inv_mul_cancel
 
 theorem eq_one_iff {N : Subgroup G} [N.Normal] (x : G) : (x : G ⧸ N) = 1 ↔ x ∈ N :=
