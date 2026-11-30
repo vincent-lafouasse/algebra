@@ -56,7 +56,11 @@ instance normal_top : (⊤ : Subgroup G).Normal :=
   Normal.mk h
 
 instance normal_inf_normal (H K : Subgroup G) [H.Normal] [K.Normal] : (H ⊓ K).Normal :=
-  have h : ∀ n, n ∈ H ⊓ K → ∀ g : G, g * n * g⁻¹ ∈ H ⊓ K := sorry
+  have h : ∀ n, n ∈ H ⊓ K → ∀ g : G, g * n * g⁻¹ ∈ H ⊓ K := by
+    intro n ⟨hnN, hnK⟩ g
+    have hN : g * n * g⁻¹ ∈ H := Normal.conj_mem n hnN g
+    have hK : g * n * g⁻¹ ∈ K := Normal.conj_mem n hnK g
+    exact And.intro hN hK
   Normal.mk h
 
 -- in a commutative group every subgroup is normal (Mathlib: for `[IsMulCommutative G]`)
