@@ -129,7 +129,6 @@ theorem Normal.map {H : Subgroup G} (h : H.Normal) (f : G →* N) (hf : Function
   intro n hn g
   obtain ⟨m, ⟨hm, hfm⟩⟩ := hn
   obtain ⟨a, hfa⟩ := hf g
-  rw [mem_map]
   have hmc := h.conj_mem m hm a
   refine ⟨a * m * a⁻¹, ⟨hmc, ?_⟩⟩
   rw [MonoidHom.map_mul]
