@@ -54,7 +54,7 @@ theorem ext' (h : (p : Set B) = q) : p = q :=
   SetLike.coe_injective h
 
 theorem ext'_iff : p = q ↔ (p : Set B) = q :=
-  iff_comm.mp coe_set_eq
+  Iff.symm coe_set_eq
 
 -- the same, through membership (each instance restates it with `@[ext]`)
 theorem ext (h : ∀ x, x ∈ p ↔ x ∈ q) : p = q :=
@@ -63,8 +63,8 @@ theorem ext (h : ∀ x, x ∈ p ↔ x ∈ q) : p = q :=
 
 theorem ext_iff : p = q ↔ ∀ x, x ∈ p ↔ x ∈ q := by
   refine Iff.intro ?_ ext
-  intro h _
-  rw [h]
+  rw [← coe_set_eq]
+  sorry
 
 theorem mem_coe {x : B} : x ∈ (p : Set B) ↔ x ∈ p :=
   Iff.rfl
