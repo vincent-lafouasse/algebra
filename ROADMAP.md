@@ -48,8 +48,11 @@ and **series** 3 → 4. Rings onwards (9–) build on the finite-groups branch.
 Independent of Noether: only the coset relation `leftRel` and `G ⧸ H` *as a set* (`Coset` ✓),
 for any subgroup, normal or not.
 
-- ⇒ a cardinality layer (·): "α has `n` elements" as `Nonempty (α ≃ Fin n)`, uniqueness of `n`
-  (pigeonhole), sizes of products. Mathlib: `Nat.card`, built on `Cardinal` (too heavy).
+- ⇒ a cardinality layer ○: `Nat.card` (`Base/SetTheory/Cardinal/Finite`), same name, `0`
+  convention and interface as Mathlib's, but defined from `Fin` instead of `Cardinal` (too heavy:
+  ordinals, Zorn, universe lifts). `card_eq_of_equiv_fin`, `card_congr`, `card_prod`, …
+  - ⇒ pigeonhole `Fin.equiv_iff_eq` (`Base/Data/Fin/Embedding`) ○
+  - ⇒ `Finite`, `Infinite` (`Base/Basic/Finite/Defs`) ○
 - ⇒ `groupEquivQuotientProdSubgroup : G ≃ (G ⧸ H) × H` (·)
   - ⇒ `Quotient.out` ✓, `Equiv.mulLeft` (`Group/Units/Equiv`) ○
 - Gives: `Subgroup.card_subgroup_dvd_card`, `index_mul_card`, `orderOf_dvd_card` (needs `zpowers` ○).

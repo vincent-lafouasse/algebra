@@ -21,6 +21,9 @@ import Base.Data.Set.Lattice
 import Base.Order.BooleanAlgebra.Defs
 import Base.Basic.Nontrivial.Defs
 import Base.Basic.ExistsUnique
+import Base.Data.Fin.Embedding
+import Base.Basic.Finite.Defs
+import Base.SetTheory.Cardinal.Finite
 import Base.Logic.Relation
 import Base.Order.Max
 import Base.Order.Bounds.Defs
