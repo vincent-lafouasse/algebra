@@ -73,8 +73,14 @@ theorem normal_of_isMulCommutative {G : Type u} [CommGroup G] (H : Subgroup G) :
 
 -- normal = invariant under every inner automorphism
 theorem normal_iff_map_conj_eq {H : Subgroup G} :
-    H.Normal ↔ ∀ g : G, map (MulEquiv.toMonoidHom (MulAut.conj g)) H = H :=
-  sorry
+    H.Normal ↔ ∀ g : G, map (MulEquiv.toMonoidHom (MulAut.conj g)) H = H := by
+  apply Iff.intro
+  · intro h_normal g
+    sorry
+  · intro h
+    apply Normal.mk
+    intro n hn g
+    sorry
 
 variable {N : Type v} [Group N]
 
