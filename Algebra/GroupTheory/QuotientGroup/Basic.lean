@@ -78,6 +78,8 @@ theorem kerLift_injective : Function.Injective (kerLift φ) := by
   rw [@MonoidHom.eq_iff] at he
   exact he
 
+-- *theorem* **MonoidHom.rangeRestrict_surjective** `(f : G →* H)` : **`Function.Surjective f.rangeRestrict`**
+
 -- the same map, with its codomain cut down to the range
 def rangeKerLift : G ⧸ φ.ker →* φ.range :=
   let f : G ⧸ φ.ker → { x // x ∈ φ.range } := sorry
@@ -86,6 +88,8 @@ def rangeKerLift : G ⧸ φ.ker →* φ.range :=
 
 theorem rangeKerLift_injective : Function.Injective (rangeKerLift φ) :=
   sorry
+
+-- *theorem* **MonoidHom.rangeRestrict_surjective** `(f : G →* H)` : **`Function.Surjective f.rangeRestrict`**
 
 theorem rangeKerLift_surjective : Function.Surjective (rangeKerLift φ) :=
   sorry
