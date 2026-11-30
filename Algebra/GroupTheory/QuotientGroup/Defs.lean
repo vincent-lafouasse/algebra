@@ -18,7 +18,17 @@ namespace QuotientGroup
 
 /-! ### The group structure on `G ⧸ N` -/
 
-variable {G : Type u} [Group G] (N : Subgroup G) [nH : N.Normal]
+variable {G : Type u} [Group G] (N : Subgroup G)
+
+-- `1` needs no normality: it is the coset `N` itself, for any subgroup
+instance : One (G ⧸ N) :=
+  One.mk ⟦1⟧
+
+theorem mk_one : ((1 : G) : G ⧸ N) = 1 :=
+  rfl
+
+-- from here on, `*` and `⁻¹` need `N` normal
+variable [nH : N.Normal]
 
 -- `Quotient.lift₂ f h` defines a function on two classes from `f` on representatives;
 -- `h` says `f` doesn't depend on the choice of representatives: that is where normality is used
@@ -44,9 +54,6 @@ instance : Mul (G ⧸ N) := by
     exact Subgroup.Normal.conj_mem' nH (a₁⁻¹ * a₂) ha b₂
   exact Quotient.map₂ mul h
 
-instance : One (G ⧸ N) :=
-  One.mk ⟦1⟧
-
 instance : Inv (G ⧸ N) := by
   apply Inv.mk
   let r := leftRel N
@@ -66,9 +73,6 @@ theorem mk_mul (a b : G) : ((a * b : G) : G ⧸ N) = (a : G ⧸ N) * (b : G ⧸ 
   rfl
 
 theorem mk_inv (a : G) : ((a⁻¹ : G) : G ⧸ N) = (a : G ⧸ N)⁻¹ :=
-  rfl
-
-theorem mk_one : ((1 : G) : G ⧸ N) = 1 :=
   rfl
 
 -- the three left axioms; `Group.ofLeftAxioms` proves `mul_one` and `mul_inv_cancel`
