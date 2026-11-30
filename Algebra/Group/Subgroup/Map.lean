@@ -44,7 +44,7 @@ theorem mem_map {f : G →* N} {K : Subgroup G} {y : N} : y ∈ map f K ↔ ∃ 
 
 -- the introduction form: `f x` is in the image of any subgroup containing `x`
 theorem mem_map_of_mem (f : G →* N) {K : Subgroup G} {x : G} (hx : x ∈ K) : f x ∈ map f K :=
-  sorry
+  Exists.intro x <| And.intro hx rfl
 
 -- under an isomorphism, membership in the image is membership of the preimage point: no `∃`
 theorem mem_map_equiv {f : G ≃* N} {K : Subgroup G} {x : N} :
