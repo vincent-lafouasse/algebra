@@ -102,7 +102,9 @@ theorem rangeKerLift_injective : Function.Injective (rangeKerLift φ) := by
 
 -- *theorem* **MonoidHom.rangeRestrict_surjective** `(f : G →* H)` : **`Function.Surjective f.rangeRestrict`**
 
-theorem rangeKerLift_surjective : Function.Surjective (rangeKerLift φ) :=
+theorem rangeKerLift_surjective : Function.Surjective (rangeKerLift φ) := by
+  intro ⟨y, ⟨x, hx⟩⟩
+  refine ⟨x, ?_⟩
   sorry
 
 /-! ### The theorem -/
