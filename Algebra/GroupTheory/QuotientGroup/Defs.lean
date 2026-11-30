@@ -79,11 +79,12 @@ theorem mk_inv (a : G) : ((a⁻¹ : G) : G ⧸ N) = (a : G ⧸ N)⁻¹ :=
 instance Quotient.group : Group (G ⧸ N) :=
   let this_mul_assoc : ∀ qa qb qc : G ⧸ N, qa * qb * qc = qa * (qb * qc) := by
     intro qa qb qc
-    let ⟨a, ha⟩ := Quotient.exists_rep qa
-    let ⟨b, hb⟩ := Quotient.exists_rep qb
-    let ⟨c, hc⟩ := Quotient.exists_rep qc
+    let ⟨a, ha⟩ := mk_surjective qa
+    let ⟨b, hb⟩ := mk_surjective qb
+    let ⟨c, hc⟩ := mk_surjective qc
     rw [← ha, ← hb, ← hc]
-    sorry
+    repeat rw [← mk_mul]
+    rw [mul_assoc]
   let this_one_mul : ∀ qx : G ⧸ N, 1 * qx = qx := by
     intro qx
     sorry
