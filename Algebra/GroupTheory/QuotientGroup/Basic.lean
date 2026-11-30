@@ -51,7 +51,10 @@ def lift (N : Subgroup G) [N.Normal] (φ : G →* H) (HN : N ≤ φ.ker) : G ⧸
 
 theorem lift_mk (N : Subgroup G) [N.Normal] {φ : G →* H} (HN : N ≤ φ.ker) (g : G) :
     lift N φ HN g = φ g :=
-  sorry
+  let r := leftRel N
+  let h : ∀ (a b : G), r a b → φ a = φ b :=
+    eq_of_leftRel_of_le_ker HN
+  Quotient.lift_mk φ h g
 
 /-! ### Through the kernel -/
 
