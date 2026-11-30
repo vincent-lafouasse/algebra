@@ -1,6 +1,7 @@
 import Algebra.Group.Subgroup.Defs
 import Base.Data.Set.Image
 import Algebra.Quotient
+import Base.Data.Quot
 
 /-! # Cosets
 
@@ -190,7 +191,7 @@ variable {H : Subgroup G}
 -- two cosets are equal iff the representatives differ by an element of `H`
 protected theorem eq {a b : G} : (a : G ⧸ H) = b ↔ a⁻¹ * b ∈ H := by
   rw [← leftRel_apply]
-  sorry
+  exact My.Quotient.eq
 
 theorem mk_surjective : Function.Surjective (mk : G → G ⧸ H) :=
   sorry
