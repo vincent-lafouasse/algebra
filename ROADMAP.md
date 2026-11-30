@@ -16,9 +16,9 @@ Per-file proof counts live in `uv run scripts/check.py`; this file is about depe
 |---|---|---|---|
 | 0 | Foundations: sets, functions, `Quot`, monoids and groups, homs, subgroups, cosets | ✓/◐ | `Base/`, `Algebra/Group/` |
 | 1 | **Noether 1**: `G ⧸ ker f ≃* range f` | ○ | `QuotientGroup/Basic` |
-| 2 | **Noether 2, 3**, correspondence theorem | ○ | `QuotientGroup/Basic` |
-| 3 | **Zassenhaus → Schreier → Jordan–Hölder**: composition series are unique up to order and isomorphism | · | not in Mathlib for groups |
-| 4 | **Lagrange**: the order of a subgroup divides the order of the group | · | needs a cardinality layer |
+| 2 | **Lagrange**: the order of a subgroup divides the order of the group | · | needs a cardinality layer |
+| 3 | **Noether 2, 3**, correspondence theorem | ○ | `QuotientGroup/Basic` |
+| 4 | **Zassenhaus → Schreier → Jordan–Hölder**: composition series are unique up to order and isomorphism | · | not in Mathlib for groups |
 | 5 | Actions: orbit–stabilizer, Cayley | ○ | `GroupAction`, `ConjAct` |
 | 6 | `Finset` and `∑` | · | `Base/Data/` |
 | 7 | Class equation, Cauchy, p-groups, **Sylow** | · | |
@@ -28,6 +28,9 @@ Per-file proof counts live in `uv run scripts/check.py`; this file is about depe
 | 11 | **Structure theorem over a PID**: finite abelian groups, Jordan form | · | |
 | 12 | Polynomials, field extensions, **Galois**, Abel–Ruffini | · | |
 | 13 | Representations (optional): Schur's lemma, Maschke, Burnside's `pᵃqᵇ` | · | after 10 |
+
+Two branches after 1, independent of each other: **finite groups** 2 → 5 → 6 → 7 → 8 (next, once 1 is done),
+and **series** 3 → 4. Rings onwards (9–) build on the finite-groups branch.
 
 ### 1. Noether 1 — hard prerequisites
 
@@ -40,35 +43,10 @@ Per-file proof counts live in `uv run scripts/check.py`; this file is about depe
 - ⇒ `MulEquiv.ofBijective` (`Group/Equiv`) ✓
 - → `Setoid.quotientKerEquivRange`, the same theorem for sets (`Base/Order/Setoid/Basic`) ○
 
-### 2. Noether 2, 3, correspondence — hard prerequisites
+### 2. Lagrange — hard prerequisites
 
-- ⇒ everything in 1
-- ⇒ Noether 2: `subgroupOf` (`Subgroup/Map`) ○, `normal_subgroupOf` (`Subgroup/Normal`) ○,
-  `mem_sup_of_normal_right` (`Subgroup/Pointwise`) ○
-  - ⇒ `closure_induction` (`Subgroup/Closure`) ○
-- ⇒ Noether 3: `QuotientGroup.map`, `Normal.map` for surjective homs, `map`/`comap` (`Subgroup/Map`) ◐
-- ⇒ correspondence: `comap`, `≃o`, `Set.Ici` (`Base/Order/Hom/Basic`) ○
-- → the diamond isomorphism (`Base/Order/ModularLattice`) ○: Noether 2 read in the lattice of subgroups
-- → `Subgroup.gc_map_comap` (`Subgroup/Map`) ○
-
-### 3. Zassenhaus, Schreier, Jordan–Hölder — hard prerequisites
-
-Not in Mathlib for groups: `Mathlib/Order/JordanHolder.lean` proves Jordan–Hölder for an abstract
-`JordanHolderLattice`, and its TODO is the instance for subgroups. (Mathlib's `Schreier.lean` is
-Schreier's *lemma* on generators, and `SchurZassenhaus.lean` the complement theorem: different
-theorems.)
-
-- ⇒ everything in 2: **Zassenhaus** (the butterfly lemma) is two applications of Noether 2
-- ⇒ subnormal series (·): a finite chain `⊥ = H₀ ≤ H₁ ≤ … ≤ Hₙ = ⊤`, each normal in the next.
-  Mathlib: `RelSeries`; a `Fin (n + 1) → Subgroup G` will do.
-- ⇒ equivalent series (·): a bijection of the factors `Hᵢ₊₁ ⧸ Hᵢ` with isomorphic factors
-- ⇒ **Schreier refinement**: two subnormal series have equivalent refinements, ⇒ Zassenhaus
-- ⇒ **Jordan–Hölder**: two composition series are equivalent, ⇒ Schreier and `IsSimpleGroup`
-  (`GroupTheory/Simple`) ○
-- → the lattice route: `Base/Order/ModularLattice` ○, as in Mathlib's `JordanHolderLattice`
-- No cardinality layer needed (finite *length*, not finite groups).
-
-### 4. Lagrange — hard prerequisites
+Independent of Noether: only the coset relation `leftRel` and `G ⧸ H` *as a set* (`Coset` ✓),
+for any subgroup, normal or not.
 
 - ⇒ a cardinality layer (·): "α has `n` elements" as `Nonempty (α ≃ Fin n)`, uniqueness of `n`
   (pigeonhole), sizes of products. Mathlib: `Nat.card`, built on `Cardinal` (too heavy).
@@ -80,6 +58,34 @@ theorems.)
     subgroups of ℤ/n match the divisors of `n` (⇒ `zpowers`, ℤ/n)
   - **Fermat, Euler, Wilson**: Lagrange in `(ℤ/n)ˣ` (⇒ Units ·, an arithmetic layer: primes, gcd)
   - a subgroup of index 2 is normal
+
+### 3. Noether 2, 3, correspondence — hard prerequisites
+
+- ⇒ everything in 1
+- ⇒ Noether 2: `subgroupOf` (`Subgroup/Map`) ○, `normal_subgroupOf` (`Subgroup/Normal`) ○,
+  `mem_sup_of_normal_right` (`Subgroup/Pointwise`) ○
+  - ⇒ `closure_induction` (`Subgroup/Closure`) ○
+- ⇒ Noether 3: `QuotientGroup.map`, `Normal.map` for surjective homs, `map`/`comap` (`Subgroup/Map`) ◐
+- ⇒ correspondence: `comap`, `≃o`, `Set.Ici` (`Base/Order/Hom/Basic`) ○
+- → the diamond isomorphism (`Base/Order/ModularLattice`) ○: Noether 2 read in the lattice of subgroups
+- → `Subgroup.gc_map_comap` (`Subgroup/Map`) ○
+
+### 4. Zassenhaus, Schreier, Jordan–Hölder — hard prerequisites
+
+Not in Mathlib for groups: `Mathlib/Order/JordanHolder.lean` proves Jordan–Hölder for an abstract
+`JordanHolderLattice`, and its TODO is the instance for subgroups. (Mathlib's `Schreier.lean` is
+Schreier's *lemma* on generators, and `SchurZassenhaus.lean` the complement theorem: different
+theorems.)
+
+- ⇒ everything in 3: **Zassenhaus** (the butterfly lemma) is two applications of Noether 2
+- ⇒ subnormal series (·): a finite chain `⊥ = H₀ ≤ H₁ ≤ … ≤ Hₙ = ⊤`, each normal in the next.
+  Mathlib: `RelSeries`; a `Fin (n + 1) → Subgroup G` will do.
+- ⇒ equivalent series (·): a bijection of the factors `Hᵢ₊₁ ⧸ Hᵢ` with isomorphic factors
+- ⇒ **Schreier refinement**: two subnormal series have equivalent refinements, ⇒ Zassenhaus
+- ⇒ **Jordan–Hölder**: two composition series are equivalent, ⇒ Schreier and `IsSimpleGroup`
+  (`GroupTheory/Simple`) ○
+- → the lattice route: `Base/Order/ModularLattice` ○, as in Mathlib's `JordanHolderLattice`
+- No cardinality layer needed (finite *length*, not finite groups).
 
 ---
 
@@ -164,7 +170,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 
 - `GroupAction` (○): `MulAction`, orbits, stabilizers, `orbitRel`, `toPerm`, Cayley.
   - ⇒ `Perm α` group (`End`), `Setoid` ✓. Orbit–stabilizer as a bijection ⇒ `G ⧸ stabilizer` (milestone 1).
-  - Counting versions ⇒ the cardinality layer (milestone 4), and the class equation ⇒ `∑` (milestone 6).
+  - Counting versions ⇒ the cardinality layer (milestone 2), and the class equation ⇒ `∑` (milestone 6).
 - `ConjAct` (○): conjugation as an action. ⇒ `GroupAction`, `centralizer`.
 
 ---
@@ -190,9 +196,9 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 
 ## Not yet in the repo, by milestone
 
-- 3: subnormal and composition series, their equivalence (see the milestone).
-- 4: `Fin n` cardinality, `Nat.card`-like counting, `Subgroup.index`, `orderOf`; cyclic groups and
+- 2: `Fin n` cardinality, `Nat.card`-like counting, `Subgroup.index`, `orderOf`; cyclic groups and
   their subgroups; Fermat, Euler, Wilson; index-2 subgroups are normal.
+- 4: subnormal and composition series, their equivalence (see the milestone).
 - 5: Burnside's lemma (counting orbits); Poincaré (a finite-index subgroup contains a finite-index
   normal one, via the action on cosets).
 - 6: `List` lemmas, `Multiset` (a `Quot` of `List` by permutation), `Finset`, `∑`/`∏`.
