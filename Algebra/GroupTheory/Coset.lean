@@ -175,8 +175,8 @@ section Classes
 
 variable {G : Type u} [Group G]
 
-instance instHasQuotientSubgroup : HasQuotient G (Subgroup G) := by
-  sorry
+instance instHasQuotientSubgroup : HasQuotient G (Subgroup G) :=
+  HasQuotient.mk λ subgroup => Quotient (leftRel subgroup)
 
 @[coe]
 def mk {H : Subgroup G} (a : G) : G ⧸ H :=
