@@ -18,15 +18,24 @@ namespace QuotientGroup
 
 /-! ### The group structure on `G ⧸ N` -/
 
-variable {G : Type u} [Group G] (N : Subgroup G) [N.Normal]
+variable {G : Type u} [Group G] (N : Subgroup G) [nH : N.Normal]
 
 -- `Quotient.lift₂ f h` defines a function on two classes from `f` on representatives;
 -- `h` says `f` doesn't depend on the choice of representatives: that is where normality is used
 instance : Mul (G ⧸ N) := by
   apply Mul.mk
-  let mul : G -> G -> G := λ x y => x * y
-  have h : ∀ ⦃a₁ a₂⦄, (leftRel N) a₁ a₂ → ∀ ⦃b₁ b₂⦄, (leftRel N) b₁ b₂ → (leftRel N) (mul a₁ b₁) (mul a₂ b₂) := sorry
-  exact Quotient.map₂  mul h
+  let mul : G → G → G := (· * ·)
+  let r := leftRel N
+  have h : ∀ ⦃a₁ a₂⦄, r a₁ a₂ → ∀ ⦃b₁ b₂⦄, r b₁ b₂ → r (mul a₁ b₁) (mul a₂ b₂) := by
+    intro a₁ a₂ ha b₁ b₂ hb
+    unfold mul
+    rw [@leftRel_apply]
+    rw [@leftRel_apply] at ha
+    rw [@leftRel_apply] at hb
+    rw [@mul_inv_rev]
+    have h := Subgroup.Normal.conj_mem' nH (a₁⁻¹ * a₂) ha sorry -- wait no that doesn't work
+    sorry
+  exact Quotient.map₂ mul h
 
 instance : One (G ⧸ N) :=
   sorry
