@@ -102,8 +102,11 @@ instance Quotient.group : Group (G ⧸ N) :=
     rw [mk_one]
   Group.ofLeftAxioms this_mul_assoc this_one_mul this_inv_mul_cancel
 
-theorem eq_one_iff {N : Subgroup G} [N.Normal] (x : G) : (x : G ⧸ N) = 1 ↔ x ∈ N :=
-  sorry
+theorem eq_one_iff {N : Subgroup G} [N.Normal] (x : G) : (x : G ⧸ N) = 1 ↔ x ∈ N := by
+  rw [← @mk_one]
+  rw [@QuotientGroup.eq]
+  rw [mul_one]
+  exact Subgroup.inv_mem_iff N
 
 -- the quotient map, as a hom
 def mk' : G →* G ⧸ N :=
