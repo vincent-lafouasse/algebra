@@ -17,15 +17,16 @@ Per-file proof counts live in `uv run scripts/check.py`; this file is about depe
 | 0 | Foundations: sets, functions, `Quot`, monoids and groups, homs, subgroups, cosets | ✓/◐ | `Base/`, `Algebra/Group/` |
 | 1 | **Noether 1**: `G ⧸ ker f ≃* range f` | ○ | `QuotientGroup/Basic` |
 | 2 | **Noether 2, 3**, correspondence theorem | ○ | `QuotientGroup/Basic` |
-| 3 | **Lagrange**: the order of a subgroup divides the order of the group | · | needs a cardinality layer |
-| 4 | Actions: orbit–stabilizer, Cayley | ○ | `GroupAction`, `ConjAct` |
-| 5 | `Finset` and `∑` | · | `Base/Data/` |
-| 6 | Class equation, Cauchy, p-groups, **Sylow** | · | |
-| 7 | Permutations: cycles, **sign**, `Aₙ` simple for `n ≥ 5` | · | |
-| 8 | Rings, ideals, quotient rings, CRT, PID/UFD | · | |
-| 9 | Modules, bases, dimension, rank–nullity | · | |
-| 10 | **Structure theorem over a PID**: finite abelian groups, Jordan form | · | |
-| 11 | Polynomials, field extensions, **Galois**, Abel–Ruffini | · | |
+| 3 | **Zassenhaus → Schreier → Jordan–Hölder**: composition series are unique up to order and isomorphism | · | not in Mathlib for groups |
+| 4 | **Lagrange**: the order of a subgroup divides the order of the group | · | needs a cardinality layer |
+| 5 | Actions: orbit–stabilizer, Cayley | ○ | `GroupAction`, `ConjAct` |
+| 6 | `Finset` and `∑` | · | `Base/Data/` |
+| 7 | Class equation, Cauchy, p-groups, **Sylow** | · | |
+| 8 | Permutations: cycles, **sign**, `Aₙ` simple for `n ≥ 5` | · | |
+| 9 | Rings, ideals, quotient rings, CRT, PID/UFD | · | |
+| 10 | Modules, bases, dimension, rank–nullity | · | |
+| 11 | **Structure theorem over a PID**: finite abelian groups, Jordan form | · | |
+| 12 | Polynomials, field extensions, **Galois**, Abel–Ruffini | · | |
 
 ### 1. Noether 1 — hard prerequisites
 
@@ -49,7 +50,24 @@ Per-file proof counts live in `uv run scripts/check.py`; this file is about depe
 - → the diamond isomorphism (`Base/Order/ModularLattice`) ○: Noether 2 read in the lattice of subgroups
 - → `Subgroup.gc_map_comap` (`Subgroup/Map`) ○
 
-### 3. Lagrange — hard prerequisites
+### 3. Zassenhaus, Schreier, Jordan–Hölder — hard prerequisites
+
+Not in Mathlib for groups: `Mathlib/Order/JordanHolder.lean` proves Jordan–Hölder for an abstract
+`JordanHolderLattice`, and its TODO is the instance for subgroups. (Mathlib's `Schreier.lean` is
+Schreier's *lemma* on generators, and `SchurZassenhaus.lean` the complement theorem: different
+theorems.)
+
+- ⇒ everything in 2: **Zassenhaus** (the butterfly lemma) is two applications of Noether 2
+- ⇒ subnormal series (·): a finite chain `⊥ = H₀ ≤ H₁ ≤ … ≤ Hₙ = ⊤`, each normal in the next.
+  Mathlib: `RelSeries`; a `Fin (n + 1) → Subgroup G` will do.
+- ⇒ equivalent series (·): a bijection of the factors `Hᵢ₊₁ ⧸ Hᵢ` with isomorphic factors
+- ⇒ **Schreier refinement**: two subnormal series have equivalent refinements, ⇒ Zassenhaus
+- ⇒ **Jordan–Hölder**: two composition series are equivalent, ⇒ Schreier and `IsSimpleGroup`
+  (`GroupTheory/Simple`) ○
+- → the lattice route: `Base/Order/ModularLattice` ○, as in Mathlib's `JordanHolderLattice`
+- No cardinality layer needed (finite *length*, not finite groups).
+
+### 4. Lagrange — hard prerequisites
 
 - ⇒ a cardinality layer (·): "α has `n` elements" as `Nonempty (α ≃ Fin n)`, uniqueness of `n`
   (pigeonhole), sizes of products. Mathlib: `Nat.card`, built on `Cardinal` (too heavy).
@@ -137,7 +155,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 
 - `GroupAction` (○): `MulAction`, orbits, stabilizers, `orbitRel`, `toPerm`, Cayley.
   - ⇒ `Perm α` group (`End`), `Setoid` ✓. Orbit–stabilizer as a bijection ⇒ `G ⧸ stabilizer` (milestone 1).
-  - Counting versions ⇒ the cardinality layer (milestone 3), and the class equation ⇒ `∑` (milestone 5).
+  - Counting versions ⇒ the cardinality layer (milestone 4), and the class equation ⇒ `∑` (milestone 6).
 - `ConjAct` (○): conjugation as an action. ⇒ `GroupAction`, `centralizer`.
 
 ---
