@@ -62,17 +62,17 @@ instance : Inv (G ⧸ N) := by
     exact he
   exact Quotient.map inv h
 
--- the three left axioms; `Group.ofLeftAxioms` proves `mul_one` and `mul_inv_cancel`
-instance Quotient.group : Group (G ⧸ N) :=
-  sorry
-
 theorem mk_mul (a b : G) : ((a * b : G) : G ⧸ N) = (a : G ⧸ N) * (b : G ⧸ N) :=
-  sorry
+  rfl
 
 theorem mk_inv (a : G) : ((a⁻¹ : G) : G ⧸ N) = (a : G ⧸ N)⁻¹ :=
-  sorry
+  rfl
 
 theorem mk_one : ((1 : G) : G ⧸ N) = 1 :=
+  rfl
+
+-- the three left axioms; `Group.ofLeftAxioms` proves `mul_one` and `mul_inv_cancel`
+instance Quotient.group : Group (G ⧸ N) :=
   sorry
 
 theorem eq_one_iff {N : Subgroup G} [N.Normal] (x : G) : (x : G ⧸ N) = 1 ↔ x ∈ N :=
