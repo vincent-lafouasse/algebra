@@ -15,7 +15,7 @@ Per-file proof counts live in `uv run scripts/check.py`; this file is about depe
 | # | Milestone | Status | Where |
 |---|---|---|---|
 | 0 | Foundations: sets, functions, `Quot`, monoids and groups, homs, subgroups, cosets | ✓/◐ | `Base/`, `Algebra/Group/` |
-| 1 | **Noether 1**: `G ⧸ ker f ≃* range f` | ○ | `QuotientGroup/Basic` |
+| 1 | **Noether 1**: `G ⧸ ker f ≃* range f` | ◐ | `QuotientGroup/Basic` |
 | 2 | **Lagrange**: the order of a subgroup divides the order of the group | · | needs a cardinality layer |
 | 3 | **Noether 2, 3**, correspondence theorem | ○ | `QuotientGroup/Basic` |
 | 4 | **Zassenhaus → Schreier → Jordan–Hölder**: composition series are unique up to order and isomorphism | · | not in Mathlib for groups |
@@ -176,6 +176,44 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
   - ⇒ `Perm α` group (`End`), `Setoid` ✓. Orbit–stabilizer as a bijection ⇒ `G ⧸ stabilizer` (milestone 1).
   - Counting versions ⇒ the cardinality layer (milestone 2), and the class equation ⇒ `∑` (milestone 6).
 - `ConjAct` (○): conjugation as an action. ⇒ `GroupAction`, `centralizer`.
+
+---
+
+## Side quest: ℤ → ℚ → ℝ (hefty)
+
+Off the main line, in two stages: first **construct** each number system as a quotient, then make
+it an **algebraic structure**. The first stage needs only what's already here; the second waits
+for rings (milestone 9). Core already has `Int` and `Rat` (normalized `num`/`den`, computable), and
+Mathlib uses both; the constructions below are the textbook ones, done for their own sake, and
+each ends in an equivalence with core's type where there is one.
+
+**Stage 1: construction** (⇒ `Quot`, `Setoid` ✓)
+
+| Step | Construction | Status | Hard prerequisites |
+|---|---|---|---|
+| ℤ | `ℕ × ℕ ⧸ ((a, b) ~ (c, d) ↔ a + d = c + b)`, then `≃ Int` (core) | · | `Setoid` ✓, `Quotient.map₂` ✓ |
+| ℚ | `ℤ × {d : ℤ // d ≠ 0} ⧸ ((a, b) ~ (c, d) ↔ a * d = c * b)`, then `≃ Rat` (core) | · | ℤ has no zero divisors (transitivity cancels a `d`) |
+| ℝ | Cauchy sequences of ℚ ⧸ null sequences | · | `abs` and `<` on ℚ, ε-arguments, sequences `ℕ → ℚ` |
+
+- ℝ by Cauchy sequences is Mathlib's choice (`Mathlib/Basic/Real/Basic.lean`:
+  `structure Real where ofCauchy :: cauchy : CauSeq.Completion.Cauchy (abs : ℚ → ℚ)`, with
+  `CauSeq` in `Algebra/Order/CauSeq/`). Dedekind cuts are the alternative: order and
+  completeness come easy, multiplication is painful (sign cases).
+- ℚ's construction is the **fraction field** of an integral domain; ℝ's is the **completion** of
+  an absolute value. Both generalize later (→ `Localization`, milestone 9).
+
+**Stage 2: algebraic structure** (⇒ milestone 9: `Ring`, `Field`; and `to_additive`)
+
+- ℤ: commutative ring, ordered, `ℤ ⧸ nℤ` from it. ℚ: ordered field, Archimedean.
+- ℝ: a field (⇒ a non-null Cauchy sequence is eventually bounded away from 0: the hard step),
+  linear order, Archimedean, **complete**: every nonempty bounded-above set has a least upper
+  bound (Mathlib: `Real.exists_isLUB`, `Algebra/Order/Archimedean/Real/Basic.lean`).
+- Capstone: any two complete ordered fields are isomorphic (Mathlib:
+  `LinearOrderedField.inducedOrderRingIso`, `Algebra/Order/CompleteField.lean`).
+- Then ℂ as `ℝ × ℝ`, and the fundamental theorem of algebra via Artin (milestone 12).
+
+Overlap: the Tao repo builds its own ℕ, ℤ, ℚ, ℝ as a closed study; a link between the two ℝ's
+(an isomorphism, by the capstone) is optional and comes at the end.
 
 ---
 
