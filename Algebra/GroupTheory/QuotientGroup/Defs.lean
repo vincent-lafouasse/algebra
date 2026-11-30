@@ -121,7 +121,7 @@ theorem mk'_apply (x : G) : mk' N x = x :=
   rfl
 
 theorem mk'_surjective : Function.Surjective (mk' N) :=
-  sorry
+  mk_surjective
 
 theorem ker_mk' : (mk' N).ker = N :=
   sorry
