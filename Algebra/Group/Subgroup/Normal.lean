@@ -41,13 +41,16 @@ theorem Normal.mem_comm_iff {H : Subgroup G} (nH : H.Normal) {a b : G} : a * b �
   Iff.intro (Normal.mem_comm nH) (Normal.mem_comm nH)
 
 instance normal_bot : (⊥ : Subgroup G).Normal :=
-  sorry
+  have h : ∀ n, n ∈ ⊥ → ∀ g : G, g * n * g⁻¹ ∈ ⊥ := sorry
+  Normal.mk h
 
 instance normal_top : (⊤ : Subgroup G).Normal :=
-  sorry
+  have h : ∀ n, n ∈ ⊤ → ∀ g : G, g * n * g⁻¹ ∈ ⊤ := sorry
+  Normal.mk h
 
 instance normal_inf_normal (H K : Subgroup G) [H.Normal] [K.Normal] : (H ⊓ K).Normal :=
-  sorry
+  have h : ∀ n, n ∈ H ⊓ K → ∀ g : G, g * n * g⁻¹ ∈ H ⊓ K := sorry
+  Normal.mk h
 
 -- in a commutative group every subgroup is normal (Mathlib: for `[IsMulCommutative G]`)
 theorem normal_of_isMulCommutative {G : Type u} [CommGroup G] (H : Subgroup G) : H.Normal :=
