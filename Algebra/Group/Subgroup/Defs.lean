@@ -42,7 +42,8 @@ instance : SetLike (Subgroup G) G :=
     obtain ⟨carrier_p, _, _, _⟩ := p
     obtain ⟨carrier_q, _, _, _⟩ := q
     change carrier_p = carrier_q at he
-    sorry
+    subst he
+    rfl
   SetLike.mk coe coe_injective
 
 theorem mem_carrier {H : Subgroup G} {x : G} : x ∈ H.carrier ↔ x ∈ H :=
