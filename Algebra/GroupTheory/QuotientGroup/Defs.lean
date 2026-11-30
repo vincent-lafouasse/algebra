@@ -22,8 +22,11 @@ variable {G : Type u} [Group G] (N : Subgroup G) [N.Normal]
 
 -- `Quotient.lift₂ f h` defines a function on two classes from `f` on representatives;
 -- `h` says `f` doesn't depend on the choice of representatives: that is where normality is used
-instance : Mul (G ⧸ N) :=
-  sorry
+instance : Mul (G ⧸ N) := by
+  apply Mul.mk
+  let mul : G -> G -> G := λ x y => x * y
+  have h : ∀ ⦃a₁ a₂⦄, (leftRel N) a₁ a₂ → ∀ ⦃b₁ b₂⦄, (leftRel N) b₁ b₂ → (leftRel N) (mul a₁ b₁) (mul a₂ b₂) := sorry
+  exact Quotient.map₂  mul h
 
 instance : One (G ⧸ N) :=
   sorry
