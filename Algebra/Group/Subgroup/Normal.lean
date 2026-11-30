@@ -99,7 +99,15 @@ theorem normal_iff_map_conj_eq {H : Subgroup G} :
   apply Iff.intro
   · intro h_normal g
     refine Subgroup.le_antisymm (normal_iff_map_conj_le.mp h_normal g) ?_
-    sorry
+    intro x hx
+    rw [mem_map]
+    refine ⟨g⁻¹ * x * g, ?_⟩
+    apply And.intro <| h_normal.conj_mem' x hx g
+    rw [MulEquiv.coe_toMonoidHom]
+    rw [MulAut.conj_apply]
+    simp only [mul_assoc]
+    rw [mul_inv_cancel, mul_one]
+    rw [mul_inv_cancel_left]
   · intro h
     sorry
 
