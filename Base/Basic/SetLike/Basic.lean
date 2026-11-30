@@ -74,8 +74,9 @@ theorem mem_of_subset {s : Set B} (hp : s ⊆ (p : Set B)) {x : B} (hx : x ∈ s
 An element `x : ↥p` is a pair `⟨val, property⟩`; `(x : B)` is its `val`. -/
 
 -- an element of `↥p`, read as a `B`, is in `p`
-theorem coe_mem (x : p) : (x : B) ∈ p :=
-  sorry
+theorem coe_mem (x : p) : (x : B) ∈ p := by
+  obtain ⟨x, hx⟩ := x
+  exact mem_coe.mp hx
 
 -- two elements of `↥p` are equal when their values in `B` are
 theorem coe_eq_coe {x y : p} : (x : B) = y ↔ x = y :=
