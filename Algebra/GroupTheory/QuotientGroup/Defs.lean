@@ -36,8 +36,8 @@ instance : Mul (G ⧸ N) := by
     have h :=
       calc
         (b₁⁻¹ * a₁⁻¹) * (a₂ * b₂)
-        _ = ((b₁⁻¹ * 1) * a₁⁻¹) * (a₂ * b₂) := by rw [← mul_one b₁⁻¹]; sorry
-        _ = ((b₁⁻¹ * (b₂ * b₂⁻¹)) * a₁⁻¹) * (a₂ * b₂) := by rw [← mul_inv_cancel b₂]
+        _ = ((b₁⁻¹ * 1) * a₁⁻¹) * (a₂ * b₂) := by rw [mul_one b₁⁻¹]
+        _ = ((b₁⁻¹ * (b₂ * b₂⁻¹)) * a₁⁻¹) * (a₂ * b₂) := by rw [mul_inv_cancel]
         _ = (b₁⁻¹ * b₂) * (b₂⁻¹ * (a₁⁻¹ * a₂) * b₂) := by simp only [mul_assoc]
     rw [h]
     refine N.mul_mem hb ?_
