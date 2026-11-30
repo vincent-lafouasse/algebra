@@ -149,7 +149,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
   core already has `Pow Nat Nat` and `Pow Int Nat`, and a second `^` on them would not be the
   same term, so `rw` with the general lemmas would miss. Making it a field turns those two
   `rfl`s into the field axioms.
-- **`Subgroup` as a `SetLike`** (`Base/Data/SetLike/Basic` ○). Mathlib's subgroups get `∈`, `↑`,
+- **`Subgroup` as a `SetLike`** (`Base/Basic/SetLike/Basic` ○). Mathlib's subgroups get `∈`, `↑`,
   `↥`, `ext'` and `≤` from `SetLike`; here `Subgroup` has its own, and making it an instance on
   top would give two `∈`. Switching means deleting `Subgroup`'s own instances and lemmas in
   favour of the `SetLike` ones. → `map_map`-style proofs by equality of carriers (`ext'`).

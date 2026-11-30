@@ -1,5 +1,5 @@
 import Algebra.Group.Subgroup.Normal
-import Base.Logic.Nontrivial
+import Base.Basic.Nontrivial.Defs
 
 /-! # Simple groups
 

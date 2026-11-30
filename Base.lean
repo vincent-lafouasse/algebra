@@ -3,7 +3,7 @@ import Base.Logic.Function.Conjugate
 import Base.Logic.Equiv
 import Base.Logic.SchroederBernstein
 import Base.Data.Set
-import Base.Data.SetLike.Basic
+import Base.Basic.SetLike.Basic
 import Base.Data.Int
 import Base.Order.Notation
 import Base.Data.Set.Image
@@ -18,7 +18,7 @@ import Base.Order.Lattice
 import Base.Order.CompleteLattice.Defs
 import Base.Data.Set.Lattice
 import Base.Order.BooleanAlgebra.Defs
-import Base.Logic.Nontrivial
+import Base.Basic.Nontrivial.Defs
 import Base.Logic.Relation
 import Base.Order.Max
 import Base.Order.Bounds.Defs
