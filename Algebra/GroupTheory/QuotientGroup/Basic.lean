@@ -25,13 +25,14 @@ def lift (N : Subgroup G) [N.Normal] (φ : G →* H) (HN : N ≤ φ.ker) : G ⧸
   let h : ∀ (a b : G), r a b → φ a = φ b := by
     intro a b heq
     rw [leftRel_apply] at heq
-    rw [@MonoidHom.eq_iff] 
+    rw [@MonoidHom.eq_iff]
     rw [← Subgroup.inv_mem_iff]
     rw [@mul_inv_rev]
     rw [inv_inv]
     exact HN heq
   let f : G ⧸ N → H := Quotient.lift φ h
-  sorry
+  let this_map_mul : ∀ (a b : G ⧸ N), f (a * b) = f a * f b := sorry
+  MonoidHom.mk' f this_map_mul
 
 theorem lift_mk (N : Subgroup G) [N.Normal] {φ : G →* H} (HN : N ≤ φ.ker) (g : G) :
     lift N φ HN g = φ g :=
