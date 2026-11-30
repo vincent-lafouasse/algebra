@@ -27,6 +27,7 @@ Per-file proof counts live in `uv run scripts/check.py`; this file is about depe
 | 10 | Modules, bases, dimension, rank–nullity | · | |
 | 11 | **Structure theorem over a PID**: finite abelian groups, Jordan form | · | |
 | 12 | Polynomials, field extensions, **Galois**, Abel–Ruffini | · | |
+| 13 | Representations (optional): Schur's lemma, Maschke, Burnside's `pᵃqᵇ` | · | after 10 |
 
 ### 1. Noether 1 — hard prerequisites
 
@@ -74,6 +75,11 @@ theorems.)
 - ⇒ `groupEquivQuotientProdSubgroup : G ≃ (G ⧸ H) × H` (·)
   - ⇒ `Quotient.out` ✓, `Equiv.mulLeft` (`Group/Units/Equiv`) ○
 - Gives: `Subgroup.card_subgroup_dvd_card`, `index_mul_card`, `orderOf_dvd_card` (needs `zpowers` ○).
+- Right after, with little more:
+  - **cyclic groups**: every cyclic group is ℤ or ℤ/n, subgroups of cyclic groups are cyclic, the
+    subgroups of ℤ/n match the divisors of `n` (⇒ `zpowers`, ℤ/n)
+  - **Fermat, Euler, Wilson**: Lagrange in `(ℤ/n)ˣ` (⇒ Units ·, an arithmetic layer: primes, gcd)
+  - a subgroup of index 2 is normal
 
 ---
 
@@ -184,13 +190,29 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 
 ## Not yet in the repo, by milestone
 
-- 3: `Fin n` cardinality, `Nat.card`-like counting, `Subgroup.index`, `orderOf`.
-- 5: `List` lemmas, `Multiset` (a `Quot` of `List` by permutation), `Finset`, `∑`/`∏`.
-- 6: `IsPGroup`, the class equation, Cauchy, Sylow I–III.
-- 7: cycles, `Equiv.swap`, `Perm.sign`, `alternatingGroup`, `A₅` simple.
-- 8–11: `Monoid` → `Ring`, `Ideal`, `ZMod`, `Polynomial`, `Module`, `Field`, `IntermediateField`,
-  Galois correspondence, the fundamental theorem of algebra via Artin (needs ℝ: an ordered field
-  where odd-degree polynomials have roots and positive elements have square roots).
+- 3: subnormal and composition series, their equivalence (see the milestone).
+- 4: `Fin n` cardinality, `Nat.card`-like counting, `Subgroup.index`, `orderOf`; cyclic groups and
+  their subgroups; Fermat, Euler, Wilson; index-2 subgroups are normal.
+- 5: Burnside's lemma (counting orbits); Poincaré (a finite-index subgroup contains a finite-index
+  normal one, via the action on cosets).
+- 6: `List` lemmas, `Multiset` (a `Quot` of `List` by permutation), `Finset`, `∑`/`∏`.
+- 7: `normalizer`, `centralizer`, the N/C theorem (⇒ before Sylow: the number of Sylow subgroups is
+  an index of a normalizer); `IsPGroup`, the class equation, Cauchy, Sylow I–III; after Sylow: the
+  Frattini argument, `p`-groups are nilpotent, a finite nilpotent group is the product of its
+  Sylow subgroups (`Nilpotent`, next to `Solvable` ○).
+- 8: cycles, `Equiv.swap`, `Perm.sign`, `alternatingGroup`, `A₅` simple.
+- 9: `Monoid` → `Ring`, `Ideal`, `ZMod`; **Wedderburn's little theorem** (a finite division ring is
+  a field: the class equation and cyclotomic polynomials), Gauss's lemma, Eisenstein's criterion,
+  **Hilbert's basis theorem**, maximal ideals by Zorn (`Base/Order/Zorn` ○).
+- 10–11: `Module`; **Cayley–Hamilton**; **Smith normal form** (the computational route to the
+  structure theorem).
+- 12: `Polynomial`, `Field`, `IntermediateField`, the Galois correspondence; **finite fields**
+  (existence and uniqueness, cyclic group of units), the **primitive element theorem**,
+  ruler-and-compass constructibility; the fundamental theorem of algebra via Artin (needs ℝ: an
+  ordered field where odd-degree polynomials have roots and positive elements have square roots).
+- 13: Schur's lemma, Maschke's theorem, Burnside's `pᵃqᵇ` theorem.
+- Off the main line, hard: Nielsen–Schreier (subgroups of free groups are free; `FreeGroup` ○),
+  Schur–Zassenhaus.
 
 ---
 
