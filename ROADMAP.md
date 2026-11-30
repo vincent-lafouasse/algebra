@@ -275,6 +275,18 @@ Overlap: the Tao repo builds its own ℕ, ℤ, ℚ, ℝ as a closed study; a lin
   existing instances compile unchanged; `Pow.lean`'s defining equations stop being `rfl` and
   become the field laws, and `MinimalAxioms`/`ofLeftAxioms` set the defaults. `div` comes last:
   it waits for `to_additive` (see below), but its slot belongs in the class.
+- **Where ℚ and ℝ live** (open). Two layouts:
+  - *Base holds the types and their concrete lemmas, Algebra the instances*, as core does for
+    ℚ: `Rat` and its ~270 lemmas are in core's `Init` with no `Field`; Mathlib declares `Field ℚ`
+    later (`Algebra/Order/Ring/Rat`). ℝ would then be a concrete Cauchy construction over core's
+    `Rat`, with its laws (`Real.add_comm`, …, `Real.exists_isLUB`) proved in Base and forwarded by
+    the Algebra instances. A topology repo could import Base alone and get ℝ for metric spaces.
+  - *Mathlib's layout*: ℝ is the generic completion of an absolute value
+    (`Basic/Real/Basic.lean` imports `Algebra.Order.CauSeq.Completion`), so ℝ sits after the
+    algebra.
+  Either way core's `Int`/`Rat` stay the library's ℤ/ℚ (literals, `omega`); the side quest's own
+  ℤ and ℚ are exercises ending in `≃`. Must be settled before the side quest builds ℝ; stage 1
+  for ℤ and ℚ is the same in both.
 - **`Subgroup` as a `SetLike`**: decided, switched (`Subgroup/Defs` ○). `∈`, `↑` and `↥` now come
   from `SetLike` (`Base/Basic/SetLike/Basic` ◐); `≤` is still `Subgroup`'s own until
   `PartialOrder.ofSetLike`. → `map_map`-style proofs by equality of carriers (`ext'`).
