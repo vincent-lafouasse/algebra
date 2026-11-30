@@ -120,11 +120,10 @@ instance : CoeSort (Set α) (Type u) :=
 There is no dot notation on `h : s ⊆ t` (its head is `HasSubset.Subset`, not `Set`): write
 `Subset.trans h h'`. -/
 
-protected theorem Subset.refl (s : Set α) : s ⊆ s :=
-  λ _ h => h
+protected theorem Subset.refl (s : Set α) : s ⊆ s := λ _ h => h
 
-protected theorem Subset.trans {s t u : Set α} (hst : s ⊆ t) (htu : t ⊆ u) : s ⊆ u :=
-  λ _ hs => hs |> hst |> htu
+protected theorem Subset.trans {s t u : Set α} (hst : s ⊆ t) (htu : t ⊆ u) : s ⊆ u := λ _ hs =>
+  hs |> hst |> htu
 
 -- the way to prove two sets equal by double inclusion
 protected theorem Subset.antisymm {s t : Set α} (hst : s ⊆ t) (hts : t ⊆ s) : s = t :=
@@ -136,8 +135,7 @@ instance : PartialOrder (Set α) := by
   let pre_order : Preorder (Set α) := Preorder.mk Subset.refl (@Subset.trans α)
   exact @PartialOrder.mk (Set α) pre_order (@Subset.antisymm α)
 
-theorem subset_univ (s : Set α) : s ⊆ univ :=
-  λ x _ => mem_univ x
+theorem subset_univ (s : Set α) : s ⊆ univ := λ x _ => mem_univ x
 
 theorem empty_subset (s : Set α) : ∅ ⊆ s :=
   nofun
@@ -171,24 +169,20 @@ theorem mem_sdiff {s t : Set α} (x : α) : x ∈ s \ t ↔ x ∈ s ∧ x ∉ t 
   Iff.rfl
 
 -- `s ∩ t` is the largest set inside both
-theorem inter_subset_left {s t : Set α} : s ∩ t ⊆ s :=
-  λ _ h => h.left
+theorem inter_subset_left {s t : Set α} : s ∩ t ⊆ s := λ _ h => h.left
 
-theorem inter_subset_right {s t : Set α} : s ∩ t ⊆ t :=
-  λ _ h => h.right
+theorem inter_subset_right {s t : Set α} : s ∩ t ⊆ t := λ _ h => h.right
 
-theorem subset_inter {r s t : Set α} (hrs : r ⊆ s) (hrt : r ⊆ t) : r ⊆ s ∩ t :=
-  λ _ hr => And.intro (hrs hr) (hrt hr)
+theorem subset_inter {r s t : Set α} (hrs : r ⊆ s) (hrt : r ⊆ t) : r ⊆ s ∩ t := λ _ hr =>
+  And.intro (hrs hr) (hrt hr)
 
 -- `s ∪ t` is the smallest set containing both
-theorem subset_union_left {s t : Set α} : s ⊆ s ∪ t :=
-  λ _ hs => Or.inl hs
+theorem subset_union_left {s t : Set α} : s ⊆ s ∪ t := λ _ hs => Or.inl hs
 
-theorem subset_union_right {s t : Set α} : t ⊆ s ∪ t :=
-  λ _ hs => Or.inr hs
+theorem subset_union_right {s t : Set α} : t ⊆ s ∪ t := λ _ hs => Or.inr hs
 
-theorem union_subset {r s t : Set α} (hsr : s ⊆ r) (htr : t ⊆ r) : s ∪ t ⊆ r :=
-  λ _ hst => Or.elim hst (λ hs => hsr hs) (λ ht => htr ht)
+theorem union_subset {r s t : Set α} (hsr : s ⊆ r) (htr : t ⊆ r) : s ∪ t ⊆ r := λ _ hst =>
+  Or.elim hst (λ hs => hsr hs) (λ ht => htr ht)
 
 theorem inter_comm (s t : Set α) : s ∩ t = t ∩ s := by
   apply Set.ext
@@ -205,8 +199,8 @@ theorem union_comm (s t : Set α) : s ∪ t = t ∪ s := by
   rw [Or.comm]
 
 -- (`diff_subset` until 2026)
-theorem sdiff_subset {s t : Set α} : s \ t ⊆ s :=
-  λ x h => h |> (x |> mem_sdiff |> Iff.mp) |> And.left
+theorem sdiff_subset {s t : Set α} : s \ t ⊆ s := λ x h =>
+  h |> (x |> mem_sdiff |> Iff.mp) |> And.left
 
 /-! ### Nonempty sets, pairwise relations
 

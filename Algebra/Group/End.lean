@@ -139,18 +139,15 @@ instance : Mul (MulAut G) :=
   Mul.mk <| flip MulEquiv.trans
 
 instance : One (MulAut G) :=
-  One.mk <|MulEquiv.refl G
+  One.mk <| MulEquiv.refl G
 
 instance : Inv (MulAut G) :=
   Inv.mk MulEquiv.symm
 
 instance : Group (MulAut G) :=
-  let this_mul_assoc :  ∀ a b c : MulAut G, a * b * c = a * (b * c) :=
-    λ _ _ _ => rfl
-  let this_one_mul : ∀ x : MulAut G, 1 * x = x :=
-    λ _ => rfl
-  let this_inv_mul_cancel : ∀ x : MulAut G, x⁻¹ * x = 1 :=
-    MulEquiv.self_trans_symm
+  let this_mul_assoc : ∀ a b c : MulAut G, a * b * c = a * (b * c) := λ _ _ _ => rfl
+  let this_one_mul : ∀ x : MulAut G, 1 * x = x := λ _ => rfl
+  let this_inv_mul_cancel : ∀ x : MulAut G, x⁻¹ * x = 1 := MulEquiv.self_trans_symm
   Group.ofLeftAxioms this_mul_assoc this_one_mul this_inv_mul_cancel
 
 theorem mul_def (e₁ e₂ : MulAut G) : e₁ * e₂ = MulEquiv.trans e₂ e₁ :=
