@@ -28,6 +28,7 @@ Per-file proof counts live in `uv run scripts/check.py`; this file is about depe
 | 11 | **Structure theorem over a PID**: finite abelian groups, Jordan form | · | |
 | 12 | Polynomials, field extensions, **Galois**, Abel–Ruffini | · | |
 | 13 | Representations (optional): Schur's lemma, Maschke, Burnside's `pᵃqᵇ` | · | after 10 |
+| 14 | Lie algebras (optional): solvable, nilpotent, **Engel**, **Lie's theorem**, Killing form, Cartan's criterion | · | after 10 |
 
 Three branches after 1, independent of each other: **finite groups** 2 → 5 → 6 → 7 → 8 (next,
 once 1 is done), **series** 3 → 4, and **rings** 9 → 10 → 11 → 12. The rings branch needs only 1
@@ -302,6 +303,13 @@ Overlap: the Tao repo builds its own ℕ, ℤ, ℚ, ℝ as a closed study; a lin
   ruler-and-compass constructibility; the fundamental theorem of algebra via Artin (needs ℝ: an
   ordered field where odd-degree polynomials have roots and positive elements have square roots).
 - 13: Schur's lemma, Maschke's theorem, Burnside's `pᵃqᵇ` theorem.
+- 14: `LieRing`, `LieAlgebra` (a module with a bracket `⁅x, y⁆`: the class `Bracket`
+  (`Notation/Bracket`) already serves the group commutator, `GroupTheory/Commutator`), ideals and
+  quotients, `𝔤𝔩ₙ` and `𝔰𝔩ₙ` (⇒ matrices, trace), the derived and lower central series (the same
+  shape as `derivedSeries`, `Solvable` ○), Engel's and Lie's theorems, the Killing form, Cartan's
+  criterion, `𝔰𝔩₂` representations. Mathlib: `Algebra/Lie/`. Lie *groups* are out of scope: they
+  need manifolds (smooth structure on a group), i.e. analysis and topology this library doesn't
+  carry.
 - Off the main line, hard: Nielsen–Schreier (subgroups of free groups are free; `FreeGroup` ○),
   Schur–Zassenhaus.
 
