@@ -205,8 +205,16 @@ theorem induction_on {C : G ⧸ H → Prop} (q : G ⧸ H) (h : ∀ a : G, C a) :
 
 -- the class of `g` is the coset `g • H`
 theorem eq_class_eq_leftCoset (H : Subgroup G) (g : G) :
-    {x : G | (x : G ⧸ H) = g} = g • (H : Set G) :=
-  sorry
+    {x : G | (x : G ⧸ H) = g} = g • (H : Set G) := by
+  apply Set.ext
+  intro x
+  rw [@Set.mem_ofPred_eq]
+  rw [@QuotientGroup.eq]
+  rw [mem_leftCoset_iff]
+  rw [← H.inv_mem_iff]
+  rw [mul_inv_rev]
+  rw [inv_inv]
+  rfl
 
 end Classes
 
