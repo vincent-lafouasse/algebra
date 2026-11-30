@@ -41,8 +41,7 @@ instance : SetLike (Subgroup G) G :=
     intro p q (he : coe p = coe q)
     obtain ⟨carrier_p, _, _, _⟩ := p
     obtain ⟨carrier_q, _, _, _⟩ := q
-    have h : carrier_p = carrier_q :=
-      sorry
+    change carrier_p = carrier_q at he
     sorry
   SetLike.mk coe coe_injective
 
