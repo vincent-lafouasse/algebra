@@ -39,7 +39,9 @@ instance : Mul (G ⧸ N) := by
         _ = ((b₁⁻¹ * 1) * a₁⁻¹) * (a₂ * b₂) := by rw [← mul_one b₁⁻¹]; sorry
         _ = ((b₁⁻¹ * (b₂ * b₂⁻¹)) * a₁⁻¹) * (a₂ * b₂) := by rw [← mul_inv_cancel b₂]
         _ = (b₁⁻¹ * b₂) * (b₂⁻¹ * (a₁⁻¹ * a₂) * b₂) := by simp only [mul_assoc]
-    sorry
+    rw [h]
+    refine N.mul_mem hb ?_
+    exact Subgroup.Normal.conj_mem' nH (a₁⁻¹ * a₂) ha b₂
   exact Quotient.map₂ mul h
 
 instance : One (G ⧸ N) :=
