@@ -4,64 +4,17 @@ import Algebra.Group.MinimalAxioms
 
 /-! # Quotient groups `G ⧸ N`
 
-Mathlib: `Mathlib/Algebra/Quotient.lean` (the `⧸` notation),
-`Mathlib/GroupTheory/Coset/Defs.lean` (`G ⧸ H` for any subgroup),
-`Mathlib/GroupTheory/QuotientGroup/Defs.lean` (the group structure when `N` is normal).
+Mathlib: `Mathlib/GroupTheory/QuotientGroup/Defs.lean`.
 
-`G ⧸ H` is core's `Quotient (leftRel H)`: the set of left cosets. Every element is `↑a`
-(`QuotientGroup.mk a`) for some `a : G`, and `↑a = ↑b ↔ a⁻¹ * b ∈ H`. Those two facts
-(`mk_surjective` / `induction_on` and `eq`) are all you should need about it.
-
-When `N` is normal, `↑a * ↑b := ↑(a * b)` is well defined, and `G ⧸ N` is a group. -/
+`G ⧸ H` itself, for any subgroup, is in `Algebra/GroupTheory/Coset.lean` (as in Mathlib's
+`Coset/Defs`): the set of left cosets, with `QuotientGroup.mk`, `eq` and `induction_on`. This file
+adds the group structure when `N` is normal: `↑a * ↑b := ↑(a * b)` is then well defined. -/
 
 universe u v
 
 namespace My
 
-/-- `A ⧸ b`: the quotient of `A` by `b` (Mathlib uses one notation for groups, rings,
-modules, …) -/
-class HasQuotient (A : outParam (Type u)) (B : Type v) where
-  -- `(A)` makes `A` explicit in the projection: `HasQuotient.Quotient A b`
-  Quotient (A) : B → Type max u v
-
-notation:35 G " ⧸ " H:34 => HasQuotient.Quotient G H
-
 namespace QuotientGroup
-
-section Classes
-
-variable {G : Type u} [Group G]
-
-instance instHasQuotientSubgroup : HasQuotient G (Subgroup G) :=
-  sorry
-
-@[coe]
-def mk {H : Subgroup G} (a : G) : G ⧸ H :=
-  sorry
-
-instance {H : Subgroup G} : CoeTC G (G ⧸ H) :=
-  sorry
-
-variable {H : Subgroup G}
-
--- two cosets are equal iff the representatives differ by an element of `H`
-protected theorem eq {a b : G} : (a : G ⧸ H) = b ↔ a⁻¹ * b ∈ H :=
-  sorry
-
-theorem mk_surjective : Function.Surjective (mk : G → G ⧸ H) :=
-  sorry
-
--- to prove something for every element of the quotient, prove it for every `↑a`
--- (Mathlib calls the hypothesis `H`; here that is the subgroup)
-theorem induction_on {C : G ⧸ H → Prop} (q : G ⧸ H) (h : ∀ a : G, C a) : C q :=
-  sorry
-
--- the class of `g` is the coset `g • H`
-theorem eq_class_eq_leftCoset (H : Subgroup G) (g : G) :
-    {x : G | (x : G ⧸ H) = g} = g • (H : Set G) :=
-  sorry
-
-end Classes
 
 /-! ### The group structure on `G ⧸ N` -/
 

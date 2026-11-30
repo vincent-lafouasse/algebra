@@ -1,5 +1,6 @@
 import Algebra.Group.Subgroup.Defs
 import Base.Data.Set.Image
+import Algebra.Quotient
 
 /-! # Cosets
 
@@ -11,7 +12,8 @@ The left coset `aH` is written `a • (H : Set G)`: the set `a • s = {a * y | 
 
 `leftRel H` is the relation "same left coset", `x ~ y ↔ x⁻¹ * y ∈ H`, packaged as a
 `Setoid` (core's structure: a relation `r` with a proof `iseqv` that it is an equivalence).
-Its quotient is `G ⧸ H`, in `Algebra/GroupTheory/QuotientGroup/Defs.lean`. -/
+Its quotient is `G ⧸ H`, the set of left cosets (below); for `N` normal, it is a group
+(`Algebra/GroupTheory/QuotientGroup/Defs.lean`). -/
 
 universe u
 
@@ -166,6 +168,43 @@ theorem rightRel_apply {H : Subgroup G} {x y : G} : (rightRel H).r x y ↔ y * x
   rw [mul_inv_rev]
   rw [inv_inv]
   rw [inv_inv]
+
+/-! ### `G ⧸ H`, the set of left cosets -/
+
+section Classes
+
+variable {G : Type u} [Group G]
+
+instance instHasQuotientSubgroup : HasQuotient G (Subgroup G) := by
+  sorry
+
+@[coe]
+def mk {H : Subgroup G} (a : G) : G ⧸ H :=
+  sorry
+
+instance {H : Subgroup G} : CoeTC G (G ⧸ H) :=
+  sorry
+
+variable {H : Subgroup G}
+
+-- two cosets are equal iff the representatives differ by an element of `H`
+protected theorem eq {a b : G} : (a : G ⧸ H) = b ↔ a⁻¹ * b ∈ H :=
+  sorry
+
+theorem mk_surjective : Function.Surjective (mk : G → G ⧸ H) :=
+  sorry
+
+-- to prove something for every element of the quotient, prove it for every `↑a`
+-- (Mathlib calls the hypothesis `H`; here that is the subgroup)
+theorem induction_on {C : G ⧸ H → Prop} (q : G ⧸ H) (h : ∀ a : G, C a) : C q :=
+  sorry
+
+-- the class of `g` is the coset `g • H`
+theorem eq_class_eq_leftCoset (H : Subgroup G) (g : G) :
+    {x : G | (x : G ⧸ H) = g} = g • (H : Set G) :=
+  sorry
+
+end Classes
 
 end QuotientGroup
 

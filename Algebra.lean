@@ -25,6 +25,7 @@ import Algebra.Group.Subgroup.Basic
 import Algebra.Group.Subgroup.Pointwise
 import Algebra.GroupTheory.Center
 import Algebra.GroupTheory.Centralizer
+import Algebra.Quotient
 import Algebra.GroupTheory.Coset
 import Algebra.GroupTheory.QuotientGroup.Defs
 import Algebra.GroupTheory.QuotientGroup.Basic
