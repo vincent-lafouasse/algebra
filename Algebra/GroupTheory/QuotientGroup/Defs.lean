@@ -110,7 +110,12 @@ theorem eq_one_iff {N : Subgroup G} [N.Normal] (x : G) : (x : G ⧸ N) = 1 ↔ x
 
 -- the quotient map, as a hom
 def mk' : G →* G ⧸ N :=
-  sorry
+  let f : G → G ⧸ N := λ g => (g : G ⧸ N)
+  let map_mul : ∀ a b : G, f (a * b) = f a * f b := by
+    intro a b
+    unfold f
+    exact mk_mul N a b
+  MonoidHom.mk' f map_mul
 
 theorem mk'_apply (x : G) : mk' N x = x :=
   sorry
