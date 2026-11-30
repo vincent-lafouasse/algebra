@@ -22,14 +22,14 @@ variable {G : Type u} {H : Type v} [Group G] [Group H]
 
 def lift (N : Subgroup G) [N.Normal] (φ : G →* H) (HN : N ≤ φ.ker) : G ⧸ N →* H :=
   let r := leftRel N
-  let HN' : ∀ x, x ∈ N → φ x = 1 := by
-    intro x h
-    replace h := HN h
-    rw [MonoidHom.mem_ker] at h
-    exact h
   let h : ∀ (a b : G), r a b → φ a = φ b := by
     intro a b heq
-    sorry
+    rw [leftRel_apply] at heq
+    rw [@MonoidHom.eq_iff] 
+    rw [← Subgroup.inv_mem_iff]
+    rw [@mul_inv_rev]
+    rw [inv_inv]
+    exact HN heq
   let f : G ⧸ N → H := Quotient.lift φ h
   sorry
 
