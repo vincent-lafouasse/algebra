@@ -51,7 +51,7 @@ theorem coe_set_eq : (p : Set B) = q ↔ p = q :=
 
 -- equal carriers, equal subobjects
 theorem ext' (h : (p : Set B) = q) : p = q :=
-  sorry
+  SetLike.coe_injective h
 
 theorem ext'_iff : p = q ↔ (p : Set B) = q :=
   sorry
