@@ -183,7 +183,7 @@ def mk {H : Subgroup G} (a : G) : G ⧸ H :=
   Quotient.mk (leftRel H) a
 
 instance {H : Subgroup G} : CoeTC G (G ⧸ H) :=
-  sorry
+  CoeTC.mk mk
 
 variable {H : Subgroup G}
 
