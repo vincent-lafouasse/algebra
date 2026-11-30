@@ -67,7 +67,7 @@ theorem ext_iff : p = q ↔ ∀ x, x ∈ p ↔ x ∈ q := by
   rw [h]
 
 theorem mem_coe {x : B} : x ∈ (p : Set B) ↔ x ∈ p :=
-  sorry
+  Iff.rfl
 
 theorem mem_of_subset {s : Set B} (hp : s ⊆ (p : Set B)) {x : B} (hx : x ∈ s) : x ∈ p :=
   sorry
