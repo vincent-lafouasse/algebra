@@ -153,7 +153,8 @@ instance normal_subgroupOf {H N : Subgroup G} [N.Normal] : (N.subgroupOf H).Norm
 end Subgroup
 
 instance MonoidHom.normal_ker {G : Type u} {H : Type v} [Group G] [Group H] (f : G →* H) :
-    f.ker.Normal :=
-  sorry
+    f.ker.Normal := by
+  rw [← comap_bot]
+  exact Subgroup.normal_comap f
 
 end My
