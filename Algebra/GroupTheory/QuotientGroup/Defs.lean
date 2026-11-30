@@ -47,8 +47,12 @@ instance : Mul (G ⧸ N) := by
 instance : One (G ⧸ N) :=
   One.mk ⟦1⟧
 
-instance : Inv (G ⧸ N) :=
-  sorry
+instance : Inv (G ⧸ N) := by
+  apply Inv.mk
+  let r := leftRel N
+  let inv : G → G := λ x => x⁻¹
+  have h : ∀ ⦃a b : G⦄, r a b → r (inv a) (inv b) := sorry
+  exact Quotient.map inv h
 
 -- the three left axioms; `Group.ofLeftAxioms` proves `mul_one` and `mul_inv_cancel`
 instance Quotient.group : Group (G ⧸ N) :=
