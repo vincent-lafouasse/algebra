@@ -21,6 +21,9 @@ variable {G : Type u} {H : Type v} [Group G] [Group H]
 /-! ### The universal property -/
 
 def lift (N : Subgroup G) [N.Normal] (φ : G →* H) (HN : N ≤ φ.ker) : G ⧸ N →* H :=
+  let r := leftRel N
+  let h : ∀ (a b : G), r a b → φ a = φ b := sorry
+  let f : G ⧸ N → H := Quotient.lift φ h
   sorry
 
 theorem lift_mk (N : Subgroup G) [N.Normal] {φ : G →* H} (HN : N ≤ φ.ker) (g : G) :
