@@ -48,8 +48,17 @@ theorem mem_map_of_mem (f : G →* N) {K : Subgroup G} {x : G} (hx : x ∈ K) : 
 
 -- under an isomorphism, membership in the image is membership of the preimage point: no `∃`
 theorem mem_map_equiv {f : G ≃* N} {K : Subgroup G} {x : N} :
-    x ∈ map f.toMonoidHom K ↔ f.symm x ∈ K :=
-  sorry
+    x ∈ map f.toMonoidHom K ↔ f.symm x ∈ K := by
+  apply Iff.intro
+  · intro ⟨g, ⟨hK, hf⟩⟩
+    rw [← hf]
+    rw [MulEquiv.coe_toMonoidHom]
+    rw [MulEquiv.symm_apply_apply f]
+    exact hK
+  · intro h
+    refine ⟨f.symm x, ⟨h, ?_⟩⟩
+    rw [MulEquiv.coe_toMonoidHom]
+    rw [MulEquiv.apply_symm_apply]
 
 def comap (f : G →* N) (K : Subgroup N) : Subgroup G where
   carrier := f ⁻¹' (K : Set N)
