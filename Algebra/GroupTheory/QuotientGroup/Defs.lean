@@ -118,7 +118,7 @@ def mk' : G →* G ⧸ N :=
   MonoidHom.mk' f map_mul
 
 theorem mk'_apply (x : G) : mk' N x = x :=
-  sorry
+  rfl
 
 theorem mk'_surjective : Function.Surjective (mk' N) :=
   sorry
