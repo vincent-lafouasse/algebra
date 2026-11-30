@@ -118,7 +118,7 @@ theorem normal_iff_map_conj_eq {H : Subgroup G} :
 -- the forward direction, for an instance (`gHg⁻¹ = H`)
 theorem Normal.map_conj_eq {H : Subgroup G} [H.Normal] (g : G) :
     map (MulEquiv.toMonoidHom (MulAut.conj g)) H = H :=
-  sorry
+  normal_iff_map_conj_eq.mp ‹H.Normal› g
 
 variable {N : Type v} [Group N]
 
