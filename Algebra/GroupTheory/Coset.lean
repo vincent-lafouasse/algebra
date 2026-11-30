@@ -180,7 +180,7 @@ instance instHasQuotientSubgroup : HasQuotient G (Subgroup G) :=
 
 @[coe]
 def mk {H : Subgroup G} (a : G) : G ⧸ H :=
-  sorry
+  Quotient.mk (leftRel H) a
 
 instance {H : Subgroup G} : CoeTC G (G ⧸ H) :=
   sorry
