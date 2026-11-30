@@ -23,7 +23,7 @@ namespace Int
 
 /-- Induction on the integers, going up from `0` through `↑i + 1` and down through
 `-↑i - 1`. Use it as `induction k using Int.induction_on with | zero | succ i ih | pred i ih`.
-Prove it by `cases i`, then a `Nat` induction in each case. -/
+Proved by `cases i`, then a `Nat` induction in each case. -/
 theorem induction_on {motive : Int → Prop} (i : Int) (zero : motive 0)
     (succ : ∀ i : Nat, motive ↑i → motive (↑i + 1))
     (pred : ∀ i : Nat, motive (-↑i) → motive (-↑i - 1)) : motive i := by

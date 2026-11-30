@@ -288,8 +288,8 @@ theorem zpow_sub_one (g : G) (k : Int) : g ^ (k - 1) = g ^ k * g⁻¹ := by
   rw [h]
   rw [mul_inv_cancel_right]
 
--- the hard one: split on the sign of `l`, then induction on its size,
--- moving one factor at a time with the two lemmas above
+-- the hard one: induction on `l` (`Int.induction_on`, up and down from `0`), moving one factor
+-- at a time with the two lemmas above
 theorem zpow_add (g : G) (k l : Int) : g ^ (k + l) = g ^ k * g ^ l := by
   induction l using Int.induction_on with
   | zero => rw [Int.add_zero, zpow_zero, mul_one]

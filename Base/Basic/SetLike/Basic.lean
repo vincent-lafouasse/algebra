@@ -32,8 +32,8 @@ namespace SetLike
 
 variable {A : Type u} {B : Type v} [SetLike A B]
 
--- explicit `[SetLike A B]`: with a `sorry` body, the `variable` would be dropped, leaving
--- nothing to determine `B`
+-- explicit `[SetLike A B]` on the instances, not the section `variable`: an instance body that
+-- doesn't mention it (e.g. a `sorry` stub) would drop it, leaving nothing to determine `B`
 instance {A : Type u} {B : Type v} [SetLike A B] : CoeTC A (Set B) :=
   CoeTC.mk SetLike.coe
 
@@ -47,7 +47,7 @@ instance (priority := 100) {A : Type u} {B : Type v} [SetLike A B] : CoeSort A (
 variable {p q : A}
 
 theorem coe_set_eq : (p : Set B) = q ↔ p = q :=
-  sorry
+  Iff.intro (λ h => SetLike.coe_injective h) (λ h => congrArg SetLike.coe h)
 
 -- equal carriers, equal subobjects
 theorem ext' (h : (p : Set B) = q) : p = q :=

@@ -87,7 +87,7 @@ protected def refl (G : Type u) [Group G] : G ≃* G where
   toEquiv := Equiv.refl G
   map_mul' := λ _ _ => rfl
 
--- the inverse of an isomorphism is a hom: the proof is the exercise
+-- the inverse of an isomorphism is again a hom
 protected def symm (e : G ≃* H) : H ≃* G where
   toEquiv := Equiv.symm e.toEquiv
   map_mul' := by
