@@ -86,7 +86,11 @@ theorem normal_iff_map_conj_le {H : Subgroup G} :
     apply Normal.mk
     intro n hn g
     have h_le := h g
-    have h' : g * n * g⁻¹ ∈ map (MulEquiv.toMonoidHom (MulAut.conj g)) H := sorry
+    have h' : g * n * g⁻¹ ∈ map (MulEquiv.toMonoidHom (MulAut.conj g)) H := by
+      rw [mem_map]
+      refine ⟨n, ⟨hn, ?_⟩⟩
+      rw [MulEquiv.coe_toMonoidHom]
+      rw [MulAut.conj_apply]
     exact h_le h'
 
 -- normal = invariant under every inner automorphism
