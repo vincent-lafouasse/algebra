@@ -20,16 +20,22 @@ variable {G : Type u} {H : Type v} [Group G] [Group H]
 
 /-! ### The universal property -/
 
+-- `φ` is constant on the cosets of any `N ≤ ker φ`: the condition for `φ` to descend to `G ⧸ N`
+-- (not in Mathlib, where `lift` goes through congruence relations, `Con`). `a b` explicit, the
+-- shape `Quotient.lift` asks for.
+theorem eq_of_leftRel_of_le_ker {N : Subgroup G} {φ : G →* H} (HN : N ≤ φ.ker) (a b : G)
+    (h : leftRel N a b) : φ a = φ b := by
+  rw [leftRel_apply] at h
+  rw [@MonoidHom.eq_iff]
+  rw [← Subgroup.inv_mem_iff]
+  rw [@mul_inv_rev]
+  rw [inv_inv]
+  exact HN h
+
 def lift (N : Subgroup G) [N.Normal] (φ : G →* H) (HN : N ≤ φ.ker) : G ⧸ N →* H :=
   let r := leftRel N
-  let h : ∀ (a b : G), r a b → φ a = φ b := by
-    intro a b heq
-    rw [leftRel_apply] at heq
-    rw [@MonoidHom.eq_iff]
-    rw [← Subgroup.inv_mem_iff]
-    rw [@mul_inv_rev]
-    rw [inv_inv]
-    exact HN heq
+  let h : ∀ (a b : G), r a b → φ a = φ b :=
+    eq_of_leftRel_of_le_ker HN
   let f : G ⧸ N → H := Quotient.lift φ h
   let this_map_mul : ∀ (qa qb : G ⧸ N), f (qa * qb) = f qa * f qb := by
     intro qa qb
