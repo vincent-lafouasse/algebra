@@ -65,8 +65,14 @@ theorem eq_rdiv_of_mul_eq {a b y : Q} (h : y * a = b) : y = rdiv b a := by
   rw [mul_rdiv_cancel] at h
   exact h
 
-instance (priority := 100) Quasigroup.toIsCancelMul : IsCancelMul Q :=
-  sorry
+instance (priority := 100) Quasigroup.toIsCancelMul : IsCancelMul Q := by
+  refine { toIsLeftCancelMul := ?_, toIsRightCancelMul := ?_ }
+  · refine { mul_left_cancel a : IsLeftRegular a := ?_ }
+    intro x y (h : a * x = a * y)
+    sorry
+  · refine { mul_right_cancel a : IsRightRegular a := ?_ }
+    intro x y (h : x * a = y * a)
+    sorry
 
 end Quasigroup
 
