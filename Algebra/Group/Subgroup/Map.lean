@@ -113,8 +113,8 @@ theorem map_le_iff_le_comap {f : G →* N} {K : Subgroup G} {H : Subgroup N} :
     exact Set.Subset.trans h h'
 
 -- the same, as a Galois connection: the general lemmas then apply to `map f` and `comap f`
-theorem gc_map_comap (f : G →* N) : GaloisConnection (map f) (comap f) :=
-  λ _K _H => map_le_iff_le_comap
+theorem gc_map_comap (f : G →* N) : GaloisConnection (map f) (comap f) := λ _K _H =>
+  map_le_iff_le_comap
 
 -- the unit of that connection
 theorem le_comap_map (f : G →* N) (H : Subgroup G) : H ≤ comap f (map f H) :=

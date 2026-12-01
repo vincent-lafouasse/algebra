@@ -170,8 +170,8 @@ theorem eq_cosets_of_normal (H : Subgroup G) (N : H.Normal) (g : G) :
     g • (H : Set G) = op g • (H : Set G) :=
   sorry
 
-theorem normal_of_eq_cosets (H : Subgroup G)
-    (h : ∀ g : G, g • (H : Set G) = op g • (H : Set G)) : H.Normal :=
+theorem normal_of_eq_cosets (H : Subgroup G) (h : ∀ g : G, g • (H : Set G) = op g • (H : Set G)) :
+    H.Normal :=
   sorry
 
 theorem normal_iff_eq_cosets (H : Subgroup G) :
