@@ -72,7 +72,9 @@ class CancelCommMonoid (M : Type u) extends CommMonoid M, LeftCancelMonoid M
 instance (priority := 100) CancelCommMonoid.toCancelMonoid (M : Type u) [CancelCommMonoid M] :
     CancelMonoid M
     where
-  mul_right_cancel := sorry
+  mul_right_cancel :=
+    let right := CommMagma.IsLeftCancelMul.toIsRightCancelMul M
+    right.mul_right_cancel
 
 instance (priority := 100) CancelMonoid.toIsCancelMul (M : Type u) [CancelMonoid M] :
     IsCancelMul M :=
