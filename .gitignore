@@ -3,3 +3,4 @@
 /api/data.js
 scripts/__pycache__/
 local*
+.DS_Store
