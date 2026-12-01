@@ -89,16 +89,28 @@ section Loop
 variable {L : Type u} [Loop L]
 
 theorem ldiv_self (a : L) : ldiv a a = 1 :=
-  sorry
+  calc
+    ldiv a a
+    _ = ldiv a (a * 1) := by rw [mul_one]
+    _ = 1 := by rw [ldiv_mul_cancel]
 
 theorem rdiv_self (a : L) : rdiv a a = 1 :=
-  sorry
+  calc
+    rdiv a a
+    _ = rdiv (1 * a) a := by rw [one_mul]
+    _ = 1 := by rw [mul_rdiv_cancel]
 
 theorem one_ldiv (a : L) : ldiv 1 a = a :=
-  sorry
+  calc
+    ldiv 1 a
+    _ = ldiv 1 (1 * a) := by rw [one_mul]
+    _ = a := by rw [ldiv_mul_cancel]
 
 theorem rdiv_one (a : L) : rdiv a 1 = a :=
-  sorry
+  calc
+    rdiv a 1
+    _ = rdiv (a * 1) 1 := by rw [mul_one]
+    _ = a := by rw [mul_rdiv_cancel]
 
 end Loop
 
