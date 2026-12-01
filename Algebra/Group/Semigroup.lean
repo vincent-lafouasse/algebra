@@ -41,7 +41,7 @@ class Semigroup (G : Type u) extends Mul G where
 
 -- the axiom, as a theorem outside the class namespace (as in Mathlib)
 theorem mul_assoc {G : Type u} [Semigroup G] (a b c : G) : a * b * c = a * (b * c) :=
-  sorry
+  Semigroup.mul_assoc a b c
 
 /-! ### Commutativity -/
 
