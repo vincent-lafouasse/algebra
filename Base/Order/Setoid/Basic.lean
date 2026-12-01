@@ -21,6 +21,14 @@ universe u v
 
 namespace My
 
+/-- Two setoids on `α` relating the same pairs have the same quotient. Mathlib:
+`Quotient.congrRight` (`Logic/Equiv/Defs.lean`); here because `Logic/Equiv` doesn't import `Quot`.
+(A `rw` along the relations would do too, but then terms get stuck on `Eq.mpr` and stop
+computing.) -/
+protected def Quotient.congrRight {α : Type u} {r r' : Setoid α}
+    (eq : ∀ a₁ a₂, r a₁ a₂ ↔ r' a₁ a₂) : Quotient r ≃ Quotient r' :=
+  sorry
+
 namespace Setoid
 
 variable {α : Type u} {β : Type v}
@@ -84,10 +92,6 @@ theorem range_kerLift_eq_range (f : α → β) : Set.range (kerLift f) = Set.ran
 
 /-! ### The first isomorphism theorem for sets -/
 
-/-- The quotient by the kernel of `f` is in bijection with the range of `f`. -/
-noncomputable def quotientKerEquivRange (f : α → β) : Quotient (ker f) ≃ Set.range f :=
-  sorry
-
 /-- With a right inverse `g` of `f` in hand, the inverse needs no choice. -/
 def quotientKerEquivOfRightInverse (f : α → β) (g : β → α) (hf : Function.RightInverse g f) :
     Quotient (ker f) ≃ β :=
@@ -96,6 +100,18 @@ def quotientKerEquivOfRightInverse (f : α → β) (g : β → α) (hf : Functio
 /-- A surjective `f`: the quotient by its kernel is in bijection with all of `β`. -/
 noncomputable def quotientKerEquivOfSurjective (f : α → β) (hf : Function.Surjective f) :
     Quotient (ker f) ≃ β :=
+  sorry
+
+-- (not in Mathlib) corestricting `f` to its range doesn't change which points it glues
+theorem ker_rangeFactorization (f : α → β) (a b : α) :
+    ker (Set.rangeFactorization f) a b ↔ ker f a b :=
+  sorry
+
+/-- The quotient by the kernel of `f` is in bijection with the range of `f`. Here: the
+surjective case applied to `Set.rangeFactorization f`, whose kernel is `ker f`
+(`ker_rangeFactorization`, carried across by `Quotient.congrRight`). Mathlib goes the other way,
+directly, through `Equiv.ofInjective (kerLift f)` and `range_kerLift_eq_range`. -/
+noncomputable def quotientKerEquivRange (f : α → β) : Quotient (ker f) ≃ Set.range f :=
   sorry
 
 end Setoid

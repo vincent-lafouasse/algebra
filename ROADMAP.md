@@ -58,14 +58,17 @@ Lagrange-style counting ⇒ 2), and Abel–Ruffini (solvable groups, `A₅`).
 
 Done (🎉 in `check.py`): `Set`, `Logic/Function`, `Logic/Equiv`, `Data/Quot`, `Group/Defs`,
 `Group/Basic`, `Group/Commute`, `Group/Hom`, `Group/Equiv`, `MinimalAxioms`, `Subgroup/Defs`,
-`Subgroup/Ker`, `Coset`. Left, about 40 stubs:
+`Subgroup/Ker`, `Coset`. Left, about 45 stubs:
 
-- `Set/Image`: the image/preimage algebra (`image_union`, `preimage_inter`, `image_comp`, …)
+- `Set/Image`: the image/preimage algebra (`image_union`, `preimage_inter`, `image_comp`, …),
+  and the corestriction `rangeFactorization`
 - `Group/Pow`: `pow_sub`, the `zpow` laws (`mul_zpow`, `zpow_mul'`, `Commute.zpow_*`, …)
 - `Subgroup/Lattice`: `bot_le`, `le_top`, `inf_le_left`, `inf_le_right`, `le_inf`
 - `Subgroup/Map`: `comap_comap`, `map_le_iff_le_comap`, `gc_map_comap`, `le_comap_map`,
   `range_eq_map` (not `subgroupOf`: milestone 3)
-- `Setoid/Basic`: `quotientKerEquivRange` and its two variants (Noether 1 for sets)
+- `Setoid/Basic`: Noether 1 for sets, in the order `quotientKerEquivOfRightInverse` →
+  `quotientKerEquivOfSurjective` → `quotientKerEquivRange` (the surjective case applied to
+  `rangeFactorization`, via `ker_rangeFactorization` and `Quotient.congrRight`)
 
 Files in the same areas that belong elsewhere, so they don't hold 0 open:
 - milestone 2: `Subgroup/ZPowers`

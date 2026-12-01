@@ -59,6 +59,20 @@ theorem mem_range {f : α → β} {y : β} : y ∈ range f ↔ ∃ x, f x = y :=
 theorem mem_range_self {f : α → β} (x : α) : f x ∈ range f :=
   ⟨x, rfl⟩
 
+/-! ### Corestriction to the range
+
+Mathlib: `Set.rangeFactorization` (`Data/Set/Operations.lean`), its lemmas in `Data/Set/Image.lean`.
+`f` with its codomain cut down to its image: same values, now landing in `↥(range f)`, and onto. -/
+
+def rangeFactorization (f : α → β) : α → range f :=
+  sorry
+
+theorem rangeFactorization_coe (f : α → β) (a : α) : (rangeFactorization f a : β) = f a :=
+  sorry
+
+theorem rangeFactorization_surjective (f : α → β) : Function.Surjective (rangeFactorization f) :=
+  sorry
+
 /-! ### Monotonicity and the adjunction -/
 
 -- the image is the smallest set whose preimage contains `s`
