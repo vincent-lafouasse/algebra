@@ -1,3 +1,4 @@
 /.lake
 .lean-fmt-cache/
 /api/data.js
+scripts/__pycache__/
