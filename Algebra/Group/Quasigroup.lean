@@ -1,4 +1,5 @@
 import Algebra.Group.Defs
+import Algebra.Group.Basic
 
 /-! # Quasigroups and loops
 
@@ -118,12 +119,12 @@ end Loop
 
 -- `*` and `1` are the group's own; the two divisions and their laws are to fill in
 instance (priority := 100) Group.toLoop {G : Type u} [Group G] : Loop G where
-  ldiv := sorry
-  rdiv := sorry
-  mul_ldiv_cancel := sorry
-  ldiv_mul_cancel := sorry
-  rdiv_mul_cancel := sorry
-  mul_rdiv_cancel := sorry
+  ldiv a b := a⁻¹ * b
+  rdiv a b := a * b⁻¹
+  mul_ldiv_cancel := mul_inv_cancel_left
+  ldiv_mul_cancel := inv_mul_cancel_left
+  rdiv_mul_cancel := inv_mul_cancel_right
+  mul_rdiv_cancel := mul_inv_cancel_right
 
 @[instance_reducible]
 def Group.ofLoop {L : Type u} [Loop L] (assoc : ∀ a b c : L, a * b * c = a * (b * c)) : Group L :=
