@@ -64,8 +64,7 @@ theorem mem_range_self {f : α → β} (x : α) : f x ∈ range f :=
 Mathlib: `Set.rangeFactorization` (`Data/Set/Operations.lean`), its lemmas in `Data/Set/Image.lean`.
 `f` with its codomain cut down to its image: same values, now landing in `↥(range f)`, and onto. -/
 
-def rangeFactorization (f : α → β) : α → range f :=
-  λ x => ⟨f x, ⟨x, rfl⟩⟩
+def rangeFactorization (f : α → β) : α → range f := λ x => ⟨f x, ⟨x, rfl⟩⟩
 
 theorem rangeFactorization_coe (f : α → β) (a : α) : (rangeFactorization f a : β) = f a :=
   rfl
