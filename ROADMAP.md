@@ -306,7 +306,10 @@ results converge, e.g. the cone of everything below `QuotientGroup.quotientKerEq
   prove it"): an automatic version of this file's ⇒ hard prerequisites.
 - **Views**: the ancestor cone of a theorem, layered by longest path, coloured by `check.py`
   status (proved, stub, tainted) and grouped by file; dependent counts (load-bearing lemmas); a
-  diff between commits (the funnel filling in). Output JSON or DOT; render with Graphviz or a page.
+  diff between commits (the funnel filling in). The tool only emits markup; pixels are someone
+  else's problem, and the viewer is TBD (graphical, or at least interactive). Candidates: DOT
+  (Graphviz's `dot` lays out DAGs in layers natively), JSON nodes and edges (any web viewer:
+  d3, Cytoscape, a page), Mermaid (renders in GitHub Markdown, but not at hundreds of nodes).
 - **Dead ends**: lemmas with no dependents, a plain query on the graph. Most are fine (final
   results, API for later); the rest are lemmas that were useful but never invoked: read the list
   and judge by eye. (Not planned: detecting *where* a proof re-derived one inline.)
