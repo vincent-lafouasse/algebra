@@ -127,6 +127,14 @@ theorem map_comap_eq_self_of_surjective {f : G →* N} (h : Function.Surjective 
   (H : Subgroup N) : map f (comap f H) = H :=
   sorry
 
+-- the image of the trivial subgroup is trivial
+theorem map_bot (f : G →* N) : (⊥ : Subgroup G).map f = ⊥ :=
+  sorry
+
+-- a surjective hom maps the whole group onto the whole group
+theorem map_top_of_surjective (f : G →* N) (h : Function.Surjective f) : map f ⊤ = ⊤ :=
+  sorry
+
 /-! ### A subgroup of `K`, from a subgroup of `G`
 
 `H.subgroupOf K` is `H ∩ K`, seen inside `↥K`: the elements of `K` that lie in `H`. It is
