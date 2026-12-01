@@ -307,6 +307,9 @@ results converge, e.g. the cone of everything below `QuotientGroup.quotientKerEq
 - **Views**: the ancestor cone of a theorem, layered by longest path, coloured by `check.py`
   status (proved, stub, tainted) and grouped by file; dependent counts (load-bearing lemmas); a
   diff between commits (the funnel filling in). Output JSON or DOT; render with Graphviz or a page.
+- **Dead ends**: lemmas with no dependents, a plain query on the graph. Most are fine (final
+  results, API for later); the rest are lemmas that were useful but never invoked: read the list
+  and judge by eye. (Not planned: detecting *where* a proof re-derived one inline.)
 - **Bonus, the opaque-API rule**: edges show proofs that name a definition's internals instead of
   its interface lemma. Partial: unfolding by `rfl`/`show` leaves no constant in the term.
 - **Where**: Lean files in a `Tools/` `lean_lib` (`#eval` or `lake exe`), not a Lean string inside
