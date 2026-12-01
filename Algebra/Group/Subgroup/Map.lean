@@ -118,7 +118,7 @@ theorem gc_map_comap (f : G →* N) : GaloisConnection (map f) (comap f) :=
 
 -- the unit of that connection
 theorem le_comap_map (f : G →* N) (H : Subgroup G) : H ≤ comap f (map f H) :=
-  sorry
+  Set.subset_preimage_image f H
 
 /-! ### A subgroup of `K`, from a subgroup of `G`
 
