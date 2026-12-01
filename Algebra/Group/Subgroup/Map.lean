@@ -135,11 +135,13 @@ end Subgroup
 
 namespace MonoidHom
 
-theorem comap_bot (f : G →* N) : Subgroup.comap f ⊥ = f.ker := by
+theorem comap_bot (f : G →* N) : Subgroup.comap f ⊥ = f.ker :=
   rfl
 
-theorem range_eq_map (f : G →* N) : f.range = Subgroup.map f ⊤ :=
-  sorry
+theorem range_eq_map (f : G →* N) : f.range = Subgroup.map f ⊤ := by
+  apply SetLike.ext'
+  show Set.range f = f '' Set.univ
+  rw [Set.image_univ]
 
 end MonoidHom
 
