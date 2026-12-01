@@ -108,7 +108,9 @@ theorem map_le_iff_le_comap {f : G →* N} {K : Subgroup G} {H : Subgroup N} :
     have h' : (K : Set G) ⊆ f ⁻¹' (f '' K) := Set.subset_preimage_image f K
     exact Set.Subset.trans h' h
   · intro h
-    sorry
+    replace h : f '' K ⊆ f '' (f ⁻¹' H) := Set.image_mono h
+    have h' : f '' (f ⁻¹' H) ⊆ H := Set.image_preimage_subset f H
+    exact Set.Subset.trans h h'
 
 -- the same, as a Galois connection: the general lemmas then apply to `map f` and `comap f`
 theorem gc_map_comap (f : G →* N) : GaloisConnection (map f) (comap f) :=
