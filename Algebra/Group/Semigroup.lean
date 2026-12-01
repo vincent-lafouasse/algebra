@@ -51,7 +51,7 @@ class CommMagma (G : Type u) extends Mul G where
 class CommSemigroup (G : Type u) extends Semigroup G, CommMagma G
 
 theorem mul_comm {G : Type u} [CommMagma G] (a b : G) : a * b = b * a :=
-  sorry
+  CommMagma.mul_comm a b
 
 -- in a commutative magma, cancelling on one side is cancelling on the other
 theorem CommMagma.IsLeftCancelMul.toIsRightCancelMul (G : Type u) [CommMagma G]
