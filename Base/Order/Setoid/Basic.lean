@@ -34,7 +34,7 @@ namespace Setoid
 variable {α : Type u} {β : Type v}
 
 /-- The kernel of `f`: `x` and `y` are related when `f` can't tell them apart. -/
-def ker (f : α → β) : Setoid α where
+protected def ker (f : α → β) : Setoid α where
   r x y := f x = f y
   iseqv :=
     { refl := λ _ => rfl
@@ -42,12 +42,12 @@ def ker (f : α → β) : Setoid α where
       trans := Eq.trans }
 
 -- the interface: the only lemma that looks inside `ker`
-theorem ker_def {f : α → β} {x y : α} : ker f x y ↔ f x = f y := by
-  unfold ker
+theorem ker_def {f : α → β} {x y : α} : Setoid.ker f x y ↔ f x = f y := by
+  unfold Setoid.ker
   rfl
 
 -- the class of `y` is the fiber of `f` over `f y`
-theorem ker_iff_mem_preimage {f : α → β} {x y : α} : ker f x y ↔ x ∈ f ⁻¹' {f y} := by
+theorem ker_iff_mem_preimage {f : α → β} {x y : α} : Setoid.ker f x y ↔ x ∈ f ⁻¹' {f y} := by
   rw [ker_def]
   rw [Set.mem_preimage]
   rw [Set.mem_singleton_iff]
@@ -58,13 +58,13 @@ theorem ker_apply_mk_out {f : α → β} (a : α) :
 
 /-! ### `f`, on the quotient by its kernel -/
 
-theorem piecewise_constant (f : α → β) : ∀ (a b : α), ker f a b → f a = f b := by
+theorem piecewise_constant (f : α → β) : ∀ (a b : α), Setoid.ker f a b → f a = f b := by
   intro _ _
   rw [ker_def]
   exact id
 
 /-- `f` on classes: well defined, since related elements have the same image by definition. -/
-def kerLift (f : α → β) : Quotient (ker f) → β :=
+def kerLift (f : α → β) : Quotient (Setoid.ker f) → β :=
   Quotient.lift f (piecewise_constant f)
 
 theorem kerLift_mk (f : α → β) (x : α) : kerLift f ⟦x⟧ = f x :=
@@ -94,24 +94,24 @@ theorem range_kerLift_eq_range (f : α → β) : Set.range (kerLift f) = Set.ran
 
 /-- With a right inverse `g` of `f` in hand, the inverse needs no choice. -/
 def quotientKerEquivOfRightInverse (f : α → β) (g : β → α) (hf : Function.RightInverse g f) :
-    Quotient (ker f) ≃ β :=
+    Quotient (Setoid.ker f) ≃ β :=
   sorry
 
 /-- A surjective `f`: the quotient by its kernel is in bijection with all of `β`. -/
 noncomputable def quotientKerEquivOfSurjective (f : α → β) (hf : Function.Surjective f) :
-    Quotient (ker f) ≃ β :=
+    Quotient (Setoid.ker f) ≃ β :=
   sorry
 
 -- (not in Mathlib) corestricting `f` to its range doesn't change which points it glues
 theorem ker_rangeFactorization (f : α → β) (a b : α) :
-    ker (Set.rangeFactorization f) a b ↔ ker f a b :=
+    Setoid.ker (Set.rangeFactorization f) a b ↔ Setoid.ker f a b :=
   sorry
 
 /-- The quotient by the kernel of `f` is in bijection with the range of `f`. Here: the
 surjective case applied to `Set.rangeFactorization f`, whose kernel is `ker f`
 (`ker_rangeFactorization`, carried across by `Quotient.congrRight`). Mathlib goes the other way,
 directly, through `Equiv.ofInjective (kerLift f)` and `range_kerLift_eq_range`. -/
-noncomputable def quotientKerEquivRange (f : α → β) : Quotient (ker f) ≃ Set.range f :=
+noncomputable def quotientKerEquivRange (f : α → β) : Quotient (Setoid.ker f) ≃ Set.range f :=
   sorry
 
 end Setoid
