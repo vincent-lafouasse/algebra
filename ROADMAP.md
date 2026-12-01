@@ -375,6 +375,14 @@ results converge, e.g. the cone of everything below `QuotientGroup.quotientKerEq
     names are unchanged
   - Claude's memory is keyed on the local folder path: copy it if the folder moves
   The Tao repo stays separate either way (a closed book study, not a library).
+  Another candidate sibling: `Lambda`, for untyped λ-calculus and combinatory logic (Smullyan's
+  birds). It imports `Base` only (inductive syntax, relations and their closures), and no algebra
+  theorem uses it. It is a deep embedding: terms are an inductive type, reduction an inductive
+  relation (not a function, since evaluation need not terminate). Flagships: Church–Rosser (via
+  Tait–Martin-Löf parallel reduction), the SKI translation and its correctness, fixed-point
+  combinators; later, strong normalization of the simply typed calculus. Bridges: a combinatory
+  algebra is a magma with K and S (`Algebra`); typed λ-calculus ↔ cartesian closed categories
+  (`CategoryTheory`). Without the monorepo, it is a small standalone repo.
 
 ## Not yet in the repo, by milestone
 
