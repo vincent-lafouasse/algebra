@@ -52,7 +52,7 @@ section PartialOrder
 variable {α : Type u} [PartialOrder α] {a b : α}
 
 theorem le_antisymm : a ≤ b → b ≤ a → a = b :=
-  sorry
+  PartialOrder.le_antisymm a b
 
 theorem le_antisymm_iff : a = b ↔ a ≤ b ∧ b ≤ a :=
   sorry
