@@ -41,6 +41,15 @@ theorem Finite.ofBijective [Finite α] {f : α → β} (h : Function.Bijective f
 instance Finite.instFin (n : Nat) : Finite (_root_.Fin n) :=
   sorry
 
+/-! ### Injective self-maps are surjective -/
+
+-- (Mathlib: `Mathlib/Data/Fintype/Card.lean`, proved there with `Finset` cardinalities.)
+-- An injective `f` that missed some `y` would squeeze `n` elements into `n - 1` places: down to
+-- `Fin`, then pigeonhole, `Fin.le_of_injective`.
+theorem Finite.surjective_of_injective [Finite α] {f : α → α} (hinj : Function.Injective f) :
+    Function.Surjective f :=
+  sorry
+
 /-! ### Infinite types -/
 
 class Infinite (α : Sort u) : Prop where
