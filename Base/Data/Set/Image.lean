@@ -126,8 +126,8 @@ statement of `GaloisConnection (image f) (preimage f)`, `⊆` being `≤` on set
 `subset_preimage_image` is `le_u_l`, `image_preimage_subset` is `l_u_le`, and `image_mono`,
 `preimage_mono` are `monotone_l`, `monotone_u`. -/
 
-protected theorem image_preimage {f : α → β} : GaloisConnection (image f) (preimage f) :=
-  λ _s _t => image_subset_iff
+protected theorem image_preimage {f : α → β} : GaloisConnection (image f) (preimage f) := λ _s _t =>
+  image_subset_iff
 
 /-! ### Identity and composition -/
 
@@ -164,13 +164,15 @@ theorem preimage_inter {f : α → β} {s t : Set β} : f ⁻¹' (s ∩ t) = f �
 theorem preimage_union {f : α → β} {s t : Set β} : f ⁻¹' (s ∪ t) = f ⁻¹' s ∪ f ⁻¹' t := by
   apply Set.Subset.antisymm
   · intro _ h
-    exact match h with
-    | Or.inl hs => Or.inl hs
-    | Or.inr ht => Or.inr ht
+    exact
+      match h with
+      | Or.inl hs => Or.inl hs
+      | Or.inr ht => Or.inr ht
   · intro _ h
-    exact match h with
-    | Or.inl hs => Or.inl hs
-    | Or.inr ht => Or.inr ht
+    exact
+      match h with
+      | Or.inl hs => Or.inl hs
+      | Or.inr ht => Or.inr ht
 
 theorem preimage_univ {f : α → β} : f ⁻¹' univ = univ :=
   sorry
