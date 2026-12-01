@@ -65,7 +65,7 @@ Mathlib: `Set.rangeFactorization` (`Data/Set/Operations.lean`), its lemmas in `D
 `f` with its codomain cut down to its image: same values, now landing in `↥(range f)`, and onto. -/
 
 def rangeFactorization (f : α → β) : α → range f :=
-  sorry
+  λ x => ⟨f x, ⟨x, rfl⟩⟩
 
 theorem rangeFactorization_coe (f : α → β) (a : α) : (rangeFactorization f a : β) = f a :=
   sorry
