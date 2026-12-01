@@ -26,7 +26,11 @@ namespace My
 (A `rw` along the relations would do too, but then terms get stuck on `Eq.mpr` and stop
 computing.) -/
 protected def Quotient.congrRight {α : Type u} {r r' : Setoid α}
-    (eq : ∀ a₁ a₂, r a₁ a₂ ↔ r' a₁ a₂) : Quotient r ≃ Quotient r' :=
+    (eq : ∀ a₁ a₂, r a₁ a₂ ↔ r' a₁ a₂) : Quotient r ≃ Quotient r' := by
+  have h : ∀ ⦃a b : α⦄, @HasEquiv.Equiv α (@instHasEquivOfSetoid α r) a b → id a ≈ id b := by
+    intro _ _ rab
+    sorry
+  let transmute : Quotient r → Quotient r' := Quotient.map id h
   sorry
 
 namespace Setoid
