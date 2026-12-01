@@ -5,6 +5,9 @@ Per-file proof counts live in `uv run scripts/check.py`; this file is about depe
 
 **Status:** ✓ proved · ◐ partly proved · ○ stubbed · · not in the repo yet
 
+Files that are all stubs and that nothing imports wait in `ShadowRealm/` (same paths, not built);
+their ○ entries below still apply.
+
 **Prerequisites:** ⇒ *hard*: the statement or the proof cannot be written without it.
 → *soft*: motivation, an analogy, or a shortcut; you can go without.
 
