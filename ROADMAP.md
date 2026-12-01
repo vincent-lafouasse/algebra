@@ -260,7 +260,7 @@ with no dependents).
   laws are then "two homs agree at 1". Mathlib: `powersHom`, `zpowersHom`. ⇒ `Multiplicative ℤ`
   (`Group/TypeTags` ○).
 - **Documentation generator** (·): leaning doc-gen4 (a dependency: ask first). Until then,
-  `scripts/api.py` writes an ad hoc `API.html`.
+  `scripts/api.py` feeds an ad hoc viewer in `api/`.
 - **This repo as a monorepo** (open, undecided): one Lake build with parallel libraries (`Base`,
   `Algebra`, `CategoryTheory`, `Topology`, `Analysis`, `Lambda` for λ-calculus and combinatory
   logic) and bridges between siblings. The Tao repo stays separate either way.

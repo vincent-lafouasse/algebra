@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- The API viewer. Its data, data.js, is generated (git-ignored): uv run scripts/api.py -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API</title>
+<link rel="stylesheet" href="api.css">
+</head>
+<body>
+<header>
+  <h1>API</h1>
+  <input id="q" type="search" placeholder="search names, statements, comments  ( / )" autocomplete="off">
+  <div class="filters" id="kinds"></div>
+  <div class="filters" id="statuses"></div>
+  <span id="count"></span>
+</header>
+<div id="note"></div>
+<main id="main"></main>
+<script src="data.js"></script>
+<script src="api.js"></script>
+</body>
+</html>

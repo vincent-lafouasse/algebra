@@ -152,10 +152,10 @@ For a single declaration, `--why NAME` names the postulates it rests on (`#print
 ## API overview
 
 ```
-uv run scripts/api.py && open API.html
+uv run scripts/api.py && open api/index.html
 ```
 
-writes `API.html` (git-ignored): every declaration in `Base` and `Algebra` with its signature
+writes `api/data.js` (git-ignored) for the viewer in `api/`: every declaration in `Base` and `Algebra` with its signature
 and comment, per file, with a search box (`/`) and filters by kind and by status (proved,
 postulated, conditional, from `check.py`'s cache when it is up to date). A stopgap until
 doc-gen4.
