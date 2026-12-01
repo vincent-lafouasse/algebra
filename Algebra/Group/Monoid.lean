@@ -50,7 +50,12 @@ class CommMonoid (M : Type u) extends Monoid M, CommSemigroup M
 -- a left inverse and a right inverse of the same element agree: needs associativity
 theorem left_inv_eq_right_inv {M : Type u} [Monoid M] {a b c : M} (hba : b * a = 1)
     (hac : a * c = 1) : b = c :=
-  sorry
+  calc b
+    _ = b * 1 := by rw [mul_one]
+    _ = b * (a * c) := by rw [hac]
+    _ = (b * a) * c := by rw [← mul_assoc]
+    _ = 1 * c := by rw [hba]
+    _ = c := by rw [one_mul]
 
 /-! ### Cancellative monoids -/
 
