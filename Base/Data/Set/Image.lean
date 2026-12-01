@@ -70,8 +70,12 @@ def rangeFactorization (f : α → β) : α → range f :=
 theorem rangeFactorization_coe (f : α → β) (a : α) : (rangeFactorization f a : β) = f a :=
   rfl
 
-theorem rangeFactorization_surjective (f : α → β) : Function.Surjective (rangeFactorization f) :=
-  sorry
+theorem rangeFactorization_surjective (f : α → β) : Function.Surjective (rangeFactorization f) := by
+  intro ⟨y, ⟨x, hx⟩⟩
+  exists x
+  apply Subtype.ext
+  show f x = y
+  exact hx
 
 /-! ### Monotonicity and the adjunction -/
 
