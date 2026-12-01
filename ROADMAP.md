@@ -32,28 +32,12 @@ Per-file proof counts live in `uv run scripts/check.py`; this file is about depe
 
 Three branches after 1, independent of each other: **finite groups** 2 → 5 → 6 → 7 → 8 (next,
 once 1 is done), **series** 3 → 4, and **rings** 9 → 10 → 11 → 12. The rings branch needs only 1
-(quotient rings are quotient groups) and `to_additive`; what it takes from the others is
-per theorem: the correspondence for ideals (3), `∑` for the binomial theorem and polynomials (6),
-Lagrange for Euler and the units of `ℤ ⧸ nℤ` (2), the class equation for Wedderburn (7), cyclic
-groups for the cyclic group of units of a finite field (2), solvable groups (`Solvable` ○) and
-`A₅` simple (8) for Abel–Ruffini.
+and `to_additive`; it borrows per theorem: the correspondence for ideals (3), `∑` (6), Lagrange
+for Euler (2), the class equation for Wedderburn (7), `Solvable` ○ and `A₅` (8) for Abel–Ruffini.
 
-The rings branch starts from **abelian groups** (`CommGroup`, additively `AddCommGroup`): a ring
-is an abelian group `(R, +)` with a multiplication, and a module (10) is an abelian group `(M, +)`
-with a scalar action of a ring. So abelian groups lead to both, and ℤ-modules are exactly abelian
-groups: the structure of finite abelian groups (11) is the structure theorem over the PID ℤ.
-`GroupWithZero` is a bridge between groups, semigroups, and fields.
-
-Inside the rings branch, one theory serves two families: **Euclidean domains** (division with
-remainder, gcd, Bézout) ⇒ PID ⇒ UFD, and both ℤ and `K[X]` are Euclidean. So the same lemmas give
-arithmetic in ℤ (primes, `ℤ ⧸ pℤ` a field) and in polynomial rings (irreducible polynomials,
-`K[X] ⧸ (P)` a field when `P` is irreducible). (Mathlib's `EuclideanDomain` writes the quotient
-and remainder as `/` and `%`: see `to_additive` and division under Decisions pending.)
-
-All of this is the road to **Galois** (12), where the branches meet: `K[X]`, irreducibility and
-symmetric polynomials (rings, with `Perm` acting on variables), the degree of an extension and
-the tower law (⇒ dimension, modules 10), automorphism groups and their fixed fields (groups, with
-Lagrange-style counting ⇒ 2), and Abel–Ruffini (solvable groups, `A₅`).
+Rings and modules both start from **abelian groups**. **Euclidean domains** ⇒ PID ⇒ UFD serve ℤ
+and `K[X]` alike. `GroupWithZero` is a bridge between groups, semigroups, and fields. It all leads
+to **Galois** (12), where the branches meet.
 
 ### 0. Foundations — what clears it
 
@@ -127,20 +111,14 @@ Independent of Noether: only the coset relation `leftRel` and `G ⧸ H` *as a se
 
 ### 4. Zassenhaus, Schreier, Jordan–Hölder — hard prerequisites
 
-Not in Mathlib for groups: `Mathlib/Order/JordanHolder.lean` proves Jordan–Hölder for an abstract
-`JordanHolderLattice`, and its TODO is the instance for subgroups. (Mathlib's `Schreier.lean` is
-Schreier's *lemma* on generators, and `SchurZassenhaus.lean` the complement theorem: different
-theorems.)
+Not in Mathlib for groups: `Order/JordanHolder.lean` proves it for an abstract lattice, and the
+subgroup instance is a TODO.
 
-- ⇒ everything in 3: **Zassenhaus** (the butterfly lemma) is two applications of Noether 2
-- ⇒ subnormal series (·): a finite chain `⊥ = H₀ ≤ H₁ ≤ … ≤ Hₙ = ⊤`, each normal in the next.
-  Mathlib: `RelSeries`; a `Fin (n + 1) → Subgroup G` will do.
-- ⇒ equivalent series (·): a bijection of the factors `Hᵢ₊₁ ⧸ Hᵢ` with isomorphic factors
-- ⇒ **Schreier refinement**: two subnormal series have equivalent refinements, ⇒ Zassenhaus
-- ⇒ **Jordan–Hölder**: two composition series are equivalent, ⇒ Schreier and `IsSimpleGroup`
-  (`GroupTheory/Simple`) ○
-- → the lattice route: `Base/Order/ModularLattice` ○, as in Mathlib's `JordanHolderLattice`
-- No cardinality layer needed (finite *length*, not finite groups).
+- ⇒ 3: **Zassenhaus** (two applications of Noether 2) ⇒ **Schreier refinement** ⇒
+  **Jordan–Hölder** (⇒ `IsSimpleGroup` ○)
+- ⇒ subnormal series and their equivalence (·)
+- → the lattice route: `Base/Order/ModularLattice` ○
+- No cardinality layer needed.
 
 ---
 
@@ -232,205 +210,64 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 
 ## Side quest: ℤ → ℚ → ℝ (hefty)
 
-Off the main line, in two stages: first **construct** each number system as a quotient, then make
-it an **algebraic structure**. The first stage needs only what's already here; the second starts
-with groups, which are already here, and continues with rings (milestone 9). Core already has
-`Int` and `Rat` (normalized `num`/`den`, computable), and Mathlib uses both; the constructions
-below are the textbook ones, done for their own sake, and each ends in an equivalence with core's
-type where there is one.
+Construct each number system as a quotient, then make it an algebraic structure. Core's `Int`
+and `Rat` stay the library's ℤ and ℚ; each construction ends in `≃` with core's type.
 
-**Stage 1: construction** (⇒ `Quot`, `Setoid` ✓)
+- **Stage 1, construction** (⇒ `Quot`, `Setoid` ✓): ℤ from `ℕ × ℕ`, ℚ from fractions, ℝ from
+  Cauchy sequences of ℚ (Mathlib's choice; Dedekind cuts are the alternative).
+- **Stage 2a, groups** (can start anytime): the subgroups of `(ℤ, +)` are the `nℤ`; `ℚ ⧸ ℤ`;
+  `(ℚ>0, ·)` is free abelian on the primes; a subgroup of `(ℝ, +)` is cyclic or dense.
+- **Stage 2b, rings and fields** (⇒ 9): ℝ is a **complete** ordered field, and **any two complete
+  ordered fields are isomorphic**; then ℂ, and the fundamental theorem of algebra (12).
 
-| Step | Construction | Status | Hard prerequisites |
-|---|---|---|---|
-| ℤ | `ℕ × ℕ ⧸ ((a, b) ~ (c, d) ↔ a + d = c + b)`, then `≃ Int` (core) | · | `Setoid` ✓, `Quotient.map₂` ✓ |
-| ℚ | `ℤ × {d : ℤ // d ≠ 0} ⧸ ((a, b) ~ (c, d) ↔ a * d = c * b)`, then `≃ Rat` (core) | · | ℤ has no zero divisors (transitivity cancels a `d`) |
-| ℝ | Cauchy sequences of ℚ ⧸ null sequences | · | `abs` and `<` on ℚ, ε-arguments, sequences `ℕ → ℚ` |
-
-- ℝ by Cauchy sequences is Mathlib's choice (`Mathlib/Basic/Real/Basic.lean`:
-  `structure Real where ofCauchy :: cauchy : CauSeq.Completion.Cauchy (abs : ℚ → ℚ)`, with
-  `CauSeq` in `Algebra/Order/CauSeq/`). Dedekind cuts are the alternative: order and
-  completeness come easy, multiplication is painful (sign cases).
-- ℚ's construction is the **fraction field** of an integral domain; ℝ's is the **completion** of
-  an absolute value. Both generalize later (→ `Localization`, milestone 9).
-
-**Stage 2a: groups** (⇒ `Group`, `Subgroup`, `QuotientGroup` ✓/◐; can start anytime)
-
-The additive groups need `+` as a group: `Multiplicative ℤ` (`Group/TypeTags` ○) until
-`to_additive`, or an `AddGroup` written by hand. The multiplicative ones are the nonzero elements,
-`{x // x ≠ 0}` (or `Mˣ`, see Units under Decisions pending), and the positive ones.
-
-- `(ℤ, +)`: cyclic, generated by `1`; its subgroups are exactly the `nℤ` (⇒ Euclidean division);
-  a hom `ℤ →+ G` is determined by the image of `1`; `ℤ ⧸ nℤ` as a group, before any ring.
-  `ℤˣ = {±1}`.
-- `(ℚ, +)`: every finitely generated subgroup is cyclic, yet `ℚ` itself is not finitely
-  generated; divisible; `ℚ ⧸ ℤ` is a torsion group (every element has finite order) with exactly
-  one subgroup of each order `n`, cyclic. `(ℚ, +) ≄ (ℚ>0, ·)` (`2` has no square root).
-- `(ℚ ∖ 0, ·) ≃* {±1} × (ℚ>0, ·)`, and `(ℚ>0, ·)` is free abelian on the primes (⇒ unique
-  factorization).
-- `(ℝ, +)`: a subgroup is either `aℤ` or dense (⇒ Archimedean, `sInf`: the classic exam lemma);
-  `(ℝ, +) ≃ (ℝ>0, ·)` via `exp`/`log` (⇒ analysis: out of scope unless ℝ grows one);
-  `(ℝ ∖ 0, ·) ≃* {±1} × (ℝ>0, ·)`. The finite subgroups of `(ℝ ∖ 0, ·)` are `1` and `{±1}`.
-- Torsion: `(ℝ, +)` and `(ℚ, +)` are torsion-free; `(ℚ ⧸ ℤ)` is all torsion; `ℝ ⧸ ℤ` has
-  `ℚ ⧸ ℤ` as its torsion subgroup.
-
-**Stage 2b: rings and fields** (⇒ milestone 9: `Ring`, `Field`)
-
-- ℤ: commutative ring, ordered, `ℤ ⧸ nℤ` as a ring. ℚ: ordered field, Archimedean.
-- ℝ: a field (⇒ a non-null Cauchy sequence is eventually bounded away from 0: the hard step),
-  linear order, Archimedean, **complete**: every nonempty bounded-above set has a least upper
-  bound (Mathlib: `Real.exists_isLUB`, `Algebra/Order/Archimedean/Real/Basic.lean`).
-- Capstone: any two complete ordered fields are isomorphic (Mathlib:
-  `LinearOrderedField.inducedOrderRingIso`, `Algebra/Order/CompleteField.lean`).
-- Then ℂ as `ℝ × ℝ`, and the fundamental theorem of algebra via Artin (milestone 12).
-
-Overlap: the Tao repo builds its own ℕ, ℤ, ℚ, ℝ as a closed study; a link between the two ℝ's
-(an isomorphism, by the capstone) is optional and comes at the end.
+The Tao repo builds its own ℝ; a link between the two is optional.
 
 ## Side quest: the dependency graph of proofs (meta-Lean)
 
-A metaprogram that reads the elaborated terms from the environment (no parsing) and draws which
-declarations each proof actually uses: the graph of *this* proof, not of the theorem. Then watch
-results converge, e.g. the cone of everything below `QuotientGroup.quotientKerEquivRange`.
-
-- **Data**: each `ConstantInfo` has a `type` (the statement) and a `value` (proof or body), both
-  `Expr`; theorem proofs are kept in the `.olean`s. `Expr.getUsedConstants` / `Expr.foldConsts`
-  give the edges. `check.py`'s `collectAxioms` is this traversal, collapsed to the axioms.
-- **Proof irrelevance doesn't erase anything**: it is a rule of the kernel's defeq check, not of
-  storage. Two proofs of one theorem give two graphs.
-- **Acyclic**: the kernel only admits declarations referring to earlier ones; recursion is
-  compiled to recursors (`brecOn`, `WellFounded.fix`) first.
-- **Filtering, the real work**: inline auxiliary declarations (`_proof_n`, `match_n`, `eq_n`,
-  `_auxLemma`: `Name.isInternal`); keep nodes to `My.*`, outside constants (`Eq.mpr`,
-  `congrArg`, what `simp`/`omega` pull in) as counts; instances as a separate edge style.
-- **Two kinds of edge**: from the `type` ("needed to state it") and from the `value` ("needed to
-  prove it"): an automatic version of this file's ⇒ hard prerequisites.
-- **Views**: the ancestor cone of a theorem, layered by longest path, coloured by `check.py`
-  status (proved, stub, tainted) and grouped by file; dependent counts (load-bearing lemmas); a
-  diff between commits (the funnel filling in). The tool only emits markup; pixels are someone
-  else's problem, and the viewer is TBD (graphical, or at least interactive). Candidates: DOT
-  (Graphviz's `dot` lays out DAGs in layers natively), JSON nodes and edges (any web viewer:
-  d3, Cytoscape, a page), Mermaid (renders in GitHub Markdown, but not at hundreds of nodes).
-- **Dead ends**: lemmas with no dependents, a plain query on the graph. Most are fine (final
-  results, API for later); the rest are lemmas that were useful but never invoked: read the list
-  and judge by eye. (Not planned: detecting *where* a proof re-derived one inline.)
-- **Bonus, the opaque-API rule**: edges show proofs that name a definition's internals instead of
-  its interface lemma. Partial: unfolding by `rfl`/`show` leaves no constant in the term.
-- **Where**: Lean files in a `Tools/` `lean_lib` (`#eval` or `lake exe`), not a Lean string inside
-  Python like `check.py`. Teaches `Environment`, `ConstantInfo`, `Expr` traversal,
-  `CoreM`/`MetaM`, `findDeclarationRanges?`. Shares that skill set with the documentation
-  generator (Decisions pending).
-- Prior art, for ideas only: Mathlib's `importGraph` (`lake exe graph`, per module, not per
-  theorem); LeanBlueprint (PFR, FLT) draws theorem graphs from hand-written `\uses`, not from terms.
+A metaprogram (a `Tools/` `lean_lib`) that walks the elaborated proof terms and emits, as markup,
+the DAG of which declarations each proof uses (viewer TBD). Easy version only. Edges from
+statements vs from proofs; the cone of a theorem coloured by `check.py` status; dead ends (lemmas
+with no dependents).
 
 ---
 
 ## Decisions pending
 
-- **`npow`, `zpow`, `div` as fields** (Mathlib's design, "forgetful inheritance"): `Monoid` gets
-  `npow`, `npow_zero`, `npow_succ`; `Group` (Mathlib: via `DivInvMonoid`) gets `div`,
-  `div_eq_mul_inv`, `zpow`, `zpow_zero'`, `zpow_succ'`, `zpow_neg'`. Today `^` is the free
-  `npowRec`/`zpowRec` for every monoid or group, and their defining equations are `rfl`.
-  Needed (hard) once a type with its own operation becomes a `My` monoid or group: core's
-  `Pow Nat Nat`, `Pow Int Nat`, `Int.sub`, `Rat.div`. A second `^` or `-` on the same type would
-  not be the same term, so `rw` with the general lemmas would miss; with the fields, the instance
-  plugs in core's operation and proves the laws once. The trigger is the number-systems side
-  quest, stage 2a (`(ℤ, +)` meets `Int.sub`), so possibly before rings.
-  Cost: Mathlib gives each field a default (`npow := npowRec`, laws `by intros; rfl`), so
-  existing instances compile unchanged; `Pow.lean`'s defining equations stop being `rfl` and
-  become the field laws, and `MinimalAxioms`/`ofLeftAxioms` set the defaults. `div` comes last:
-  it waits for `to_additive` (see below), but its slot belongs in the class.
-- **Where ℚ and ℝ live** (open). Two layouts:
-  - *Base holds the types and their concrete lemmas, Algebra the instances*, as core does for
-    ℚ: `Rat` and its ~270 lemmas are in core's `Init` with no `Field`; Mathlib declares `Field ℚ`
-    later (`Algebra/Order/Ring/Rat`). ℝ would then be a concrete Cauchy construction over core's
-    `Rat`, with its laws (`Real.add_comm`, …, `Real.exists_isLUB`) proved in Base and forwarded by
-    the Algebra instances. A topology repo could import Base alone and get ℝ for metric spaces.
-  - *Mathlib's layout*: ℝ is the generic completion of an absolute value
-    (`Basic/Real/Basic.lean` imports `Algebra.Order.CauSeq.Completion`), so ℝ sits after the
-    algebra.
-  Either way core's `Int`/`Rat` stay the library's ℤ/ℚ (literals, `omega`); the side quest's own
-  ℤ and ℚ are exercises ending in `≃`. Must be settled before the side quest builds ℝ; stage 1
-  for ℤ and ℚ is the same in both.
-- **`Subgroup` as a `SetLike`**: decided, switched (`Subgroup/Defs` ○). `∈`, `↑` and `↥` now come
-  from `SetLike` (`Base/Basic/SetLike/Basic` ◐); `≤` is still `Subgroup`'s own until
-  `PartialOrder.ofSetLike`. → `map_map`-style proofs by equality of carriers (`ext'`).
-- **Units `Mˣ`** (Mathlib: `Algebra/Group/Units/Defs`): unblocked by `Monoid`, not stubbed yet.
-  Needed (hard) by the sign `Perm α →* ℤˣ` (or use `Multiplicative`/`Bool`), `(ℤ ⧸ nℤ)ˣ`, Euler.
+- **`npow`, `zpow`, `div` as fields** (Mathlib's forgetful inheritance), so that core's
+  operations (`Nat.pow`, `Int.sub`, `Rat.div`) plug into `My` instances. Trigger: side quest
+  stage 2a. `div` goes last, after `to_additive`.
+- **Where ℚ and ℝ live** (open): in Base, with Algebra adding the instances (as core does for
+  `Rat`), or after the algebra (Mathlib). Settle before the side quest builds ℝ.
+- **`Subgroup` as a `SetLike`**: decided, switched. `≤` waits for `PartialOrder.ofSetLike`.
+- **Units `Mˣ`**: unblocked, not stubbed. Needed (hard) by `Perm.sign`, `(ℤ ⧸ nℤ)ˣ`, Euler.
 - **`Nat` and `Int` as `My.Preorder`s.** Without them there's no `Monotone`/`Antitone` over `ℕ`
   (`derivedSeries_antitone` is stated by hand for now).
-- **`to_additive`** (·): halves every additive copy: additive groups, ℤ-modules, ideals, `∑`.
-  Needed in practice before rings. `/` and `div` lemmas wait for it.
-- **Documentation generator** (·): a Lean metaprogram (`CoreM`, `ppExpr`, `findDocString?`,
-  `collectAxioms`) or doc-gen4 in a side folder. `scripts/api.py` is the stopgap.
-- **This repo as a monorepo** (open, undecided). Rename it and grow it into one Lake build with
-  parallel libraries, as Mathlib does: `Base` (imports core only); `Algebra`, `CategoryTheory`,
-  `Topology`, `Analysis` (each imports `Base`); bridges importing two siblings (`Algebra/Category/`
-  for `Grp` and free ⊣ forgetful, topological groups, ℝ as a metric space). Gains: changes across
-  libraries in one commit, bridges for free, one toolchain and one copy of the scripts; Lake
-  rebuilds per module, so siblings don't rebuild each other. To do if decided:
-  - enforce the layering (Lake doesn't): a `lint.sh` check of the allowed import edges
-  - `check.py` and `api.py` take the list of libraries from `lakefile.toml` instead of hardcoding
-    `Base` and `Algebra`
-  - rename (`name = "algebra"` in `lakefile.toml`, the GitHub repo); `namespace My` and module
-    names are unchanged
-  - Claude's memory is keyed on the local folder path: copy it if the folder moves
-  The Tao repo stays separate either way (a closed book study, not a library).
-  Another candidate sibling: `Lambda`, for untyped λ-calculus and combinatory logic (Smullyan's
-  birds). It imports `Base` only (inductive syntax, relations and their closures), and no algebra
-  theorem uses it. It is a deep embedding: terms are an inductive type, reduction an inductive
-  relation (not a function, since evaluation need not terminate). Flagships: Church–Rosser (via
-  Tait–Martin-Löf parallel reduction), the SKI translation and its correctness, fixed-point
-  combinators; later, strong normalization of the simply typed calculus. Bridges: a combinatory
-  algebra is a magma with K and S (`Algebra`); typed λ-calculus ↔ cartesian closed categories
-  (`CategoryTheory`). Without the monorepo, it is a small standalone repo.
+- **`to_additive`** (·): halves every additive copy. Needed in practice before rings. `/` and
+  `div` lemmas wait for it.
+- **Documentation generator** (·): a Lean metaprogram or doc-gen4. `scripts/api.py` is the
+  stopgap.
+- **This repo as a monorepo** (open, undecided): one Lake build with parallel libraries (`Base`,
+  `Algebra`, `CategoryTheory`, `Topology`, `Analysis`, `Lambda` for λ-calculus and combinatory
+  logic) and bridges between siblings. The Tao repo stays separate either way.
 
 ## Not yet in the repo, by milestone
 
-- 2: `Fin n` cardinality, `Nat.card`-like counting, `Subgroup.index`, `orderOf`; cyclic groups and
-  their subgroups; Fermat, Euler, Wilson; index-2 subgroups are normal.
-- 4: subnormal and composition series, their equivalence (see the milestone).
-- 5: Burnside's lemma (counting orbits); Poincaré (a finite-index subgroup contains a finite-index
-  normal one, via the action on cosets).
-- 6: `List` lemmas, `Multiset` (a `Quot` of `List` by permutation), `Finset`, `∑`/`∏`.
-- 7: `normalizer`, `centralizer`, the N/C theorem (⇒ before Sylow: the number of Sylow subgroups is
-  an index of a normalizer); `IsPGroup`, the class equation, Cauchy, Sylow I–III; after Sylow: the
-  Frattini argument, `p`-groups are nilpotent, a finite nilpotent group is the product of its
-  Sylow subgroups (`Nilpotent`, next to `Solvable` ○).
-- 8: cycles, `Equiv.swap`, `Perm.sign`, `alternatingGroup`, `A₅` simple.
-- 9: `Monoid` → `Ring`, `Ideal`, `ZMod`; Euclidean domains, PID, UFD (ℤ and `K[X]` both);
-  **Wedderburn's little theorem** (a finite division ring is a field: the class equation and
-  cyclotomic polynomials), Gauss's lemma, Eisenstein's criterion, **Hilbert's basis theorem**,
-  maximal ideals by Zorn (`Base/Order/Zorn` ○).
-- 10–11: `Module`; **Cayley–Hamilton**; **Smith normal form** (the computational route to the
-  structure theorem).
-- 10 → 12: **the degree of an extension**: `L` over `K` is a `K`-vector space, its degree
-  `[L : K]` is its dimension (Mathlib: `Module.finrank K L`, `LinearAlgebra/Dimension/Finrank`),
-  and the **tower law** `[M : K] = [M : L] [L : K]` (`Module.finrank_mul_finrank`,
-  `LinearAlgebra/Dimension/Free`). Needs only bases and dimension from 10, none of determinants
-  or eigenvalues. Gives `[K(α) : K] = deg` of the minimal polynomial, constructibility, and
-  `|Gal(L/K)| = [L : K]` for Galois extensions.
-- 9 → 12: **symmetric polynomials**: `MvPolynomial` (several variables), `IsSymmetric`, the
-  elementary symmetric polynomials `esymm`, the **fundamental theorem** (every symmetric
-  polynomial is a polynomial in the `esymm`: `esymmAlgEquiv`), Vieta (the coefficients of
-  `∏ (X - rᵢ)` are `± esymm` of the roots), Newton's identities. Mathlib:
-  `RingTheory/MvPolynomial/Symmetric/` (`Defs`, `FundamentalTheorem`, `NewtonIdentities`,
-  `Eval`). ⇒ `Perm σ` acting on variables (8), `∑`/`∏` (6). The classical road into Galois: how
-  a polynomial's coefficients relate to its roots.
-- 12: `Polynomial`, `Field`, `IntermediateField`, the Galois correspondence; **finite fields**
-  (existence and uniqueness, cyclic group of units), the **primitive element theorem**,
-  ruler-and-compass constructibility; the fundamental theorem of algebra via Artin (needs ℝ: an
-  ordered field where odd-degree polynomials have roots and positive elements have square roots).
-- 13: Schur's lemma, Maschke's theorem, Burnside's `pᵃqᵇ` theorem.
-- 14: `LieRing`, `LieAlgebra` (a module with a bracket `⁅x, y⁆`: the class `Bracket`
-  (`Notation/Bracket`) already serves the group commutator, `GroupTheory/Commutator`), ideals and
-  quotients, `𝔤𝔩ₙ` and `𝔰𝔩ₙ` (⇒ matrices, trace), the derived and lower central series (the same
-  shape as `derivedSeries`, `Solvable` ○), Engel's and Lie's theorems, the Killing form, Cartan's
-  criterion, `𝔰𝔩₂` representations. Mathlib: `Algebra/Lie/`. Lie *groups* are out of scope: they
-  need manifolds (smooth structure on a group), i.e. analysis and topology this library doesn't
-  carry.
-- Off the main line, hard: Nielsen–Schreier (subgroups of free groups are free; `FreeGroup` ○),
-  Schur–Zassenhaus.
+- 2: `orderOf`, `index`, cyclic groups; Fermat, Euler, Wilson; index-2 subgroups are normal.
+- 5: Burnside's lemma, Poincaré.
+- 6: `List`, `Multiset`, `Finset`, `∑`/`∏`.
+- 7: the N/C theorem, the class equation, Cauchy, **Sylow I–III**, Frattini, finite nilpotent
+  groups.
+- 8: cycles, `Perm.sign`, `A₅` simple.
+- 9: `Ring`, `Ideal`, `ZMod`, Euclidean domains, PID, UFD; **Wedderburn's little theorem**, Gauss,
+  Eisenstein, **Hilbert's basis theorem**.
+- 10–11: **Cayley–Hamilton**, Smith normal form.
+- 10 → 12: the degree of an extension, the **tower law**.
+- 9 → 12: symmetric polynomials and their **fundamental theorem**, Vieta, Newton's identities.
+- 12: the **Galois correspondence**, **finite fields**, the **primitive element theorem**,
+  constructibility, the **fundamental theorem of algebra** (Artin).
+- 13: Schur, **Maschke**, **Burnside's `pᵃqᵇ`**.
+- 14: **Engel**, **Lie**, Cartan's criterion. Lie groups are out of scope.
+- Off the main line: **Nielsen–Schreier**, **Schur–Zassenhaus**.
 
 ---
 
