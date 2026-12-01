@@ -101,6 +101,7 @@ instance (priority := 100) Group.toLoop {G : Type u} [Group G] : Loop G where
   mul_rdiv_cancel := sorry
 
 -- the inverse is `ldiv a 1`; associativity is what makes it a two-sided one
+@[instance_reducible]
 def Group.ofLoop {L : Type u} [Loop L] (assoc : ∀ a b c : L, a * b * c = a * (b * c)) : Group L :=
   sorry
 

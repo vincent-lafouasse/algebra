@@ -68,6 +68,7 @@ end Group
 /-! ### Finite cancellative monoids are groups -/
 
 -- `a * ·` is injective on a finite type, hence surjective: something hits `1`
+@[instance_reducible]
 noncomputable def RightCancelMonoid.groupOfFinite {H : Type u} [RightCancelMonoid H] [Finite H] :
     Group H :=
   sorry
