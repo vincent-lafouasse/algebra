@@ -286,6 +286,36 @@ The additive groups need `+` as a group: `Multiplicative ℤ` (`Group/TypeTags` 
 Overlap: the Tao repo builds its own ℕ, ℤ, ℚ, ℝ as a closed study; a link between the two ℝ's
 (an isomorphism, by the capstone) is optional and comes at the end.
 
+## Side quest: the dependency graph of proofs (meta-Lean)
+
+A metaprogram that reads the elaborated terms from the environment (no parsing) and draws which
+declarations each proof actually uses: the graph of *this* proof, not of the theorem. Then watch
+results converge, e.g. the cone of everything below `QuotientGroup.quotientKerEquivRange`.
+
+- **Data**: each `ConstantInfo` has a `type` (the statement) and a `value` (proof or body), both
+  `Expr`; theorem proofs are kept in the `.olean`s. `Expr.getUsedConstants` / `Expr.foldConsts`
+  give the edges. `check.py`'s `collectAxioms` is this traversal, collapsed to the axioms.
+- **Proof irrelevance doesn't erase anything**: it is a rule of the kernel's defeq check, not of
+  storage. Two proofs of one theorem give two graphs.
+- **Acyclic**: the kernel only admits declarations referring to earlier ones; recursion is
+  compiled to recursors (`brecOn`, `WellFounded.fix`) first.
+- **Filtering, the real work**: inline auxiliary declarations (`_proof_n`, `match_n`, `eq_n`,
+  `_auxLemma`: `Name.isInternal`); keep nodes to `My.*`, outside constants (`Eq.mpr`,
+  `congrArg`, what `simp`/`omega` pull in) as counts; instances as a separate edge style.
+- **Two kinds of edge**: from the `type` ("needed to state it") and from the `value` ("needed to
+  prove it"): an automatic version of this file's ⇒ hard prerequisites.
+- **Views**: the ancestor cone of a theorem, layered by longest path, coloured by `check.py`
+  status (proved, stub, tainted) and grouped by file; dependent counts (load-bearing lemmas); a
+  diff between commits (the funnel filling in). Output JSON or DOT; render with Graphviz or a page.
+- **Bonus, the opaque-API rule**: edges show proofs that name a definition's internals instead of
+  its interface lemma. Partial: unfolding by `rfl`/`show` leaves no constant in the term.
+- **Where**: Lean files in a `Tools/` `lean_lib` (`#eval` or `lake exe`), not a Lean string inside
+  Python like `check.py`. Teaches `Environment`, `ConstantInfo`, `Expr` traversal,
+  `CoreM`/`MetaM`, `findDeclarationRanges?`. Shares that skill set with the documentation
+  generator (Decisions pending).
+- Prior art, for ideas only: Mathlib's `importGraph` (`lake exe graph`, per module, not per
+  theorem); LeanBlueprint (PFR, FLT) draws theorem graphs from hand-written `\uses`, not from terms.
+
 ---
 
 ## Decisions pending
