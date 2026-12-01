@@ -18,10 +18,10 @@ variable {R : Type u} [Mul R]
 
 /-- `c * ·` is injective. -/
 def IsLeftRegular (c : R) : Prop :=
-  sorry
+  Function.Injective (c * ·)
 
 /-- `· * c` is injective. -/
 def IsRightRegular (c : R) : Prop :=
-  sorry
+  Function.Injective (· * c)
 
 end My
