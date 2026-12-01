@@ -180,6 +180,8 @@ The BibTeX entries are in [`references.bib`](references.bib).
 
 [DMG+21] C. Deschamps, F. Moulin, Y. Gentric et al., *Maths MPSI-MP2I : Tout-en-un*, 6th ed., Dunod, Paris, 2021.
 
+[Dup96] P. Dupuy, “La vie d'Évariste Galois”, *Annales scientifiques de l'École normale supérieure* (3) **13** (1896), 197–266, <https://doi.org/10.24033/asens.427>; transcription on Wikisource: <https://fr.wikisource.org/wiki/La_vie_d%E2%80%99%C3%89variste_Galois>.
+
 [Gal32] É. Galois, “Lettre à Auguste Chevalier” (29 May 1832), *Revue encyclopédique* **55** (1832), 568–576; <https://archive.org/details/revueencyclopd55jull/page/n595/mode/2up>; reprinted in *Journal de mathématiques pures et appliquées* **11** (1846), 408–415.
 
 [Gou09] X. Gourdon, *Les maths en tête : Algèbre*, 2nd ed., Ellipses, Paris, 2009.
