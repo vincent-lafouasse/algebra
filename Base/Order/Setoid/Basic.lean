@@ -26,13 +26,16 @@ namespace My
 (A `rw` along the relations would do too, but then terms get stuck on `Eq.mpr` and stop
 computing.) -/
 protected def Quotient.congrRight {α : Type u} {r r' : Setoid α}
-    (eq : ∀ a₁ a₂, r a₁ a₂ ↔ r' a₁ a₂) : Quotient r ≃ Quotient r' := by
+    (eq : ∀ a₁ a₂, r a₁ a₂ ↔ r' a₁ a₂) : Quotient r ≃ Quotient r' :=
   have h : ∀ ⦃a b : α⦄, r a b → r' (id a) (id b) := by
     intro a b rab
     rw [@id_def, @id_def]
     exact rab |> (eq a b).mp
   let transmute : Quotient r → Quotient r' := Quotient.map id h
-  sorry
+  let transmute_back : Quotient r' → Quotient r := sorry
+  have left_inv : Function.LeftInverse transmute_back transmute := sorry
+  have right_inv : Function.RightInverse transmute_back transmute := sorry
+  Equiv.mk transmute transmute_back left_inv right_inv
 
 namespace Setoid
 
