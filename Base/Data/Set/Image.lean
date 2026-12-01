@@ -140,8 +140,18 @@ theorem image_id (s : Set α) : id '' s = s :=
     _ = id '' (id ⁻¹' s) := by rw [preimage_id]
     _ = s := by rw [image_preimage_eq s Function.bijective_id.surjective]
 
-theorem image_comp (g : β → γ) (f : α → β) (s : Set α) : g ∘ f '' s = g '' (f '' s) :=
-  sorry
+theorem image_comp (g : β → γ) (f : α → β) (s : Set α) : g ∘ f '' s = g '' (f '' s) := by
+  apply Set.Subset.antisymm
+  · intro y ⟨a, ⟨_, hgof⟩⟩
+    rw [Function.comp_apply] at hgof
+    exists f a
+    refine And.intro ?_ hgof
+    exists a
+  · intro y ⟨b, ⟨⟨a, ⟨ha, hf⟩⟩, hg⟩⟩
+    refine ⟨a, ha, ?_⟩
+    rw [Function.comp_apply]
+    rw [hf]
+    exact hg
 
 theorem preimage_comp {g : β → γ} {f : α → β} {u : Set γ} : g ∘ f ⁻¹' u = f ⁻¹' (g ⁻¹' u) :=
   sorry
