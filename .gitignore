@@ -2,3 +2,4 @@
 .lean-fmt-cache/
 /api/data.js
 scripts/__pycache__/
+local*
