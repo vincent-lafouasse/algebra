@@ -117,7 +117,7 @@ subgroup instance is a TODO.
 - ⇒ 3: **Zassenhaus** (two applications of Noether 2) ⇒ **Schreier refinement** ⇒
   **Jordan–Hölder** (⇒ `IsSimpleGroup` ○)
 - ⇒ subnormal series and their equivalence (·)
-- → the lattice route: `Base/Order/ModularLattice` ○
+- → the lattice route: `Base/Order/ModularLattice` ○, or Ω-groups (see Decisions pending)
 - No cardinality layer needed.
 
 ---
@@ -268,6 +268,9 @@ with no dependents).
 
 ## Decisions pending
 
+- **Jordan–Hölder, once for groups and modules** (open, decide at milestone 4): Bourbaki's groups
+  with operators (Ω-groups; normal = stable under conjugation) or Mathlib's `JordanHolderLattice`
+  (the lattice of subobjects). Both cover groups and modules; Mathlib has no Ω-group hierarchy.
 - **`npow`, `zpow`, `div` as fields** (Mathlib's forgetful inheritance), so that core's
   operations (`Nat.pow`, `Int.sub`, `Rat.div`) plug into `My` instances. Trigger: side quest
   stage 2a. `div` goes last, after `to_additive`.
