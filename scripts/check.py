@@ -5,7 +5,8 @@
 """Progress report: which declarations in Base/ and Algebra/ are proved, per file.
 
     uv run scripts/check.py                  # per-file table + anything conditional
-    uv run scripts/check.py Algebra/Group    # only files under a path
+    uv run scripts/check.py Algebra/Group    # only files whose path matches a regex (`re.search`)
+    uv run scripts/check.py 'GroupTheory/[^/]+$'  # e.g. only the files directly in a directory
     uv run scripts/check.py -v               # also list every postulate, and what each conditional one rests on
     uv run scripts/check.py -a               # also list what uses `Quot.sound` and choice
     uv run scripts/check.py --compact        # no blank lines or rules between directories
@@ -36,6 +37,7 @@ from the compiled terms (`collectAxioms`), not from the source.
 
 import hashlib
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -322,12 +324,14 @@ def main() -> None:
     verbose = "-v" in args
     show_choice = "-a" in args
     compact = "--compact" in args
-    prefixes = [a.rstrip("/") for a in args if a not in ("-v", "-a", "--compact")]
+    # the other arguments are regular expressions on the file path (any one may match)
+    try:
+        patterns = [re.compile(a) for a in args if a not in ("-v", "-a", "--compact")]
+    except re.error as e:
+        sys.exit(f"check: bad pattern {e.pattern!r}: {e}")
 
     rows = [
-        r
-        for r in run_lean()
-        if not prefixes or any(r[3].startswith(p) for p in prefixes)
+        r for r in run_lean() if not patterns or any(p.search(r[3]) for p in patterns)
     ]
 
     # per file, per kind: [proved, total]; and conditional ones per file
@@ -437,7 +441,7 @@ def main() -> None:
         )
     if conditional or foreign:
         # the postulates behind the conditional declarations: the fold needs every reported name, not
-        # only those under the path prefixes
+        # only those the path patterns select
         all_rows, graph = run_lean(), run_graph()
         fold = folder(all_rows)
         behind = {

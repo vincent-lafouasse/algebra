@@ -106,7 +106,7 @@ that no proof you consider finished leans on a stub:
 
 ```
 uv run scripts/check.py                 # per-file progress; exits 1 and lists anything conditional
-uv run scripts/check.py Algebra/Group   # only files under a path
+uv run scripts/check.py Algebra/Group   # only files whose path matches a regex (`re.search`)
 uv run scripts/check.py -v              # also lists every postulate, and what each conditional one rests on
 uv run scripts/check.py -a              # also lists what uses `Quot.sound` and choice
 uv run scripts/check.py --compact       # no blank lines or rules between directories
