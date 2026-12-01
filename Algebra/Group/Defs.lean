@@ -60,8 +60,20 @@ theorem mul_inv_cancel (a : G) : a * a⁻¹ = 1 :=
 
 -- only the two cancellation laws to prove: `*` and `1` are the group's own
 instance (priority := 100) Group.toCancelMonoid : CancelMonoid G where
-  mul_left_cancel := sorry
-  mul_right_cancel := sorry
+  mul_left_cancel := by
+    intro a x y (h : a * x = a * y)
+    replace h := congrArg (a⁻¹ * .) h
+    rw [← mul_assoc, ← mul_assoc] at h
+    rw [inv_mul_cancel] at h
+    rw [one_mul, one_mul] at h
+    exact h
+  mul_right_cancel := by
+    intro a x y h
+    replace h := congrArg (· * a⁻¹) h
+    rw [mul_assoc, mul_assoc] at h
+    rw [mul_inv_cancel] at h
+    rw [mul_one, mul_one] at h
+    exact h
 
 end Group
 
