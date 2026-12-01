@@ -41,10 +41,13 @@ to **Galois** (12), where the branches meet.
 
 ### 0. Foundations — what clears it
 
-Done (🎉 in `check.py`): `Set`, `Logic/Function`, `Logic/Equiv`, `Group/Defs`,
-`Group/Basic`, `Group/Commute`, `Group/Hom`, `Group/Equiv`, `MinimalAxioms`, `Subgroup/Defs`,
-`Subgroup/Ker`, `Coset`. Left, about 55 stubs:
+Done (🎉 in `check.py`): `Set`, `Logic/Function`, `Logic/Equiv`, `Group/Basic`,
+`Group/Commute`, `Group/Hom`, `Group/Equiv`, `MinimalAxioms`, `Subgroup/Defs`, `Subgroup/Ker`,
+`Coset` (all tainted for now: see the first item). Left, about 55 stubs:
 
+- `Group/Semigroup`, `Group/Monoid`: the accessors `mul_assoc`, `one_mul`, `mul_one`, `mul_comm`
+  (moved down by "down to magmas"; everything depends on them). The rest of those files and
+  `Group/Defs`' new stubs belong to the side quest, not to 0.
 - `Set/Image`: the image/preimage algebra (`image_union`, `preimage_inter`, `image_comp`, …),
   and the corestriction `rangeFactorization`
 - `Group/Pow`: wiped for a redo, all stubs (`npowRec`, `zpowRec` and every law)
@@ -224,11 +227,14 @@ The Tao repo builds its own ℝ; a link between the two is optional.
 
 ## Side quest: down to magmas
 
-The hierarchy stops at `Monoid`. Go all the way down, mirroring Bourbaki (Algèbre I, ch. 1) as
-much as Mathlib: magmas (`Mul`), `Semigroup`, `MulOneClass`, `CommMagma`, cancellative ones, with
-`Monoid` rebuilt on top (⇒ restructures `Group/Defs`). Much to say from very little: **general
-associativity** (bracketings don't matter), `FreeMagma`, the **Grothendieck group** (ℤ from ℕ, →
-the ℤ → ℚ → ℝ side quest), semigroups (→ `GroupWithZero`).
+Mirroring Bourbaki (Algèbre I, ch. 1) as much as Mathlib. Stubbed (○): `Regular/Defs`,
+`Group/Semigroup` (`Semigroup`, `CommMagma`, cancellation mixins), `Group/Monoid` (`MulOneClass`,
+`Monoid` on top, cancel monoids), `Group/Quasigroup` (`Quasigroup`, `Loop`, `Group.toLoop`,
+`Group.ofLoop`; not in Mathlib), `RightCancelMonoid.groupOfFinite`. The accessors `mul_assoc`,
+`one_mul`, `mul_one`, `mul_comm` moved down and are stubs: until they are filled, nearly
+everything is tainted. Then, a bit at a time: lower existing theorems to their minimal class
+(the group cancellation lemmas in `Group/Basic` first). Not yet: **general associativity**,
+`FreeMagma`, the **Grothendieck group** (→ the ℤ → ℚ → ℝ side quest), `GroupWithZero`.
 
 ## Side quest: the dependency graph of proofs (meta-Lean)
 

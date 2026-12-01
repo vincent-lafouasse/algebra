@@ -1,4 +1,8 @@
+import Algebra.Regular.Defs
+import Algebra.Group.Semigroup
+import Algebra.Group.Monoid
 import Algebra.Group.Defs
+import Algebra.Group.Quasigroup
 import Algebra.Group.MinimalAxioms
 import Algebra.Group.Basic
 import Algebra.Group.Commute
