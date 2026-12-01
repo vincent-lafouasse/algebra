@@ -56,9 +56,9 @@ Lagrange-style counting ⇒ 2), and Abel–Ruffini (solvable groups, `A₅`).
 
 ### 0. Foundations — what clears it
 
-Done (🎉 in `check.py`): `Set`, `Logic/Function`, `Logic/Equiv`, `Data/Quot`, `Group/Defs`,
+Done (🎉 in `check.py`): `Set`, `Logic/Function`, `Logic/Equiv`, `Group/Defs`,
 `Group/Basic`, `Group/Commute`, `Group/Hom`, `Group/Equiv`, `MinimalAxioms`, `Subgroup/Defs`,
-`Subgroup/Ker`, `Coset`. Left, about 45 stubs:
+`Subgroup/Ker`, `Coset`. Left, about 55 stubs:
 
 - `Set/Image`: the image/preimage algebra (`image_union`, `preimage_inter`, `image_comp`, …),
   and the corestriction `rangeFactorization`
@@ -66,6 +66,8 @@ Done (🎉 in `check.py`): `Set`, `Logic/Function`, `Logic/Equiv`, `Data/Quot`, 
 - `Subgroup/Lattice`: `bot_le`, `le_top`, `inf_le_left`, `inf_le_right`, `le_inf`
 - `Subgroup/Map`: `comap_comap`, `map_le_iff_le_comap`, `gc_map_comap`, `le_comap_map`,
   `range_eq_map` (not `subgroupOf`: milestone 3)
+- `Data/Quot`: `Quot.map`, the equivalences of quotients `Quot.congr` (the general one),
+  `congr_mk`, `congrRight`, `congrLeft`, and their `Quotient` versions
 - `Setoid/Basic`: Noether 1 for sets, in the order `quotientKerEquivOfRightInverse` →
   `quotientKerEquivOfSurjective` → `quotientKerEquivRange` (the surjective case applied to
   `rangeFactorization`, via `ker_rangeFactorization` and `Quotient.congrRight`)

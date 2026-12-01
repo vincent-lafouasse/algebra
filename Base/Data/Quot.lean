@@ -1,4 +1,5 @@
 import Base.Logic.Function
+import Base.Logic.Equiv
 import Lean.Meta.CoeAttr
 import Lean.Elab.Command
 
@@ -164,6 +165,63 @@ theorem out_injective {s : Setoid α} : Function.Injective (@Quotient.out α s) 
 
 theorem out_inj {s : Setoid α} {q₁ q₂ : Quotient s} : Quotient.out q₁ = Quotient.out q₂ ↔ q₁ = q₂ :=
   Iff.intro (@out_injective α s q₁ q₂) (congrArg Quotient.out)
+
+end Quotient
+
+/-! ### Equivalences of quotients
+
+Mathlib: `Quot.map` in `Mathlib/Data/Quot.lean`; `congr`, `congrRight`, `congrLeft` in
+`Mathlib/Logic/Equiv/Defs.lean` (here, because `Logic/Equiv` doesn't import `Quot`).
+
+`Quot.congr` is the general one: an equivalence `e : α ≃ β` that turns `ra` into `rb` passes to
+the quotients. `congrRight` is the case `e = Equiv.refl`: one type, two relations relating the
+same pairs. The `Quotient` versions are the `Quot` ones for setoids. (A `rw` along the relations
+would also turn `Quot r` into `Quot r'`, but then terms get stuck on `Eq.mpr` and stop
+computing; these are honest functions, and `congr_mk` is `rfl`.) -/
+
+namespace Quot
+
+/-- `f` on classes, for an `f` that sends related elements to related elements. -/
+protected def map {ra : α → α → Prop} {rb : β → β → Prop} (f : α → β)
+    (h : ∀ ⦃a b : α⦄, ra a b → rb (f a) (f b)) : Quot ra → Quot rb :=
+  sorry
+
+/-- An equivalence `e : α ≃ β` with `ra a₁ a₂ ↔ rb (e a₁) (e a₂)` passes to the quotients. -/
+protected def congr {ra : α → α → Prop} {rb : β → β → Prop} (e : α ≃ β)
+    (eq : ∀ a₁ a₂, ra a₁ a₂ ↔ rb (e a₁) (e a₂)) : Quot ra ≃ Quot rb :=
+  sorry
+
+theorem congr_mk {ra : α → α → Prop} {rb : β → β → Prop} (e : α ≃ β)
+    (eq : ∀ a₁ a₂ : α, ra a₁ a₂ ↔ rb (e a₁) (e a₂)) (a : α) :
+    Quot.congr e eq (Quot.mk ra a) = Quot.mk rb (e a) :=
+  sorry
+
+/-- Two relations on `α` relating the same pairs have the same quotient. -/
+protected def congrRight {r r' : α → α → Prop} (eq : ∀ a₁ a₂, r a₁ a₂ ↔ r' a₁ a₂) :
+    Quot r ≃ Quot r' :=
+  sorry
+
+/-- `e : α ≃ β` carries `r` over to `β`, and the quotients are equivalent. -/
+protected def congrLeft {r : α → α → Prop} (e : α ≃ β) :
+    Quot r ≃ Quot (λ b b' => r (e.symm b) (e.symm b')) :=
+  sorry
+
+end Quot
+
+namespace Quotient
+
+protected def congr {ra : Setoid α} {rb : Setoid β} (e : α ≃ β)
+    (eq : ∀ a₁ a₂, ra a₁ a₂ ↔ rb (e a₁) (e a₂)) : Quotient ra ≃ Quotient rb :=
+  sorry
+
+theorem congr_mk {ra : Setoid α} {rb : Setoid β} (e : α ≃ β)
+    (eq : ∀ a₁ a₂ : α, ra a₁ a₂ ↔ rb (e a₁) (e a₂)) (a : α) :
+    Quotient.congr e eq (Quotient.mk ra a) = Quotient.mk rb (e a) :=
+  sorry
+
+protected def congrRight {r r' : Setoid α} (eq : ∀ a₁ a₂, r a₁ a₂ ↔ r' a₁ a₂) :
+    Quotient r ≃ Quotient r' :=
+  sorry
 
 end Quotient
 
