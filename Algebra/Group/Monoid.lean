@@ -79,6 +79,6 @@ instance (priority := 100) CancelCommMonoid.toCancelMonoid (M : Type u) [CancelC
 
 instance (priority := 100) CancelMonoid.toIsCancelMul (M : Type u) [CancelMonoid M] :
     IsCancelMul M :=
-  sorry
+  IsCancelMul.mk -- everything with implicit instances
 
 end My
