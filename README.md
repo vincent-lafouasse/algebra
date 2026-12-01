@@ -127,23 +127,25 @@ while the build warning only marks the declaration where the `sorry` is written.
 that no proof you consider finished leans on a stub:
 
 ```
-uv run scripts/check.py                 # per-file progress; exits 1 and lists anything tainted
+uv run scripts/check.py                 # per-file progress; exits 1 and lists anything conditional
 uv run scripts/check.py Algebra/Group   # only files under a path
-uv run scripts/check.py -v              # also lists every stub
+uv run scripts/check.py -v              # also lists every postulate, and what each conditional one rests on
 uv run scripts/check.py -a              # also lists what uses `Quot.sound` and choice
+uv run scripts/check.py --why NAME      # the postulates one declaration rests on, and how
 ```
 
 It also counts the axioms proved declarations rest on: Lean's three (`propext`, `Quot.sound`,
 `Classical.choice`) are legitimate, and anything else is reported in red as non-standard.
 
-It prints, per file, proved / total for theorems and for definitions (stubs and tainted ones
-count in the total), with a ✓ on finished files. A declaration is *tainted* if it has no
-`sorry` of its own but depends on one: a proof that looks finished but isn't.
+It prints, per file, proved / total for theorems and for definitions (postulated and
+conditional ones count in the total), with a ✓ on finished files. A declaration is *postulated*
+if its own source has a `sorry` (asserted without proof), and *conditional* if it has no `sorry`
+of its own but rests on a postulate: a proof that looks finished but holds only modulo them.
 
 The result is cached in `.lake/check-cache.tsv` under a hash of the sources, the toolchain
 and the lakefile, so a run on an unchanged tree is instant.
 
-For a single declaration, `#print axioms My.QuotientGroup.quotientKerEquivRange` in any file importing `Algebra`.
+For a single declaration, `--why NAME` names the postulates it rests on (`#print axioms` only says `sorryAx`).
 
 ## References
 
