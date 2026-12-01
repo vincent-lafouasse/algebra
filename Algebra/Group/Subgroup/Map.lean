@@ -86,9 +86,8 @@ theorem mem_comap {K : Subgroup N} {f : G →* N} {x : G} : x ∈ comap f K ↔ 
 theorem map_id (K : Subgroup G) : map (MonoidHom.id G) K = K := by
   apply SetLike.ext -- now prove eq of carriers; we can dip down to sets
   intro x
-  show x ∈ id '' (K : Set G) ↔ x ∈ K
+  show x ∈ id '' (K : Set G) ↔ x ∈ (K : Set G)
   rw [Set.image_id]
-  exact Iff.rfl
 
 theorem map_map (K : Subgroup G) (g : N →* P) (f : G →* N) : map g (map f K) = map (g ∘* f) K := by
   apply SetLike.ext
@@ -97,8 +96,11 @@ theorem map_map (K : Subgroup G) (g : N →* P) (f : G →* N) : map g (map f K)
   rw [Set.image_comp]
 
 theorem comap_comap (K : Subgroup P) (g : N →* P) (f : G →* N) :
-    comap f (comap g K) = comap (g ∘* f) K :=
-  sorry
+    comap f (comap g K) = comap (g ∘* f) K := by
+  apply SetLike.ext
+  intro x
+  show x ∈ f ⁻¹' (g ⁻¹' K) ↔ x ∈ g ∘ f ⁻¹' K
+  rw [Set.preimage_comp]
 
 -- map and comap are adjoint: f(K) ⊆ H iff K ⊆ f⁻¹(H)
 theorem map_le_iff_le_comap {f : G →* N} {K : Subgroup G} {H : Subgroup N} :
