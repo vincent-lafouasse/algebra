@@ -1,5 +1,6 @@
 import Algebra.Group.Defs
 import Algebra.Group.Basic
+import Algebra.Group.MinimalAxioms
 
 /-! # Quasigroups and loops
 
@@ -128,6 +129,11 @@ instance (priority := 100) Group.toLoop {G : Type u} [Group G] : Loop G where
 
 @[instance_reducible]
 def Group.ofLoop {L : Type u} [Loop L] (assoc : ∀ a b c : L, a * b * c = a * (b * c)) : Group L :=
-  sorry
+  let instMul : Mul L := ‹Loop L›.toMul
+  let instInv : Inv L := sorry
+  let instOne : One L := sorry
+  have this_one_mul : ∀ (x : L), 1 * x = x := sorry
+  have this_inv_mul_cancel : ∀ (x : L), x⁻¹ * x = 1 := sorry
+  Group.ofLeftAxioms assoc this_one_mul this_inv_mul_cancel
 
 end My
