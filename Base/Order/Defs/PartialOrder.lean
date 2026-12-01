@@ -3,11 +3,13 @@
 Mathlib: `Mathlib/Order/Defs/PartialOrder.lean`.
 
 A preorder is a reflexive, transitive `≤`; a partial order is also antisymmetric. These are
-what `Monotone`, `GaloisConnection` and order isomorphisms are stated for; `Subgroup G` and
-(later) `Set α` are partial orders.
+what `Monotone`, `GaloisConnection` and order isomorphisms are stated for; `Set α` and
+`Subgroup G` are partial orders.
 
-Mathlib's `Preorder` also has a `<` field, with default `a < b := a ≤ b ∧ ¬b ≤ a`; here there
-is no `<` yet (not in Mathlib): add it when something needs strict inequalities. -/
+Unlike Mathlib's `Preorder`, there is no `<` field yet. Mathlib's has the default
+`a < b := a ≤ b ∧ ¬b ≤ a` and the law `lt_iff_le_not_ge` (default proof `by intros; rfl`), so
+adding it later leaves existing instances unchanged. Add it when something needs strict
+inequalities (well-orders, ordered fields). -/
 
 universe u
 
