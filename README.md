@@ -108,9 +108,11 @@ is a development dependency, used only for linting.
 scripts/lint.sh
 ```
 
-runs the default Batteries environment linters on `Algebra` (unused arguments, unused
-`have`s, `simp` lemmas in bad form, tautological statements, ill-typed instances, …) and
-ignores missing docstrings. To configure:
+runs the default Batteries environment linters on `Base` and `Algebra` (unused arguments,
+unused `have`s, `simp` lemmas in bad form, tautological statements, ill-typed instances, …) and
+ignores missing docstrings. It builds first (the linters read the compiled files), and caches
+the report in `.lake/lint-cache` under a hash of the sources, so a run on an unchanged tree is
+instant. To configure:
 
 - skip one declaration: `@[nolint unusedArguments]` (any linter name);
 - inside a file (after `import Batteries.Tactic.Lint`): `#lint`, `#lint only unusedArguments`,
