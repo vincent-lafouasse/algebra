@@ -268,6 +268,9 @@ with no dependents).
 - 13: Schur, **Maschke**, **Burnside's `pᵃqᵇ`**.
 - 14: **Engel**, **Lie**, Cartan's criterion. Lie groups are out of scope.
 - Off the main line: **Nielsen–Schreier**, **Schur–Zassenhaus**.
+- Set theory, off the main line: **Cantor's theorem** (→ Lawvere's fixed-point theorem);
+  countability (`ℕ × ℕ ≃ ℕ`, ℚ countable, **ℝ uncountable**); **Zermelo's well-ordering
+  theorem** (⇒ Zorn).
 
 ---
 
