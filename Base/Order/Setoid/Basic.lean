@@ -27,9 +27,10 @@ namespace My
 computing.) -/
 protected def Quotient.congrRight {α : Type u} {r r' : Setoid α}
     (eq : ∀ a₁ a₂, r a₁ a₂ ↔ r' a₁ a₂) : Quotient r ≃ Quotient r' := by
-  have h : ∀ ⦃a b : α⦄, @HasEquiv.Equiv α (@instHasEquivOfSetoid α r) a b → id a ≈ id b := by
-    intro _ _ rab
-    sorry
+  have h : ∀ ⦃a b : α⦄, r a b → r' (id a) (id b) := by
+    intro a b rab
+    rw [@id_def, @id_def]
+    exact rab |> (eq a b).mp
   let transmute : Quotient r → Quotient r' := Quotient.map id h
   sorry
 
