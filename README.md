@@ -109,6 +109,7 @@ uv run scripts/check.py                 # per-file progress; exits 1 and lists a
 uv run scripts/check.py Algebra/Group   # only files under a path
 uv run scripts/check.py -v              # also lists every postulate, and what each conditional one rests on
 uv run scripts/check.py -a              # also lists what uses `Quot.sound` and choice
+uv run scripts/check.py --compact       # no blank lines or rules between directories
 uv run scripts/check.py --why NAME      # the postulates one declaration rests on, and how
 ```
 

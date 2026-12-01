@@ -8,6 +8,7 @@
     uv run scripts/check.py Algebra/Group    # only files under a path
     uv run scripts/check.py -v               # also list every postulate, and what each conditional one rests on
     uv run scripts/check.py -a               # also list what uses `Quot.sound` and choice
+    uv run scripts/check.py --compact        # no blank lines or rules between directories
     uv run scripts/check.py --why NAME…      # the postulates a declaration rests on, and how
 
 A declaration is
@@ -320,7 +321,8 @@ def main() -> None:
         return
     verbose = "-v" in args
     show_choice = "-a" in args
-    prefixes = [a.rstrip("/") for a in args if a not in ("-v", "-a")]
+    compact = "--compact" in args
+    prefixes = [a.rstrip("/") for a in args if a not in ("-v", "-a", "--compact")]
 
     rows = [
         r
@@ -347,7 +349,25 @@ def main() -> None:
     width = max([len(p) for p in table] + [5]) + 3
     print(paint(f"\n{'':<{width}}   theorems      defs", BOLD))
     totals = {"theorem": [0, 0], "def": [0, 0]}
-    for path, kinds in table.items():
+
+    # Base first, then Algebra; inside each, a directory's subdirectories before its own files.
+    # A blank line whenever the directory changes, and a rule between libraries.
+    def order(path: str) -> tuple:
+        *dirs, file = path.split("/")
+        return (dirs[0] != "Base", *((0, d) for d in dirs), (1, file))
+
+    directory = library = None
+    for path in sorted(table, key=order):
+        kinds = table[path]
+        top = path.split("/", 1)[0]
+        here = path.rsplit("/", 1)[0]
+        if compact:
+            pass
+        elif library is not None and top != library:
+            print("\n" + paint("─" * (width + 22), DIM) + "\n")
+        elif directory is not None and here != directory:
+            print()
+        library, directory = top, here
         t, d = kinds["theorem"], kinds["def"]
         complete = t[0] == t[1] and d[0] == d[1]
         mark = paint("  ✓", GREEN) if complete else ""
@@ -358,11 +378,22 @@ def main() -> None:
         # the file name takes the color of its whole score, theorems and defs together
         tag, cols = (" 🎉", 3) if complete else ("", 0)
         pad = " " * (width - len(path) - cols)
-        name = paint(path, progress_color(t[0] + d[0], t[1] + d[1])) + tag + pad
+        color = progress_color(t[0] + d[0], t[1] + d[1])
+        # spaced-out view: dim every directory but the innermost, which the blank lines
+        # already group by (`Algebra/Group/` in `Algebra/Group/Subgroup/Normal.lean`)
+        parts = path.split("/")
+        if not compact and len(parts) > 2:
+            shared = "/".join(parts[:-2]) + "/"
+            name = paint(shared, DIM) + paint("/".join(parts[-2:]), color)
+        else:
+            name = paint(path, color)
+        name += tag + pad
         print(f"{name}   {frac(*t)}   {frac(*d)}{mark}")
         for k in totals:
             totals[k][0] += kinds[k][0]
             totals[k][1] += kinds[k][1]
+    if not compact:
+        print()
     label = paint(f"{'total':<{width}}", BOLD)
     print(f"{label}   {frac(*totals['theorem'])}   {frac(*totals['def'])}")
 
