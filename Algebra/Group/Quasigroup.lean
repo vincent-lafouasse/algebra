@@ -43,16 +43,16 @@ variable {Q : Type u} [Quasigroup Q]
 
 -- the axioms, as theorems outside the class namespace
 theorem mul_ldiv_cancel (a b : Q) : a * ldiv a b = b :=
-  sorry
+  Quasigroup.mul_ldiv_cancel a b
 
 theorem ldiv_mul_cancel (a b : Q) : ldiv a (a * b) = b :=
-  sorry
+  Quasigroup.ldiv_mul_cancel a b
 
 theorem rdiv_mul_cancel (a b : Q) : rdiv a b * b = a :=
-  sorry
+  Quasigroup.rdiv_mul_cancel a b
 
 theorem mul_rdiv_cancel (a b : Q) : rdiv (a * b) b = a :=
-  sorry
+  Quasigroup.mul_rdiv_cancel a b
 
 -- the solutions are unique
 theorem eq_ldiv_of_mul_eq {a b x : Q} (h : a * x = b) : x = ldiv a b :=
