@@ -153,8 +153,16 @@ theorem image_comp (g : β → γ) (f : α → β) (s : Set α) : g ∘ f '' s =
     rw [hf]
     exact hg
 
-theorem preimage_comp {g : β → γ} {f : α → β} {u : Set γ} : g ∘ f ⁻¹' u = f ⁻¹' (g ⁻¹' u) :=
-  sorry
+theorem preimage_comp {g : β → γ} {f : α → β} {u : Set γ} : g ∘ f ⁻¹' u = f ⁻¹' (g ⁻¹' u) := by
+  apply Set.Subset.antisymm
+  · intro _ h
+    rw [@mem_preimage, @mem_preimage]
+    rw [@mem_preimage] at h
+    exact mem_preimage.mp h
+  · intro _ h
+    rw [@mem_preimage, @mem_preimage] at h
+    rw [@mem_preimage]
+    exact mem_preimage.mp h
 
 /-! ### `∩`, `∪`, `∅`, `univ`, `{a}` -/
 
