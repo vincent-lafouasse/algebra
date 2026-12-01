@@ -279,7 +279,9 @@ with no dependents).
 - 10 → 12: the degree of an extension, the **tower law**.
 - 9 → 12: symmetric polynomials and their **fundamental theorem**, Vieta, Newton's identities.
 - 12: the **Galois correspondence**, **finite fields**, the **primitive element theorem**,
-  constructibility, the **fundamental theorem of algebra** (Artin).
+  constructibility, the **fundamental theorem of algebra** (Artin); rational functions `K(X)`
+  (the fraction field, one construction with ℚ from ℤ), **partial fractions**, **Lüroth**
+  (optional).
 - 13: Schur, **Maschke**, **Burnside's `pᵃqᵇ`**.
 - 14: **Engel**, **Lie**, Cartan's criterion. Lie groups are out of scope.
 - Off the main line: **Nielsen–Schreier**, **Schur–Zassenhaus**.
