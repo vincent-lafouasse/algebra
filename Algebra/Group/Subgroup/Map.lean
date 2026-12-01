@@ -83,11 +83,9 @@ theorem coe_comap (K : Subgroup N) (f : G →* N) : (comap f K : Set G) = f ⁻�
 theorem mem_comap {K : Subgroup N} {f : G →* N} {x : G} : x ∈ comap f K ↔ f x ∈ K :=
   Iff.rfl
 
--- through carriers: `SetLike.ext'`, `coe_map`, then `Set.image_id`
 theorem map_id (K : Subgroup G) : map (MonoidHom.id G) K = K :=
   sorry
 
--- through carriers: `SetLike.ext'`, `coe_map`, then `Set.image_comp`
 theorem map_map (K : Subgroup G) (g : N →* P) (f : G →* N) : map g (map f K) = map (g ∘* f) K :=
   sorry
 

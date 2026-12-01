@@ -15,9 +15,8 @@ divisions. No notation yet: `/` waits for `to_additive` (division is deferred) a
 core's set difference.
 
 A *loop* is a quasigroup with a `1`. Groups are exactly the associative loops: every group is a
-loop (`Group.toLoop`, with `ldiv a b = a⁻¹ * b` and `rdiv b a = b * a⁻¹`), and an associative
-loop is a group (`Group.ofLoop`). In a loop that is not associative, an element can have a left
-inverse and a different right inverse.
+loop (`Group.toLoop`), and an associative loop is a group (`Group.ofLoop`). In a loop that is
+not associative, an element can have a left inverse and a different right inverse.
 
 This file is a leaf: nothing in the library imports it, so `Group.toLoop` is only in scope where
 asked for. -/
@@ -100,7 +99,6 @@ instance (priority := 100) Group.toLoop {G : Type u} [Group G] : Loop G where
   rdiv_mul_cancel := sorry
   mul_rdiv_cancel := sorry
 
--- the inverse is `ldiv a 1`; associativity is what makes it a two-sided one
 @[instance_reducible]
 def Group.ofLoop {L : Type u} [Loop L] (assoc : ∀ a b c : L, a * b * c = a * (b * c)) : Group L :=
   sorry

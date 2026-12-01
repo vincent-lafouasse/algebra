@@ -11,7 +11,7 @@ Mathlib: `Mathlib/Algebra/Group/Monoid.lean`.
 - `CommMonoid`, and the cancellative monoids `LeftCancelMonoid`, `RightCancelMonoid`,
   `CancelMonoid`, `CancelCommMonoid`.
 
-The identity of a unital magma is unique (`e = e * e' = e'`), with no associativity: that is
+The identity of a unital magma is unique, with no associativity: that is
 why a `1` can be a field and not an `∃`. Inverses are another matter: unique only with
 associativity (`left_inv_eq_right_inv`, below), and they fail to be in a
 `Loop` (`Algebra/Group/Quasigroup.lean`).
