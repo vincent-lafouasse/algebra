@@ -17,6 +17,43 @@ const on = { kind: new Set(KINDS), status: new Set(STATUSES) };
 const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const kindOf = d => KINDS.includes(d.kind) ? d.kind : (d.kind === "abbrev" ? "def" : (d.kind.includes("inductive") ? "class" : "other"));
 
+// Signatures. Binders split at their top-level brackets: `{…}` and `⦃…⦄` are implicit
+// (dimmed until the row is hovered); `(…)` and `[…]` are shown in full. Inside, tokens are
+// highlighted (`hl`): operators, brackets, numerals, sorts. Layout described in api.css.
+const OPS = [":=", "=>", "↦", "↔", "→*", "→o", "→", "←", "⇒", "⊆", "⊂", "⊇", "⊃", "∈", "∉",
+  "∀", "∃!", "∃", "≠", "≤", "≥", "≃*", "≃o", "≃", "∘*", "∘", "⁻¹'", "⁻¹", "''", "•", "*", "+",
+  "-", "^", "⧸", "⊓", "⊔", "∩", "∪", "∣", "¬", "∧", "∨", "×", "ᵐᵒᵖ", "=", "<", ">", ":", "|",
+  "λ", "∑", "∏"];
+const ID = "[\\p{L}\\p{N}_'.₀-₉]";
+const TOKEN = new RegExp(
+  `(?<num>(?<!${ID})\\d+(?!${ID}))|(?<sort>(?<!${ID})(?:Type|Sort|Prop)(?!${ID}))` +
+  `|(?<br>[()\\[\\]{}⦃⦄⟨⟩])|(?<op>${OPS.map(o => o.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
+  "gu");
+function hl(text) {
+  let out = "", last = 0;
+  for (const m of text.matchAll(TOKEN)) {
+    out += esc(text.slice(last, m.index));
+    const cls = Object.keys(m.groups).find(k => m.groups[k] !== undefined);
+    out += `<span class="t-${cls}">${esc(m[0])}</span>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(text.slice(last));
+}
+function binders(text) {
+  const out = [];
+  let depth = 0, start = 0;
+  const open = "({[⦃", close = ")}]⦄";
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (open.includes(c)) { if (depth === 0) { if (i > start) out.push([text.slice(start, i), false]); start = i; } depth++; }
+    else if (close.includes(c)) { depth--; if (depth === 0) { out.push([text.slice(start, i + 1), "{⦃".includes(text[start])]); start = i + 1; } }
+  }
+  if (start < text.length) out.push([text.slice(start), false]);
+  return out.map(([t, imp]) => t.trim() ? `<span class="${imp ? "imp" : "exp"}">${hl(t)}</span>` : esc(t)).join("");
+}
+const sig = (b, st) => `<span class="binders">${binders(b)}</span>` +
+  (st ? `<span class="t-op"> : </span><span class="stmt">${hl(st)}</span>` : "");
+
 function render() {
   const main = document.getElementById("main");
   main.innerHTML = "";
@@ -26,7 +63,8 @@ function render() {
     det.dataset.file = file.path;
     const n = file.decls.filter(d => d.status !== "n/a").length;
     const proved = file.decls.filter(d => d.status === "proved").length;
-    det.innerHTML = `<summary><code>${esc(file.path)}</code><span class="tally">${proved} / ${n} proved</span></summary>`;
+    const done = n === 0 ? "none" : proved === n ? "all" : proved === 0 ? "none" : "some";
+    det.innerHTML = `<summary><code>${esc(file.path)}</code><span class="tally ${done}">${proved} / ${n} proved</span></summary>`;
     const ul = document.createElement("ul");
     for (const d of file.decls) {
       const li = document.createElement("li");
@@ -35,16 +73,15 @@ function render() {
       d.el = li;
       d.hay = (d.name + " " + d.binders + " " + d.statement + " " + d.doc + " " +
         d.fields.map(f => f.name + " " + f.statement).join(" ")).toLowerCase();
-      const label = d.status === "postulated" || d.status === "conditional"
-        ? `<span class="label ${d.status}">${d.status}</span>` : "";
+      const badge = d.status === "postulated" || d.status === "conditional"
+        ? `<span class="badge ${d.status}">${d.status}</span>` : "";
       const mods = d.mods.length ? `<span class="mods">${esc(d.mods.join(" "))}</span>` : "";
       const name = d.name ? `<span class="name"><a href="#${esc(li.id)}">${esc(d.name)}</a></span> ` : "";
       const fields = d.fields.length ? `<ul class="fields">${d.fields.map(f =>
-        `<li class="sig"><span class="name">${esc(f.name)}</span> <span class="binders">${esc(f.binders)}</span>${f.statement ? ` : <span class="stmt">${esc(f.statement)}</span>` : ""}</li>`).join("")}</ul>` : "";
+        `<li class="sig"><span class="name">${esc(f.name)}</span> ${sig(f.binders, f.statement)}</li>`).join("")}</ul>` : "";
       li.innerHTML =
-        `<span class="dot st-${d.status === "n/a" ? "na" : d.status}" title="${d.status === "n/a" ? "a type: nothing to prove" : d.status}"></span>${mods}<span class="kind">${esc(d.kind)}</span>` +
-        `<span class="sig">${name}<span class="binders">${esc(d.binders)}</span>` +
-        `${d.statement ? ` : <span class="stmt">${esc(d.statement)}</span>` : ""}</span>${label}` +
+        `<span class="dot st-${d.status === "n/a" ? "na" : d.status}" title="${d.status === "n/a" ? "a type: nothing to prove" : d.status}"></span>${badge}${mods}<span class="kind">${esc(d.kind)}</span>` +
+        `<span class="sig">${name}${sig(d.binders, d.statement)}</span>` +
         `<span class="line">:${d.line}</span>` +
         (d.doc ? `<div class="doc">${esc(d.doc)}</div>` : "") + fields;
       ul.appendChild(li);
@@ -94,5 +131,17 @@ document.getElementById("q").addEventListener("input", apply);
 document.addEventListener("keydown", e => {
   if (e.key === "/" && document.activeElement.id !== "q") { e.preventDefault(); document.getElementById("q").focus(); }
 });
+// collapse or expand every file at once; the label says what a click will do
+const fold = document.getElementById("fold");
+fold.onclick = () => {
+  const open = fold.textContent === "expand all";
+  for (const det of document.querySelectorAll("details")) det.open = open;
+  fold.textContent = open ? "collapse all" : "expand all";
+};
+// back to the top, shown once the header has scrolled a screen away
+const toTop = document.getElementById("top");
+toTop.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+window.addEventListener("scroll", () => { toTop.hidden = window.scrollY < window.innerHeight; },
+  { passive: true });
 apply();
 if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
