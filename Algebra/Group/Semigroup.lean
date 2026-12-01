@@ -62,14 +62,19 @@ theorem CommMagma.IsLeftCancelMul.toIsRightCancelMul (G : Type u) [CommMagma G]
     [IsLeftCancelMul G] : IsRightCancelMul G := by
   apply IsRightCancelMul.mk
   intro a
-  have inj : Function.Injective (a * ·) := IsLeftCancelMul.mul_left_cancel a
+  have inj : Function.Injective _ := IsLeftCancelMul.mul_left_cancel a
   rw [left_mul_eq_right_mul G a] at inj
   intro _ _ h
   exact inj h
 
 theorem CommMagma.IsRightCancelMul.toIsLeftCancelMul (G : Type u) [CommMagma G]
-    [IsRightCancelMul G] : IsLeftCancelMul G :=
-  sorry
+    [IsRightCancelMul G] : IsLeftCancelMul G := by
+  apply IsLeftCancelMul.mk
+  intro a
+  have inj : Function.Injective _ := IsRightCancelMul.mul_right_cancel a
+  rw [← left_mul_eq_right_mul G a] at inj
+  intro _ _ h
+  exact inj h
 
 /-! ### Cancellative semigroups -/
 
