@@ -43,7 +43,7 @@ theorem ge_of_eq (hab : a = b) : b ≤ a :=
 
 -- lets `calc` chain `≤` steps
 instance : @Trans α α α LE.le LE.le LE.le :=
-  sorry
+  Trans.mk le_trans
 
 end Preorder
 
