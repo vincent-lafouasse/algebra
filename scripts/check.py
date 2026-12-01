@@ -6,8 +6,9 @@
 
     uv run scripts/check.py                  # per-file table + anything tainted
     uv run scripts/check.py Algebra/Group    # only files under a path
-    uv run scripts/check.py -v               # also list every stub
+    uv run scripts/check.py -v               # also list every stub, and why each tainted one is
     uv run scripts/check.py -a               # also list what uses `Quot.sound` and choice
+    uv run scripts/check.py --why NAME…      # the stubs a declaration rests on, and how
 
 A declaration is
 * proved   if it uses no `sorry`, directly or through anything it depends on;
@@ -79,6 +80,16 @@ open Lean Elab Command in
       else if usesSorry then "tainted"
       else "proved"
     IO.println s!"{status}\t{kind}\t{n}\t{path}\t{r.range.pos.line}\t{",".intercalate others}"
+  -- the dependency graph, for `--why`: every `My` constant, auxiliary ones included (`_proof_1`,
+  -- `match_1`, instance fields), whether its own type or value mentions `sorryAx`, and the `My`
+  -- constants they mention
+  for (n, ci) in env.constants.map₁.toList do
+    unless (`My).isPrefixOf n do continue
+    let consts := ci.type.getUsedConstants ++
+      ((ci.value? (allowOpaque := true)).map (·.getUsedConstants) |>.getD #[])
+    let own := if consts.contains ``sorryAx then "1" else "0"
+    let deps := consts.filter (fun d => (`My).isPrefixOf d && d != n) |>.toList.eraseDups
+    IO.println s!"E\t{n}\t{own}\t{",".intercalate (deps.map toString)}"
 """
 
 
@@ -136,12 +147,115 @@ def lean_output() -> str:
 def run_lean() -> list[Row]:
     rows = []
     for line in lean_output().splitlines():
+        if line.startswith("E\t"):
+            continue
         status, kind, name, path, lineno, axioms = line.split("\t")
         rows.append(
             (status, kind, name, path, int(lineno), axioms.split(",") if axioms else [])
         )
     # Base first: it comes first in the import graph
     return sorted(rows, key=lambda r: (not r[3].startswith("Base"), r[3], r[4]))
+
+
+# For `--why`: each `My` constant (auxiliary ones included) → (mentions `sorryAx` itself, the
+# `My` constants it mentions). Read from the `E` lines of the Lean output.
+Graph = dict[str, tuple[bool, list[str]]]
+
+
+def run_graph() -> Graph:
+    graph: Graph = {}
+    for line in lean_output().splitlines():
+        if line.startswith("E\t"):
+            _, name, own, deps = line.split("\t")
+            graph[name] = (own == "1", deps.split(",") if deps else [])
+    return graph
+
+
+def folder(rows: list[Row]):
+    """Lean often moves a proof into an auxiliary declaration (`X._proof_1`, `X.match_1`, an
+    instance field): fold those into `X`, the declaration in the source, the one to fix (the
+    longest prefix of the name that the report lists)."""
+    reported = {r[2] for r in rows}
+
+    def fold(n: str) -> str:
+        parts = n.split(".")
+        for k in range(len(parts), 0, -1):
+            if ".".join(parts[:k]) in reported:
+                return ".".join(parts[:k])
+        return n
+
+    return fold
+
+
+def culprits_of(
+    name: str, graph: Graph, fold
+) -> tuple[dict[str, str], dict[str, str | None]]:
+    """The stubs `name` rests on: walk what it uses, breadth first, and stop at anything whose
+    own term mentions `sorryAx`. Returns each stub (folded) with the constant where it was
+    reached, and the parent pointers (each path back to `name` is a shortest one)."""
+    parent: dict[str, str | None] = {name: None}
+    queue, culprits = [name], {}
+    while queue:
+        n = queue.pop(0)
+        own, deps = graph.get(n, (False, []))
+        if own:
+            culprits.setdefault(fold(n), n)
+            continue
+        for d in deps:
+            if d not in parent:
+                parent[d] = n
+                queue.append(d)
+    return culprits, parent
+
+
+def short(n: str) -> str:
+    return n.removeprefix("My.")
+
+
+def why(target: str, rows: list[Row], graph: Graph) -> None:
+    """`--why`: the stubs `target` rests on, with their locations and one path to each."""
+    fold = folder(rows)
+    where = {r[2]: f"{r[3]}:{r[4]}" for r in rows}
+    name = target if target in graph else "My." + target
+    if name not in graph:
+        sys.exit(f"check: no declaration {target}")
+    culprits, parent = culprits_of(name, graph, fold)
+    if not culprits:
+        print(paint(f"{name} rests on no sorry", GREEN))
+        return
+    print(paint(f"{name} rests on {len(culprits)} stub(s):", BOLD))
+    for c, reached in culprits.items():
+        path, n = [], reached
+        while n is not None:
+            if not path or fold(n) != path[-1]:
+                path.append(fold(n))
+            n = parent[n]
+        path.reverse()
+        print(f"  {c:<45} {where.get(c, '')}")
+        if len(path) > 2:
+            print(paint("    via " + " → ".join(short(p) for p in path[1:-1]), DIM))
+
+
+# Colors for the stubs behind tainted declarations: categorical, not perceptually uniform on
+# purpose (these names are categories, and neighbours in a uniform map are hard to tell apart).
+# xterm-256 indices rather than RGB, so a terminal without truecolor shows exactly these and
+# doesn't round two of them to the same cell. Mid lightness, readable on dark and light
+# backgrounds. The first seven follow the Okabe–Ito palette (distinct under the common color
+# blindnesses); the rest are extra hues, less safe, and go to the least frequent stubs.
+PALETTE = [
+    214,  # orange
+    75,  # sky blue
+    36,  # bluish green
+    220,  # yellow
+    33,  # blue
+    202,  # vermillion
+    175,  # reddish purple
+    141,  # lavender
+    112,  # lime
+    44,  # cyan
+    180,  # tan
+    167,  # brick
+]
 
 
 # colors only on a terminal, and not if NO_COLOR is set (https://no-color.org)
@@ -194,6 +308,14 @@ def frac(done: int, total: int) -> str:
 
 def main() -> None:
     args = sys.argv[1:]
+    if "--why" in args:
+        targets = args[args.index("--why") + 1 :]
+        if not targets:
+            sys.exit("check: --why needs a declaration name")
+        rows, graph = run_lean(), run_graph()
+        for t in targets:
+            why(t, rows, graph)
+        return
     verbose = "-v" in args
     show_choice = "-a" in args
     prefixes = [a.rstrip("/") for a in args if a not in ("-v", "-a")]
@@ -281,12 +403,40 @@ def main() -> None:
             sep="\n",
         )
     if tainted or foreign:
+        # the stubs behind the tainted declarations: the fold needs every reported name, not
+        # only those under the path prefixes
+        all_rows, graph = run_lean(), run_graph()
+        fold = folder(all_rows)
+        behind = {
+            r[2]: list(culprits_of(r[2], graph, fold)[0])
+            for r in rows
+            if r[0] == "tainted"
+        }
+        # how many tainted declarations each stub is behind, most first
+        count: dict[str, int] = defaultdict(int)
+        for cs in behind.values():
+            for c in cs:
+                count[c] += 1
+        culprits = sorted(count, key=lambda c: (-count[c], c))
+        # one color per culprit, for the most frequent ones (as many as the palette can keep
+        # apart); the rest stay in the default color
+        color = {
+            c: f"38;5;{PALETTE[i]}" for i, c in enumerate(culprits[: len(PALETTE)])
+        }
+        name = lambda c: paint(short(c), color[c]) if c in color else short(c)
+        print(paint("\nTAINTED (no sorry of their own, but depend on one):", RED))
+        if verbose:
+            for t, cs in behind.items():
+                print(
+                    f"  {short(t)} {paint('←', DIM)} {', '.join(name(c) for c in cs)}"
+                )
+        else:
+            print(*tainted, sep="\n")
+            print("  details: uv run scripts/check.py -v, or --why <name>")
         print(
-            paint("\nTAINTED (no sorry of their own, but depend on one):", RED),
-            *tainted,
-            sep="\n",
+            paint("\nstubs behind them:", BOLD),
+            ", ".join(f"{name(c)} ({count[c]})" for c in culprits),
         )
-        print("  find the culprit with: #print axioms <name>")
         print(
             paint(
                 f"\ncheck: {len(tainted)} tainted, {len(foreign)} non-standard axioms, "
