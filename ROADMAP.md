@@ -47,7 +47,7 @@ Done (🎉 in `check.py`): `Set`, `Logic/Function`, `Logic/Equiv`, `Group/Defs`,
 
 - `Set/Image`: the image/preimage algebra (`image_union`, `preimage_inter`, `image_comp`, …),
   and the corestriction `rangeFactorization`
-- `Group/Pow`: `pow_sub`, the `zpow` laws (`mul_zpow`, `zpow_mul'`, `Commute.zpow_*`, …)
+- `Group/Pow`: wiped for a redo, all stubs (`npowRec`, `zpowRec` and every law)
 - `Subgroup/Lattice`: `bot_le`, `le_top`, `inf_le_left`, `inf_le_right`, `le_inf`
 - `Subgroup/Map`: `comap_comap`, `map_le_iff_le_comap`, `gc_map_comap`, `le_comap_map`,
   `range_eq_map` (not `subgroupOf`: milestone 3)
@@ -244,6 +244,10 @@ with no dependents).
   (`derivedSeries_antitone` is stated by hand for now).
 - **`to_additive`** (·): halves every additive copy. Needed in practice before rings. `/` and
   `div` lemmas wait for it.
+- **Power laws from the universal property of ℕ and ℤ** (open, undecided): prove `pow_add` and
+  `zpow_add` (powers form a hom), plus uniqueness (`MonoidHom.ext_mnat`, `ext_mint`); most other
+  laws are then "two homs agree at 1". Mathlib: `powersHom`, `zpowersHom`. ⇒ `Multiplicative ℤ`
+  (`Group/TypeTags` ○).
 - **Documentation generator** (·): a Lean metaprogram or doc-gen4. `scripts/api.py` is the
   stopgap.
 - **This repo as a monorepo** (open, undecided): one Lake build with parallel libraries (`Base`,
