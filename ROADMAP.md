@@ -42,6 +42,7 @@ The rings branch starts from **abelian groups** (`CommGroup`, additively `AddCom
 is an abelian group `(R, +)` with a multiplication, and a module (10) is an abelian group `(M, +)`
 with a scalar action of a ring. So abelian groups lead to both, and ℤ-modules are exactly abelian
 groups: the structure of finite abelian groups (11) is the structure theorem over the PID ℤ.
+`GroupWithZero` is a bridge between groups, semigroups, and fields.
 
 Inside the rings branch, one theory serves two families: **Euclidean domains** (division with
 remainder, gcd, Bézout) ⇒ PID ⇒ UFD, and both ℤ and `K[X]` are Euclidean. So the same lemmas give
