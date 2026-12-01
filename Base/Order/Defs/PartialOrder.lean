@@ -62,7 +62,9 @@ theorem le_antisymm_iff : a = b ↔ a ≤ b ∧ b ≤ a := by
 
 -- two elements with the same lower bounds are equal
 theorem eq_of_forall_le_iff (H : ∀ c, c ≤ a ↔ c ≤ b) : a = b :=
-  sorry
+  have hab := H a |> Iff.mp <| le_refl a
+  have hba := H b |> Iff.mpr <| le_refl b
+  le_antisymm hab hba
 
 end PartialOrder
 
