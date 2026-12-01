@@ -55,11 +55,15 @@ theorem mul_rdiv_cancel (a b : Q) : rdiv (a * b) b = a :=
   Quasigroup.mul_rdiv_cancel a b
 
 -- the solutions are unique
-theorem eq_ldiv_of_mul_eq {a b x : Q} (h : a * x = b) : x = ldiv a b :=
-  sorry
+theorem eq_ldiv_of_mul_eq {a b x : Q} (h : a * x = b) : x = ldiv a b := by
+  replace h := congrArg (ldiv a ·) h
+  rw [ldiv_mul_cancel] at h
+  exact h
 
-theorem eq_rdiv_of_mul_eq {a b y : Q} (h : y * a = b) : y = rdiv b a :=
-  sorry
+theorem eq_rdiv_of_mul_eq {a b y : Q} (h : y * a = b) : y = rdiv b a := by
+  replace h := congrArg (rdiv · a) h
+  rw [mul_rdiv_cancel] at h
+  exact h
 
 instance (priority := 100) Quasigroup.toIsCancelMul : IsCancelMul Q :=
   sorry
