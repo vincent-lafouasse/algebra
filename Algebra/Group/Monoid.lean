@@ -34,10 +34,10 @@ section MulOneClass
 variable {M : Type u} [MulOneClass M]
 
 theorem one_mul (a : M) : 1 * a = a :=
-  sorry
+  MulOneClass.one_mul a
 
 theorem mul_one (a : M) : a * 1 = a :=
-  sorry
+  MulOneClass.mul_one a
 
 end MulOneClass
 
