@@ -122,6 +122,29 @@ subgroup instance is a TODO.
 
 ---
 
+## Track: Galois light
+
+The group theory of Galois's letter to Chevalier (29 May 1832, `Galois1832lettre`), in its order,
+without fields. It cuts across 0 → 1 → 2 → 4 → 8; it stops before "solvable by radicals ⇔
+solvable group", which is Galois proper (12).
+
+1. **Two decompositions** of `G` by `H`, into left and into right cosets, each a partition.
+   - ⇒ `leftRel`, `rightRel`, `eq_class_eq_leftCoset` ✓ (`Coset`); right cosets `op a • H` ○
+   - ⇒ classes are a partition: `Setoid.isPartition_classes` ○ (`Base/Order/Setoid/Partition`)
+2. **Décomposition propre ⇔ normal**: `normal_iff_eq_cosets` ○ (`Coset`). ⇒ 1, `Normal` ✓.
+3. **The group of the cosets**: `G ⧸ N` ✓ (`QuotientGroup/Defs`).
+4. **Counting**: `M` cosets of `N` elements, `|G| = M · N`: Lagrange (2).
+   - ⇒ the cardinality layer ○ (`Nat.card`), pigeonhole `Fin.le_of_injective` ○
+5. **Successive proper decompositions**: subnormal series · (4); no Jordan–Hölder needed.
+6. **Indecomposable groups**: simple groups, `IsSimpleGroup` ◐ (`Simple`). Galois: the smallest
+   one of non-prime order has 5·4·3 elements: **`A₅` simple** (`alternatingGroup.isSimpleGroup_five`).
+   - ⇒ `Perm` ◐ (`End`), `sign`, `alternatingGroup`, cycle types · (8)
+   - → "the smallest" needs Sylow (7): stretch
+7. **Solvable groups**: `IsSolvable` ○ (`Solvable`); `S₄` solvable, **`S₅` not**
+   (`Equiv.Perm.not_isSolvable_fin_5`). ⇒ 6.
+
+---
+
 ## Themes
 
 ### Quotients
@@ -196,6 +219,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 | `⁅g, h⁆`, `⁅H, K⁆`, `G'` | `GroupTheory/Commutator` | ○ | `closure`, `Normal`, `map`, `centralizer`, `center` |
 | simple groups | `GroupTheory/Simple` | ○ | `Normal`, `Nontrivial` |
 | solvable groups | `GroupTheory/Solvable` | ○ | `⁅H, K⁆`, `map`, `G ⧸ N` (quotient instance), `Simple` |
+| right cosets `op a • H`; normal iff left and right cosets agree (Galois's *décomposition propre*) | `GroupTheory/Coset` | ○ | `MulOpposite` (`Group/Opposite`), `Normal` |
 | double cosets | `GroupTheory/DoubleCoset` | ○ | see Quotients |
 | `Inn G`, `Out G` | `GroupTheory/Out` | ○ | `MulAut.conj`, `center`, Noether 1 |
 

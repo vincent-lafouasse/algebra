@@ -2,14 +2,20 @@ import Algebra.Group.Subgroup.Defs
 import Base.Data.Set.Image
 import Algebra.Quotient
 import Base.Data.Quot
+import Algebra.Group.Opposite
+import Algebra.Group.Subgroup.Normal
 
 /-! # Cosets
 
 Mathlib: `Mathlib/GroupTheory/Coset/Defs.lean`, `Mathlib/GroupTheory/Coset/Basic.lean`,
 `Mathlib/Algebra/Group/Pointwise/Set/Basic.lean` (for `a • s`).
 
-The left coset `aH` is written `a • (H : Set G)`: the set `a • s = {a * y | y ∈ s}`.
+The left coset `aH` is written `a • (H : Set G)`: the set `a • s = {a * y | y ∈ s}`. The right
+coset `Ha` is written `op a • (H : Set G)`, an action of `Gᵐᵒᵖ`: the set `{y * a | y ∈ s}`.
 (Mathlib only turns on `a • s` for sets after `open Pointwise`.)
+
+The two decompositions of `G` agree exactly when `H` is normal (`normal_iff_eq_cosets`): Galois's
+*décomposition propre*, the first notion in his letter to Chevalier.
 
 `leftRel H` is the relation "same left coset", `x ~ y ↔ x⁻¹ * y ∈ H`, packaged as a
 `Setoid` (core's structure: a relation `r` with a proof `iseqv` that it is an equivalence).
@@ -34,6 +40,17 @@ theorem Set.mem_smul_set {α : Type u} [Mul α] {a : α} {s : Set α} {x : α} :
 theorem Set.image_mul_left_eq_smul_set {α : Type u} [Mul α] {a : α} {s : Set α} :
     (a * ·) '' s = a • s :=
   rfl
+
+/-! ### `op a • s` -/
+
+-- (Mathlib: the pointwise action on sets, for the action of `αᵐᵒᵖ` on `α`)
+instance Set.opSmulSet {α : Type u} [Mul α] : SMul αᵐᵒᵖ (Set α) :=
+  sorry
+
+-- (not in Mathlib: there `Set.mem_smul_set` and `op_smul_eq_mul`)
+theorem Set.mem_op_smul_set {α : Type u} [Mul α] {a : α} {s : Set α} {x : α} :
+    x ∈ MulOpposite.op a • s ↔ ∃ y ∈ s, y * a = x :=
+  sorry
 
 variable {G : Type u} [Group G]
 
@@ -132,6 +149,34 @@ theorem leftCoset_eq_iff (H : Subgroup G) {a b : G} :
   · intro h x
     rw [← mul_mul_inv_mul_cancel a⁻¹ b x]
     rw [Subgroup.mul_mem_cancel_left H h]
+
+/-! ### Right cosets -/
+
+open MulOpposite (op)
+
+theorem mem_rightCoset_iff {s : Set G} {x : G} (a : G) : x ∈ op a • s ↔ x * a⁻¹ ∈ s :=
+  sorry
+
+theorem mem_own_rightCoset (H : Subgroup G) (a : G) : a ∈ op a • (H : Set G) :=
+  sorry
+
+theorem rightCoset_eq_iff (H : Subgroup G) {a b : G} :
+    op a • (H : Set G) = op b • (H : Set G) ↔ b * a⁻¹ ∈ H :=
+  sorry
+
+/-! ### Left and right cosets agree: normal subgroups -/
+
+theorem eq_cosets_of_normal (H : Subgroup G) (N : H.Normal) (g : G) :
+    g • (H : Set G) = op g • (H : Set G) :=
+  sorry
+
+theorem normal_of_eq_cosets (H : Subgroup G)
+    (h : ∀ g : G, g • (H : Set G) = op g • (H : Set G)) : H.Normal :=
+  sorry
+
+theorem normal_iff_eq_cosets (H : Subgroup G) :
+    H.Normal ↔ ∀ g : G, g • (H : Set G) = op g • (H : Set G) :=
+  sorry
 
 /-! ### The relation "same left coset" -/
 
