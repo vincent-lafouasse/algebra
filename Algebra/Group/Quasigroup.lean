@@ -130,10 +130,12 @@ instance (priority := 100) Group.toLoop {G : Type u} [Group G] : Loop G where
 @[instance_reducible]
 def Group.ofLoop {L : Type u} [Loop L] (assoc : ∀ a b c : L, a * b * c = a * (b * c)) : Group L :=
   let instMul : Mul L := ‹Loop L›.toMul
-  let instInv : Inv L := sorry
-  let instOne : One L := sorry
-  have this_one_mul : ∀ (x : L), 1 * x = x := sorry
-  have this_inv_mul_cancel : ∀ (x : L), x⁻¹ * x = 1 := sorry
+  let this_inv (x : L) := rdiv 1 x
+  let instInv : Inv L := Inv.mk this_inv
+  let instOne : One L := ‹Loop L›.toOne
+  have this_one_mul x : (1 : L) * x = x := by rw [one_mul]
+  have this_inv_mul_cancel (x : L) : (this_inv x) * x = 1 := by
+    show rdiv 1 x * x = 1; rw [@rdiv_mul_cancel]
   Group.ofLeftAxioms assoc this_one_mul this_inv_mul_cancel
 
 end My
