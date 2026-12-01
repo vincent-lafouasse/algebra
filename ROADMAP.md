@@ -222,6 +222,14 @@ and `Rat` stay the library's ℤ and ℚ; each construction ends in `≃` with c
 
 The Tao repo builds its own ℝ; a link between the two is optional.
 
+## Side quest: down to magmas
+
+The hierarchy stops at `Monoid`. Go all the way down, mirroring Bourbaki (Algèbre I, ch. 1) as
+much as Mathlib: magmas (`Mul`), `Semigroup`, `MulOneClass`, `CommMagma`, cancellative ones, with
+`Monoid` rebuilt on top (⇒ restructures `Group/Defs`). Much to say from very little: **general
+associativity** (bracketings don't matter), `FreeMagma`, the **Grothendieck group** (ℤ from ℕ, →
+the ℤ → ℚ → ℝ side quest), semigroups (→ `GroupWithZero`).
+
 ## Side quest: the dependency graph of proofs (meta-Lean)
 
 A metaprogram (a `Tools/` `lean_lib`) that walks the elaborated proof terms and emits, as markup,
