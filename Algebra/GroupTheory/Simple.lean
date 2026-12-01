@@ -23,7 +23,7 @@ variable {G}
 
 theorem Subgroup.Normal.eq_bot_or_eq_top [IsSimpleGroup G] (H : Subgroup G) [H.Normal] :
     H = ⊥ ∨ H = ⊤ :=
-  sorry
+  IsSimpleGroup.eq_bot_or_eq_top_of_normal H
 
 -- a nontrivial image of a simple group is simple
 theorem IsSimpleGroup.isSimpleGroup_of_surjective {H : Type v} [Group H] [IsSimpleGroup G]
