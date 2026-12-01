@@ -83,34 +83,13 @@ theorem coe_comap (K : Subgroup N) (f : G →* N) : (comap f K : Set G) = f ⁻�
 theorem mem_comap {K : Subgroup N} {f : G →* N} {x : G} : x ∈ comap f K ↔ f x ∈ K :=
   Iff.rfl
 
-theorem map_id (K : Subgroup G) : map (MonoidHom.id G) K = K := by
-  apply Subgroup.ext
-  intro x
-  rw [mem_map]
-  apply Iff.intro
-  · intro ⟨a, ha, hf⟩
-    rw [MonoidHom.id_apply] at hf
-    subst hf
-    exact ha
-  · intro hx
-    refine ⟨x, hx, ?_⟩
-    rw [MonoidHom.id_apply]
+-- through carriers: `SetLike.ext'`, `coe_map`, then `Set.image_id`
+theorem map_id (K : Subgroup G) : map (MonoidHom.id G) K = K :=
+  sorry
 
-theorem map_map (K : Subgroup G) (g : N →* P) (f : G →* N) : map g (map f K) = map (g ∘* f) K := by
-  apply Subgroup.ext
-  intro z
-  apply Iff.intro
-  · intro ⟨y, hmem_y, hgy⟩
-    obtain ⟨x, hmem_x, hfx⟩ := hmem_y
-    refine ⟨x, hmem_x, ?_⟩
-    rw [← hfx] at hgy
-    rw [← MonoidHom.comp_apply] at hgy
-    exact hgy
-  · intro ⟨x, hmem_x, hgfx⟩
-    rw [MonoidHom.comp_apply] at hgfx
-    refine ⟨f x, ?_, hgfx⟩
-    refine ⟨x, hmem_x, ?_⟩
-    rfl
+-- through carriers: `SetLike.ext'`, `coe_map`, then `Set.image_comp`
+theorem map_map (K : Subgroup G) (g : N →* P) (f : G →* N) : map g (map f K) = map (g ∘* f) K :=
+  sorry
 
 theorem comap_comap (K : Subgroup P) (g : N →* P) (f : G →* N) :
     comap f (comap g K) = comap (g ∘* f) K :=
