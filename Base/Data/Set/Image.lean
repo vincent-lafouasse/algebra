@@ -127,7 +127,7 @@ statement of `GaloisConnection (image f) (preimage f)`, `⊆` being `≤` on set
 `preimage_mono` are `monotone_l`, `monotone_u`. -/
 
 protected theorem image_preimage {f : α → β} : GaloisConnection (image f) (preimage f) :=
-  sorry
+  λ _s _t => image_subset_iff
 
 /-! ### Identity and composition -/
 
