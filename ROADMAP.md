@@ -324,6 +324,19 @@ Overlap: the Tao repo builds its own ℕ, ℤ, ℚ, ℝ as a closed study; a lin
   Needed in practice before rings. `/` and `div` lemmas wait for it.
 - **Documentation generator** (·): a Lean metaprogram (`CoreM`, `ppExpr`, `findDocString?`,
   `collectAxioms`) or doc-gen4 in a side folder. `scripts/api.py` is the stopgap.
+- **This repo as a monorepo** (open, undecided). Rename it and grow it into one Lake build with
+  parallel libraries, as Mathlib does: `Base` (imports core only); `Algebra`, `CategoryTheory`,
+  `Topology`, `Analysis` (each imports `Base`); bridges importing two siblings (`Algebra/Category/`
+  for `Grp` and free ⊣ forgetful, topological groups, ℝ as a metric space). Gains: changes across
+  libraries in one commit, bridges for free, one toolchain and one copy of the scripts; Lake
+  rebuilds per module, so siblings don't rebuild each other. To do if decided:
+  - enforce the layering (Lake doesn't): a `lint.sh` check of the allowed import edges
+  - `check.py` and `api.py` take the list of libraries from `lakefile.toml` instead of hardcoding
+    `Base` and `Algebra`
+  - rename (`name = "algebra"` in `lakefile.toml`, the GitHub repo); `namespace My` and module
+    names are unchanged
+  - Claude's memory is keyed on the local folder path: copy it if the folder moves
+  The Tao repo stays separate either way (a closed book study, not a library).
 
 ## Not yet in the repo, by milestone
 
