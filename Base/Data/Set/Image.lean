@@ -68,7 +68,7 @@ def rangeFactorization (f : α → β) : α → range f :=
   λ x => ⟨f x, ⟨x, rfl⟩⟩
 
 theorem rangeFactorization_coe (f : α → β) (a : α) : (rangeFactorization f a : β) = f a :=
-  sorry
+  rfl
 
 theorem rangeFactorization_surjective (f : α → β) : Function.Surjective (rangeFactorization f) :=
   sorry
