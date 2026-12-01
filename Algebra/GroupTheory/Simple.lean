@@ -25,10 +25,6 @@ theorem Subgroup.Normal.eq_bot_or_eq_top [IsSimpleGroup G] (H : Subgroup G) [H.N
     H = ⊥ ∨ H = ⊤ :=
   IsSimpleGroup.eq_bot_or_eq_top_of_normal H
 
-theorem Subgroup.map_comap_eq_self_of_surjective {G : Type u_1} [Group G] {N : Type u_4} [Group N]
-    {f : G →* N} (h : Function.Surjective ⇑f) (H : Subgroup N) : map f (comap f H) = H :=
-  sorry
-
 -- a nontrivial image of a simple group is simple
 theorem IsSimpleGroup.isSimpleGroup_of_surjective {H : Type v} [Group H] [IsSimpleGroup G]
     [Nontrivial H] (f : G →* H) (hf : Function.Surjective f) : IsSimpleGroup H :=

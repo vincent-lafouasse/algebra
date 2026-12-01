@@ -120,6 +120,15 @@ theorem gc_map_comap (f : G →* N) : GaloisConnection (map f) (comap f) := λ _
 theorem le_comap_map (f : G →* N) (H : Subgroup G) : H ≤ comap f (map f H) :=
   Set.subset_preimage_image f H
 
+
+theorem map_comap_eq {G : Type u_1} [Group G] {N : Type u_4} [Group N] (f : G →* N)
+  (H : Subgroup N) : map f (comap f H) = f.range ⊓ H :=
+  sorry
+
+theorem map_comap_eq_self_of_surjective {G : Type u_1} [Group G] {N : Type u_4} [Group N]
+    {f : G →* N} (h : Function.Surjective ⇑f) (H : Subgroup N) : map f (comap f H) = H :=
+  sorry
+
 /-! ### A subgroup of `K`, from a subgroup of `G`
 
 `H.subgroupOf K` is `H ∩ K`, seen inside `↥K`: the elements of `K` that lie in `H`. It is
