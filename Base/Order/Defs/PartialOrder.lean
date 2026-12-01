@@ -25,20 +25,21 @@ section Preorder
 variable {α : Type u} [Preorder α] {a b c : α}
 
 theorem le_refl (a : α) : a ≤ a :=
-  sorry
+  Preorder.le_refl a
 
 -- `le_refl` with `a` implicit, for when Lean can find it
 theorem le_rfl : a ≤ a :=
-  sorry
+  le_refl a
 
 theorem le_trans : a ≤ b → b ≤ c → a ≤ c :=
-  sorry
+  Preorder.le_trans a b c
 
-theorem le_of_eq (hab : a = b) : a ≤ b :=
-  sorry
+theorem le_of_eq (hab : a = b) : a ≤ b := by
+  subst hab
+  exact le_refl a
 
 theorem ge_of_eq (hab : a = b) : b ≤ a :=
-  sorry
+  le_of_eq hab.symm
 
 -- lets `calc` chain `≤` steps
 instance : @Trans α α α LE.le LE.le LE.le :=
