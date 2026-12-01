@@ -1,0 +1,2 @@
+# ShadowRealm/ is not built: lean-fmt needs a build to analyze a file
+exclude = ["ShadowRealm/**"]
