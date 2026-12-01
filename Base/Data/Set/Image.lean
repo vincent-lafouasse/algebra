@@ -126,9 +126,6 @@ statement of `GaloisConnection (image f) (preimage f)`, `⊆` being `≤` on set
 `subset_preimage_image` is `le_u_l`, `image_preimage_subset` is `l_u_le`, and `image_mono`,
 `preimage_mono` are `monotone_l`, `monotone_u`. -/
 
-theorem image_subset_iff_subset_preimage {s : Set α} {t : Set β} {f : α → β} :
-    image f s ⊆ t ↔ s ⊆ preimage f t := by sorry
-
 protected theorem image_preimage {f : α → β} : GaloisConnection (image f) (preimage f) :=
   sorry
 
