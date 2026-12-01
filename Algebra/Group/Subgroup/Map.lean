@@ -101,8 +101,14 @@ theorem comap_comap (K : Subgroup P) (g : N →* P) (f : G →* N) :
 
 -- map and comap are adjoint: f(K) ⊆ H iff K ⊆ f⁻¹(H)
 theorem map_le_iff_le_comap {f : G →* N} {K : Subgroup G} {H : Subgroup N} :
-    map f K ≤ H ↔ K ≤ comap f H :=
-  sorry
+    map f K ≤ H ↔ K ≤ comap f H := by
+  apply Iff.intro
+  · intro h
+    rw [← @coe_subset_coe] at h
+    have h' : f ⁻¹' (f '' K) = f ⁻¹' H := Set.preimage_mono (f := f) h
+    sorry
+  · intro h
+    sorry
 
 -- the same, as a Galois connection: the general lemmas then apply to `map f` and `comap f`
 theorem gc_map_comap (f : G →* N) : GaloisConnection (map f) (comap f) :=
