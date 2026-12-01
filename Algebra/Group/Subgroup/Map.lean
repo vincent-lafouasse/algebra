@@ -123,8 +123,8 @@ theorem le_comap_map (f : G →* N) (H : Subgroup G) : H ≤ comap f (map f H) :
 theorem map_comap_eq (f : G →* N) (H : Subgroup N) : map f (comap f H) = f.range ⊓ H :=
   sorry
 
-theorem map_comap_eq_self_of_surjective {f : G →* N} (h : Function.Surjective ⇑f)
-  (H : Subgroup N) : map f (comap f H) = H :=
+theorem map_comap_eq_self_of_surjective {f : G →* N} (h : Function.Surjective ⇑f) (H : Subgroup N) :
+    map f (comap f H) = H :=
   sorry
 
 -- the image of the trivial subgroup is trivial
