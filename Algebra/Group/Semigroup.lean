@@ -53,7 +53,7 @@ class CommSemigroup (G : Type u) extends Semigroup G, CommMagma G
 theorem mul_comm {G : Type u} [CommMagma G] (a b : G) : a * b = b * a :=
   CommMagma.mul_comm a b
 
-theorem left_mul_eq_right_mul (G : Type u) [CommMagma G] (a : G) : (a * ·) = (· * a) := by
+theorem CommMagma.left_mul_eq_right_mul (G : Type u) [CommMagma G] (a : G) : (a * ·) = (· * a) := by
   funext x
   rw [mul_comm]
 
