@@ -104,9 +104,9 @@ theorem map_le_iff_le_comap {f : G →* N} {K : Subgroup G} {H : Subgroup N} :
     map f K ≤ H ↔ K ≤ comap f H := by
   apply Iff.intro
   · intro h
-    rw [← @coe_subset_coe] at h
-    have h' : f ⁻¹' (f '' K) = f ⁻¹' H := Set.preimage_mono (f := f) h
-    sorry
+    replace h : f ⁻¹' (f '' K) ⊆ f ⁻¹' H := Set.preimage_mono h
+    have h' : (K : Set G) ⊆ f ⁻¹' (f '' K) := Set.subset_preimage_image f K
+    exact Set.Subset.trans h' h
   · intro h
     sorry
 
