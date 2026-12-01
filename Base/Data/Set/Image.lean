@@ -163,14 +163,14 @@ theorem preimage_inter {f : α → β} {s t : Set β} : f ⁻¹' (s ∩ t) = f �
 
 theorem preimage_union {f : α → β} {s t : Set β} : f ⁻¹' (s ∪ t) = f ⁻¹' s ∪ f ⁻¹' t := by
   apply Set.Subset.antisymm
-  intro _ h
-  match h with
-  | Or.inl hs => exact Or.inl hs
-  | Or.inr ht => exact Or.inr ht
-  intro _ h
-  match h with
-  | Or.inl hs => exact Or.inl hs
-  | Or.inr ht => exact Or.inr ht
+  · intro _ h
+    exact match h with
+    | Or.inl hs => Or.inl hs
+    | Or.inr ht => Or.inr ht
+  · intro _ h
+    exact match h with
+    | Or.inl hs => Or.inl hs
+    | Or.inr ht => Or.inr ht
 
 theorem preimage_univ {f : α → β} : f ⁻¹' univ = univ :=
   sorry
