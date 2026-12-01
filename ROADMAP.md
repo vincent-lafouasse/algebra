@@ -14,7 +14,7 @@ Per-file proof counts live in `uv run scripts/check.py`; this file is about depe
 
 | # | Milestone | Status | Where |
 |---|---|---|---|
-| 0 | Foundations: sets, functions, `Quot`, monoids and groups, homs, subgroups, cosets | ✓/◐ | `Base/`, `Algebra/Group/` |
+| 0 | Foundations: sets, functions, `Quot`, monoids and groups, homs, subgroups, cosets | ◐ | see below |
 | 1 | **Noether 1**: `G ⧸ ker f ≃* range f` | ◐ | `QuotientGroup/Basic` |
 | 2 | **Lagrange**: the order of a subgroup divides the order of the group | · | needs a cardinality layer |
 | 3 | **Noether 2, 3**, correspondence theorem | ○ | `QuotientGroup/Basic` |
@@ -54,6 +54,28 @@ symmetric polynomials (rings, with `Perm` acting on variables), the degree of an
 the tower law (⇒ dimension, modules 10), automorphism groups and their fixed fields (groups, with
 Lagrange-style counting ⇒ 2), and Abel–Ruffini (solvable groups, `A₅`).
 
+### 0. Foundations — what clears it
+
+Done (🎉 in `check.py`): `Set`, `Logic/Function`, `Logic/Equiv`, `Data/Quot`, `Group/Defs`,
+`Group/Basic`, `Group/Commute`, `Group/Hom`, `Group/Equiv`, `MinimalAxioms`, `Subgroup/Defs`,
+`Subgroup/Ker`, `Coset`. Left, about 40 stubs:
+
+- `Set/Image`: the image/preimage algebra (`image_union`, `preimage_inter`, `image_comp`, …)
+- `Group/Pow`: `pow_sub`, the `zpow` laws (`mul_zpow`, `zpow_mul'`, `Commute.zpow_*`, …)
+- `Subgroup/Lattice`: `bot_le`, `le_top`, `inf_le_left`, `inf_le_right`, `le_inf`
+- `Subgroup/Map`: `comap_comap`, `map_le_iff_le_comap`, `gc_map_comap`, `le_comap_map`,
+  `range_eq_map` (not `subgroupOf`: milestone 3)
+- `Setoid/Basic`: `quotientKerEquivRange` and its two variants (Noether 1 for sets)
+
+Files in the same areas that belong elsewhere, so they don't hold 0 open:
+- milestone 2: `Subgroup/ZPowers`
+- milestone 3: `subgroupOf`, `normal_subgroupOf`, `Subgroup/Pointwise`, `Subgroup/Closure` (`⊔`)
+- presentations (`FreeGroup`, `PresentedGroup`): `Subgroup/Basic` (`normalClosure`),
+  `Logic/Relation` (`EqvGen`)
+- the Order theme: `Set/Lattice` (`Set α` as a complete Boolean algebra)
+- no consumer yet: `Set/Function` (`MapsTo`, `InjOn`, `BijOn`), `Logic/Function/Conjugate`,
+  `Setoid/Partition`, `SchroederBernstein`
+
 ### 1. Noether 1 — hard prerequisites
 
 - ⇒ `Subgroup.Normal`: `Normal.conj_mem'`, `MonoidHom.normal_ker` (`Subgroup/Normal`) ✓
@@ -78,7 +100,8 @@ Independent of Noether: only the coset relation `leftRel` and `G ⧸ H` *as a se
   - ⇒ `Finite`, `Infinite` (`Base/Basic/Finite/Defs`) ○
 - ⇒ `groupEquivQuotientProdSubgroup : G ≃ (G ⧸ H) × H` (·)
   - ⇒ `Quotient.out` ✓, `Equiv.mulLeft` (`Group/Units/Equiv`) ○
-- Gives: `Subgroup.card_subgroup_dvd_card`, `index_mul_card`, `orderOf_dvd_card` (needs `zpowers` ○).
+- ⇒ `zpowers`, `mem_zpowers_iff` (`Subgroup/ZPowers`) ○: for `orderOf` and cyclic groups
+- Gives: `Subgroup.card_subgroup_dvd_card`, `index_mul_card`, `orderOf_dvd_card`.
 - Right after, with little more:
   - **cyclic groups**: every cyclic group is ℤ or ℤ ⧸ nℤ, subgroups of cyclic groups are cyclic, the
     subgroups of ℤ ⧸ nℤ match the divisors of `n` (⇒ `zpowers`, ℤ ⧸ nℤ)
