@@ -149,6 +149,17 @@ and the lakefile, so a run on an unchanged tree is instant.
 
 For a single declaration, `--why NAME` names the postulates it rests on (`#print axioms` only says `sorryAx`).
 
+## API overview
+
+```
+uv run scripts/api.py && open API.html
+```
+
+writes `API.html` (git-ignored): every declaration in `Base` and `Algebra` with its signature
+and comment, per file, with a search box (`/`) and filters by kind and by status (proved,
+postulated, conditional, from `check.py`'s cache when it is up to date). A stopgap until
+doc-gen4.
+
 ## References
 
 The BibTeX entries are in [`references.bib`](references.bib).

@@ -259,8 +259,8 @@ with no dependents).
   `zpow_add` (powers form a hom), plus uniqueness (`MonoidHom.ext_mnat`, `ext_mint`); most other
   laws are then "two homs agree at 1". Mathlib: `powersHom`, `zpowersHom`. ⇒ `Multiplicative ℤ`
   (`Group/TypeTags` ○).
-- **Documentation generator** (·): a Lean metaprogram or doc-gen4. `scripts/api.py` is the
-  stopgap.
+- **Documentation generator** (·): leaning doc-gen4 (a dependency: ask first). Until then,
+  `scripts/api.py` writes an ad hoc `API.html`.
 - **This repo as a monorepo** (open, undecided): one Lake build with parallel libraries (`Base`,
   `Algebra`, `CategoryTheory`, `Topology`, `Analysis`, `Lambda` for λ-calculus and combinatory
   logic) and bridges between siblings. The Tao repo stays separate either way.
