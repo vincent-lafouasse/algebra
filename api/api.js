@@ -54,6 +54,28 @@ function binders(text) {
 const sig = (b, st) => `<span class="binders">${binders(b)}</span>` +
   (st ? `<span class="t-op"> : </span><span class="stmt">${hl(st)}</span>` : "");
 
+// the copy button in a file header: copies the path, and does not fold the section
+async function copyPath(e, path) {
+  e.preventDefault();
+  e.stopPropagation();
+  const b = e.currentTarget;
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(path);
+    ok = true;
+  } catch {
+    // no async clipboard (not focused, or not a secure context): the old way
+    const t = document.createElement("textarea");
+    t.value = path;
+    document.body.appendChild(t);
+    t.select();
+    ok = document.execCommand("copy");
+    t.remove();
+  }
+  b.textContent = ok ? "✓" : "✗";
+  setTimeout(() => { b.textContent = "⧉"; }, 1000);
+}
+
 function render() {
   const main = document.getElementById("main");
   main.innerHTML = "";
@@ -64,7 +86,8 @@ function render() {
     const n = file.decls.filter(d => d.status !== "n/a").length;
     const proved = file.decls.filter(d => d.status === "proved").length;
     const done = n === 0 ? "none" : proved === n ? "all" : proved === 0 ? "none" : "some";
-    det.innerHTML = `<summary><code>${esc(file.path)}</code><span class="tally ${done}">${proved} / ${n} proved</span></summary>`;
+    det.innerHTML = `<summary><code>${esc(file.path)}</code><button class="copy" title="copy the path">⧉</button><span class="tally ${done}">${proved} / ${n} proved</span></summary>`;
+    det.querySelector(".copy").onclick = e => copyPath(e, file.path);
     const ul = document.createElement("ul");
     for (const d of file.decls) {
       const li = document.createElement("li");

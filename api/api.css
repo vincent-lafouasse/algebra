@@ -146,3 +146,6 @@ li.decl:not(:hover) > .sig .imp, li.decl:not(:hover) > .sig .imp *,
 .tool:hover { border-color: var(--accent); color: var(--accent); }
 #top { position: fixed; right: 16px; bottom: 16px; z-index: 2; padding: 6px 12px;
   box-shadow: 0 2px 8px rgb(0 0 0 / 25%); }
+.copy { border: none; background: none; padding: 0 2px; margin-left: -8px; cursor: pointer;
+  font: inherit; font-size: 13px; color: var(--subtle); }
+.copy:hover { color: var(--accent); }
