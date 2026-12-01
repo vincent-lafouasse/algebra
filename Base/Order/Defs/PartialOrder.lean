@@ -54,8 +54,11 @@ variable {α : Type u} [PartialOrder α] {a b : α}
 theorem le_antisymm : a ≤ b → b ≤ a → a = b :=
   PartialOrder.le_antisymm a b
 
-theorem le_antisymm_iff : a = b ↔ a ≤ b ∧ b ≤ a :=
-  sorry
+theorem le_antisymm_iff : a = b ↔ a ≤ b ∧ b ≤ a := by
+  refine Iff.intro ?_ λ ⟨hab, hba⟩ => le_antisymm hab hba
+  intro he
+  subst he
+  exact And.intro le_rfl le_rfl
 
 -- two elements with the same lower bounds are equal
 theorem eq_of_forall_le_iff (H : ∀ c, c ≤ a ↔ c ≤ b) : a = b :=
