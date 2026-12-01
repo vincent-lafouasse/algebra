@@ -162,8 +162,12 @@ theorem preimage_comp {g : β → γ} {f : α → β} {u : Set γ} : g ∘ f ⁻
 
 /-! ### `∩`, `∪`, `∅`, `univ`, `{a}` -/
 
-theorem preimage_inter {f : α → β} {s t : Set β} : f ⁻¹' (s ∩ t) = f ⁻¹' s ∩ f ⁻¹' t :=
-  sorry
+theorem preimage_inter {f : α → β} {s t : Set β} : f ⁻¹' (s ∩ t) = f ⁻¹' s ∩ f ⁻¹' t := by
+  apply Set.Subset.antisymm
+  · intro _ ⟨hs, ht⟩
+    exact ⟨hs, ht⟩
+  · intro _ ⟨hs, ht⟩
+    exact ⟨hs, ht⟩
 
 theorem preimage_union {f : α → β} {s t : Set β} : f ⁻¹' (s ∪ t) = f ⁻¹' s ∪ f ⁻¹' t :=
   sorry
