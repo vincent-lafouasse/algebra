@@ -32,13 +32,13 @@ instance : Pow M Nat :=
 
 -- the two defining equations
 theorem pow_zero (g : M) : g ^ (0 : Nat) = 1 :=
-  sorry
+  rfl
 
 theorem pow_succ (g : M) (n : Nat) : g ^ (n + 1) = g ^ n * g :=
   sorry
 
 theorem pow_one (g : M) : g ^ (1 : Nat) = g :=
-  sorry
+  rfl
 
 theorem one_pow (n : Nat) : (1 : M) ^ n = 1 :=
   sorry
