@@ -39,9 +39,14 @@ theorem IsSimpleGroup.isSimpleGroup_of_surjective {H : Type v} [Group H] [IsSimp
     have hN_norm : N.Normal := normal_comap f
     let K' := map f N
     have hK'_norm : K'.Normal := Normal.map hN_norm f hf
-    have he : map f N = K := map_comap_eq_self_of_surjective hf K
+    have he : K = map f N := map_comap_eq_self_of_surjective hf K |> Eq.symm
+    rw [he]
     match IsSimpleGroup.eq_bot_or_eq_top_of_normal N with
-    | Or.inl hN_bot => sorry
-    | Or.inr hN_top => sorry
+    | Or.inl hN_bot =>
+      rw [hN_bot]
+      exact Or.inl <| map_bot f
+    | Or.inr hN_top =>
+      rw [hN_top]
+      exact Or.inr <| map_top_of_surjective f hf
 
 end My
