@@ -138,7 +138,9 @@ theorem map_comap_eq (f : G →* N) (H : Subgroup N) : map f (comap f H) = f.ran
   exact hyH
 
 theorem map_comap_eq_self_of_surjective {f : G →* N} (h : Function.Surjective ⇑f) (H : Subgroup N) :
-    map f (comap f H) = H :=
+    map f (comap f H) = H := by
+  rw [map_comap_eq]
+  have h_range : Set.range f = Set.univ := Set.range_eq_univ.mpr h
   sorry
 
 -- the image of the trivial subgroup is trivial
