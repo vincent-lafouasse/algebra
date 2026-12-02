@@ -22,11 +22,13 @@ variable {M : Type u} [Monoid M]
 
 /-! ### Natural powers -/
 
-def npowRec : Nat → M → M :=
-  sorry
+def npowRec : Nat → M → M
+  | 0, _ => 1
+  | 1, g => g
+  | n + 1, g => g * npowRec n g
 
 instance : Pow M Nat :=
-  sorry
+  Pow.mk λ g n => npowRec n g
 
 -- the two defining equations
 theorem pow_zero (g : M) : g ^ (0 : Nat) = 1 :=
