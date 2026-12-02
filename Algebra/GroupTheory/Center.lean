@@ -1,4 +1,5 @@
 import Algebra.Group.Subgroup.Normal
+import Algebra.Group.Commute
 
 /-! # The center
 
@@ -15,14 +16,14 @@ namespace Subgroup
 variable (G : Type u) [Group G]
 
 def center : Subgroup G where
-  carrier := {z | ∀ g : G, g * z = z * g}
+  carrier := {z | ∀ g : G, Commute z g}
   mul_mem' := sorry
   one_mem' := sorry
   inv_mem' := sorry
 
 variable {G}
 
-theorem mem_center_iff {z : G} : z ∈ center G ↔ ∀ g : G, g * z = z * g :=
+theorem mem_center_iff {z : G} : z ∈ center G ↔ ∀ g : G, Commute z g :=
   sorry
 
 instance : (center G).Normal :=
