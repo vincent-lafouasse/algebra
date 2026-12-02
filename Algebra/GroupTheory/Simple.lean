@@ -26,9 +26,6 @@ theorem Subgroup.Normal.eq_bot_or_eq_top [IsSimpleGroup G] (H : Subgroup G) [H.N
   IsSimpleGroup.eq_bot_or_eq_top_of_normal H
 
 -- a nontrivial image of a simple group is simple
--- (your sketch, 2026-12-01) Let `K` be a normal subgroup of `H`. `comap f K` is normal
--- (`Subgroup.normal_comap`), so it is `⊥` or `⊤` in `G`. Go forward again with `map f`:
--- `map f (comap f K) = K` (`map_comap_eq_self_of_surjective`), and `⊤` goes to `⊤`, `⊥` to `⊥`.
 open Subgroup in
 theorem IsSimpleGroup.isSimpleGroup_of_surjective {H : Type v} [Group H] [IsSimpleGroup G]
     [Nontrivial H] (f : G →* H) (hf : Function.Surjective f) : IsSimpleGroup H := by
