@@ -230,8 +230,16 @@ theorem image_univ {f : α → β} : f '' univ = range f := by
   · intro y ⟨x, hf⟩
     exists x
 
-theorem range_eq_univ {f : α → β} : range f = univ ↔ Function.Surjective f :=
-  sorry
+theorem range_eq_univ {f : α → β} : range f = univ ↔ Function.Surjective f := by
+  apply Iff.intro
+  · intro h y
+    have h' := Set.mem_univ y
+    rw [← h] at h'
+    exact h'
+  · intro h
+    replace h := image_preimage_eq univ h
+    refine Set.Subset.antisymm (λ y _ => mem_univ y) ?_
+    sorry
 
 end Set
 
