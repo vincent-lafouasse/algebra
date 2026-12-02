@@ -21,13 +21,12 @@ theorem exists_ne {α : Type u} [Nontrivial α] (x : α) : ∃ y, y ≠ x :=
   let ⟨a, b, hne_ab⟩ := exists_pair_ne α
   match Classical.em (x = a) with
   | Or.inr hne_xa => by
-    refine ⟨b, ?_⟩
-    intro he_bx
-    have hne_bx : ¬b = x := sorry
-    exact hne_bx he_bx
-  | Or.inl he_xa => by
     refine ⟨a, ?_⟩
-    intro he_ax
-    sorry
+    exact Ne.symm hne_xa
+  | Or.inl hxa => by
+    refine ⟨b, ?_⟩
+    intro hbx
+    have hba := Eq.trans hbx hxa
+    exact hne_ab hba.symm
 
 end My
