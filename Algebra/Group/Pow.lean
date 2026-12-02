@@ -139,8 +139,9 @@ theorem inv_pow (g : G) (n : Nat) : g⁻¹ ^ n = (g ^ n)⁻¹ :=
 
 /-! ### Integer powers -/
 
-def zpowRec : Int → G → G :=
-  sorry
+def zpowRec : Int → G → G
+  | Int.ofNat n, g => g ^ n
+  | Int.negSucc n, g => (g ^ (n + 1))⁻¹
 
 instance : Pow G Int :=
   sorry
