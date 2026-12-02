@@ -47,8 +47,17 @@ theorem one_pow (n : Nat) : (1 : M) ^ n = 1 := by
   | zero => rfl
   | succ n ih => rw [pow_succ, ih, one_mul]
 
-theorem pow_add (g : M) (m n : Nat) : g ^ (m + n) = g ^ m * g ^ n :=
-  sorry
+theorem pow_add (g : M) (m n : Nat) : g ^ (m + n) = g ^ m * g ^ n := by
+  induction n with
+  | zero =>
+    show g ^ m = g ^ m * 1; rw [mul_one]
+  | succ n ih =>
+    show g ^ (m + n) * g = g ^ m * g ^ (n + 1)
+    calc
+      g ^ (m + n) * g
+      _ = g ^ m * g ^ n * g := by rw [ih]
+      _ = g ^ m * (g ^ n * g) := by rw [mul_assoc]
+      _ = g ^ m * g ^ (n + 1) := by rw [pow_succ]
 
 theorem pow_succ' (g : M) (n : Nat) : g ^ (n + 1) = g * g ^ n :=
   sorry
