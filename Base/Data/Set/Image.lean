@@ -223,8 +223,12 @@ theorem image_singleton {f : α → β} {a : α} : f '' {a} = {f a} := by
     rw [mem_singleton_iff] at h
     exact Eq.symm h
 
-theorem image_univ {f : α → β} : f '' univ = range f :=
-  sorry
+theorem image_univ {f : α → β} : f '' univ = range f := by
+  apply Set.Subset.antisymm
+  · intro y ⟨x, ⟨_, hf⟩⟩
+    exists x
+  · intro y ⟨x, hf⟩
+    exists x
 
 theorem range_eq_univ {f : α → β} : range f = univ ↔ Function.Surjective f :=
   sorry
