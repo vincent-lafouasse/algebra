@@ -118,7 +118,7 @@ end Loop
 
 /-! ### Groups are the associative loops -/
 
--- `*` and `1` are the group's own; the two divisions and their laws are to fill in
+-- `*` and `1` are the group's own
 instance (priority := 100) Group.toLoop {G : Type u} [Group G] : Loop G where
   ldiv a b := a⁻¹ * b
   rdiv a b := a * b⁻¹
