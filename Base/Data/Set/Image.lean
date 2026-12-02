@@ -210,13 +210,22 @@ theorem image_empty (f : α → β) : f '' ∅ = ∅ := by
   · intro y y_in_empty
     exact False.elim y_in_empty
 
-theorem image_singleton {f : α → β} {a : α} : f '' {a} = {f a} :=
-  sorry
+theorem image_singleton {f : α → β} {a : α} : f '' {a} = {f a} := by
+  apply Set.Subset.antisymm
+  · intro y ⟨x, ⟨hx, hf⟩⟩
+    rw [mem_singleton_iff] at hx
+    rw [mem_singleton_iff]
+    rw [hx] at hf
+    exact Eq.symm hf
+  · intro y h
+    exists a
+    refine And.intro rfl ?_
+    rw [mem_singleton_iff] at h
+    exact Eq.symm h
 
 theorem image_univ {f : α → β} : f '' univ = range f :=
   sorry
 
--- (from memory: Mathlib's older name is `range_iff_surjective`)
 theorem range_eq_univ {f : α → β} : range f = univ ↔ Function.Surjective f :=
   sorry
 
