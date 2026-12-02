@@ -31,7 +31,13 @@ theorem mem_center_iff {x : G} : x ∈ center G ↔ ∀ g : G, Commute x g :=
   Iff.rfl
 
 instance : (center G).Normal :=
-  sorry
+  have h : ∀ n, n ∈ (center G) → ∀ g : G, g * n * g⁻¹ ∈ (center G) := by
+    intro n hn g
+    have hcomm : Commute n g := hn g
+    rw [Commute.eq hcomm.symm]
+    rw [mul_inv_cancel_right]
+    exact hn
+  Normal.mk h
 
 end Subgroup
 
