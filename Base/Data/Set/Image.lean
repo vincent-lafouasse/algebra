@@ -193,7 +193,7 @@ theorem image_union (f : α → β) (s t : Set α) : f '' (s ∪ t) = f '' s ∪
 
 -- only `⊆`: two different points of `s` and `t` can have the same image
 theorem image_inter_subset (f : α → β) (s t : Set α) : f '' (s ∩ t) ⊆ f '' s ∩ f '' t :=
-  sorry
+  λ _ ⟨x, ⟨⟨hs, ht⟩, hf⟩⟩ => ⟨⟨x, ⟨hs, hf⟩⟩, ⟨x, ⟨ht, hf⟩⟩⟩
 
 theorem image_inter {f : α → β} {s t : Set α} (hf : Function.Injective f) :
     f '' (s ∩ t) = f '' s ∩ f '' t :=
