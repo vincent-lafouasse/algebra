@@ -14,10 +14,19 @@ class Nontrivial (α : Type u) : Prop where
   exists_pair_ne : ∃ x y : α, x ≠ y
 
 theorem exists_pair_ne (α : Type u) [Nontrivial α] : ∃ x y : α, x ≠ y :=
-  sorry
+  Nontrivial.exists_pair_ne
 
 -- every element has something different from it
 theorem exists_ne {α : Type u} [Nontrivial α] (x : α) : ∃ y, y ≠ x :=
-  sorry
+  let ⟨a, b, hne_ab⟩ := exists_pair_ne α
+  match Classical.em (x = a) with
+  | Or.inr hne_xa => by
+    refine ⟨b, ?_⟩
+    intro h_bx
+    sorry
+  | Or.inl h_xa => by
+    refine ⟨a, ?_⟩
+    intro h_ax
+    sorry
 
 end My
