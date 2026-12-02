@@ -34,11 +34,16 @@ instance : Pow M Nat :=
 theorem pow_zero (g : M) : g ^ (0 : Nat) = 1 :=
   rfl
 
-theorem pow_succ (g : M) (n : Nat) : g ^ (n + 1) = g ^ n * g :=
-  sorry
-
 theorem pow_one (g : M) : g ^ (1 : Nat) = g :=
   rfl
+
+theorem pow_succ (g : M) (n : Nat) : g ^ (n + 1) = g ^ n * g := by
+  induction n with
+  | zero =>
+    show g ^ 1 = g ^ 0 * g
+    rw [pow_zero, pow_one, one_mul]
+  | succ n ih =>
+    sorry
 
 theorem one_pow (n : Nat) : (1 : M) ^ n = 1 :=
   sorry
@@ -47,9 +52,6 @@ theorem pow_add (g : M) (m n : Nat) : g ^ (m + n) = g ^ m * g ^ n :=
   sorry
 
 theorem pow_succ' (g : M) (n : Nat) : g ^ (n + 1) = g * g ^ n :=
-  sorry
-
-theorem pow_two (g : M) : g ^ 2 = g * g :=
   sorry
 
 theorem pow_three' (g : M) : g ^ 3 = g * g * g :=
