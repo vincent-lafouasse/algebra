@@ -22,11 +22,12 @@ theorem exists_ne {α : Type u} [Nontrivial α] (x : α) : ∃ y, y ≠ x :=
   match Classical.em (x = a) with
   | Or.inr hne_xa => by
     refine ⟨b, ?_⟩
-    intro h_bx
-    sorry
-  | Or.inl h_xa => by
+    intro he_bx
+    have hne_bx : ¬b = x := sorry
+    exact hne_bx he_bx
+  | Or.inl he_xa => by
     refine ⟨a, ?_⟩
-    intro h_ax
+    intro he_ax
     sorry
 
 end My
