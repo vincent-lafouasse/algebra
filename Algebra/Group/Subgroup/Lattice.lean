@@ -59,15 +59,6 @@ theorem mem_bot {x : G} : x ∈ (⊥ : Subgroup G) ↔ x = 1 :=
 theorem mem_top (x : G) : x ∈ (⊤ : Subgroup G) :=
   trivial
 
-theorem le_top {H : Subgroup G} : H ≤ ⊤ :=
-  λ x _ => mem_top x
-
-theorem bot_le {H : Subgroup G} : ⊥ ≤ H := by
-  intro _ h
-  rw [mem_bot] at h
-  rw [h]
-  exact H.one_mem
-
 theorem mem_inf {p p' : Subgroup G} {x : G} : x ∈ p ⊓ p' ↔ x ∈ p ∧ x ∈ p' :=
   Iff.rfl
 
@@ -98,11 +89,14 @@ theorem eq_top_iff' (H : Subgroup G) : H = ⊤ ↔ ∀ x : G, x ∈ H := by
 
 -- (Mathlib: the general order lemmas `bot_le`, `le_top`, `inf_le_left`, `inf_le_right`, `le_inf`)
 
-protected theorem bot_le (H : Subgroup G) : ⊥ ≤ H :=
-  sorry
+theorem le_top {H : Subgroup G} : H ≤ ⊤ :=
+  λ x _ => mem_top x
 
-protected theorem le_top (H : Subgroup G) : H ≤ ⊤ :=
-  sorry
+theorem bot_le {H : Subgroup G} : ⊥ ≤ H := by
+  intro _ h
+  rw [mem_bot] at h
+  rw [h]
+  exact H.one_mem
 
 protected theorem inf_le_left (H K : Subgroup G) : H ⊓ K ≤ H :=
   sorry
