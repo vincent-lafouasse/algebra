@@ -62,6 +62,12 @@ theorem mem_top (x : G) : x ∈ (⊤ : Subgroup G) :=
 theorem le_top {H : Subgroup G} : H ≤ ⊤ :=
   λ x _ => mem_top x
 
+theorem bot_le {H : Subgroup G} : ⊥ ≤ H := by
+  intro _ h
+  rw [mem_bot] at h
+  rw [h]
+  exact H.one_mem
+
 theorem mem_inf {p p' : Subgroup G} {x : G} : x ∈ p ⊓ p' ↔ x ∈ p ∧ x ∈ p' :=
   Iff.rfl
 
