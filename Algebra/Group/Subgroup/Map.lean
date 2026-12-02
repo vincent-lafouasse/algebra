@@ -120,13 +120,14 @@ theorem gc_map_comap (f : G →* N) : GaloisConnection (map f) (comap f) := λ _
 theorem le_comap_map (f : G →* N) (H : Subgroup G) : H ≤ comap f (map f H) :=
   Set.subset_preimage_image f H
 
-theorem map_comap_le (f : G →* N) (H : Subgroup N) : map f (comap f H) ≤ f.range ⊓ K := by
+theorem map_comap_le (f : G →* N) (H : Subgroup N) : map f (comap f H) ≤ f.range ⊓ H := by
   intro y ⟨x, ⟨hx, hf⟩⟩
   apply And.intro
-  · 
-    sorry
-  · 
-    sorry
+  · exact ⟨x, hf⟩
+  · rw [coe_comap] at hx
+    rw [Set.mem_preimage] at hx
+    rw [hf] at hx
+    exact hx
 
 theorem map_comap_eq (f : G →* N) (H : Subgroup N) : map f (comap f H) = f.range ⊓ H :=
   sorry
