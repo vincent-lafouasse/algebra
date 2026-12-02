@@ -23,9 +23,8 @@ variable {M : Type u} [Monoid M]
 /-! ### Natural powers -/
 
 def npowRec : Nat → M → M
-  | 0, _ => 1
-  | 1, g => g
-  | n + 1, g => g * npowRec n g
+  | Nat.zero, _ => 1
+  | Nat.succ n, g => npowRec n g * g
 
 instance : Pow M Nat :=
   Pow.mk λ g n => npowRec n g
@@ -35,15 +34,16 @@ theorem pow_zero (g : M) : g ^ (0 : Nat) = 1 :=
   rfl
 
 theorem pow_one (g : M) : g ^ (1 : Nat) = g :=
-  rfl
+  calc g ^ 1 -- few of these steps are needed but i'll still do it
+      _ = g ^ Nat.succ 0 := rfl
+      _ = g ^ Nat.zero * g := rfl
+      _ = 1 * g := rfl
+      _ = g := by rw [one_mul]
 
 theorem pow_succ (g : M) (n : Nat) : g ^ (n + 1) = g ^ n * g := by
   induction n with
-  | zero =>
-    show g ^ 1 = g ^ 0 * g
-    rw [pow_zero, pow_one, one_mul]
-  | succ n ih =>
-    sorry
+  | zero => rfl
+  | succ n _ => rfl
 
 theorem one_pow (n : Nat) : (1 : M) ^ n = 1 :=
   sorry
