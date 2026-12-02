@@ -29,15 +29,17 @@ theorem Subgroup.Normal.eq_bot_or_eq_top [IsSimpleGroup G] (H : Subgroup G) [H.N
 -- (your sketch, 2026-12-01) Let `K` be a normal subgroup of `H`. `comap f K` is normal
 -- (`Subgroup.normal_comap`), so it is `⊥` or `⊤` in `G`. Go forward again with `map f`:
 -- `map f (comap f K) = K` (`map_comap_eq_self_of_surjective`), and `⊤` goes to `⊤`, `⊥` to `⊥`.
+open Subgroup in
 theorem IsSimpleGroup.isSimpleGroup_of_surjective {H : Type v} [Group H] [IsSimpleGroup G]
     [Nontrivial H] (f : G →* H) (hf : Function.Surjective f) : IsSimpleGroup H
     where
   eq_bot_or_eq_top_of_normal := by
     intro K hK_norm
-    let N := Subgroup.comap f K
-    have hN_norm : N.Normal := Subgroup.normal_comap f
-    let K' := Subgroup.map f N
-    have hK'_norm : K'.Normal := Subgroup.Normal.map hN_norm f hf
+    let N := comap f K
+    have hN_norm : N.Normal := normal_comap f
+    let K' := map f N
+    have hK'_norm : K'.Normal := Normal.map hN_norm f hf
+    have he : map f N = K := map_comap_eq_self_of_surjective hf K
     match IsSimpleGroup.eq_bot_or_eq_top_of_normal N with
     | Or.inl hN_bot => sorry
     | Or.inr hN_top => sorry
