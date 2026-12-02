@@ -33,12 +33,9 @@ instance : Pow M Nat :=
 theorem pow_zero (g : M) : g ^ (0 : Nat) = 1 :=
   rfl
 
-theorem pow_one (g : M) : g ^ (1 : Nat) = g :=
-  calc g ^ 1 -- few of these steps are needed but i'll still do it
-      _ = g ^ Nat.succ 0 := rfl
-      _ = g ^ Nat.zero * g := rfl
-      _ = 1 * g := rfl
-      _ = g := by rw [one_mul]
+theorem pow_one (g : M) : g ^ (1 : Nat) = g := by
+  show 1 * g = g
+  rw [one_mul]
 
 theorem pow_succ (g : M) (n : Nat) : g ^ (n + 1) = g ^ n * g := by
   induction n with
