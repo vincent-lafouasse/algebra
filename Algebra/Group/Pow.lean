@@ -144,14 +144,14 @@ def zpowRec : Int → G → G
   | Int.negSucc n, g => (g ^ (n + 1))⁻¹
 
 instance : Pow G Int :=
-  sorry
+  Pow.mk λ g i => zpowRec i g
 
 -- the defining equations
 theorem zpow_natCast (g : G) (n : Nat) : g ^ (n : Int) = g ^ n :=
-  sorry
+  rfl
 
 theorem zpow_negSucc (g : G) (n : Nat) : g ^ (Int.negSucc n) = (g ^ (n + 1))⁻¹ :=
-  sorry
+  rfl
 
 theorem zpow_zero (g : G) : g ^ (0 : Int) = 1 :=
   sorry
