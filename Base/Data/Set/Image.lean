@@ -177,8 +177,19 @@ theorem preimage_union {f : α → β} {s t : Set β} : f ⁻¹' (s ∪ t) = f �
 theorem preimage_univ {f : α → β} : f ⁻¹' univ = univ :=
   Set.Subset.antisymm (λ _ _ => Set.mem_univ _) (λ _ _ => Set.mem_univ _)
 
-theorem image_union (f : α → β) (s t : Set α) : f '' (s ∪ t) = f '' s ∪ f '' t :=
-  sorry
+theorem image_union (f : α → β) (s t : Set α) : f '' (s ∪ t) = f '' s ∪ f '' t := by
+  apply Set.Subset.antisymm
+  · intro y ⟨x, ⟨hx, hf⟩⟩
+    exact
+      match hx with
+      | Or.inl hs => Or.inl ⟨x, ⟨hs, hf⟩⟩
+      | Or.inr ht => Or.inr ⟨x, ⟨ht, hf⟩⟩
+  · intro y h
+    match h with
+    | Or.inl ⟨x, ⟨hs, hf⟩⟩ =>
+      exists x; exact ⟨Or.inl hs, hf⟩
+    | Or.inr ⟨x, ⟨ht, hf⟩⟩ =>
+      exists x; exact ⟨Or.inr ht, hf⟩
 
 -- only `⊆`: two different points of `s` and `t` can have the same image
 theorem image_inter_subset (f : α → β) (s t : Set α) : f '' (s ∩ t) ⊆ f '' s ∩ f '' t :=
