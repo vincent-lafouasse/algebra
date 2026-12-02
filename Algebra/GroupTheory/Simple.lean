@@ -36,6 +36,8 @@ theorem IsSimpleGroup.isSimpleGroup_of_surjective {H : Type v} [Group H] [IsSimp
     intro K hK_norm
     let N := Subgroup.comap f K
     have hN_norm : N.Normal := Subgroup.normal_comap f
+    let K' := Subgroup.map f N
+    have hK'_norm : K'.Normal := Subgroup.Normal.map hN_norm f hf
     match IsSimpleGroup.eq_bot_or_eq_top_of_normal N with
     | Or.inl hN_bot => sorry
     | Or.inr hN_top => sorry
