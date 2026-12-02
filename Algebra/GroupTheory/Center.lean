@@ -28,7 +28,7 @@ def center : Subgroup G where
 variable {G}
 
 theorem mem_center_iff {x : G} : x ∈ center G ↔ ∀ g : G, Commute x g :=
-  sorry
+  Iff.rfl
 
 instance : (center G).Normal :=
   sorry
