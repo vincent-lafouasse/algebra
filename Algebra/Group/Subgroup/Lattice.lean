@@ -57,8 +57,7 @@ instance : Max (Subgroup G) :=
   Max.mk λ H K =>
     let carrier : Set G := H ∪ K
     have this_one_mem : 1 ∈ carrier := sorry
-    have this_mul_mem {a b : G} : a ∈ carrier → b ∈ carrier → a * b ∈ carrier :=
-      sorry
+    have this_mul_mem {a b : G} : a ∈ carrier → b ∈ carrier → a * b ∈ carrier := sorry
     have this_inv_mul {x : G} : x ∈ carrier → x⁻¹ ∈ carrier := sorry
     Subgroup.mk carrier this_mul_mem this_one_mem this_inv_mul
 
@@ -98,8 +97,7 @@ protected theorem eq_top_iff' (H : Subgroup G) : H = ⊤ ↔ ∀ x : G, x ∈ H 
 
 -- (Mathlib: the general order lemmas `bot_le`, `le_top`, `inf_le_left`, `inf_le_right`, `le_inf`)
 
-protected theorem le_top {H : Subgroup G} : H ≤ ⊤ :=
-  λ x _ => Subgroup.mem_top x
+protected theorem le_top {H : Subgroup G} : H ≤ ⊤ := λ x _ => Subgroup.mem_top x
 
 protected theorem bot_le {H : Subgroup G} : ⊥ ≤ H := by
   intro _ h
@@ -116,13 +114,17 @@ protected theorem inf_le_right (H K : Subgroup G) : H ⊓ K ≤ K :=
 protected theorem le_inf {H K L : Subgroup G} (hK : L ≤ H) (hL : L ≤ K) : L ≤ H ⊓ K :=
   sorry
 
-protected theorem min_bot_absorbant {H : Subgroup G} : H ⊓ ⊥ = ⊥ := sorry
+protected theorem min_bot_absorbant {H : Subgroup G} : H ⊓ ⊥ = ⊥ :=
+  sorry
 
-protected theorem min_top_id {H : Subgroup G} : H ⊓ ⊤ = H := sorry
+protected theorem min_top_id {H : Subgroup G} : H ⊓ ⊤ = H :=
+  sorry
 
-protected theorem max_bot_id {H : Subgroup G} : H ⊔ ⊥ = H := sorry
+protected theorem max_bot_id {H : Subgroup G} : H ⊔ ⊥ = H :=
+  sorry
 
-protected theorem max_top_absorbant {H : Subgroup G} : H ⊔ ⊤ = ⊤ := sorry
+protected theorem max_top_absorbant {H : Subgroup G} : H ⊔ ⊤ = ⊤ :=
+  sorry
 
 end Subgroup
 
