@@ -143,8 +143,13 @@ theorem map_bot (f : G →* N) : map f ⊥ = ⊥ := by
   rw [@MonoidHom.map_one]
 
 -- a surjective hom maps the whole group onto the whole group
-theorem map_top_of_surjective (f : G →* N) (h : Function.Surjective f) : map f ⊤ = ⊤ :=
-  sorry
+theorem map_top_of_surjective (f : G →* N) (h : Function.Surjective f) : map f ⊤ = ⊤ := by
+  apply SetLike.ext'
+  show f '' Set.univ = Set.univ
+  refine Set.Subset.antisymm (λ _ _ => Set.mem_univ _) ?_
+  intro y _
+  obtain ⟨x, _⟩ := h y
+  exists x
 
 /-! ### A subgroup of `K`, from a subgroup of `G`
 
