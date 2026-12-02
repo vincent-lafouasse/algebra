@@ -31,20 +31,19 @@ theorem Subgroup.Normal.eq_bot_or_eq_top [IsSimpleGroup G] (H : Subgroup G) [H.N
 -- `map f (comap f K) = K` (`map_comap_eq_self_of_surjective`), and `⊤` goes to `⊤`, `⊥` to `⊥`.
 open Subgroup in
 theorem IsSimpleGroup.isSimpleGroup_of_surjective {H : Type v} [Group H] [IsSimpleGroup G]
-    [Nontrivial H] (f : G →* H) (hf : Function.Surjective f) : IsSimpleGroup H
-    where
-  eq_bot_or_eq_top_of_normal := by
-    intro K hK_norm
-    let N := comap f K
-    have hN_norm : N.Normal := normal_comap f
-    have he : K = map f N := map_comap_eq_self_of_surjective hf K |> Eq.symm
-    rw [he]
-    match IsSimpleGroup.eq_bot_or_eq_top_of_normal N with
-    | Or.inl hN_bot =>
-      rw [hN_bot]
-      exact Or.inl <| map_bot f
-    | Or.inr hN_top =>
-      rw [hN_top]
-      exact Or.inr <| map_top_of_surjective f hf
+    [Nontrivial H] (f : G →* H) (hf : Function.Surjective f) : IsSimpleGroup H := by
+  refine { eq_bot_or_eq_top_of_normal := ?_ }
+  intro K _
+  let N := comap f K
+  have _ : N.Normal := normal_comap f
+  have he : K = map f N := map_comap_eq_self_of_surjective hf K |> Eq.symm
+  rw [he]
+  match IsSimpleGroup.eq_bot_or_eq_top_of_normal N with
+  | Or.inl hN_bot =>
+    rw [hN_bot]
+    exact Or.inl <| map_bot f
+  | Or.inr hN_top =>
+    rw [hN_top]
+    exact Or.inr <| map_top_of_surjective f hf
 
 end My
