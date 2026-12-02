@@ -68,6 +68,13 @@ which mirrors the tree and is not built.
 | `Algebra/GroupTheory/Simple.lean` | `IsSimpleGroup` | `GroupTheory/Subgroup/Simple` |
 | `Exercises/` | exercise sheets, stated with the library above | |
 
+Tooling, outside the two libraries: `Tools/` is a third `lean_lib`, for meta-Lean that reads the
+compiled libraries (nothing in `Base` or `Algebra` imports it; not built by default).
+
+| File | Contents |
+|---|---|
+| `Tools/Imports.lean`, `Tools/ImportsMain.lean` | the import graph, as DOT: `lake exe imports` |
+
 ## Building
 
 ```
@@ -168,6 +175,8 @@ The BibTeX entries are in [`references.bib`](references.bib).
 [mC20] The mathlib Community, “The Lean Mathematical Library”, in *Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs* (CPP 2020), ACM, 2020, 367–381, <https://doi.org/10.1145/3372885.3373824>. The Lean 4 library this project tracks is at <https://github.com/leanprover-community/mathlib4>.
 
 [mC-docs] The mathlib Community, *Mathlib documentation*, <https://leanprover-community.github.io/mathlib4_docs/>. Consulted constantly: the names, statements and file layout here track it.
+
+[PTA+] A. Paulino, D. Testa, E. Ayers, E. Karunus, H. Böving, J. Limperg, S. Gadgil, S. Bhat, *Metaprogramming in Lean 4*, <https://leanprover-community.github.io/lean4-metaprogramming-book/>.
 
 [Per96] D. Perrin, *Cours d'algèbre*, Ellipses, Paris, 1996.
 

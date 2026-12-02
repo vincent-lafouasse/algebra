@@ -22,6 +22,17 @@ name = "Algebra"
 [[lean_lib]]
 name = "Exercises"
 
+# meta-Lean tooling (the dependency-graph side quest): reads the compiled libraries, which never
+# import it. Not a default target.
+[[lean_lib]]
+name = "Tools"
+
+# `lake exe imports`: the import graph of `Base` and `Algebra`, as DOT
+[[lean_exe]]
+name = "imports"
+root = "Tools.ImportsMain"
+supportInterpreter = true
+
 # dev tooling only (`scripts/lint.sh`); `Algebra` never imports it
 [[require]]
 name = "batteries"

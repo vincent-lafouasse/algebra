@@ -267,6 +267,10 @@ the DAG of which declarations each proof uses (viewer TBD). Easy version only. E
 statements vs from proofs; the cone of a theorem coloured by `check.py` status; dead ends (lemmas
 with no dependents).
 
+Started with the module level: `Tools/Imports` ○ (`importGraph`, `restrictTo`, `toDot`) and
+`lake exe imports` ○, the import graph of `Base` and `Algebra` as DOT. Reference: *Metaprogramming
+in Lean 4* (`Paulino2024metaprogramming`).
+
 ---
 
 ## Decisions pending
