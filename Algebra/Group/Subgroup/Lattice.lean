@@ -107,6 +107,11 @@ protected theorem inf_le_right (H K : Subgroup G) : H ⊓ K ≤ K :=
 protected theorem le_inf {H K L : Subgroup G} (hK : L ≤ H) (hL : L ≤ K) : L ≤ H ⊓ K :=
   sorry
 
+example {H : Subgroup G} : H ⊓ ⊥ = ⊥ := sorry
+example {H : Subgroup G} : H ⊓ ⊤ = H := sorry
+-- example {H : Subgroup G} : H ⊔ ⊥ = H := sorry
+-- example {H : Subgroup G} : H ⊔ ⊤ = ⊤ := sorry
+
 end Subgroup
 
 end My
