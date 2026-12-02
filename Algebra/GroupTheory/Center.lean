@@ -17,9 +17,13 @@ variable (G : Type u) [Group G]
 
 def center : Subgroup G where
   carrier := {x | ∀ g : G, Commute x g}
-  mul_mem' := sorry
-  one_mem' := sorry
-  inv_mem' := sorry
+  mul_mem' := by
+    intro a b ha hb x
+    exact Commute.mul_left (ha x) (hb x)
+  one_mem' := Commute.one_left
+  inv_mem' := by
+    intro a ha x
+    exact Commute.inv_left (ha x)
 
 variable {G}
 
