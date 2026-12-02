@@ -62,48 +62,48 @@ instance : Max (Subgroup G) :=
     have this_inv_mul {x : G} : x ∈ carrier → x⁻¹ ∈ carrier := sorry
     Subgroup.mk carrier this_mul_mem this_one_mem this_inv_mul
 
-theorem mem_bot {x : G} : x ∈ (⊥ : Subgroup G) ↔ x = 1 :=
+protected theorem mem_bot {x : G} : x ∈ (⊥ : Subgroup G) ↔ x = 1 :=
   Iff.rfl
 
-theorem mem_top (x : G) : x ∈ (⊤ : Subgroup G) :=
+protected theorem mem_top (x : G) : x ∈ (⊤ : Subgroup G) :=
   trivial
 
-theorem mem_inf {p p' : Subgroup G} {x : G} : x ∈ p ⊓ p' ↔ x ∈ p ∧ x ∈ p' :=
+protected theorem mem_inf {p p' : Subgroup G} {x : G} : x ∈ p ⊓ p' ↔ x ∈ p ∧ x ∈ p' :=
   Iff.rfl
 
 -- bot_le might come in handy. refactor later
-theorem eq_bot_iff_forall (H : Subgroup G) : H = ⊥ ↔ ∀ x, x ∈ H → x = 1 := by
+protected theorem eq_bot_iff_forall (H : Subgroup G) : H = ⊥ ↔ ∀ x, x ∈ H → x = 1 := by
   constructor
   · intro h _ hx
     subst h
-    exact mem_bot.mp hx
+    exact Subgroup.mem_bot.mp hx
   · intro h
     apply Subgroup.ext
     intro x
-    rw [mem_bot]
+    rw [Subgroup.mem_bot]
     constructor
     · exact h x
     · intro h1
       subst h1
       exact H.one_mem
 
-theorem eq_top_iff' (H : Subgroup G) : H = ⊤ ↔ ∀ x : G, x ∈ H := by
+protected theorem eq_top_iff' (H : Subgroup G) : H = ⊤ ↔ ∀ x : G, x ∈ H := by
   constructor
   · intro h; subst h
-    exact λ x => mem_top x
+    exact λ x => Subgroup.mem_top x
   · intro h
     apply Subgroup.ext
     intro x
-    exact ⟨λ _ => mem_top x, λ _ => h x⟩
+    exact ⟨λ _ => Subgroup.mem_top x, λ _ => h x⟩
 
 -- (Mathlib: the general order lemmas `bot_le`, `le_top`, `inf_le_left`, `inf_le_right`, `le_inf`)
 
 protected theorem le_top {H : Subgroup G} : H ≤ ⊤ :=
-  λ x _ => mem_top x
+  λ x _ => Subgroup.mem_top x
 
 protected theorem bot_le {H : Subgroup G} : ⊥ ≤ H := by
   intro _ h
-  rw [mem_bot] at h
+  rw [Subgroup.mem_bot] at h
   rw [h]
   exact H.one_mem
 

@@ -143,7 +143,7 @@ theorem map_comap_eq_self_of_surjective {f : G →* N} (hf : Function.Surjective
   rw [MonoidHom.range_eq_top.mpr hf]
   refine Subgroup.le_antisymm Set.inter_subset_right ?_
   intro y h
-  exact ⟨mem_top y, h⟩
+  exact ⟨Subgroup.mem_top y, h⟩
 
 -- the image of the trivial subgroup is trivial
 theorem map_bot (f : G →* N) : map f ⊥ = ⊥ := by

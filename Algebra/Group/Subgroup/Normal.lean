@@ -43,15 +43,15 @@ theorem Normal.mem_comm_iff {H : Subgroup G} (nH : H.Normal) {a b : G} : a * b �
 instance normal_bot : (⊥ : Subgroup G).Normal :=
   have h : ∀ n, n ∈ ⊥ → ∀ g : G, g * n * g⁻¹ ∈ ⊥ := by
     intro n hn g
-    rw [mem_bot]
-    rw [mem_bot] at hn
+    rw [Subgroup.mem_bot]
+    rw [Subgroup.mem_bot] at hn
     subst hn
     rw [mul_one]
     exact mul_inv_cancel g
   Normal.mk h
 
 instance normal_top : (⊤ : Subgroup G).Normal :=
-  have h : ∀ n, n ∈ ⊤ → ∀ g : G, g * n * g⁻¹ ∈ ⊤ := λ _ _ _ => mem_top _
+  have h : ∀ n, n ∈ ⊤ → ∀ g : G, g * n * g⁻¹ ∈ ⊤ := λ _ _ _ => Subgroup.mem_top _
   Normal.mk h
 
 instance normal_inf_normal (H K : Subgroup G) [H.Normal] [K.Normal] : (H ⊓ K).Normal :=
