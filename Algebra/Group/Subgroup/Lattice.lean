@@ -59,6 +59,9 @@ theorem mem_bot {x : G} : x ∈ (⊥ : Subgroup G) ↔ x = 1 :=
 theorem mem_top (x : G) : x ∈ (⊤ : Subgroup G) :=
   trivial
 
+theorem subset_top {H : Subgroup G} : H ≤ ⊤ :=
+  λ x _ => mem_top x
+
 theorem mem_inf {p p' : Subgroup G} {x : G} : x ∈ p ⊓ p' ↔ x ∈ p ∧ x ∈ p' :=
   Iff.rfl
 
