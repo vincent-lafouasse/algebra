@@ -120,6 +120,9 @@ theorem gc_map_comap (f : G →* N) : GaloisConnection (map f) (comap f) := λ _
 theorem le_comap_map (f : G →* N) (H : Subgroup G) : H ≤ comap f (map f H) :=
   Set.subset_preimage_image f H
 
+theorem map_comap_le (f : G →* N) (H : Subgroup N) : map f (comap f H) ≤ f.range := by
+  sorry
+
 theorem map_comap_eq (f : G →* N) (H : Subgroup N) : map f (comap f H) = f.range ⊓ H :=
   sorry
 
