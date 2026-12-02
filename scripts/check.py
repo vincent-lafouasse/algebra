@@ -473,6 +473,7 @@ def main() -> None:
                 )
         else:
             print(*conditional, sep="\n")
+            print()
             print("  details: uv run scripts/check.py -v, or --why <name>")
         print(
             paint("\npostulates behind them:", BOLD),
