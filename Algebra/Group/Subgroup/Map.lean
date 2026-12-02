@@ -122,12 +122,11 @@ theorem le_comap_map (f : G →* N) (H : Subgroup G) : H ≤ comap f (map f H) :
 
 theorem map_comap_le (f : G →* N) (H : Subgroup N) : map f (comap f H) ≤ f.range ⊓ H := by
   intro y ⟨x, ⟨hx, hf⟩⟩
-  apply And.intro
-  · exact ⟨x, hf⟩
-  · rw [coe_comap] at hx
-    rw [Set.mem_preimage] at hx
-    rw [hf] at hx
-    exact hx
+  refine And.intro ⟨x, hf⟩ ?_
+  rw [coe_comap] at hx
+  rw [Set.mem_preimage] at hx
+  rw [hf] at hx
+  exact hx
 
 theorem map_comap_eq (f : G →* N) (H : Subgroup N) : map f (comap f H) = f.range ⊓ H :=
   sorry
