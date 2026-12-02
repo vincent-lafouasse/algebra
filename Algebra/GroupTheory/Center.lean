@@ -16,14 +16,14 @@ namespace Subgroup
 variable (G : Type u) [Group G]
 
 def center : Subgroup G where
-  carrier := {z | ∀ g : G, Commute z g}
+  carrier := {x | ∀ g : G, Commute x g}
   mul_mem' := sorry
   one_mem' := sorry
   inv_mem' := sorry
 
 variable {G}
 
-theorem mem_center_iff {z : G} : z ∈ center G ↔ ∀ g : G, Commute z g :=
+theorem mem_center_iff {x : G} : x ∈ center G ↔ ∀ g : G, Commute x g :=
   sorry
 
 instance : (center G).Normal :=
