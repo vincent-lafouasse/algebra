@@ -239,7 +239,10 @@ theorem range_eq_univ {f : α → β} : range f = univ ↔ Function.Surjective f
   · intro h
     replace h := image_preimage_eq univ h
     refine Set.Subset.antisymm (λ y _ => mem_univ y) ?_
-    sorry
+    rw [← h]; clear h
+    rw [@preimage_univ]
+    rw [@image_univ]
+    exact Set.Subset.refl _
 
 end Set
 
