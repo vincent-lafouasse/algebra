@@ -136,7 +136,7 @@ theorem map_comap_eq_self_of_surjective {f : G →* N} (h : Function.Surjective 
   sorry
 
 -- the image of the trivial subgroup is trivial
-theorem map_bot (f : G →* N) : (⊥ : Subgroup G).map f = ⊥ :=
+theorem map_bot (f : G →* N) : map f ⊥ = ⊥ := by
   sorry
 
 -- a surjective hom maps the whole group onto the whole group
