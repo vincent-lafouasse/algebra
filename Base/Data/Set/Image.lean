@@ -175,7 +175,7 @@ theorem preimage_union {f : α → β} {s t : Set β} : f ⁻¹' (s ∪ t) = f �
       | Or.inr ht => Or.inr ht
 
 theorem preimage_univ {f : α → β} : f ⁻¹' univ = univ :=
-  sorry
+  Set.Subset.antisymm (λ _ _ => Set.mem_univ _) (λ _ _ => Set.mem_univ _)
 
 theorem image_union (f : α → β) (s t : Set α) : f '' (s ∪ t) = f '' s ∪ f '' t :=
   sorry
