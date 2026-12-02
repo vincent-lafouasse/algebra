@@ -45,8 +45,10 @@ theorem pow_succ (g : M) (n : Nat) : g ^ (n + 1) = g ^ n * g := by
   | zero => rfl
   | succ n _ => rfl
 
-theorem one_pow (n : Nat) : (1 : M) ^ n = 1 :=
-  sorry
+theorem one_pow (n : Nat) : (1 : M) ^ n = 1 := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [pow_succ, ih, one_mul]
 
 theorem pow_add (g : M) (m n : Nat) : g ^ (m + n) = g ^ m * g ^ n :=
   sorry
