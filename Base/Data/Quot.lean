@@ -190,6 +190,10 @@ protected def map {ra : α → α → Prop} {rb : β → β → Prop} (f : α �
     exact Quot.sound (h hr)
   Quot.lift g hg
 
+theorem lift_mk {r : α → α → Prop} (f : α → γ) (h : ∀ a₁ a₂, r a₁ a₂ → f a₁ = f a₂) (a : α) :
+    Quot.lift f h (Quot.mk r a) = f a :=
+  rfl
+
 /-- An equivalence `e : α ≃ β` with `ra a₁ a₂ ↔ rb (e a₁) (e a₂)` passes to the quotients. -/
 protected def congr {ra : α → α → Prop} {rb : β → β → Prop} (e : α ≃ β)
     (eq : ∀ a₁ a₂, ra a₁ a₂ ↔ rb (e a₁) (e a₂)) : Quot ra ≃ Quot rb := by
