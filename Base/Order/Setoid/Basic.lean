@@ -113,10 +113,14 @@ def quotientKerEquivOfRightInverse (f : α → β) (g : β → α) (hf : Functio
       _ = y := by rw [hf]
   Equiv.mk toFun invFun left_inv right_inv
 
+#print Function.rightInverse_surjInv
+
 /-- A surjective `f`: the quotient by its kernel is in bijection with all of `β`. -/
 noncomputable def quotientKerEquivOfSurjective (f : α → β) (hf : Function.Surjective f) :
     Quotient (Setoid.ker f) ≃ β :=
-  sorry
+  let g := Function.surjInv hf
+  let hf : Function.LeftInverse f g := Function.rightInverse_surjInv hf
+  quotientKerEquivOfRightInverse f g hf
 
 -- (not in Mathlib) corestricting `f` to its range doesn't change which points it glues
 theorem ker_rangeFactorization (f : α → β) (a b : α) :
