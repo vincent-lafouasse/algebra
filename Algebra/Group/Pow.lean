@@ -100,11 +100,11 @@ theorem pow_add (g : M) (m n : Nat) : g ^ (m + n) = g ^ m * g ^ n := by
       _ = g ^ m * g ^ (n + 1) := by rw [pow_succ]
 
 theorem pow_succ' (g : M) (n : Nat) : g ^ (n + 1) = g * g ^ n := by
-  induction n with
-  | zero =>
+  match n with
+  | Nat.zero =>
     show g ^ 1 = g * 1
     rw [pow_one, mul_one]
-  | succ n ih =>
+  | Nat.succ n =>
     calc
       g ^ (n + 1 + 1)
       _ = g ^ (n + 1) * g := by rw [pow_succ]
