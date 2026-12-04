@@ -132,8 +132,9 @@ theorem pow_mul (g : M) (m n : Nat) : g ^ (m * n) = (g ^ m) ^ n := by
       _ = (g ^ m) ^ n * g ^ m := by rw [ih]
       _ = (g ^ m) ^ (n + 1) := by rw [pow_succ]
 
-theorem pow_mul' (g : M) (m n : Nat) : g ^ (m * n) = (g ^ n) ^ m :=
-  sorry
+theorem pow_mul' (g : M) (m n : Nat) : g ^ (m * n) = (g ^ n) ^ m := by
+  rw [Nat.mul_comm]
+  exact pow_mul g n m
 
 -- (ab)ⁿa = a(ba)ⁿ: no commutativity needed
 theorem mul_pow_mul (a b : M) (n : Nat) : (a * b) ^ n * a = a * (b * a) ^ n :=
