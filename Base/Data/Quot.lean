@@ -184,8 +184,11 @@ namespace Quot
 /-- `f` on classes, for an `f` that sends related elements to related elements. -/
 protected def map {ra : α → α → Prop} {rb : β → β → Prop} (f : α → β)
     (h : ∀ ⦃a b : α⦄, ra a b → rb (f a) (f b)) : Quot ra → Quot rb :=
-  let g : α → Quot rb := sorry
-  have hg : ∀ (a b : α), ra a b → g a = g b := sorry
+  let g : α → Quot rb := Quot.mk rb ∘ f
+  have hg : ∀ (a b : α), ra a b → g a = g b := by
+    intro a b hr
+    have hrf : rb (f a) (f b) := sorry
+    exact Quot.sound hrf
   Quot.lift g hg
 
 /-- An equivalence `e : α ≃ β` with `ra a₁ a₂ ↔ rb (e a₁) (e a₂)` passes to the quotients. -/
