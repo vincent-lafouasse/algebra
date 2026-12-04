@@ -93,11 +93,13 @@ theorem kerLift_surjective {f : α → β} (hf : Function.Surjective f) : Functi
 /-- With a right inverse `g` of `f` in hand, the inverse needs no choice. -/
 def quotientKerEquivOfRightInverse (f : α → β) (g : β → α) (hf : Function.RightInverse g f) :
     Quotient (Setoid.ker f) ≃ β :=
-  have hf' : Function.Surjective f := Function.RightInverse.surjective hf
-  have ker_inj := kerLift_injective f
-  have ker_surj := kerLift_surjective hf'
-  have ker_bij : Function.Bijective (kerLift f) := ⟨ker_inj, ker_surj⟩
-  sorry
+  let toFun : Quotient (Setoid.ker f) → β := kerLift f
+  let invFun : β → Quotient (Setoid.ker f) := (λ (x : α) => ⟦x⟧) ∘ g
+  have left_inv : Function.LeftInverse invFun toFun :=
+    sorry
+  have right_inv : Function.RightInverse invFun toFun :=
+    sorry
+  Equiv.mk toFun invFun left_inv right_inv
 
 /-- A surjective `f`: the quotient by its kernel is in bijection with all of `β`. -/
 noncomputable def quotientKerEquivOfSurjective (f : α → β) (hf : Function.Surjective f) :
