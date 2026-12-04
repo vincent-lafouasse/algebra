@@ -40,6 +40,48 @@ theorem pow_one (g : M) : g ^ (1 : Nat) = g := by
 theorem pow_succ (g : M) (n : Nat) : g ^ (n + 1) = g ^ n * g :=
   rfl
 
+/-! ### Commuting with powers -/
+
+namespace Commute
+
+variable {a b : M}
+
+theorem pow_left (h : Commute a b) (n : Nat) : Commute (a ^ n) b := by
+  induction n with
+  | zero => exact Commute.one_left b
+  | succ n ih => exact Commute.mul_left ih h
+
+theorem pow_right (h : Commute a b) (n : Nat) : Commute a (b ^ n) :=
+  Commute.symm <| pow_left h.symm n
+
+theorem pow_pow (h : Commute a b) (m n : Nat) : Commute (a ^ m) (b ^ n) :=
+  pow_right (pow_left h m) n
+
+theorem self_pow (g : M) (n : Nat) : Commute g (g ^ n) :=
+  pow_right (Commute.refl g) n
+
+theorem pow_self (g : M) (n : Nat) : Commute (g ^ n) g :=
+  Commute.symm <| self_pow g n
+
+theorem pow_pow_self (g : M) (m n : Nat) : Commute (g ^ m) (g ^ n) :=
+  pow_pow (Commute.refl g) m n
+
+-- (ab)^n = a^n b^n needs a and b to commute: false in general
+protected theorem mul_pow (h : Commute a b) (n : Nat) : (a * b) ^ n = a ^ n * b ^ n := by
+  induction n with
+  | zero => rw [pow_zero, pow_zero, pow_zero, one_mul]
+  | succ n ih =>
+    calc
+      (a * b) ^ (n + 1)
+      _ = (a * b) ^ n * (a * b) := pow_succ (a * b) n
+      _ = a ^ n * b ^ n * (a * b) := by rw [ih]
+      _ = a ^ n * (b ^ n * a) * b := by simp only [mul_assoc]
+      _ = a ^ n * (a * b ^ n) * b := by rw [Commute.eq <| pow_right h n]
+      _ = (a ^ n * a) * (b ^ n * b) := by simp only [mul_assoc]
+      _ = a ^ (n + 1) * b ^ (n + 1) := by rw [← pow_succ, ← pow_succ]
+
+end Commute
+
 theorem one_pow (n : Nat) : (1 : M) ^ n = 1 := by
   induction n with
   | zero => rfl
@@ -88,48 +130,6 @@ theorem pow_mul_pow_sub (g : M) {m n : Nat} (h : m ≤ n) : g ^ m * g ^ (n - m) 
 
 theorem pow_sub_mul_pow (g : M) {m n : Nat} (h : m ≤ n) : g ^ (n - m) * g ^ m = g ^ n :=
   sorry
-
-/-! ### Commuting with powers -/
-
-namespace Commute
-
-variable {a b : M}
-
-theorem pow_left (h : Commute a b) (n : Nat) : Commute (a ^ n) b := by
-  induction n with
-  | zero => exact Commute.one_left b
-  | succ n ih => exact Commute.mul_left ih h
-
-theorem pow_right (h : Commute a b) (n : Nat) : Commute a (b ^ n) :=
-  Commute.symm <| pow_left h.symm n
-
-theorem pow_pow (h : Commute a b) (m n : Nat) : Commute (a ^ m) (b ^ n) :=
-  pow_right (pow_left h m) n
-
-theorem self_pow (g : M) (n : Nat) : Commute g (g ^ n) :=
-  pow_right (Commute.refl g) n
-
-theorem pow_self (g : M) (n : Nat) : Commute (g ^ n) g :=
-  Commute.symm <| self_pow g n
-
-theorem pow_pow_self (g : M) (m n : Nat) : Commute (g ^ m) (g ^ n) :=
-  pow_pow (Commute.refl g) m n
-
--- (ab)^n = a^n b^n needs a and b to commute: false in general
-protected theorem mul_pow (h : Commute a b) (n : Nat) : (a * b) ^ n = a ^ n * b ^ n := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero, pow_zero, one_mul]
-  | succ n ih =>
-    calc
-      (a * b) ^ (n + 1)
-      _ = (a * b) ^ n * (a * b) := pow_succ (a * b) n
-      _ = a ^ n * b ^ n * (a * b) := by rw [ih]
-      _ = a ^ n * (b ^ n * a) * b := by simp only [mul_assoc]
-      _ = a ^ n * (a * b ^ n) * b := by rw [Commute.eq <| pow_right h n]
-      _ = (a ^ n * a) * (b ^ n * b) := by simp only [mul_assoc]
-      _ = a ^ (n + 1) * b ^ (n + 1) := by rw [← pow_succ, ← pow_succ]
-
-end Commute
 
 -- powers of the same element commute
 theorem pow_mul_comm (g : M) (m n : Nat) : g ^ m * g ^ n = g ^ n * g ^ m :=
