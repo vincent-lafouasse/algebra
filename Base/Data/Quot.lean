@@ -208,6 +208,9 @@ protected def congr {ra : α → α → Prop} {rb : β → β → Prop} (e : α 
   let invFun := Quot.map e.invFun eq'
   have left : Function.LeftInverse invFun toFun := by
     intro qα
+    show Quot.map e.symm _ (Quot.map e _ qα) = qα
+    let ⟨x, hx⟩ := Quot.exists_rep qα
+    subst hx
     sorry
   have right : Function.LeftInverse toFun invFun := by
     intro qβ
