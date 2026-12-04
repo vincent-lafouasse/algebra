@@ -95,15 +95,20 @@ def quotientKerEquivOfRightInverse (f : α → β) (g : β → α) (hf : Functio
     Quotient (Setoid.ker f) ≃ β :=
   let toFun : Quotient (Setoid.ker f) → β := kerLift f
   let invFun : β → Quotient (Setoid.ker f) := λ y => Quotient.mk _ (g y)
+  have h := piecewise_constant f
   have left_inv : Function.LeftInverse invFun toFun := by
     intro (q : Quotient (Setoid.ker f))
     calc
       invFun (toFun q)
-      _ = Quotient.mk _ (g <| Quotient.lift f (piecewise_constant f) q) := by rfl
+      _ = Quotient.mk _ (g <| Quotient.lift f h q) := by rfl
       _ = q := sorry
   have right_inv : Function.LeftInverse toFun invFun := by
     intro y
-    sorry
+    calc
+      toFun (invFun y)
+      _ = Quotient.lift f h (Quotient.mk _ (g y)) := rfl
+      _ = f (g y) := by rw [Quotient.lift_mk f h (g y)]
+      _ = y := by rw [hf]
   Equiv.mk toFun invFun left_inv right_inv
 
 /-- A surjective `f`: the quotient by its kernel is in bijection with all of `β`. -/
