@@ -143,7 +143,7 @@ theorem pow_mul_comm' (g : M) (n : Nat) : g ^ n * g = g * g ^ n :=
   Commute.eq <| Commute.pow_self g n
 
 theorem mul_pow {M : Type u} [CommMonoid M] (a b : M) (n : Nat) : (a * b) ^ n = a ^ n * b ^ n :=
-  Commute.mul_pow (Commute.of_eq <| CommMonoid.mul_comm a b) n
+  Commute.mul_pow (Commute.all a b) n
 
 end Monoid
 
