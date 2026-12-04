@@ -113,8 +113,6 @@ def quotientKerEquivOfRightInverse (f : α → β) (g : β → α) (hf : Functio
       _ = y := by rw [hf]
   Equiv.mk toFun invFun left_inv right_inv
 
-#print Function.rightInverse_surjInv
-
 /-- A surjective `f`: the quotient by its kernel is in bijection with all of `β`. -/
 noncomputable def quotientKerEquivOfSurjective (f : α → β) (hf : Function.Surjective f) :
     Quotient (Setoid.ker f) ≃ β :=
