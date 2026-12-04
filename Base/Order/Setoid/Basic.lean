@@ -94,10 +94,13 @@ theorem kerLift_surjective {f : α → β} (hf : Function.Surjective f) : Functi
 def quotientKerEquivOfRightInverse (f : α → β) (g : β → α) (hf : Function.RightInverse g f) :
     Quotient (Setoid.ker f) ≃ β :=
   let toFun : Quotient (Setoid.ker f) → β := kerLift f
-  let invFun : β → Quotient (Setoid.ker f) := (λ (x : α) => ⟦x⟧) ∘ g
+  let invFun : β → Quotient (Setoid.ker f) := λ y => Quotient.mk _ (g y)
   have left_inv : Function.LeftInverse invFun toFun := by
-    intro q
-    sorry
+    intro (q : Quotient (Setoid.ker f))
+    calc
+      invFun (toFun q)
+      _ = Quotient.mk _ (g <| Quotient.lift f (piecewise_constant f) q) := by rfl
+      _ = q := sorry
   have right_inv : Function.LeftInverse toFun invFun := by
     intro y
     sorry
