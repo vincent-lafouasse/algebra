@@ -96,12 +96,18 @@ def quotientKerEquivOfRightInverse (f : α → β) (g : β → α) (hf : Functio
   let toFun : Quotient (Setoid.ker f) → β := kerLift f
   let invFun : β → Quotient (Setoid.ker f) := λ y => Quotient.mk _ (g y)
   have h := piecewise_constant f
+  let s := Setoid.ker f
   have left_inv : Function.LeftInverse invFun toFun := by
-    intro (q : Quotient (Setoid.ker f))
+    intro q
+    let ⟨x, hx⟩ := Quotient.exists_rep q
     calc
-      invFun (toFun q)
-      _ = Quotient.mk _ (g <| Quotient.lift f h q) := by rfl
-      _ = q := sorry
+      Quotient.mk s (g (Quotient.lift f h q))
+      _ = Quotient.mk s (g (Quotient.lift f h (Quotient.mk _ x))) := by rw [hx]
+      _ = Quotient.mk s (g (f x)) := by rw  [Quotient.lift_mk f h x]
+    rw [← hx]
+    rw [Quotient.eq]
+    show f (g (f x)) = f x
+    rw [hf]
   have right_inv : Function.LeftInverse toFun invFun := by
     intro y
     calc
