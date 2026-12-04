@@ -114,11 +114,8 @@ protected theorem min_bot_absorbing {H : Subgroup G} : H ⊓ ⊥ = ⊥ :=
 protected theorem min_top_id {H : Subgroup G} : H ⊓ ⊤ = H :=
   sorry
 
-protected theorem max_bot_id {H : Subgroup G} : H ⊔ ⊥ = H :=
-  sorry
-
-protected theorem max_top_absorbing {H : Subgroup G} : H ⊔ ⊤ = ⊤ :=
-  sorry
+-- protected theorem max_bot_id {H : Subgroup G} : H ⊔ ⊥ = H := sorry
+-- protected theorem max_top_absorbing {H : Subgroup G} : H ⊔ ⊤ = ⊤ := sorry
 
 end Subgroup
 
