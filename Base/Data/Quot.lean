@@ -194,7 +194,18 @@ protected def map {ra : α → α → Prop} {rb : β → β → Prop} (f : α �
 protected def congr {ra : α → α → Prop} {rb : β → β → Prop} (e : α ≃ β)
     (eq : ∀ a₁ a₂, ra a₁ a₂ ↔ rb (e a₁) (e a₂)) : Quot ra ≃ Quot rb := by
   let toFun := Quot.map e.toFun <| λ a b => (eq a b).mp
-  have foo :  ∀ ⦃a b : β⦄, rb a b → ra (e.invFun a) (e.invFun b) := sorry
+  have foo :  ∀ ⦃a b : β⦄, rb a b → ra (e.invFun a) (e.invFun b) := by
+    intro a b hr
+    let x := e.invFun a
+    let y := e.invFun b
+    have hx : e.toFun x = a := sorry
+    have hy : e.toFun y = b := sorry
+    rw [← hx, ← hy] at hr
+    have h := (eq x y).mpr hr
+    rw [← hx, ← hy]
+    have left := e.left_inv
+    rw [left, left]
+    exact h
   let invFun := Quot.map e.invFun foo
   sorry
 
