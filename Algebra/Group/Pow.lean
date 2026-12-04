@@ -106,13 +106,20 @@ theorem pow_succ' (g : M) (n : Nat) : g ^ (n + 1) = g * g ^ n :=
     _ = g * g ^ n := by rw [Commute.eq <| Commute.pow_self g n]
 
 theorem pow_two (g : M) : g ^ 2 = g * g :=
-  sorry
+  calc
+    g ^ 2
+    _ = g ^ 1 * g := pow_succ g 1
+    _ = g * g := by rw [pow_one]
 
 theorem pow_three' (g : M) : g ^ 3 = g * g * g :=
-  sorry
+  calc
+    g ^ 3
+    _ = g ^ 2 * g := pow_succ g 2
+    _ = g * g * g := by rw [pow_two]
 
-theorem pow_three (g : M) : g ^ 3 = g * (g * g) :=
-  sorry
+theorem pow_three (g : M) : g ^ 3 = g * (g * g) := by
+  rw [pow_three']
+  exact mul_assoc g g g
 
 theorem pow_mul (g : M) (m n : Nat) : g ^ (m * n) = (g ^ m) ^ n :=
   sorry
