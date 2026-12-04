@@ -62,6 +62,9 @@ theorem pow_add (g : M) (m n : Nat) : g ^ (m + n) = g ^ m * g ^ n := by
 theorem pow_succ' (g : M) (n : Nat) : g ^ (n + 1) = g * g ^ n :=
   sorry
 
+theorem pow_two (g : M) : g ^ 2 = g * g :=
+  sorry
+
 theorem pow_three' (g : M) : g ^ 3 = g * g * g :=
   sorry
 
@@ -87,6 +90,13 @@ theorem mul_pow_mul (a b : M) (n : Nat) : (a * b) ^ n * a = a * (b * a) ^ n :=
   sorry
 
 theorem pow_right_comm (g : M) (m n : Nat) : (g ^ m) ^ n = (g ^ n) ^ m :=
+  sorry
+
+-- monoid versions of `pow_sub`: no inverse, so the subtraction stays on the exponent side
+theorem pow_mul_pow_sub (g : M) {m n : Nat} (h : m ≤ n) : g ^ m * g ^ (n - m) = g ^ n :=
+  sorry
+
+theorem pow_sub_mul_pow (g : M) {m n : Nat} (h : m ≤ n) : g ^ (n - m) * g ^ m = g ^ n :=
   sorry
 
 /-! ### Commuting with powers -/
@@ -137,6 +147,12 @@ theorem pow_sub (g : G) {m n : Nat} (h : n ≤ m) : g ^ (m - n) = g ^ m * (g ^ n
 theorem inv_pow (g : G) (n : Nat) : g⁻¹ ^ n = (g ^ n)⁻¹ :=
   sorry
 
+theorem inv_pow_sub (g : G) {m n : Nat} (h : n ≤ m) : g⁻¹ ^ (m - n) = (g ^ m)⁻¹ * g ^ n :=
+  sorry
+
+theorem pow_inv_comm (g : G) (m n : Nat) : g⁻¹ ^ m * g ^ n = g ^ n * g⁻¹ ^ m :=
+  sorry
+
 /-! ### Integer powers -/
 
 def zpowRec : Int → G → G
@@ -172,6 +188,9 @@ theorem zpow_neg_one (g : G) : g ^ (-1 : Int) = g⁻¹ :=
   sorry
 
 theorem inv_zpow (g : G) (k : Int) : g⁻¹ ^ k = (g ^ k)⁻¹ :=
+  sorry
+
+theorem inv_zpow' (g : G) (k : Int) : g⁻¹ ^ k = g ^ (-k) :=
   sorry
 
 theorem zpow_add_one (g : G) (k : Int) : g ^ (k + 1) = g ^ k * g :=
@@ -224,6 +243,15 @@ theorem zpow_left (h : Commute a b) (k : Int) : Commute (a ^ k) b :=
   sorry
 
 theorem zpow_zpow (h : Commute a b) (k l : Int) : Commute (a ^ k) (b ^ l) :=
+  sorry
+
+theorem self_zpow (g : G) (k : Int) : Commute g (g ^ k) :=
+  sorry
+
+theorem zpow_self (g : G) (k : Int) : Commute (g ^ k) g :=
+  sorry
+
+theorem zpow_zpow_self (g : G) (k l : Int) : Commute (g ^ k) (g ^ l) :=
   sorry
 
 protected theorem mul_zpow (h : Commute a b) (k : Int) : (a * b) ^ k = a ^ k * b ^ k :=
