@@ -114,7 +114,7 @@ protected theorem inf_le_right (H K : Subgroup G) : H ⊓ K ≤ K :=
 protected theorem le_inf {H K L : Subgroup G} (hK : L ≤ H) (hL : L ≤ K) : L ≤ H ⊓ K :=
   sorry
 
-protected theorem min_bot_absorbant {H : Subgroup G} : H ⊓ ⊥ = ⊥ :=
+protected theorem min_bot_absorbing {H : Subgroup G} : H ⊓ ⊥ = ⊥ :=
   sorry
 
 protected theorem min_top_id {H : Subgroup G} : H ⊓ ⊤ = H :=
@@ -123,7 +123,7 @@ protected theorem min_top_id {H : Subgroup G} : H ⊓ ⊤ = H :=
 protected theorem max_bot_id {H : Subgroup G} : H ⊔ ⊥ = H :=
   sorry
 
-protected theorem max_top_absorbant {H : Subgroup G} : H ⊔ ⊤ = ⊤ :=
+protected theorem max_top_absorbing {H : Subgroup G} : H ⊔ ⊤ = ⊤ :=
   sorry
 
 end Subgroup
