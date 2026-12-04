@@ -198,8 +198,8 @@ protected def congr {ra : α → α → Prop} {rb : β → β → Prop} (e : α 
     intro a b hr
     let x := e.invFun a
     let y := e.invFun b
-    have hx : e.toFun x = a := sorry
-    have hy : e.toFun y = b := sorry
+    have hx : e.toFun x = a := by rw [e.right_inv]
+    have hy : e.toFun y = b := by rw [e.right_inv]
     rw [← hx, ← hy] at hr
     have h := (eq x y).mpr hr
     rw [← hx, ← hy]
