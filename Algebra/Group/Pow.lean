@@ -37,10 +37,8 @@ theorem pow_one (g : M) : g ^ (1 : Nat) = g := by
   show 1 * g = g
   rw [one_mul]
 
-theorem pow_succ (g : M) (n : Nat) : g ^ (n + 1) = g ^ n * g := by
-  induction n with
-  | zero => rfl
-  | succ n _ => rfl
+theorem pow_succ (g : M) (n : Nat) : g ^ (n + 1) = g ^ n * g :=
+  rfl
 
 theorem one_pow (n : Nat) : (1 : M) ^ n = 1 := by
   induction n with
