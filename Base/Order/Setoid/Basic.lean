@@ -122,8 +122,11 @@ noncomputable def quotientKerEquivOfSurjective (f : α → β) (hf : Function.Su
 
 -- (not in Mathlib) corestricting `f` to its range doesn't change which points it glues
 theorem ker_rangeFactorization (f : α → β) (a b : α) :
-    Setoid.ker (Set.rangeFactorization f) a b ↔ Setoid.ker f a b :=
-  sorry
+    Setoid.ker (Set.rangeFactorization f) a b ↔ Setoid.ker f a b := by
+  let fr := (Set.rangeFactorization f)
+  show fr a = fr b ↔ f a = f b
+  rw [@Subtype.ext_iff]
+  repeat rw [Set.rangeFactorization_coe]
 
 /-- The quotient by the kernel of `f` is in bijection with the range of `f`. Here: the
 surjective case applied to `Set.rangeFactorization f`, whose kernel is `ker f`
