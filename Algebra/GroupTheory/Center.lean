@@ -41,8 +41,12 @@ instance : (center G).Normal :=
 
 end Subgroup
 
-theorem CommGroup.center_eq_top {G : Type u} [CommGroup G] : Subgroup.center G = ⊤ :=
-  sorry
+theorem CommGroup.center_eq_top {G : Type u} [CommGroup G] : Subgroup.center G = ⊤ := by
+  refine Subgroup.le_antisymm Subgroup.le_top ?_
+  intro x _
+  rw [Subgroup.mem_center_iff]
+  intro g
+  exact Commute.all x g
 
 -- (not in Mathlib) conjugation by g is the identity exactly when g is central
 theorem MulAut.ker_conj {G : Type u} [Group G] :
