@@ -183,8 +183,7 @@ end Group
 
 end Commute
 
--- in a commutative monoid everything commutes (Mathlib states it for any `CommMagma`)
-theorem Commute.all {M : Type u} [CommMonoid M] (a b : M) : Commute a b :=
+theorem Commute.all {M : Type u} [CommMagma M] (a b : M) : Commute a b :=
   mul_comm a b |> Commute.of_eq
 
 end My
