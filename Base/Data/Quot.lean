@@ -187,8 +187,7 @@ protected def map {ra : α → α → Prop} {rb : β → β → Prop} (f : α �
   let g : α → Quot rb := Quot.mk rb ∘ f
   have hg : ∀ (a b : α), ra a b → g a = g b := by
     intro a b hr
-    have hrf : rb (f a) (f b) := sorry
-    exact Quot.sound hrf
+    exact Quot.sound (h hr)
   Quot.lift g hg
 
 /-- An equivalence `e : α ≃ β` with `ra a₁ a₂ ↔ rb (e a₁) (e a₂)` passes to the quotients. -/
