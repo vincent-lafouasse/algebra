@@ -103,11 +103,13 @@ namespace Commute
 
 variable {a b : M}
 
-theorem pow_left (h : Commute a b) (n : Nat) : Commute (a ^ n) b :=
-  sorry
+theorem pow_left (h : Commute a b) (n : Nat) : Commute (a ^ n) b := by
+  induction n with
+  | zero => exact Commute.one_left b
+  | succ n ih => exact Commute.mul_left ih h
 
 theorem pow_right (h : Commute a b) (n : Nat) : Commute a (b ^ n) :=
-  sorry
+  Commute.symm <| pow_left h.symm n
 
 theorem pow_pow (h : Commute a b) (m n : Nat) : Commute (a ^ m) (b ^ n) :=
   sorry
