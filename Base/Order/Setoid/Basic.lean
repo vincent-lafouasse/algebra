@@ -82,7 +82,8 @@ theorem range_kerLift_eq_range (f : α → β) : Set.range (kerLift f) = Set.ran
     rw [← kerLift_mk f x] at hx
     exact Exists.intro ⟦x⟧ hx
 
-theorem kerLift_surjective {f : α → β} (hf : Function.Surjective f) : Function.Surjective (kerLift f) := by
+theorem kerLift_surjective {f : α → β} (hf : Function.Surjective f) :
+    Function.Surjective (kerLift f) := by
   rw [← Set.range_eq_univ]
   rw [range_kerLift_eq_range]
   rw [Set.range_eq_univ]
