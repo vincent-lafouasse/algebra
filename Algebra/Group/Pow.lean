@@ -115,7 +115,7 @@ theorem pow_pow (h : Commute a b) (m n : Nat) : Commute (a ^ m) (b ^ n) :=
   sorry
 
 theorem self_pow (g : M) (n : Nat) : Commute g (g ^ n) :=
-  sorry
+  pow_right (Commute.refl g) n
 
 theorem pow_self (g : M) (n : Nat) : Commute (g ^ n) g :=
   Commute.symm <| self_pow g n
