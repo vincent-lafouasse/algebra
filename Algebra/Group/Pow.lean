@@ -121,7 +121,7 @@ theorem pow_self (g : M) (n : Nat) : Commute (g ^ n) g :=
   Commute.symm <| self_pow g n
 
 theorem pow_pow_self (g : M) (m n : Nat) : Commute (g ^ m) (g ^ n) :=
-  sorry
+  pow_pow (Commute.refl g) m n
 
 -- (ab)^n = a^n b^n needs a and b to commute: false in general
 protected theorem mul_pow (h : Commute a b) (n : Nat) : (a * b) ^ n = a ^ n * b ^ n :=
