@@ -192,7 +192,10 @@ protected def map {ra : α → α → Prop} {rb : β → β → Prop} (f : α �
 
 /-- An equivalence `e : α ≃ β` with `ra a₁ a₂ ↔ rb (e a₁) (e a₂)` passes to the quotients. -/
 protected def congr {ra : α → α → Prop} {rb : β → β → Prop} (e : α ≃ β)
-    (eq : ∀ a₁ a₂, ra a₁ a₂ ↔ rb (e a₁) (e a₂)) : Quot ra ≃ Quot rb :=
+    (eq : ∀ a₁ a₂, ra a₁ a₂ ↔ rb (e a₁) (e a₂)) : Quot ra ≃ Quot rb := by
+  let toFun := Quot.map e.toFun <| λ a b => (eq a b).mp
+  have foo :  ∀ ⦃a b : β⦄, rb a b → ra (e.invFun a) (e.invFun b) := sorry
+  let invFun := Quot.map e.invFun foo
   sorry
 
 theorem congr_mk {ra : α → α → Prop} {rb : β → β → Prop} (e : α ≃ β)
