@@ -100,11 +100,7 @@ def quotientKerEquivOfRightInverse (f : α → β) (g : β → α) (hf : Functio
   have left_inv : Function.LeftInverse invFun toFun := by
     intro q
     let ⟨x, hx⟩ := Quotient.exists_rep q
-    calc
-      Quotient.mk s (g (Quotient.lift f h q))
-      _ = Quotient.mk s (g (Quotient.lift f h (Quotient.mk _ x))) := by rw [hx]
-      _ = Quotient.mk s (g (f x)) := by rw  [Quotient.lift_mk f h x]
-    rw [← hx]
+    subst hx
     rw [Quotient.eq]
     show f (g (f x)) = f x
     rw [hf]
