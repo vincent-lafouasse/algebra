@@ -140,7 +140,7 @@ protected theorem mul_pow (h : Commute a b) (n : Nat) : (a * b) ^ n = a ^ n * b 
 end Commute
 
 theorem mul_pow {M : Type u} [CommMonoid M] (a b : M) (n : Nat) : (a * b) ^ n = a ^ n * b ^ n :=
-  sorry
+  Commute.mul_pow (Commute.of_eq <| CommMonoid.mul_comm a b) n
 
 end Monoid
 
