@@ -124,8 +124,18 @@ theorem pow_pow_self (g : M) (m n : Nat) : Commute (g ^ m) (g ^ n) :=
   pow_pow (Commute.refl g) m n
 
 -- (ab)^n = a^n b^n needs a and b to commute: false in general
-protected theorem mul_pow (h : Commute a b) (n : Nat) : (a * b) ^ n = a ^ n * b ^ n :=
-  sorry
+protected theorem mul_pow (h : Commute a b) (n : Nat) : (a * b) ^ n = a ^ n * b ^ n := by
+  induction n with
+  | zero => rw [pow_zero, pow_zero, pow_zero, one_mul]
+  | succ n ih =>
+    calc
+      (a * b) ^ (n + 1)
+      _ = (a * b) ^ n * (a * b) := pow_succ (a * b) n
+      _ = a ^ n * b ^ n * (a * b) := by rw [ih]
+      _ = a ^ n * (b ^ n * a) * b := by simp only [mul_assoc]
+      _ = a ^ n * (a * b ^ n) * b := by rw [Commute.eq <| pow_right h n]
+      _ = (a ^ n * a) * (b ^ n * b) := by simp only [mul_assoc]
+      _ = a ^ (n + 1) * b ^ (n + 1) := by rw [← pow_succ, ← pow_succ]
 
 end Commute
 
