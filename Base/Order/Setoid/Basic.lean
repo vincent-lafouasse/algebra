@@ -95,9 +95,11 @@ def quotientKerEquivOfRightInverse (f : α → β) (g : β → α) (hf : Functio
     Quotient (Setoid.ker f) ≃ β :=
   let toFun : Quotient (Setoid.ker f) → β := kerLift f
   let invFun : β → Quotient (Setoid.ker f) := (λ (x : α) => ⟦x⟧) ∘ g
-  have left_inv : Function.LeftInverse invFun toFun :=
+  have left_inv : Function.LeftInverse invFun toFun := by
+    intro q
     sorry
-  have right_inv : Function.RightInverse invFun toFun :=
+  have right_inv : Function.LeftInverse toFun invFun := by
+    intro y
     sorry
   Equiv.mk toFun invFun left_inv right_inv
 
