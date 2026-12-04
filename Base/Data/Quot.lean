@@ -206,8 +206,12 @@ protected def congr {ra : α → α → Prop} {rb : β → β → Prop} (e : α 
     rw [e.left_inv, e.left_inv]
     exact h
   let invFun := Quot.map e.invFun foo
-  have left : Function.LeftInverse invFun toFun := sorry
-  have right : Function.LeftInverse toFun invFun := sorry
+  have left : Function.LeftInverse invFun toFun := by
+    intro qα
+    sorry
+  have right : Function.LeftInverse toFun invFun := by
+    intro qβ
+    sorry
   apply Equiv.mk toFun invFun left right
 
 theorem congr_mk {ra : α → α → Prop} {rb : β → β → Prop} (e : α ≃ β)
