@@ -75,14 +75,6 @@ theorem pow_mul (g : M) (m n : Nat) : g ^ (m * n) = (g ^ m) ^ n :=
 theorem pow_mul' (g : M) (m n : Nat) : g ^ (m * n) = (g ^ n) ^ m :=
   sorry
 
--- powers of the same element commute
-theorem pow_mul_comm (g : M) (m n : Nat) : g ^ m * g ^ n = g ^ n * g ^ m :=
-  sorry
-
--- the case `n = 1` of the above, on one side
-theorem pow_mul_comm' (g : M) (n : Nat) : g ^ n * g = g * g ^ n :=
-  sorry
-
 -- (ab)ⁿa = a(ba)ⁿ: no commutativity needed
 theorem mul_pow_mul (a b : M) (n : Nat) : (a * b) ^ n * a = a * (b * a) ^ n :=
   sorry
@@ -138,6 +130,14 @@ protected theorem mul_pow (h : Commute a b) (n : Nat) : (a * b) ^ n = a ^ n * b 
       _ = a ^ (n + 1) * b ^ (n + 1) := by rw [← pow_succ, ← pow_succ]
 
 end Commute
+
+-- powers of the same element commute
+theorem pow_mul_comm (g : M) (m n : Nat) : g ^ m * g ^ n = g ^ n * g ^ m :=
+  Commute.eq (Commute.pow_pow_self g m n)
+
+-- the case `n = 1` of the above, on one side
+theorem pow_mul_comm' (g : M) (n : Nat) : g ^ n * g = g * g ^ n :=
+  sorry
 
 theorem mul_pow {M : Type u} [CommMonoid M] (a b : M) (n : Nat) : (a * b) ^ n = a ^ n * b ^ n :=
   Commute.mul_pow (Commute.of_eq <| CommMonoid.mul_comm a b) n
