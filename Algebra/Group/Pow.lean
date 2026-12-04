@@ -121,8 +121,16 @@ theorem pow_three (g : M) : g ^ 3 = g * (g * g) := by
   rw [pow_three']
   exact mul_assoc g g g
 
-theorem pow_mul (g : M) (m n : Nat) : g ^ (m * n) = (g ^ m) ^ n :=
-  sorry
+theorem pow_mul (g : M) (m n : Nat) : g ^ (m * n) = (g ^ m) ^ n := by
+  induction n with
+  | zero => exact pow_zero (g ^ m)
+  | succ n ih =>
+    calc
+      g ^ (m * (n + 1))
+      _ = g ^ (m * n + m) := by rw [Nat.mul_add_one]
+      _ = g ^ (m * n) * g ^ m := by rw [pow_add]
+      _ = (g ^ m) ^ n * g ^ m := by rw [ih]
+      _ = (g ^ m) ^ (n + 1) := by rw [pow_succ]
 
 theorem pow_mul' (g : M) (m n : Nat) : g ^ (m * n) = (g ^ n) ^ m :=
   sorry
