@@ -119,7 +119,7 @@ def quotientKerEquivOfRightInverse (f : α → β) (g : β → α) (hf : Functio
 noncomputable def quotientKerEquivOfSurjective (f : α → β) (hf : Function.Surjective f) :
     Quotient (Setoid.ker f) ≃ β :=
   let g := Function.surjInv hf
-  let hf : Function.LeftInverse f g := Function.rightInverse_surjInv hf
+  have hf : Function.LeftInverse f g := Function.rightInverse_surjInv hf
   quotientKerEquivOfRightInverse f g hf
 
 -- (not in Mathlib) corestricting `f` to its range doesn't change which points it glues
