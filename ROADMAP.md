@@ -225,6 +225,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 | solvable groups | `GroupTheory/Solvable` | ○ | `⁅H, K⁆`, `map`, `G ⧸ N` (quotient instance), `Simple` |
 | right cosets `op a • H`; normal iff left and right cosets agree (Galois's *décomposition propre*) | `GroupTheory/Coset` | ○ | `MulOpposite` (`Group/Opposite`), `Normal` |
 | double cosets | `GroupTheory/DoubleCoset` | ○ | see Quotients |
+| exactness, short exact sequences, split ⇔ `⋊` | · | · | `Function.MulExact` (Mathlib: `Algebra/Exact/Basic`), Noether 1, `⋊` |
 | `Inn G`, `Out G` | `GroupTheory/Out` | ○ | `MulAut.conj`, `center`, Noether 1 |
 
 ### Actions
