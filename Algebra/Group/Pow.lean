@@ -133,7 +133,7 @@ end Commute
 
 -- powers of the same element commute
 theorem pow_mul_comm (g : M) (m n : Nat) : g ^ m * g ^ n = g ^ n * g ^ m :=
-  Commute.eq (Commute.pow_pow_self g m n)
+  Commute.eq <| Commute.pow_pow_self g m n
 
 -- the case `n = 1` of the above, on one side
 theorem pow_mul_comm' (g : M) (n : Nat) : g ^ n * g = g * g ^ n :=
