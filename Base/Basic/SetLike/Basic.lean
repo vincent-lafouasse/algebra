@@ -134,7 +134,7 @@ namespace SetLike
 variable {A : Type u} {B : Type v} [SetLike A B] [LE A] [IsMemLE A B] {p q : A}
 
 theorem coe_subset_coe : (p : Set B) ⊆ q ↔ p ≤ q :=
-  sorry
+  Iff.symm IsMemLE.le_iff_mem_imp_mem
 
 end SetLike
 
