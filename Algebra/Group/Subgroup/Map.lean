@@ -155,14 +155,15 @@ theorem map_bot (f : G →* N) : map f ⊥ = ⊥ := by
   rw [@Set.image_singleton]
   rw [@MonoidHom.map_one]
 
+theorem range_eq_map (f : G →* N) : f.range = Subgroup.map f ⊤ := by
+  apply SetLike.ext'
+  show Set.range f = f '' Set.univ
+  rw [Set.image_univ]
+
 -- a surjective hom maps the whole group onto the whole group
 theorem map_top_of_surjective (f : G →* N) (h : Function.Surjective f) : map f ⊤ = ⊤ := by
-  apply SetLike.ext'
-  show f '' Set.univ = Set.univ
-  refine Set.Subset.antisymm (λ _ _ => Set.mem_univ _) ?_
-  intro y _
-  obtain ⟨x, _⟩ := h y
-  exists x
+  rw [← range_eq_map]
+  exact MonoidHom.range_eq_top.mpr h
 
 theorem comap_top (f : G →* N) : comap f ⊤ = ⊤ := by
   refine le_antisymm le_top ?_
@@ -186,11 +187,6 @@ namespace MonoidHom
 
 theorem comap_bot (f : G →* N) : Subgroup.comap f ⊥ = f.ker :=
   rfl
-
-theorem range_eq_map (f : G →* N) : f.range = Subgroup.map f ⊤ := by
-  apply SetLike.ext'
-  show Set.range f = f '' Set.univ
-  rw [Set.image_univ]
 
 end MonoidHom
 
