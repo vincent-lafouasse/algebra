@@ -27,5 +27,5 @@ def main : IO Unit := do
   let root := System.mkFilePath [".lake", "build", "lib", "lean"];
   let algebra_root := root / "Algebra.lean"
   let (mod, _mod_owner) ← Lean.readModuleData algebra_root;
-  let _visited ← traverse mod
-  IO.println "Ok"
+  let visited ← traverse mod
+  IO.println s!"{visited.size} modules"
