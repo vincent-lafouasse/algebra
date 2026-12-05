@@ -78,8 +78,9 @@ theorem le_sup_of_le_left (h : c ≤ a) : c ≤ a ⊔ b := by
   have : a ≤ a ⊔ b := SemilatticeSup.le_sup_left a b
   exact le_trans h this
 
-theorem le_sup_of_le_right (h : c ≤ b) : c ≤ a ⊔ b :=
-  sorry
+theorem le_sup_of_le_right (h : c ≤ b) : c ≤ a ⊔ b := by
+  have : b ≤ a ⊔ b := SemilatticeSup.le_sup_right a b
+  exact le_trans h this
 
 theorem sup_eq_left : a ⊔ b = a ↔ b ≤ a :=
   sorry
