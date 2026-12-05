@@ -307,9 +307,19 @@ theorem zpow_sub_one (g : G) (k : Int) : g ^ (k - 1) = g ^ k * g⁻¹ := by
     show (g ^ 1)⁻¹ = g ^ (0 : Int) * g⁻¹
     rw [@pow_one, @zpow_zero, @one_mul]
   | .ofNat (n + 1) =>
-    sorry
+    show g ^ (n + (1 : Nat) - (1 : Int)) = g ^ (n + 1 : Nat) * g⁻¹
+    rw [Int.natCast_one]
+    rw [Int.add_sub_cancel]
+    rw [@pow_succ]
+    exact eq_mul_inv_of_mul_eq rfl
   | .negSucc n =>
-    sorry
+    show g ^ (Int.negSucc (n + 1 : Nat)) = g ^ Int.negSucc n * g⁻¹
+    rw [zpow_negSucc, zpow_negSucc]
+    rw [@pow_add, @pow_add, @pow_one, @mul_inv_rev]
+    rw [Commute.eq]
+    rw [@Commute.inv_inv_iff]
+    rw [← @pow_succ]
+    exact Commute.self_pow g (n + (1 : Nat))
 
 theorem zpow_add (g : G) (k l : Int) : g ^ (k + l) = g ^ k * g ^ l :=
   sorry
