@@ -299,8 +299,17 @@ theorem zpow_add_one (g : G) (k : Int) : g ^ (k + 1) = g ^ k * g := by
     rw [@pow_succ, @pow_succ', pow_add, pow_one]
     rw [@eq_inv_mul_iff_mul_eq, @mul_inv_eq_iff_eq_mul]
 
-theorem zpow_sub_one (g : G) (k : Int) : g ^ (k - 1) = g ^ k * g⁻¹ :=
-  sorry
+theorem zpow_sub_one (g : G) (k : Int) : g ^ (k - 1) = g ^ k * g⁻¹ := by
+  match k with
+  | .ofNat 0 =>
+    show g ^ (Int.negSucc 0) = g ^ 0 * g⁻¹
+    rw [@zpow_negSucc]
+    show (g ^ 1)⁻¹ = g ^ (0 : Int) * g⁻¹
+    rw [@pow_one, @zpow_zero, @one_mul]
+  | .ofNat (n + 1) =>
+    sorry
+  | .negSucc n =>
+    sorry
 
 theorem zpow_add (g : G) (k l : Int) : g ^ (k + l) = g ^ k * g ^ l :=
   sorry
