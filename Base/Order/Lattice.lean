@@ -93,8 +93,9 @@ theorem sup_eq_left : a ⊔ b = a ↔ b ≤ a := by
     rw [@sup_le_iff]
     exact And.intro (le_refl a) h
 
-theorem sup_eq_right : a ⊔ b = b ↔ a ≤ b :=
-  sorry
+theorem sup_eq_right : a ⊔ b = b ↔ a ≤ b := by
+  rw [@sup_comm]
+  exact sup_eq_left
 
 theorem left_eq_sup : a = a ⊔ b ↔ b ≤ a :=
   sorry
