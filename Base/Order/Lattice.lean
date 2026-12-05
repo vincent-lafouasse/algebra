@@ -322,7 +322,9 @@ theorem inf_le_sup : a ⊓ b ≤ a ⊔ b :=
 theorem sup_le_inf : a ⊔ b ≤ a ⊓ b ↔ a = b := by
   apply Iff.intro
   · intro h
-    have h₁ : a ≤ a ⊔ b := SemilatticeSup.le_sup_left a b
+    have ha_le : a ≤ a ⊔ b := SemilatticeSup.le_sup_left a b
+    have hb_le : b ≤ a ⊔ b := SemilatticeSup.le_sup_right a b
+    have hle_b : a ⊔ b ≤ b := sorry
     sorry
   · intro h
     subst h
