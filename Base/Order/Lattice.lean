@@ -64,14 +64,8 @@ theorem sup_comm (a b : α) : a ⊔ b = b ⊔ a :=
 theorem sup_assoc (a b c : α) : a ⊔ b ⊔ c = a ⊔ (b ⊔ c) := by
   apply eq_of_forall_ge_iff
   intro d
-  apply Iff.intro
-  · intro h
-    apply sup_le
-    sorry
-    sorry
-  · intro h
-    sorry
-
+  repeat rw [sup_le_iff]
+  exact and_assoc
 
 end SemilatticeSup
 
