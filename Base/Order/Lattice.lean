@@ -107,16 +107,16 @@ theorem right_eq_sup : b = a ⊔ b ↔ a ≤ b := by
 
 -- the two directions of `sup_eq_left` and `sup_eq_right` (Mathlib: `alias`es)
 theorem sup_of_le_left : b ≤ a → a ⊔ b = a :=
-  sorry
+  sup_eq_left.mpr
 
 theorem le_of_sup_eq' : a ⊔ b = a → b ≤ a :=
-  sorry
+  sup_eq_left.mp
 
 theorem sup_of_le_right : a ≤ b → a ⊔ b = b :=
-  sorry
+  sup_eq_right.mpr
 
 theorem le_of_sup_eq : a ⊔ b = b → a ≤ b :=
-  sorry
+  sup_eq_right.mp
 
 theorem sup_le_sup_left (h₁ : a ≤ b) (c : α) : c ⊔ a ≤ c ⊔ b :=
   sorry
