@@ -18,7 +18,7 @@ their ○ entries below still apply.
 | # | Milestone | Status | Where |
 |---|---|---|---|
 | 0 | Foundations: sets, functions, `Quot`, monoids and groups, homs, subgroups, cosets | ◐ | see below |
-| 1 | **Noether 1**: `G ⧸ ker f ≃* range f` | ◐ | `QuotientGroup/Basic` |
+| 1 | **Noether 1**: `G ⧸ ker f ≃* range f` | ✓ | `QuotientGroup/Basic` |
 | 2 | **Lagrange**: the order of a subgroup divides the order of the group | · | needs a cardinality layer |
 | 3 | **Noether 2, 3**, correspondence theorem | ○ | `QuotientGroup/Basic` |
 | 4 | **Zassenhaus → Schreier → Jordan–Hölder**: composition series are unique up to order and isomorphism | · | not in Mathlib for groups |
