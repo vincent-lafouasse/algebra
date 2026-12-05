@@ -121,7 +121,12 @@ section DistribLattice
 
 variable {α : Type u} [DistribLattice α]
 
-theorem sup_le_sup {a b c d : α} (hab : a ≤ b) (hdc : c ≤ d) : a ⊔ c ≤ b ⊔ d := sorry
+theorem sup_le_sup {a b c d : α} (hab : a ≤ b) (hdc : c ≤ d) : a ⊔ c ≤ b ⊔ d := by
+  apply sup_le
+  have h : b ≤ b ⊔ d := SemilatticeSup.le_sup_left b d
+  exact le_trans hab h
+  have h : d ≤ b ⊔ d := SemilatticeSup.le_sup_right b d
+  exact le_trans hdc h
 
 theorem sup_inf_left (a b c : α) : a ⊔ b ⊓ c = (a ⊔ b) ⊓ (a ⊔ c) := by
   refine le_antisymm ?_ (DistribLattice.le_sup_inf a b c)
