@@ -130,8 +130,8 @@ theorem sup_le_sup_right (h₁ : a ≤ b) (c : α) : a ⊔ c ≤ b ⊔ c := by
   exact sup_le_sup_left h₁ c
 
 -- (core's classes for `ac_rfl`: `⊔` is idempotent, commutative, associative)
-instance : Std.IdempotentOp (α := α) (· ⊔ ·) :=
-  sorry
+instance : Std.IdempotentOp (α := α) (· ⊔ ·) where
+  idempotent := sup_idem
 
 instance : Std.Commutative (α := α) (· ⊔ ·) :=
   sorry
