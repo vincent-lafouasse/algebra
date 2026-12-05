@@ -175,7 +175,7 @@ theorem map_top_of_surjective (f : G →* N) (h : Function.Surjective f) : map f
   exists x
 
 theorem comap_top (f : G →* N) : comap f ⊤ = ⊤ := by
-  refine Subgroup.le_antisymm le_top ?_
+  refine Subgroup.le_antisymm Subgroup.le_top ?_
   rw [← map_le_iff_le_comap]
   exact Subgroup.le_top
 
