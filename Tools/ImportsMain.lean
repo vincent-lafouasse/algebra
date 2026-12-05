@@ -11,7 +11,9 @@ def dump_list {α : Type} [ToString α] (xs : List α) : IO Unit := do
     IO.println x;
     dump_list tail
 
-def dump_imports (xs : List Lean.Import) : IO Unit := dump_list xs
+def dump_imports (xs : List Lean.Import) : IO Unit :=
+  let names : List Lean.Name := List.map (λ i : Lean.Import => i.module) xs;
+  dump_list names
 
 def main : IO Unit := do
   let path := System.mkFilePath [".lake", "build", "lib", "lean", "Algebra.olean"];
