@@ -131,11 +131,15 @@ theorem sup_le_sup {a b c d : α} (hab : a ≤ b) (hdc : c ≤ d) : a ⊔ c ≤ 
   have h : d ≤ b ⊔ d := SemilatticeSup.le_sup_right b d
   exact le_trans hdc h
 
-theorem sup_inf_left (a b c : α) : a ⊔ b ⊓ c = (a ⊔ b) ⊓ (a ⊔ c) := by
-  refine le_antisymm ?_ le_sup_inf
+theorem sup_inf_le {a b c : α} : a ⊔ b ⊓ c ≤ (a ⊔ b) ⊓ (a ⊔ c) := by
   apply le_inf
+  apply sup_le (SemilatticeSup.le_sup_left a b)
   sorry
+  apply sup_le (SemilatticeSup.le_sup_left a c)
   sorry
+
+theorem sup_inf_left (a b c : α) : a ⊔ b ⊓ c = (a ⊔ b) ⊓ (a ⊔ c) :=
+  le_antisymm sup_inf_le le_sup_inf
 
 theorem inf_sup_left (a b c : α) : a ⊓ (b ⊔ c) = a ⊓ b ⊔ a ⊓ c :=
   sorry
