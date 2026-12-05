@@ -124,8 +124,10 @@ theorem sup_le_sup_left (h₁ : a ≤ b) (c : α) : c ⊔ a ≤ c ⊔ b := by
   refine le_trans h₁ ?_
   exact SemilatticeSup.le_sup_right c b
 
-theorem sup_le_sup_right (h₁ : a ≤ b) (c : α) : a ⊔ c ≤ b ⊔ c :=
-  sorry
+theorem sup_le_sup_right (h₁ : a ≤ b) (c : α) : a ⊔ c ≤ b ⊔ c := by
+  conv => lhs; rw [@sup_comm]
+  conv => rhs; rw [@sup_comm]
+  exact sup_le_sup_left h₁ c
 
 -- (core's classes for `ac_rfl`: `⊔` is idempotent, commutative, associative)
 instance : Std.IdempotentOp (α := α) (· ⊔ ·) :=
