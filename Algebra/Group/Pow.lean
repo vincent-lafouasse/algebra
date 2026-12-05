@@ -347,8 +347,26 @@ theorem zpow_sub (g : G) (k l : Int) : g ^ (k - l) = g ^ k * (g ^ l)⁻¹ := by
   rw [zpow_add]
   rw [@zpow_neg]
 
-theorem zpow_mul (g : G) (k l : Int) : g ^ (k * l) = (g ^ k) ^ l :=
-  sorry
+theorem zpow_mul (g : G) (k l : Int) : g ^ (k * l) = (g ^ k) ^ l := by
+  induction l using Int.induction_on with
+  | zero =>
+    rw [Int.mul_zero]
+    rw [@zpow_zero]
+    rw [@zpow_zero]
+  | succ n ih =>
+    rw [Int.mul_add]
+    rw [Int.mul_one]
+    rw [zpow_add]
+    rw [ih]
+    rw [@zpow_add_one]
+  | pred n ih =>
+    show g ^ (k * (-↑n + -(1 : Int))) = (g ^ k) ^ (-↑n + -(1 : Int))
+    rw [Int.mul_add]
+    rw [Int.mul_neg_one]
+    rw [@zpow_add, @zpow_add]
+    rw [ih]
+    rw [@zpow_neg_one]
+    rw [← @zpow_neg]
 
 /-! ### More integer-power laws: the `Nat` ones, again over `Int` -/
 
