@@ -28,7 +28,7 @@ theorem le_top : a ≤ ⊤ :=
 
 theorem top_le_iff : ⊤ ≤ a ↔ a = ⊤ := by
   apply Iff.intro <| λ h => PartialOrder.le_antisymm ⊤ a h le_top |> Eq.symm
-  exact λ eq => ge_of_eq eq
+  exact λ eq => Eq.ge eq
 
 theorem eq_top_iff : a = ⊤ ↔ ⊤ ≤ a :=
   Iff.symm top_le_iff
@@ -43,7 +43,7 @@ theorem bot_le : ⊥ ≤ a :=
   OrderBot.bot_le a
 
 theorem le_bot_iff : a ≤ ⊥ ↔ a = ⊥ :=
-  Iff.intro (λ h => le_antisymm h bot_le) (λ h => ge_of_eq h.symm)
+  Iff.intro (λ h => le_antisymm h bot_le) (λ h => Eq.ge h.symm)
 
 theorem eq_bot_iff : a = ⊥ ↔ a ≤ ⊥ :=
   Iff.symm le_bot_iff

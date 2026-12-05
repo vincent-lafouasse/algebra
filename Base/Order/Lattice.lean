@@ -85,7 +85,7 @@ theorem le_sup_of_le_right (h : c ≤ b) : c ≤ a ⊔ b := by
 theorem sup_eq_left : a ⊔ b = a ↔ b ≤ a := by
   apply Iff.intro
   · intro h
-    have h : a ⊔ b ≤ a := ge_of_eq (Eq.symm h)
+    have h : a ⊔ b ≤ a := Eq.ge (Eq.symm h)
     have h' : b ≤ a ⊔ b := SemilatticeSup.le_sup_right a b
     exact le_trans h' h
   · intro h
@@ -218,7 +218,7 @@ theorem inf_le_of_right_le (h : b ≤ c) : a ⊓ b ≤ c := by
 theorem inf_eq_left : a ⊓ b = a ↔ a ≤ b := by
   apply Iff.intro
   · intro h
-    have h : a ≤ a ⊓ b := ge_of_eq h
+    have h : a ≤ a ⊓ b := Eq.ge h
     have h' : a ⊓ b ≤ b := SemilatticeInf.inf_le_right a b
     exact le_trans h h'
   · intro h

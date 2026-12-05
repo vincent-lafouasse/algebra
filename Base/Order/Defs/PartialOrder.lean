@@ -40,7 +40,11 @@ theorem le_of_eq (hab : a = b) : a ≤ b := by
   subst hab
   exact le_refl a
 
-theorem ge_of_eq (hab : a = b) : b ≤ a :=
+-- (Mathlib: `Eq.le`, `Eq.ge`, so `h.le` and `h.ge` work on any `h : a = b`)
+theorem Eq.le (hab : a = b) : a ≤ b :=
+  le_of_eq hab
+
+theorem Eq.ge (hab : a = b) : b ≤ a :=
   le_of_eq hab.symm
 
 -- lets `calc` chain `≤` steps
