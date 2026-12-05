@@ -50,8 +50,9 @@ theorem sup_le_iff : a ⊔ b ≤ c ↔ a ≤ c ∧ b ≤ c := by
   exact le_trans le_sup_left h
   exact le_trans le_sup_right h
 
-theorem sup_idem (a : α) : a ⊔ a = a :=
-  sorry
+theorem sup_idem (a : α) : a ⊔ a = a := by
+  refine PartialOrder.le_antisymm (a ⊔ a) a ?_ le_sup_left
+  exact sup_le (le_refl a) (le_refl a)
 
 theorem sup_comm (a b : α) : a ⊔ b = b ⊔ a :=
   sorry
