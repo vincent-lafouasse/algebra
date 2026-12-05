@@ -343,21 +343,16 @@ theorem zpow_add (g : G) (k l : Int) : g ^ (k + l) = g ^ k * g ^ l := by
     rw [mul_assoc]
 
 theorem zpow_sub (g : G) (k l : Int) : g ^ (k - l) = g ^ k * (g ^ l)⁻¹ := by
-  induction l using Int.induction_on with
-  | zero =>
-    rw [Int.sub_zero]
-    rw [@zpow_zero]
-    rw [@inv_one]
-    rw [@left_eq_mul]
-  | succ n =>
-    show g ^ (k + -(↑n + (1 : Int))) = g ^ k * (g ^ (↑n + (1 : Int)))⁻¹
+  match l with
+  | .ofNat n =>
+    show g ^ (k + -n) = g ^ k * (g ^ n)⁻¹
     rw [zpow_add]
     rw [@zpow_neg]
-  | pred n =>
-    show g ^ (k + -(-↑n - (1 : Int))) = g ^ k * (g ^ (-↑n + -(1 : Int)))⁻¹
+    rw [@zpow_natCast]
+  | .negSucc n =>
+    show g ^ (k + -Int.negSucc n) = g ^ k * (g ^ Int.negSucc n)⁻¹
     rw [zpow_add]
     rw [@zpow_neg]
-    rw [Int.add_neg_one]
 
 theorem zpow_mul (g : G) (k l : Int) : g ^ (k * l) = (g ^ k) ^ l :=
   sorry
