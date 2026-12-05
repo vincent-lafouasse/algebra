@@ -15,19 +15,15 @@ def dump_imports (xs : List Lean.Import) : IO Unit :=
   let names : List Lean.Name := List.map (λ i : Lean.Import => i.module) xs;
   dump_list names
 
-def experiment_pass (xs : List Lean.Import) (visited : Std.HashSet Lean.Import) :
-    IO <| Std.HashSet Lean.Import :=
-  let recurse (xs : List Lean.Import) (visited : Std.HashSet Lean.Import) (depth : Nat) :
-    IO <| Std.HashSet Lean.Import := match depth with
-    | Nat.zero => pure visited
-    | Nat.succ n => sorry
-  recurse xs visited 1
+def dfs (node : Lean.ModuleData) (visited : Std.HashSet Lean.Import) : IO (Std.HashSet Lean.Import) :=
+  sorry
+
+def traverse (root : Lean.ModuleData) : IO (Std.HashSet Lean.Import) :=
+  dfs root ∅
 
 def main : IO Unit := do
   let root := System.mkFilePath [".lake", "build", "lib", "lean"];
   let algebra_root := root / "Algebra.lean"
   let (mod, _mod_owner) ← Lean.readModuleData algebra_root;
-  let imports := mod.imports;
-  dump_imports imports.toList;
-  let _visited : Std.HashSet Lean.Import := Std.HashSet.ofList imports.toList
+  let _visited ← traverse mod
   IO.println "Ok"
