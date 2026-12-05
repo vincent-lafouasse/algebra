@@ -375,7 +375,7 @@ theorem zpow_mul' (g : G) (k l : Int) : g ^ (k * l) = (g ^ l) ^ k := by
   exact zpow_mul g l k
 
 theorem zpow_comm (g : G) (k l : Int) : (g ^ k) ^ l = (g ^ l) ^ k :=
-  sorry
+  Eq.trans (zpow_mul g k l).symm (zpow_mul' g k l)
 
 theorem zpow_one_add (g : G) (k : Int) : g ^ (1 + k) = g * g ^ k :=
   sorry
