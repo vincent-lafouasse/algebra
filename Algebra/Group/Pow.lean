@@ -292,7 +292,8 @@ theorem zpow_add_one (g : G) (k : Int) : g ^ (k + 1) = g ^ k * g := by
     rw [@zpow_neg_one]
     rw [@Group.inv_mul_cancel]
     exact zpow_zero g
-  | .negSucc (n + 1) =>
+  |
+  .negSucc (n + 1) =>
     show g ^ (Int.negSucc n) = g ^ Int.negSucc (n + 1 : Nat) * g
     rw [zpow_negSucc, zpow_negSucc]
     show (g ^ (n + 1 : Nat))⁻¹ = (g ^ (n + 1 + 1 : Nat))⁻¹ * g
