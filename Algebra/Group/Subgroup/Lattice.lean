@@ -86,14 +86,12 @@ protected theorem eq_top_iff' (H : Subgroup G) : H = ⊤ ↔ ∀ x : G, x ∈ H 
     exact λ x => Subgroup.mem_top x
   · exact λ h => Subgroup.le_antisymm Subgroup.le_top <| le_def.mpr λ x a => h x
 
-protected theorem inf_le_left (H K : Subgroup G) : H ⊓ K ≤ H :=
-  λ _ ⟨hH, _⟩ => hH
+protected theorem inf_le_left (H K : Subgroup G) : H ⊓ K ≤ H := λ _ ⟨hH, _⟩ => hH
 
-protected theorem inf_le_right (H K : Subgroup G) : H ⊓ K ≤ K :=
-  λ _ ⟨_, hK⟩ => hK
+protected theorem inf_le_right (H K : Subgroup G) : H ⊓ K ≤ K := λ _ ⟨_, hK⟩ => hK
 
-protected theorem le_inf {H K L : Subgroup G} (hK : L ≤ H) (hL : L ≤ K) : L ≤ H ⊓ K :=
-  λ _ h => And.intro (hK h) (hL h)
+protected theorem le_inf {H K L : Subgroup G} (hK : L ≤ H) (hL : L ≤ K) : L ≤ H ⊓ K := λ _ h =>
+  And.intro (hK h) (hL h)
 
 protected theorem min_bot_absorbing {H : Subgroup G} : H ⊓ ⊥ = ⊥ :=
   Subgroup.le_antisymm (Subgroup.inf_le_right H ⊥) Subgroup.bot_le

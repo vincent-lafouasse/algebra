@@ -29,7 +29,8 @@ class InfSet (α : Type u) where
 export SupSet (sSup)
 export InfSet (sInf)
 
-class CompleteLattice (α : Type u) extends Lattice α, SupSet α, InfSet α, OrderTop α, OrderBot α where
+class CompleteLattice (α : Type u) extends Lattice α, SupSet α, InfSet α, OrderTop α,
+    OrderBot α where
   protected le_sSup : ∀ (s : Set α) (a : α), a ∈ s → a ≤ sSup s
   protected sSup_le : ∀ (s : Set α) (a : α), (∀ b ∈ s, b ≤ a) → sSup s ≤ a
   protected sInf_le : ∀ (s : Set α) (a : α), a ∈ s → sInf s ≤ a
