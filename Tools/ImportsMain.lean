@@ -13,7 +13,7 @@ def dump_imports (xs : List Lean.Import) : IO Unit := do
 
 def main : IO Unit := do
   let path := System.mkFilePath [".lake", "build", "lib", "lean", "Algebra.olean"];
-  let (mod, _region) ← Lean.readModuleData path;
+  let (mod, _mod_owner) ← Lean.readModuleData path;
   let imports := mod.imports;
   dump_imports imports.toList;
   IO.println "Ok"
