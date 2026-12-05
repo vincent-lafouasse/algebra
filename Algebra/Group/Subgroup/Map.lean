@@ -168,7 +168,7 @@ def subgroupOf (H K : Subgroup G) : Subgroup K where
   inv_mem' := sorry
 
 theorem mem_subgroupOf {H K : Subgroup G} {h : K} : h ∈ H.subgroupOf K ↔ (h : G) ∈ H :=
-  sorry
+  Iff.rfl
 
 end Subgroup
 
