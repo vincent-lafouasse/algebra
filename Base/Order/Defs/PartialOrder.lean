@@ -70,7 +70,9 @@ theorem eq_of_forall_le_iff (H : ∀ c, c ≤ a ↔ c ≤ b) : a = b :=
 
 -- two elements with the same upper bounds are equal
 theorem eq_of_forall_ge_iff (H : ∀ c, a ≤ c ↔ b ≤ c) : a = b :=
-  sorry
+  have hab := H b |> Iff.mpr <| le_refl b
+  have hba := H a |> Iff.mp <| le_refl a
+  le_antisymm hab hba
 
 end PartialOrder
 
