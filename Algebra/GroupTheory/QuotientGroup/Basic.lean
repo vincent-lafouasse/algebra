@@ -76,8 +76,10 @@ def rangeKerLift : G ⧸ φ.ker →* φ.range :=
   let f : G ⧸ φ.ker →* H := kerLift φ
   let toFun : G ⧸ φ.ker → { x // x ∈ φ.range } := by
     intro q
-    let val : H := sorry
-    have prop : val ∈ φ.range := sorry
+    let val : H := f.toFun q
+    have prop : val ∈ φ.range := by
+      let ⟨x, hx⟩ := Quotient.exists_rep q
+      sorry
     exact Subtype.mk val prop
   have map_mul : ∀ (a b : G ⧸ φ.ker), toFun (a * b) = toFun a * toFun b := sorry
   MonoidHom.mk' toFun map_mul
