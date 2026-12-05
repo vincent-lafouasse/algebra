@@ -122,10 +122,7 @@ def Preorder.ofMembership [Membership B A] : Preorder A where
 @[reducible]
 def PartialOrder.ofSetLike [SetLike A B] : PartialOrder A where
   toPreorder := Preorder.ofMembership A
-  le_antisymm S T hst hts := by
-    refine SetLike.ext ?_
-    intro x
-    exact Iff.intro (λ h => hst h) (λ h => hts h)
+  le_antisymm := (PartialOrder.lift (SetLike.coe : A → Set B) SetLike.coe_injective).le_antisymm
 
 end default
 
