@@ -5,11 +5,14 @@ def fs_root :=
 
 def dfs (node : Lean.ModuleData) (name : Lean.Name) (visited : Std.HashSet Lean.Name) :
     IO (Std.HashSet Lean.Name) := do
-  let recurse (xs : List Lean.Import) (visited : Std.HashSet Lean.Name) :
+  let rec recurse (xs : List Lean.Import) (visited : Std.HashSet Lean.Name) :
     IO (Std.HashSet Lean.Name) :=
     match xs with
     | [] => pure visited
-    | .cons imp tail => if visited.contains imp.module then pure visited else sorry
+    | .cons imp tail =>
+      if visited.contains imp.module
+      then recurse tail visited
+      else sorry
   recurse node.imports.toList (visited.insert name)
 
 def traverse (root : Lean.ModuleData) (name : Lean.Name) : IO (Std.HashSet Lean.Name) :=
