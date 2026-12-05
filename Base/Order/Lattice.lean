@@ -395,7 +395,6 @@ theorem sup_inf_right (a b c : α) : a ⊓ b ⊔ c = (a ⊔ c) ⊓ (b ⊔ c) :=
   calc
     a ⊓ b ⊔ c
     _ = c ⊔ (a ⊓ b) := sup_comm (a ⊓ b) c
-    _ = c ⊔ a ⊓ b := by ac_rfl
     _ = (c ⊔ a) ⊓ (c ⊔ b) := sup_inf_left c a b
     _ = (a ⊔ c) ⊓ (b ⊔ c) := by simp only [sup_comm]
 
