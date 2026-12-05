@@ -262,7 +262,7 @@ statements vs from proofs; the cone of a theorem coloured by `check.py` status; 
 with no dependents).
 
 Started with the module level: `Tools/Imports` ○ (`importGraph`, `restrictTo`, `toDot`) and
-`lake exe imports` ○, the import graph of `Base` and `Algebra` as DOT. Reference: the toolchain's Lean
+`lake exe imports` ○, the import graph of `Base` and `Algebra` as DOT. Later: hard error on a missing build, warning on a stale one. Reference: the toolchain's Lean
 source (`Environment.lean`: `readModuleData`, `importModules`; `Util/FoldConsts`, `Util/CollectAxioms`).
 
 ---
