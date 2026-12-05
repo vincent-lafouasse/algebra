@@ -118,8 +118,11 @@ theorem sup_of_le_right : a ≤ b → a ⊔ b = b :=
 theorem le_of_sup_eq : a ⊔ b = b → a ≤ b :=
   sup_eq_right.mp
 
-theorem sup_le_sup_left (h₁ : a ≤ b) (c : α) : c ⊔ a ≤ c ⊔ b :=
-  sorry
+theorem sup_le_sup_left (h₁ : a ≤ b) (c : α) : c ⊔ a ≤ c ⊔ b := by
+  rw [@sup_le_iff]
+  apply And.intro <| SemilatticeSup.le_sup_left c b
+  refine le_trans h₁ ?_
+  exact SemilatticeSup.le_sup_right c b
 
 theorem sup_le_sup_right (h₁ : a ≤ b) (c : α) : a ⊔ c ≤ b ⊔ c :=
   sorry
