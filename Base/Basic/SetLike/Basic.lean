@@ -84,7 +84,6 @@ theorem coe_eq_coe {x y : p} : (x : B) = y ↔ x = y :=
 
 end SetLike
 
-
 /-! ### The order: inclusion
 
 Mathlib: same file. -/
@@ -103,18 +102,23 @@ section default
 variable (A : Type u) {B : Type v}
 
 -- `p ≤ q` when every member of `p` is a member of `q`
-@[reducible] def LE.ofMembership [Membership B A] : LE A :=
+@[reducible]
+def LE.ofMembership [Membership B A] : LE A :=
   sorry
 
-instance [Membership B A] : letI := LE.ofMembership A; IsMemLE A B :=
+instance [Membership B A] :
+    letI := LE.ofMembership A;
+    IsMemLE A B :=
   letI := LE.ofMembership A
   { le_iff_mem_imp_mem := sorry }
 
-@[reducible] def Preorder.ofMembership [Membership B A] : Preorder A :=
+@[reducible]
+def Preorder.ofMembership [Membership B A] : Preorder A :=
   sorry
 
 -- (Mathlib: `Preorder.ofMembership` for `≤`, `PartialOrder.lift SetLike.coe` for antisymmetry)
-@[reducible] def PartialOrder.ofSetLike [SetLike A B] : PartialOrder A :=
+@[reducible]
+def PartialOrder.ofSetLike [SetLike A B] : PartialOrder A :=
   sorry
 
 end default
