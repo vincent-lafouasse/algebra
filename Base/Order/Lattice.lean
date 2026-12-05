@@ -74,6 +74,83 @@ theorem sup_le_sup {a b c d : α} (hab : a ≤ b) (hdc : c ≤ d) : a ⊔ c ≤ 
   have h : d ≤ b ⊔ d := SemilatticeSup.le_sup_right b d
   exact le_trans hdc h
 
+theorem le_sup_of_le_left (h : c ≤ a) : c ≤ a ⊔ b :=
+  sorry
+
+theorem le_sup_of_le_right (h : c ≤ b) : c ≤ a ⊔ b :=
+  sorry
+
+theorem sup_eq_left : a ⊔ b = a ↔ b ≤ a :=
+  sorry
+
+theorem sup_eq_right : a ⊔ b = b ↔ a ≤ b :=
+  sorry
+
+theorem left_eq_sup : a = a ⊔ b ↔ b ≤ a :=
+  sorry
+
+theorem right_eq_sup : b = a ⊔ b ↔ a ≤ b :=
+  sorry
+
+-- the two directions of `sup_eq_left` and `sup_eq_right` (Mathlib: `alias`es)
+theorem sup_of_le_left : b ≤ a → a ⊔ b = a :=
+  sorry
+
+theorem le_of_sup_eq' : a ⊔ b = a → b ≤ a :=
+  sorry
+
+theorem sup_of_le_right : a ≤ b → a ⊔ b = b :=
+  sorry
+
+theorem le_of_sup_eq : a ⊔ b = b → a ≤ b :=
+  sorry
+
+theorem sup_le_sup_left (h₁ : a ≤ b) (c : α) : c ⊔ a ≤ c ⊔ b :=
+  sorry
+
+theorem sup_le_sup_right (h₁ : a ≤ b) (c : α) : a ⊔ c ≤ b ⊔ c :=
+  sorry
+
+-- (core's classes for `ac_rfl`: `⊔` is idempotent, commutative, associative)
+instance : Std.IdempotentOp (α := α) (· ⊔ ·) :=
+  sorry
+
+instance : Std.Commutative (α := α) (· ⊔ ·) :=
+  sorry
+
+instance : Std.Associative (α := α) (· ⊔ ·) :=
+  sorry
+
+theorem sup_left_right_swap (a b c : α) : a ⊔ b ⊔ c = c ⊔ b ⊔ a :=
+  sorry
+
+theorem sup_left_idem (a b : α) : a ⊔ (a ⊔ b) = a ⊔ b :=
+  sorry
+
+theorem sup_right_idem (a b : α) : a ⊔ b ⊔ b = a ⊔ b :=
+  sorry
+
+theorem sup_left_comm (a b c : α) : a ⊔ (b ⊔ c) = b ⊔ (a ⊔ c) :=
+  sorry
+
+theorem sup_right_comm (a b c : α) : a ⊔ b ⊔ c = a ⊔ c ⊔ b :=
+  sorry
+
+theorem sup_sup_sup_comm (a b c d : α) : a ⊔ b ⊔ (c ⊔ d) = a ⊔ c ⊔ (b ⊔ d) :=
+  sorry
+
+theorem sup_rotate (a b c : α) : a ⊔ b ⊔ c = b ⊔ c ⊔ a :=
+  sorry
+
+theorem sup_rotate' (a b c : α) : a ⊔ (b ⊔ c) = b ⊔ (c ⊔ a) :=
+  sorry
+
+theorem sup_sup_distrib_left (a b c : α) : a ⊔ (b ⊔ c) = a ⊔ b ⊔ (a ⊔ c) :=
+  sorry
+
+theorem sup_sup_distrib_right (a b c : α) : a ⊔ b ⊔ c = a ⊔ c ⊔ (b ⊔ c) :=
+  sorry
+
 end SemilatticeSup
 
 section SemilatticeInf
@@ -113,6 +190,86 @@ theorem inf_assoc (a b c : α) : a ⊓ b ⊓ c = a ⊓ (b ⊓ c) := by
   repeat rw [le_inf_iff]
   exact and_assoc
 
+theorem inf_le_inf {d : α} (h₁ : a ≤ b) (h₂ : c ≤ d) : a ⊓ c ≤ b ⊓ d :=
+  sorry
+
+theorem inf_le_of_left_le (h : a ≤ c) : a ⊓ b ≤ c :=
+  sorry
+
+theorem inf_le_of_right_le (h : b ≤ c) : a ⊓ b ≤ c :=
+  sorry
+
+theorem inf_eq_left : a ⊓ b = a ↔ a ≤ b :=
+  sorry
+
+theorem inf_eq_right : a ⊓ b = b ↔ b ≤ a :=
+  sorry
+
+theorem left_eq_inf : a = a ⊓ b ↔ a ≤ b :=
+  sorry
+
+theorem right_eq_inf : b = a ⊓ b ↔ b ≤ a :=
+  sorry
+
+-- the two directions of `inf_eq_left` and `inf_eq_right` (Mathlib: `alias`es)
+theorem inf_of_le_left : a ≤ b → a ⊓ b = a :=
+  sorry
+
+theorem le_of_inf_eq : a ⊓ b = a → a ≤ b :=
+  sorry
+
+theorem inf_of_le_right : b ≤ a → a ⊓ b = b :=
+  sorry
+
+theorem le_of_inf_eq' : a ⊓ b = b → b ≤ a :=
+  sorry
+
+theorem inf_le_inf_left (c : α) (h₁ : a ≤ b) : c ⊓ a ≤ c ⊓ b :=
+  sorry
+
+theorem inf_le_inf_right (c : α) (h₁ : a ≤ b) : a ⊓ c ≤ b ⊓ c :=
+  sorry
+
+-- (core's classes for `ac_rfl`: `⊓` is idempotent, commutative, associative)
+instance : Std.IdempotentOp (α := α) (· ⊓ ·) :=
+  sorry
+
+instance : Std.Commutative (α := α) (· ⊓ ·) :=
+  sorry
+
+instance : Std.Associative (α := α) (· ⊓ ·) :=
+  sorry
+
+theorem inf_left_right_swap (a b c : α) : a ⊓ b ⊓ c = c ⊓ b ⊓ a :=
+  sorry
+
+theorem inf_left_idem (a b : α) : a ⊓ (a ⊓ b) = a ⊓ b :=
+  sorry
+
+theorem inf_right_idem (a b : α) : a ⊓ b ⊓ b = a ⊓ b :=
+  sorry
+
+theorem inf_left_comm (a b c : α) : a ⊓ (b ⊓ c) = b ⊓ (a ⊓ c) :=
+  sorry
+
+theorem inf_right_comm (a b c : α) : a ⊓ b ⊓ c = a ⊓ c ⊓ b :=
+  sorry
+
+theorem inf_inf_inf_comm (a b c d : α) : a ⊓ b ⊓ (c ⊓ d) = a ⊓ c ⊓ (b ⊓ d) :=
+  sorry
+
+theorem inf_rotate (a b c : α) : a ⊓ b ⊓ c = b ⊓ c ⊓ a :=
+  sorry
+
+theorem inf_rotate' (a b c : α) : a ⊓ (b ⊓ c) = b ⊓ (c ⊓ a) :=
+  sorry
+
+theorem inf_inf_distrib_left (a b c : α) : a ⊓ (b ⊓ c) = a ⊓ b ⊓ (a ⊓ c) :=
+  sorry
+
+theorem inf_inf_distrib_right (a b c : α) : a ⊓ b ⊓ c = a ⊓ c ⊓ (b ⊓ c) :=
+  sorry
+
 end SemilatticeInf
 
 section Lattice
@@ -126,6 +283,40 @@ theorem sup_inf_le : a ⊔ b ⊓ c ≤ (a ⊔ b) ⊓ (a ⊔ c) := by
   apply sup_le (SemilatticeSup.le_sup_left a c)
   sorry
 
+theorem le_inf_sup : a ⊓ b ⊔ a ⊓ c ≤ a ⊓ (b ⊔ c) :=
+  sorry
+
+theorem inf_le_sup : a ⊓ b ≤ a ⊔ b :=
+  sorry
+
+theorem sup_le_inf : a ⊔ b ≤ a ⊓ b ↔ a = b :=
+  sorry
+
+theorem inf_left_le_sup_right : a ⊓ b ≤ b ⊔ c :=
+  sorry
+
+theorem inf_right_le_sup_left : a ⊓ b ≤ c ⊔ a :=
+  sorry
+
+theorem inf_right_le_sup_right : b ⊓ a ≤ b ⊔ c :=
+  sorry
+
+theorem inf_left_le_sup_left : a ⊓ b ≤ c ⊔ b :=
+  sorry
+
+-- the absorption laws
+theorem inf_sup_self : a ⊓ (a ⊔ b) = a :=
+  sorry
+
+theorem sup_inf_self : a ⊔ a ⊓ b = a :=
+  sorry
+
+theorem sup_eq_iff_inf_eq : a ⊔ b = b ↔ a ⊓ b = a :=
+  sorry
+
+theorem inf_eq_iff_sup_eq : a ⊓ b = b ↔ a ⊔ b = a :=
+  sorry
+
 end Lattice
 
 /-! ### Distributive lattices
@@ -136,6 +327,11 @@ and the equations, follow. -/
 
 class DistribLattice (α : Type u) extends Lattice α where
   protected le_sup_inf : ∀ x y z : α, (x ⊔ y) ⊓ (x ⊔ z) ≤ x ⊔ y ⊓ z
+
+-- distributivity from the dual law (Mathlib: a `DistribLattice` built from `inf_sup_le`)
+abbrev DistribLattice.ofInfSupLe {α : Type u} [Lattice α]
+    (inf_sup_le : ∀ a b c : α, a ⊓ (b ⊔ c) ≤ a ⊓ b ⊔ a ⊓ c) : DistribLattice α where
+  le_sup_inf := sorry
 
 section DistribLattice
 
@@ -148,6 +344,22 @@ theorem sup_inf_left (a b c : α) : a ⊔ b ⊓ c = (a ⊔ b) ⊓ (a ⊔ c) :=
   le_antisymm sup_inf_le le_sup_inf
 
 theorem inf_sup_left (a b c : α) : a ⊓ (b ⊔ c) = a ⊓ b ⊔ a ⊓ c :=
+  sorry
+
+theorem sup_inf_right (a b c : α) : a ⊓ b ⊔ c = (a ⊔ c) ⊓ (b ⊔ c) :=
+  sorry
+
+theorem inf_sup_le {x y z : α} : x ⊓ (y ⊔ z) ≤ x ⊓ y ⊔ x ⊓ z :=
+  sorry
+
+theorem inf_sup_right (a b c : α) : (a ⊔ b) ⊓ c = a ⊓ c ⊔ b ⊓ c :=
+  sorry
+
+-- cancellation: `x` is pinned down by its meet and its join with `z`
+theorem le_of_inf_le_sup_le {x y z : α} (h₁ : x ⊓ z ≤ y ⊓ z) (h₂ : x ⊔ z ≤ y ⊔ z) : x ≤ y :=
+  sorry
+
+theorem eq_of_inf_eq_sup_eq {a b c : α} (h₁ : b ⊓ a = c ⊓ a) (h₂ : b ⊔ a = c ⊔ a) : b = c :=
   sorry
 
 end DistribLattice
