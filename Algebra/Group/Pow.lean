@@ -246,7 +246,7 @@ theorem zpow_neg (g : G) (k : Int) : g ^ (-k) = (g ^ k)⁻¹ :=
   have h : g ^ (-k) * g ^ k = 1 := by
     match k with
     | .ofNat 0 => sorry
-    | .ofNat n + 1 => sorry
+    | .ofNat (n + 1) => sorry
     | .negSucc n => sorry
   by exact eq_inv_iff_mul_eq_one.mpr h
 
