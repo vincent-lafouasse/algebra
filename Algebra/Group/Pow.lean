@@ -153,8 +153,9 @@ theorem pow_right_comm (g : M) (m n : Nat) : (g ^ m) ^ n = (g ^ n) ^ m :=
   Eq.trans (pow_mul g m n).symm (pow_mul' g m n)
 
 -- monoid versions of `pow_sub`: no inverse, so the subtraction stays on the exponent side
-theorem pow_mul_pow_sub (g : M) {m n : Nat} (h : m ≤ n) : g ^ m * g ^ (n - m) = g ^ n :=
-  sorry
+theorem pow_mul_pow_sub (g : M) {m n : Nat} (h : m ≤ n) : g ^ m * g ^ (n - m) = g ^ n := by
+  rw [← @pow_add]
+  rw [Nat.add_sub_cancel' h]
 
 theorem pow_sub_mul_pow (g : M) {m n : Nat} (h : m ≤ n) : g ^ (n - m) * g ^ m = g ^ n :=
   sorry
