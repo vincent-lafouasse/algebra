@@ -53,7 +53,7 @@ theorem lift_mk (N : Subgroup G) [N.Normal] {φ : G →* H} (HN : N ≤ φ.ker) 
 variable (φ : G →* H)
 
 def kerLift : G ⧸ φ.ker →* H :=
-  sorry
+  lift φ.ker φ (Subgroup.le_refl φ.ker)
 
 theorem kerLift_mk (g : G) : kerLift φ g = φ g :=
   sorry
