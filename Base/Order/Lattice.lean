@@ -418,10 +418,17 @@ theorem inf_sup_right (a b c : α) : (a ⊔ b) ⊓ c = a ⊓ c ⊔ b ⊓ c :=
 
 -- cancellation: `x` is pinned down by its meet and its join with `z`
 theorem le_of_inf_le_sup_le {x y z : α} (h₁ : x ⊓ z ≤ y ⊓ z) (h₂ : x ⊔ z ≤ y ⊔ z) : x ≤ y :=
-  sorry
+  calc
+    x ≤ y ⊓ z ⊔ x := le_sup_right
+    _ = (y ⊔ x) ⊓ (x ⊔ z) := by rw [sup_inf_right, sup_comm x]
+    _ ≤ (y ⊔ x) ⊓ (y ⊔ z) := inf_le_inf_left _ h₂
+    _ = y ⊔ x ⊓ z := by rw [← sup_inf_left]
+    _ ≤ y ⊔ y ⊓ z := sup_le_sup_left h₁ _
+    _ ≤ _ := sup_le (le_refl y) inf_le_left
 
 theorem eq_of_inf_eq_sup_eq {a b c : α} (h₁ : b ⊓ a = c ⊓ a) (h₂ : b ⊔ a = c ⊔ a) : b = c :=
-  sorry
+  le_antisymm (le_of_inf_le_sup_le (le_of_eq h₁) (le_of_eq h₂))
+    (le_of_inf_le_sup_le (le_of_eq h₁.symm) (le_of_eq h₂.symm))
 
 end DistribLattice
 
