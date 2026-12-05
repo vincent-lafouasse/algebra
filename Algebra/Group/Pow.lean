@@ -157,8 +157,9 @@ theorem pow_mul_pow_sub (g : M) {m n : Nat} (h : m ≤ n) : g ^ m * g ^ (n - m) 
   rw [← @pow_add]
   rw [Nat.add_sub_cancel' h]
 
-theorem pow_sub_mul_pow (g : M) {m n : Nat} (h : m ≤ n) : g ^ (n - m) * g ^ m = g ^ n :=
-  sorry
+theorem pow_sub_mul_pow (g : M) {m n : Nat} (h : m ≤ n) : g ^ (n - m) * g ^ m = g ^ n := by
+  rw [← @pow_add]
+  rw [Nat.sub_add_cancel h]
 
 -- powers of the same element commute
 theorem pow_mul_comm (g : M) (m n : Nat) : g ^ m * g ^ n = g ^ n * g ^ m :=
