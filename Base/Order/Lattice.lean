@@ -311,7 +311,9 @@ theorem le_inf_sup : a ⊓ b ⊔ a ⊓ c ≤ a ⊓ (b ⊔ c) :=
   sorry
 
 theorem inf_le_sup : a ⊓ b ≤ a ⊔ b :=
-  sorry
+  have h : a ⊓ b ≤ a := SemilatticeInf.inf_le_left a b
+  have h' : a ≤ a ⊔ b := SemilatticeSup.le_sup_left a b
+  le_trans h h'
 
 theorem sup_le_inf : a ⊔ b ≤ a ⊓ b ↔ a = b :=
   sorry
