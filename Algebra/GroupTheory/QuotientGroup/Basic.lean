@@ -24,8 +24,10 @@ variable {G : Type u} {H : Type v} [Group G] [Group H]
 -- (not in Mathlib, where `lift` goes through congruence relations, `Con`). `a b` explicit, the
 -- shape `Quotient.lift` asks for.
 theorem eq_of_leftRel_of_le_ker {N : Subgroup G} {φ : G →* H} (HN : N ≤ φ.ker) (a b : G)
-    (h : leftRel N a b) : φ a = φ b :=
-  sorry
+    (h : leftRel N a b) : φ a = φ b := by
+  replace h : a⁻¹ * b ∈ φ.ker := HN h
+  rw [← MonoidHom.eq_iff] at h
+  exact h.symm
 
 def lift (N : Subgroup G) [N.Normal] (φ : G →* H) (HN : N ≤ φ.ker) : G ⧸ N →* H :=
   sorry
