@@ -189,7 +189,9 @@ theorem inv_pow (g : G) (n : Nat) : g⁻¹ ^ n = (g ^ n)⁻¹ := by
   have h : g⁻¹ ^ n * g ^ n = 1 :=
     calc
       g⁻¹ ^ n * g ^ n
-      _ = (g⁻¹ * g) ^ n := sorry
+      _ = (g⁻¹ * g) ^ n := by
+        rw [Commute.mul_pow]
+        exact Commute.inv_left_self g
       _ = 1 ^ n := by rw [inv_mul_cancel]
       _ = 1 := by rw [one_pow]
   exact eq_inv_iff_mul_eq_one.mpr h
