@@ -4,12 +4,14 @@ import Tools.Imports
 their import graph as DOT on standard output (`lake exe imports | dot -Tsvg > imports.svg`).
 Build the libraries first: this reads the compiled files, like `check.py`. -/
 
-def dump_imports (xs : List Lean.Import) : IO Unit := do
+def dump_list {α : Type} [ToString α] (xs : List α) : IO Unit := do
   match xs with
   | [] => pure ()
   | .cons x tail =>
-    IO.println x.module;
-    dump_imports tail
+    IO.println x;
+    dump_list tail
+
+def dump_imports (xs : List Lean.Import) : IO Unit := dump_list xs
 
 def main : IO Unit := do
   let path := System.mkFilePath [".lake", "build", "lib", "lean", "Algebra.olean"];
