@@ -72,12 +72,11 @@ theorem kerLift_injective : Function.Injective (kerLift φ) := by
   exact Eq.symm h
 
 -- the same map, with its codomain cut down to the range
-def rangeKerLift : G ⧸ φ.ker →* φ.range := by
+def rangeKerLift : G ⧸ φ.ker →* φ.range :=
   let f := kerLift φ
-  let fr := f.rangeRestrict
-  have h : f.range = φ.range := sorry
-  rw [h] at fr
-  exact fr
+  let toFun : G ⧸ φ.ker → { x // x ∈ φ.range } := sorry
+  have map_mul : ∀ (a b : G ⧸ φ.ker), toFun (a * b) = toFun a * toFun b := sorry
+  MonoidHom.mk' toFun map_mul
 
 theorem rangeKerLift_mk (a : G) : (rangeKerLift φ ⟦a⟧).val = φ a :=
   sorry
