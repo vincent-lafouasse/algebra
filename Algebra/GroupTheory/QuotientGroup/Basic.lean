@@ -73,16 +73,10 @@ theorem kerLift_injective : Function.Injective (kerLift φ) := by
 
 -- the same map, with its codomain cut down to the range
 def rangeKerLift : G ⧸ φ.ker →* φ.range :=
-  let f : G ⧸ φ.ker →* H := kerLift φ
-  let toFun : G ⧸ φ.ker → { x // x ∈ φ.range } := by
-    intro q
-    let val : H := f.toFun q
-    have prop : val ∈ φ.range := by
-      let ⟨x, hx⟩ := Quotient.exists_rep q
-      sorry
-    exact Subtype.mk val prop
-  have map_mul : ∀ (a b : G ⧸ φ.ker), toFun (a * b) = toFun a * toFun b := sorry
-  MonoidHom.mk' toFun map_mul
+  let φr : G →* φ.range := φ.rangeRestrict
+  have h : φr.ker = φ.ker := MonoidHom.ker_rangeRestrict φ
+  let lifted : G ⧸ φr.ker → φ.range := lift φr.ker φr (Subgroup.le_refl φr.ker)
+  sorry
 
 theorem rangeKerLift_mk (a : G) : (rangeKerLift φ ⟦a⟧).val = φ a :=
   sorry
