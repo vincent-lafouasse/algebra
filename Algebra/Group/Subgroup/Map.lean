@@ -131,7 +131,7 @@ theorem le_comap_map (f : G →* N) (H : Subgroup G) : H ≤ comap f (map f H) :
 
 -- the counit of that connection
 theorem map_comap_le (f : G →* N) (H : Subgroup N) : map f (comap f H) ≤ H :=
-  sorry
+  Set.image_preimage_subset f H
 
 theorem map_comap_le_range_inf (f : G →* N) (H : Subgroup N) : map f (comap f H) ≤ f.range ⊓ H := by
   intro y ⟨x, ⟨hx, hf⟩⟩
