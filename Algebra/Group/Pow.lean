@@ -141,7 +141,7 @@ theorem mul_pow_mul (a b : M) (n : Nat) : (a * b) ^ n * a = a * (b * a) ^ n :=
   sorry
 
 theorem pow_right_comm (g : M) (m n : Nat) : (g ^ m) ^ n = (g ^ n) ^ m :=
-  sorry
+  Eq.trans (pow_mul g m n).symm (pow_mul' g m n)
 
 -- monoid versions of `pow_sub`: no inverse, so the subtraction stays on the exponent side
 theorem pow_mul_pow_sub (g : M) {m n : Nat} (h : m ≤ n) : g ^ m * g ^ (n - m) = g ^ n :=
