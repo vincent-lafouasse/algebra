@@ -4,7 +4,6 @@ import Tools.Imports
 their import graph as DOT on standard output (`lake exe imports | dot -Tsvg > imports.svg`).
 Build the libraries first: this reads the compiled files, like `check.py`. -/
 
-open Lean
-
-def main (args : List String) : IO UInt32 :=
-  sorry
+def main : IO Unit := do
+  let stdout ← IO.getStdout
+  stdout.putStrLn "Hello, world!"
