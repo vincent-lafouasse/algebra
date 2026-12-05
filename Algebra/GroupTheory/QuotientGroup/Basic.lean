@@ -56,7 +56,7 @@ def kerLift : G ⧸ φ.ker →* H :=
   lift φ.ker φ (Subgroup.le_refl φ.ker)
 
 theorem kerLift_mk (g : G) : kerLift φ g = φ g :=
-  sorry
+  rfl
 
 theorem kerLift_injective : Function.Injective (kerLift φ) := by sorry
 
