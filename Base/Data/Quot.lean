@@ -190,7 +190,7 @@ protected def map {ra : α → α → Prop} {rb : β → β → Prop} (f : α �
     exact Quot.sound (h hr)
   Quot.lift g hg
 
-theorem lift_mk {r : α → α → Prop} (f : α → γ) (h : ∀ a₁ a₂, r a₁ a₂ → f a₁ = f a₂) (a : α) :
+theorem lift_mk {r : α → α → Prop} (f : α → β) (h : ∀ a₁ a₂, r a₁ a₂ → f a₁ = f a₂) (a : α) :
     Quot.lift f h (Quot.mk r a) = f a :=
   rfl
 
@@ -198,7 +198,7 @@ theorem lift_mk {r : α → α → Prop} (f : α → γ) (h : ∀ a₁ a₂, r a
 protected def congr {ra : α → α → Prop} {rb : β → β → Prop} (e : α ≃ β)
     (eq : ∀ a₁ a₂, ra a₁ a₂ ↔ rb (e a₁) (e a₂)) : Quot ra ≃ Quot rb := by
   let toFun := Quot.map e.toFun <| λ a b => (eq a b).mp
-  have eq' :  ∀ ⦃a b : β⦄, rb a b → ra (e.invFun a) (e.invFun b) := by
+  have eq' : ∀ ⦃a b : β⦄, rb a b → ra (e.invFun a) (e.invFun b) := by
     intro a b hr
     let x := e.invFun a
     let y := e.invFun b
@@ -212,10 +212,10 @@ protected def congr {ra : α → α → Prop} {rb : β → β → Prop} (e : α 
   let invFun := Quot.map e.invFun eq'
   have left : Function.LeftInverse invFun toFun := by
     intro qα
-    show Quot.map e.symm _ (Quot.map e _ qα) = qα
     let ⟨x, hx⟩ := Quot.exists_rep qα
     subst hx
-    sorry
+    show Quot.mk ra (e.invFun (e x)) = Quot.mk ra x
+    rw [e.left_inv]
   have right : Function.LeftInverse toFun invFun := by
     intro qβ
     sorry
