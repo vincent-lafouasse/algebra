@@ -307,8 +307,12 @@ theorem sup_inf_le : a ⊔ b ⊓ c ≤ (a ⊔ b) ⊓ (a ⊔ c) := by
   apply sup_le_sup_left
   exact SemilatticeInf.inf_le_right b c
 
-theorem le_inf_sup : a ⊓ b ⊔ a ⊓ c ≤ a ⊓ (b ⊔ c) :=
-  sorry
+theorem le_inf_sup : a ⊓ b ⊔ a ⊓ c ≤ a ⊓ (b ⊔ c) := by
+  apply sup_le
+  apply inf_le_inf_left
+  exact SemilatticeSup.le_sup_left b c
+  apply inf_le_inf_left
+  exact SemilatticeSup.le_sup_right b c
 
 theorem inf_le_sup : a ⊓ b ≤ a ⊔ b :=
   have h : a ⊓ b ≤ a := SemilatticeInf.inf_le_left a b
