@@ -260,8 +260,9 @@ theorem zpow_neg (g : G) (k : Int) : g ^ (-k) = (g ^ k)⁻¹ :=
       exact mul_inv_cancel (g ^ (n + (1 : Nat)))
   by exact eq_inv_iff_mul_eq_one.mpr h
 
-theorem zpow_neg_one (g : G) : g ^ (-1 : Int) = g⁻¹ :=
-  sorry
+theorem zpow_neg_one (g : G) : g ^ (-1 : Int) = g⁻¹ := by
+  rw [zpow_neg]
+  rw [@zpow_one]
 
 theorem inv_zpow (g : G) (k : Int) : g⁻¹ ^ k = (g ^ k)⁻¹ :=
   sorry
