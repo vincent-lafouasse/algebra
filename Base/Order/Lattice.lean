@@ -43,8 +43,12 @@ theorem sup_le : a ≤ c → b ≤ c → a ⊔ b ≤ c :=
   SemilatticeSup.sup_le a b c
 
 -- the universal property as one equivalence
-theorem sup_le_iff : a ⊔ b ≤ c ↔ a ≤ c ∧ b ≤ c :=
-  sorry
+theorem sup_le_iff : a ⊔ b ≤ c ↔ a ≤ c ∧ b ≤ c := by
+  refine Iff.intro ?_ λ ⟨hac, hbc⟩ => sup_le hac hbc
+  intro h
+  refine And.intro ?_ ?_
+  exact le_trans le_sup_left h
+  exact le_trans le_sup_right h
 
 theorem sup_idem (a : α) : a ⊔ a = a :=
   sorry
