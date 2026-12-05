@@ -56,17 +56,23 @@ section SemilatticeInf
 
 variable {α : Type u} [SemilatticeInf α]
 
-theorem inf_top_eq [OrderTop α] (a : α) : a ⊓ ⊤ = a :=
-  sorry
+theorem inf_top_eq [OrderTop α] (a : α) : a ⊓ ⊤ = a := by
+  apply le_antisymm
+  exact inf_le_left
+  rw [@le_inf_iff]
+  exact And.intro (le_refl a) le_top
 
-theorem top_inf_eq [OrderTop α] (a : α) : ⊤ ⊓ a = a :=
-  sorry
+theorem top_inf_eq [OrderTop α] (a : α) : ⊤ ⊓ a = a := by
+  rw [@inf_comm]
+  exact inf_top_eq a
 
-theorem inf_bot_eq [OrderBot α] (a : α) : a ⊓ ⊥ = ⊥ :=
-  sorry
+theorem inf_bot_eq [OrderBot α] (a : α) : a ⊓ ⊥ = ⊥ := by
+  refine le_antisymm inf_le_right ?_
+  refine le_inf bot_le (le_refl ⊥)
 
-theorem bot_inf_eq [OrderBot α] (a : α) : ⊥ ⊓ a = ⊥ :=
-  sorry
+theorem bot_inf_eq [OrderBot α] (a : α) : ⊥ ⊓ a = ⊥ := by
+  rw [@inf_comm]
+  exact inf_bot_eq a
 
 end SemilatticeInf
 
