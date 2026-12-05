@@ -264,8 +264,18 @@ theorem zpow_neg_one (g : G) : g ^ (-1 : Int) = g⁻¹ := by
   rw [zpow_neg]
   rw [@zpow_one]
 
-theorem inv_zpow (g : G) (k : Int) : g⁻¹ ^ k = (g ^ k)⁻¹ :=
-  sorry
+theorem inv_zpow (g : G) (k : Int) : g⁻¹ ^ k = (g ^ k)⁻¹ := by
+  match k with
+  | .ofNat 0 =>
+    show g⁻¹ ^ (0 : Nat) = (g ^ (0 : Nat))⁻¹
+    exact inv_pow g 0
+  | .ofNat (n + 1) =>
+    show g⁻¹ ^ (n + 1 : Nat) = (g ^ (n + 1 : Nat))⁻¹
+    exact inv_pow g (n + (1 : Nat))
+  | .negSucc n =>
+    show g⁻¹ ^ Int.negSucc n = (g ^ Int.negSucc n)⁻¹
+    rw [zpow_negSucc, zpow_negSucc, inv_inv]
+    rw [@inv_pow, inv_inv]
 
 theorem inv_zpow' (g : G) (k : Int) : g⁻¹ ^ k = g ^ (-k) :=
   sorry
