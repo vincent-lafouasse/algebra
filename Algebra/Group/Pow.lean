@@ -440,8 +440,22 @@ theorem zpow_self (g : G) (k : Int) : Commute (g ^ k) g :=
 theorem zpow_zpow_self (g : G) (k l : Int) : Commute (g ^ k) (g ^ l) :=
   zpow_zpow (Commute.refl g) k l
 
-protected theorem mul_zpow (h : Commute a b) (k : Int) : (a * b) ^ k = a ^ k * b ^ k :=
-  sorry
+protected theorem mul_zpow (h : Commute a b) (k : Int) : (a * b) ^ k = a ^ k * b ^ k := by
+  induction k using Int.induction_on with
+  | zero =>
+    simp only [@zpow_zero]
+    exact right_eq_mul.mpr rfl
+  | succ n ih =>
+    rw [@zpow_add_one]
+    rw [ih]
+    rw [@zpow_add_one, @zpow_add_one]
+    calc
+      a ^ ↑n * b ^ ↑n * (a * b)
+      _ = a ^ ↑n * (b ^ ↑n * a) * b := by ac_rfl
+      _ = a ^ ↑n * (a * b ^ ↑n) * b := by rw [Commute.eq <| pow_right h n]
+      _ = a ^ ↑n * a * (b ^ ↑n * b) := by ac_rfl
+  | pred n ih =>
+    sorry
 
 end Commute
 
