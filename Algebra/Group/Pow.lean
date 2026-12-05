@@ -425,8 +425,9 @@ theorem zpow_right (h : Commute a b) (k : Int) : Commute a (b ^ k) := by
     replace h : Commute a b⁻¹ := inv_right h
     exact mul_right ih h
 
-theorem zpow_left (h : Commute a b) (k : Int) : Commute (a ^ k) b :=
-  sorry
+theorem zpow_left (h : Commute a b) (k : Int) : Commute (a ^ k) b := by
+  rw [@Commute.symm_iff]
+  exact zpow_right h.symm k
 
 theorem zpow_zpow (h : Commute a b) (k l : Int) : Commute (a ^ k) (b ^ l) :=
   sorry
