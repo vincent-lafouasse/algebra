@@ -93,15 +93,6 @@ protected theorem inf_le_right (H K : Subgroup G) : H ⊓ K ≤ K := λ _ ⟨_, 
 protected theorem le_inf {H K L : Subgroup G} (hK : L ≤ H) (hL : L ≤ K) : L ≤ H ⊓ K := λ _ h =>
   And.intro (hK h) (hL h)
 
-protected theorem min_bot_absorbing {H : Subgroup G} : H ⊓ ⊥ = ⊥ :=
-  Subgroup.le_antisymm (Subgroup.inf_le_right H ⊥) Subgroup.bot_le
-
-protected theorem min_top_id {H : Subgroup G} : H ⊓ ⊤ = H := by
-  refine Subgroup.le_antisymm (Subgroup.inf_le_left H ⊤) ?_
-  refine Subgroup.le_inf (Subgroup.le_refl H) Subgroup.le_top
-
--- the hand-proved lemmas above, packaged: the general lemmas (`le_top`, `bot_le`, `top_le_iff`,
--- `inf_comm`, `le_inf_iff`, `inf_top_eq`, …) then apply to subgroups
 instance : OrderTop (Subgroup G) where
   le_top := λ _ => Subgroup.le_top
 
@@ -112,9 +103,6 @@ instance : SemilatticeInf (Subgroup G) where
   inf_le_left := Subgroup.inf_le_left
   inf_le_right := Subgroup.inf_le_right
   le_inf := λ _ _ _ => Subgroup.le_inf
-
--- protected theorem max_bot_id {H : Subgroup G} : H ⊔ ⊥ = H := sorry
--- protected theorem max_top_absorbing {H : Subgroup G} : H ⊔ ⊤ = ⊤ := sorry
 
 end Subgroup
 
