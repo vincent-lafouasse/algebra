@@ -72,21 +72,12 @@ protected theorem bot_le {H : Subgroup G} : ⊥ ≤ H := by
   rw [h]
   exact H.one_mem
 
--- bot_le might come in handy. refactor later
 protected theorem eq_bot_iff_forall (H : Subgroup G) : H = ⊥ ↔ ∀ x, x ∈ H → x = 1 := by
-  constructor
+  apply Iff.intro
   · intro h _ hx
     subst h
     exact Subgroup.mem_bot.mp hx
-  · intro h
-    apply Subgroup.ext
-    intro x
-    rw [Subgroup.mem_bot]
-    constructor
-    · exact h x
-    · intro h1
-      subst h1
-      exact H.one_mem
+  · exact λ h => Subgroup.le_antisymm (le_def.mpr h) Subgroup.bot_le
 
 protected theorem eq_top_iff' (H : Subgroup G) : H = ⊤ ↔ ∀ x : G, x ∈ H := by
   constructor
