@@ -433,13 +433,13 @@ theorem zpow_zpow (h : Commute a b) (k l : Int) : Commute (a ^ k) (b ^ l) :=
   zpow_right (zpow_left h k) l
 
 theorem self_zpow (g : G) (k : Int) : Commute g (g ^ k) :=
-  sorry
+  zpow_right (Commute.refl g) k
 
 theorem zpow_self (g : G) (k : Int) : Commute (g ^ k) g :=
-  sorry
+  Commute.symm <| self_zpow g k
 
 theorem zpow_zpow_self (g : G) (k l : Int) : Commute (g ^ k) (g ^ l) :=
-  sorry
+  zpow_zpow (Commute.refl g) k l
 
 protected theorem mul_zpow (h : Commute a b) (k : Int) : (a * b) ^ k = a ^ k * b ^ k :=
   sorry
