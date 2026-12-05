@@ -228,7 +228,7 @@ theorem congr_mk {ra : α → α → Prop} {rb : β → β → Prop} (e : α ≃
 /-- Two relations on `α` relating the same pairs have the same quotient. -/
 protected def congrRight {r r' : α → α → Prop} (eq : ∀ a₁ a₂, r a₁ a₂ ↔ r' a₁ a₂) :
     Quot r ≃ Quot r' :=
-  sorry
+  Quot.congr (Equiv.refl α) eq
 
 /-- `e : α ≃ β` carries `r` over to `β`, and the quotients are equivalent. -/
 protected def congrLeft {r : α → α → Prop} (e : α ≃ β) :
