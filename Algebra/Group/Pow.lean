@@ -196,8 +196,10 @@ theorem inv_pow (g : G) (n : Nat) : g⁻¹ ^ n = (g ^ n)⁻¹ := by
       _ = 1 := by rw [one_pow]
   exact eq_inv_iff_mul_eq_one.mpr h
 
-theorem inv_pow_sub (g : G) {m n : Nat} (h : n ≤ m) : g⁻¹ ^ (m - n) = (g ^ m)⁻¹ * g ^ n :=
-  sorry
+theorem inv_pow_sub (g : G) {m n : Nat} (h : n ≤ m) : g⁻¹ ^ (m - n) = (g ^ m)⁻¹ * g ^ n := by
+  rw [pow_sub g⁻¹ h]
+  rw [inv_pow, inv_pow]
+  rw [@inv_inv]
 
 theorem pow_inv_comm (g : G) (m n : Nat) : g⁻¹ ^ m * g ^ n = g ^ n * g⁻¹ ^ m :=
   sorry
