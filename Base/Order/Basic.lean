@@ -21,9 +21,7 @@ abbrev Preorder.lift [Preorder β] (f : α → β) : Preorder α where
 
 abbrev PartialOrder.lift [PartialOrder β] (f : α → β) (inj : Function.Injective f) : PartialOrder α
     where
-  le a b := f a ≤ f b
-  le_refl a := le_refl (f a)
-  le_trans _ _ _ := le_trans
+  toPreorder := Preorder.lift f
   le_antisymm _a _b hab hba := inj <| le_antisymm hab hba
 
 end My
