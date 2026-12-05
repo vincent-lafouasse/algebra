@@ -87,9 +87,8 @@ theorem rangeKerLift_injective : Function.Injective (rangeKerLift φ) := by
   | h a => ?_
   induction qb using QuotientGroup.induction_on with
   | h b => ?_
-  change (rangeKerLift φ) ⟦a⟧ = (rangeKerLift φ) ⟦b⟧ at h
-  show ⟦a⟧ = ⟦b⟧
-  have he : (kerLift φ) ⟦a⟧ = (kerLift φ) ⟦b⟧ := sorry
+  replace h := congrArg Subtype.val h
+  have he : (kerLift φ) a = (kerLift φ) b := sorry
   exact kerLift_injective φ he
 
 theorem rangeKerLift_surjective : Function.Surjective (rangeKerLift φ) := by
