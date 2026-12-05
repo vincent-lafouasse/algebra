@@ -172,9 +172,10 @@ protected theorem le_antisymm {H K : Subgroup G} (hHK : H ≤ K) (hKH : K ≤ H)
 
 -- the three lemmas above, packaged: subgroups form a partial order, so the general order
 -- lemmas (`le_trans`, `le_antisymm`, `Monotone`, `GaloisConnection`, …) apply to them
-instance : PartialOrder (Subgroup G) :=
-  PartialOrder.mk (toPreorder := Preorder.mk Subgroup.le_refl (λ _ _ _ => Subgroup.le_trans))
-    (λ _ _ => Subgroup.le_antisymm)
+instance : PartialOrder (Subgroup G) where
+  le_refl := Subgroup.le_refl
+  le_antisymm _ _ := Subgroup.le_antisymm
+  le_trans _ _ _ := Subgroup.le_trans
 
 /-! ### A subgroup as a group -/
 
