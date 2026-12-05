@@ -17,7 +17,7 @@ their ○ entries below still apply.
 
 | # | Milestone | Status | Where |
 |---|---|---|---|
-| 0 | Foundations: sets, functions, `Quot`, monoids and groups, homs, subgroups, cosets | ◐ | see below |
+| 0 | Foundations: sets, functions, `Quot`, monoids and groups, homs, subgroups, cosets | ✓ | see below |
 | 1 | **Noether 1**: `G ⧸ ker f ≃* range f` | ✓ | `QuotientGroup/Basic` |
 | 2 | **Lagrange**: the order of a subgroup divides the order of the group | · | needs a cardinality layer |
 | 3 | **Noether 2, 3**, correspondence theorem | ○ | `QuotientGroup/Basic` |
@@ -48,9 +48,7 @@ Done (🎉 in `check.py`): `Set`, `Logic/Function`, `Logic/Equiv`, `Group/Semigr
 `Group/Monoid`, `Group/Basic`, `Group/Commute`, `Group/Hom`, `Group/Equiv`, `MinimalAxioms`,
 `Subgroup/Defs`, `Subgroup/Ker`, `Coset`, `Set/Image`, `Data/Quot`, `Setoid/Basic`,
 `Subgroup/Lattice`, `Subgroup/Map`, `Subgroup/Normal`, `Order/Lattice`, `Order/BoundedOrder`,
-`Order/Basic`, `SetLike/Basic`. Left:
-
-- `Group/Pow`: the remaining power laws (25 of 59 proved; mostly `zpow` left)
+`Order/Basic`, `SetLike/Basic`, `Group/Pow`.
 
 Files in the same areas that belong elsewhere, so they don't hold 0 open:
 - milestone 2: `Subgroup/ZPowers`
