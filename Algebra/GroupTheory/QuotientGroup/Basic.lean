@@ -1,5 +1,6 @@
 import Algebra.GroupTheory.QuotientGroup.Defs
 import Algebra.Group.Subgroup.Closure
+import Algebra.Group.Subgroup.Ker
 import Base.Order.Hom.Basic
 
 /-! # The first isomorphism theorem
@@ -71,8 +72,12 @@ theorem kerLift_injective : Function.Injective (kerLift φ) := by
   exact Eq.symm h
 
 -- the same map, with its codomain cut down to the range
-def rangeKerLift : G ⧸ φ.ker →* φ.range :=
-  sorry
+def rangeKerLift : G ⧸ φ.ker →* φ.range := by
+  let f := kerLift φ
+  let fr := f.rangeRestrict
+  have h : f.range = φ.range := sorry
+  rw [h] at fr
+  exact fr
 
 theorem rangeKerLift_mk (a : G) : (rangeKerLift φ ⟦a⟧).val = φ a :=
   sorry
