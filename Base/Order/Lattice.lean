@@ -336,16 +336,16 @@ theorem sup_le_inf : a ⊔ b ≤ a ⊓ b ↔ a = b := by
     exact le_refl a
 
 theorem inf_left_le_sup_right : a ⊓ b ≤ b ⊔ c :=
-  sorry
+  le_trans inf_le_right le_sup_left
 
 theorem inf_right_le_sup_left : a ⊓ b ≤ c ⊔ a :=
-  sorry
+  le_trans inf_le_left le_sup_right
 
 theorem inf_right_le_sup_right : b ⊓ a ≤ b ⊔ c :=
-  sorry
+  le_trans inf_le_left le_sup_left
 
 theorem inf_left_le_sup_left : a ⊓ b ≤ c ⊔ b :=
-  sorry
+  le_trans inf_le_right le_sup_right
 
 -- the absorption laws
 theorem inf_sup_self : a ⊓ (a ⊔ b) = a :=
