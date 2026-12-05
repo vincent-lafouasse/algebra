@@ -349,11 +349,11 @@ theorem zpow_sub (g : G) (k l : Int) : g ^ (k - l) = g ^ k * (g ^ l)⁻¹ := by
     rw [@zpow_zero]
     rw [@inv_one]
     rw [@left_eq_mul]
-  | succ n _ =>
+  | succ n =>
     show g ^ (k + -(↑n + (1 : Int))) = g ^ k * (g ^ (↑n + (1 : Int)))⁻¹
     rw [zpow_add]
     rw [@zpow_neg]
-  | pred n _ =>
+  | pred n =>
     show g ^ (k + -(-↑n - (1 : Int))) = g ^ k * (g ^ (-↑n + -(1 : Int)))⁻¹
     rw [zpow_add]
     rw [@zpow_neg]
