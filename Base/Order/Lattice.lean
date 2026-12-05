@@ -132,7 +132,7 @@ theorem sup_le_sup {a b c d : α} (hab : a ≤ b) (hdc : c ≤ d) : a ⊔ c ≤ 
   exact le_trans hdc h
 
 theorem sup_inf_left (a b c : α) : a ⊔ b ⊓ c = (a ⊔ b) ⊓ (a ⊔ c) := by
-  refine le_antisymm ?_ (DistribLattice.le_sup_inf a b c)
+  refine le_antisymm ?_ le_sup_inf
   apply le_inf
   sorry
   sorry
