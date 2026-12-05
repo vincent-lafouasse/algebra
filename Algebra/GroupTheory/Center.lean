@@ -27,8 +27,12 @@ def center : Subgroup G where
 
 variable {G}
 
-theorem mem_center_iff {x : G} : x ∈ center G ↔ ∀ g : G, Commute x g :=
+-- (not in Mathlib: there `mem_center_iff` below, with the products written out)
+theorem mem_center_iff_commute {x : G} : x ∈ center G ↔ ∀ g : G, Commute x g :=
   Iff.rfl
+
+theorem mem_center_iff {z : G} : z ∈ center G ↔ ∀ g, g * z = z * g :=
+  sorry
 
 instance : (center G).Normal :=
   have h : ∀ n, n ∈ (center G) → ∀ g : G, g * n * g⁻¹ ∈ (center G) := by
@@ -44,7 +48,7 @@ end Subgroup
 theorem CommGroup.center_eq_top {G : Type u} [CommGroup G] : Subgroup.center G = ⊤ := by
   refine le_antisymm le_top ?_
   intro x _
-  rw [Subgroup.mem_center_iff]
+  rw [Subgroup.mem_center_iff_commute]
   intro g
   exact Commute.all x g
 
