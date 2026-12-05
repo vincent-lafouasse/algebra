@@ -162,7 +162,7 @@ theorem comap_top (f : G →* N) : comap f ⊤ = ⊤ := by
 how `H ⧸ (H ⊓ N)` is written in the second isomorphism theorem. -/
 
 def subgroupOf (H K : Subgroup G) : Subgroup K where
-  carrier := sorry
+  carrier := {h | (h : G) ∈ H}
   mul_mem' := sorry
   one_mem' := sorry
   inv_mem' := sorry
