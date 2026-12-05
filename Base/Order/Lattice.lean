@@ -115,6 +115,19 @@ theorem inf_assoc (a b c : α) : a ⊓ b ⊓ c = a ⊓ (b ⊓ c) := by
 
 end SemilatticeInf
 
+section Lattice
+
+variable {α : Type u} [Lattice α] {a b c : α}
+
+theorem sup_inf_le : a ⊔ b ⊓ c ≤ (a ⊔ b) ⊓ (a ⊔ c) := by
+  apply le_inf
+  apply sup_le (SemilatticeSup.le_sup_left a b)
+  sorry
+  apply sup_le (SemilatticeSup.le_sup_left a c)
+  sorry
+
+end Lattice
+
 /-! ### Distributive lattices
 
 `⊓` distributes over `⊔` (and then `⊔` over `⊓`). Sets are distributive; subgroups are not in
@@ -130,13 +143,6 @@ variable {α : Type u} [DistribLattice α]
 
 theorem le_sup_inf {x y z : α} : (x ⊔ y) ⊓ (x ⊔ z) ≤ x ⊔ y ⊓ z :=
   DistribLattice.le_sup_inf x y z
-
-theorem sup_inf_le {a b c : α} : a ⊔ b ⊓ c ≤ (a ⊔ b) ⊓ (a ⊔ c) := by
-  apply le_inf
-  apply sup_le (SemilatticeSup.le_sup_left a b)
-  sorry
-  apply sup_le (SemilatticeSup.le_sup_left a c)
-  sorry
 
 theorem sup_inf_left (a b c : α) : a ⊔ b ⊓ c = (a ⊔ b) ⊓ (a ⊔ c) :=
   le_antisymm sup_inf_le le_sup_inf
