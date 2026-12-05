@@ -324,8 +324,11 @@ theorem sup_le_inf : a ⊔ b ≤ a ⊓ b ↔ a = b := by
   · intro h
     have ha_le : a ≤ a ⊔ b := SemilatticeSup.le_sup_left a b
     have hb_le : b ≤ a ⊔ b := SemilatticeSup.le_sup_right a b
-    have hle_b : a ⊔ b ≤ b := sorry
-    sorry
+    have hle_a : a ⊓ b ≤ a := SemilatticeInf.inf_le_left a b
+    have hle_b : a ⊓ b ≤ b := SemilatticeInf.inf_le_right a b
+    have hab : a ≤ b := le_trans ha_le <| le_trans h hle_b
+    have hba : b ≤ a := le_trans hb_le <| le_trans h hle_a
+    exact le_antisymm hab hba
   · intro h
     subst h
     rw [sup_idem]
