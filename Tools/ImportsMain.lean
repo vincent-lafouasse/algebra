@@ -5,7 +5,10 @@ def fs_root :=
 
 def dfs (node : Lean.ModuleData) (name : Lean.Name) (visited : Std.HashSet Lean.Name) :
     IO (Std.HashSet Lean.Name) := do
-  sorry
+  let recurse (xs : List Lean.Import) (visited : Std.HashSet Lean.Name) :
+    IO (Std.HashSet Lean.Name) := do
+    sorry
+  recurse node.imports.toList (visited.insert name)
 
 def traverse (root : Lean.ModuleData) (name : Lean.Name) : IO (Std.HashSet Lean.Name) :=
   dfs root name ∅
