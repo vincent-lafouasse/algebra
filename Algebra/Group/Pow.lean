@@ -185,8 +185,14 @@ theorem pow_sub (g : G) {m n : Nat} (h : n ≤ m) : g ^ (m - n) = g ^ m * (g ^ n
   rw [@eq_mul_inv_iff_mul_eq]
   rw [pow_sub_mul_pow g h]
 
-theorem inv_pow (g : G) (n : Nat) : g⁻¹ ^ n = (g ^ n)⁻¹ :=
-  sorry
+theorem inv_pow (g : G) (n : Nat) : g⁻¹ ^ n = (g ^ n)⁻¹ := by
+  have h : g⁻¹ ^ n * g ^ n = 1 :=
+    calc
+      g⁻¹ ^ n * g ^ n
+      _ = (g⁻¹ * g) ^ n := sorry
+      _ = 1 ^ n := by rw [inv_mul_cancel]
+      _ = 1 := by rw [one_pow]
+  exact eq_inv_iff_mul_eq_one.mpr h
 
 theorem inv_pow_sub (g : G) {m n : Nat} (h : n ≤ m) : g⁻¹ ^ (m - n) = (g ^ m)⁻¹ * g ^ n :=
   sorry
