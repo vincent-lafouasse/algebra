@@ -1,6 +1,8 @@
 import Algebra.Group.Commute
 import Base.Data.Int
 
+set_option pp.numericTypes true
+
 /-! # Powers
 
 Mathlib: `Mathlib/Algebra/Group/Defs.lean` (`npowRec`, `zpowRec`, `pow_succ`, …),
@@ -224,13 +226,13 @@ theorem zpow_negSucc (g : G) (n : Nat) : g ^ (Int.negSucc n) = (g ^ (n + 1))⁻�
   rfl
 
 theorem zpow_zero (g : G) : g ^ (0 : Int) = 1 :=
-  sorry
+  pow_zero g
 
 theorem zpow_one (g : G) : g ^ (1 : Int) = g :=
-  sorry
+  pow_one g
 
 theorem zpow_two (g : G) : g ^ (2 : Int) = g * g :=
-  sorry
+  pow_two g
 
 theorem one_zpow (k : Int) : (1 : G) ^ k = 1 :=
   sorry
