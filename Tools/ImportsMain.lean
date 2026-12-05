@@ -15,10 +15,12 @@ def dump_imports (xs : List Lean.Import) : IO Unit :=
   let names : List Lean.Name := List.map (λ i : Lean.Import => i.module) xs;
   dump_list names
 
-def dfs (node : Lean.ModuleData) (visited : Std.HashSet Lean.Import) : IO (Std.HashSet Lean.Import) :=
+def dfs (node : Lean.ModuleData) (visited : Std.HashSet Lean.Name) : IO (Std.HashSet Lean.Name) := do
+  let imports : List Lean.Import := node.imports.toList;
+  -- let recurse () () := λ
   sorry
 
-def traverse (root : Lean.ModuleData) : IO (Std.HashSet Lean.Import) :=
+def traverse (root : Lean.ModuleData) : IO (Std.HashSet Lean.Name) :=
   dfs root ∅
 
 def main : IO Unit := do
