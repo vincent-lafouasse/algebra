@@ -391,10 +391,15 @@ theorem le_sup_inf {x y z : α} : (x ⊔ y) ⊓ (x ⊔ z) ≤ x ⊔ y ⊓ z :=
 theorem sup_inf_left (a b c : α) : a ⊔ b ⊓ c = (a ⊔ b) ⊓ (a ⊔ c) :=
   le_antisymm sup_inf_le le_sup_inf
 
-theorem inf_sup_left (a b c : α) : a ⊓ (b ⊔ c) = a ⊓ b ⊔ a ⊓ c :=
-  sorry
-
 theorem sup_inf_right (a b c : α) : a ⊓ b ⊔ c = (a ⊔ c) ⊓ (b ⊔ c) :=
+  calc
+    a ⊓ b ⊔ c
+    _ = c ⊔ (a ⊓ b) := sup_comm (a ⊓ b) c
+    _ = c ⊔ a ⊓ b := by ac_rfl
+    _ = (c ⊔ a) ⊓ (c ⊔ b) := sup_inf_left c a b
+    _ = (a ⊔ c) ⊓ (b ⊔ c) := by simp only [sup_comm]
+
+theorem inf_sup_left (a b c : α) : a ⊓ (b ⊔ c) = a ⊓ b ⊔ a ⊓ c :=
   sorry
 
 theorem inf_sup_le {x y z : α} : x ⊓ (y ⊔ z) ≤ x ⊓ y ⊔ x ⊓ z :=
