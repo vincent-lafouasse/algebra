@@ -12,6 +12,6 @@ def traverse (root : Lean.ModuleData) (name : Lean.Name) : IO (Std.HashSet Lean.
 
 def main : IO Unit := do
   let algebra_root := fs_root / "Algebra.lean"
-  let (mod, _mod_owner) ← Lean.readModuleData algebra_root;
+  let (mod, _mod_owner) ← Lean.readModuleData algebra_root
   let visited ← traverse mod (Lean.Name.mkSimple "Algebra")
   IO.println s!"{visited.size} modules"
