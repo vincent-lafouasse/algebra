@@ -161,11 +161,8 @@ theorem comap_top (f : G →* N) : comap f ⊤ = ⊤ := by
 `H.subgroupOf K` is `H ∩ K`, seen inside `↥K`: the elements of `K` that lie in `H`. It is
 how `H ⧸ (H ⊓ N)` is written in the second isomorphism theorem. -/
 
-def subgroupOf (H K : Subgroup G) : Subgroup K where
-  carrier := H.comap K.subtype
-  mul_mem' := H.mul_mem
-  one_mem' := H.one_mem
-  inv_mem' := H.inv_mem
+def subgroupOf (H K : Subgroup G) : Subgroup K :=
+  comap K.subtype H
 
 theorem mem_subgroupOf {H K : Subgroup G} {h : K} : h ∈ H.subgroupOf K ↔ (h : G) ∈ H :=
   Iff.rfl
