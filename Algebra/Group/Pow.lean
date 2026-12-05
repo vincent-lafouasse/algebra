@@ -385,8 +385,7 @@ theorem mul_self_zpow (g : G) (k : Int) : g * g ^ k = g ^ (k + 1) := by
   rw [Int.add_comm]
   exact Eq.symm <| zpow_one_add g k
 
-theorem mul_zpow_self (g : G) (k : Int) : g ^ k * g = g ^ (k + 1) := by
-  rw [@zpow_add_one]
+theorem mul_zpow_self (g : G) (k : Int) : g ^ k * g = g ^ (k + 1) := by rw [@zpow_add_one]
 
 -- powers of the same element commute
 theorem zpow_mul_comm (g : G) (k l : Int) : g ^ k * g ^ l = g ^ l * g ^ k :=
