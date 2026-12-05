@@ -117,7 +117,7 @@ theorem gc_map_comap (f : G →* N) : GaloisConnection (map f) (comap f) := λ _
   map_le_iff_le_comap
 
 theorem map_mono {f : G →* N} {K K' : Subgroup G} : K ≤ K' → map f K ≤ map f K' :=
-  sorry
+  λ hKK _ ⟨x, ⟨hxK, hxf⟩⟩ => Exists.intro x <| And.intro (hKK hxK) hxf
 
 theorem comap_mono {f : G →* N} {K K' : Subgroup N} : K ≤ K' → comap f K ≤ comap f K' :=
   sorry
