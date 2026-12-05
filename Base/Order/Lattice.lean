@@ -100,8 +100,11 @@ theorem inf_comm (a b : α) : a ⊓ b = b ⊓ a :=
     exact le_inf hb ha
   le_antisymm (h a b) (h b a)
 
-theorem inf_assoc (a b c : α) : a ⊓ b ⊓ c = a ⊓ (b ⊓ c) :=
-  sorry
+theorem inf_assoc (a b c : α) : a ⊓ b ⊓ c = a ⊓ (b ⊓ c) := by
+  apply eq_of_forall_le_iff
+  intro d
+  repeat rw [le_inf_iff]
+  exact and_assoc
 
 end SemilatticeInf
 
