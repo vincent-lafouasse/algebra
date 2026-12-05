@@ -123,6 +123,11 @@ variable {α : Type u} [DistribLattice α]
 
 theorem sup_inf_left (a b c : α) : a ⊔ b ⊓ c = (a ⊔ b) ⊓ (a ⊔ c) := by
   refine le_antisymm ?_ (DistribLattice.le_sup_inf a b c)
+  repeat rw [@le_inf_iff]
+  repeat rw [sup_le_iff]
+  apply And.intro
+  apply And.intro <| SemilatticeSup.le_sup_left a b
+  sorry
   sorry
 
 theorem inf_sup_left (a b c : α) : a ⊓ (b ⊔ c) = a ⊓ b ⊔ a ⊓ c :=
