@@ -61,8 +61,16 @@ theorem sup_comm (a b : α) : a ⊔ b = b ⊔ a :=
     sup_le ha hb
   le_antisymm (h a b) (h b a)
 
-theorem sup_assoc (a b c : α) : a ⊔ b ⊔ c = a ⊔ (b ⊔ c) :=
-  sorry
+theorem sup_assoc (a b c : α) : a ⊔ b ⊔ c = a ⊔ (b ⊔ c) := by
+  apply PartialOrder.le_antisymm
+  · rw [@sup_le_iff]
+    apply And.intro
+    · rw [@sup_le_iff]
+      apply And.intro
+      · exact SemilatticeSup.le_sup_left a (b ⊔ c)
+      · sorry
+    · sorry
+  · sorry
 
 end SemilatticeSup
 
