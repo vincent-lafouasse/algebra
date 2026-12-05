@@ -243,7 +243,11 @@ theorem one_zpow (k : Int) : (1 : G) ^ k = 1 := by
     exact inv_one
 
 theorem zpow_neg (g : G) (k : Int) : g ^ (-k) = (g ^ k)⁻¹ :=
-  have h : g ^ (-k) * g ^ k = 1 := sorry
+  have h : g ^ (-k) * g ^ k = 1 := by
+    induction k using Int.induction_on with
+    | zero => sorry
+    | succ i ih => sorry
+    | pred i ih => sorry
   by exact eq_inv_iff_mul_eq_one.mpr h
 
 theorem zpow_neg_one (g : G) : g ^ (-1 : Int) = g⁻¹ :=
