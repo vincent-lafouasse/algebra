@@ -163,9 +163,9 @@ how `H ⧸ (H ⊓ N)` is written in the second isomorphism theorem. -/
 
 def subgroupOf (H K : Subgroup G) : Subgroup K where
   carrier := {h | (h : G) ∈ H}
-  mul_mem' := sorry
-  one_mem' := sorry
-  inv_mem' := sorry
+  mul_mem' := H.mul_mem
+  one_mem' := H.one_mem
+  inv_mem' := H.inv_mem
 
 theorem mem_subgroupOf {H K : Subgroup G} {h : K} : h ∈ H.subgroupOf K ↔ (h : G) ∈ H :=
   Iff.rfl
