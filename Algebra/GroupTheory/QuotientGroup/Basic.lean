@@ -75,8 +75,9 @@ theorem kerLift_injective : Function.Injective (kerLift φ) := by
 def rangeKerLift : G ⧸ φ.ker →* φ.range :=
   let φr : G →* φ.range := φ.rangeRestrict
   have h : φr.ker = φ.ker := MonoidHom.ker_rangeRestrict φ
-  let lifted : G ⧸ φr.ker → φ.range := lift φr.ker φr (Subgroup.le_refl φr.ker)
-  sorry
+  have h' : φ.ker ≤ φr.ker := sorry
+  let lifted : G ⧸ φ.ker →* φ.range := lift φ.ker φr h'
+  lifted
 
 theorem rangeKerLift_mk (a : G) : (rangeKerLift φ ⟦a⟧).val = φ a :=
   sorry
