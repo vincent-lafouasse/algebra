@@ -142,7 +142,7 @@ theorem map_comap_le_range_inf (f : G →* N) (H : Subgroup N) : map f (comap f 
   exact hx
 
 theorem map_comap_eq (f : G →* N) (H : Subgroup N) : map f (comap f H) = f.range ⊓ H := by
-  refine Subgroup.le_antisymm (map_comap_le_range_inf f H) ?_
+  refine le_antisymm (map_comap_le_range_inf f H) ?_
   intro y ⟨hyf, hyH⟩
   obtain ⟨x, hx⟩ := hyf
   refine Exists.intro x <| And.intro ?_ hx
@@ -154,7 +154,7 @@ theorem map_comap_eq_self_of_surjective {f : G →* N} (hf : Function.Surjective
     (H : Subgroup N) : map f (comap f H) = H := by
   rw [map_comap_eq]
   rw [MonoidHom.range_eq_top.mpr hf]
-  refine Subgroup.le_antisymm Set.inter_subset_right ?_
+  refine le_antisymm Set.inter_subset_right ?_
   intro y h
   exact ⟨Subgroup.mem_top y, h⟩
 

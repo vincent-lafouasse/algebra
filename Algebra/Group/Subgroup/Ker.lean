@@ -117,7 +117,7 @@ theorem rangeRestrict_surjective (f : G →* H) : Function.Surjective f.rangeRes
   exact Exists.intro x (Subtype.ext hx)
 
 theorem ker_rangeRestrict (f : G →* H) : f.rangeRestrict.ker = f.ker := by
-  apply Subgroup.le_antisymm
+  apply le_antisymm
   · intro x h
     rw [mem_ker]
     rw [mem_ker] at h

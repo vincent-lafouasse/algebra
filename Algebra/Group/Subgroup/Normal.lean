@@ -97,7 +97,7 @@ theorem normal_iff_map_conj_eq {H : Subgroup G} :
     H.Normal ↔ ∀ g : G, map (MulEquiv.toMonoidHom (MulAut.conj g)) H = H := by
   apply Iff.intro
   · intro h_normal g
-    refine Subgroup.le_antisymm (normal_iff_map_conj_le.mp h_normal g) ?_
+    refine le_antisymm (normal_iff_map_conj_le.mp h_normal g) ?_
     intro x hx
     rw [mem_map]
     refine ⟨g⁻¹ * x * g, ?_⟩
@@ -112,7 +112,7 @@ theorem normal_iff_map_conj_eq {H : Subgroup G} :
     intro g
     replace h := h g
     rw [h]
-    exact Subgroup.le_refl H
+    exact le_refl H
 
 -- the forward direction, for an instance (`gHg⁻¹ = H`)
 theorem Normal.map_conj_eq {H : Subgroup G} [H.Normal] (g : G) :

@@ -155,15 +155,15 @@ theorem le_def {H K : Subgroup G} : H ≤ K ↔ ∀ ⦃x⦄, x ∈ H → x ∈ K
 theorem coe_subset_coe {H K : Subgroup G} : (H : Set G) ⊆ (K : Set G) ↔ H ≤ K :=
   Iff.rfl
 
-protected theorem le_refl (H : Subgroup G) : H ≤ H := by
+private protected theorem le_refl (H : Subgroup G) : H ≤ H := by
   apply le_def.mpr
   intro _ h; exact h
 
-protected theorem le_trans {H K L : Subgroup G} (hHK : H ≤ K) (hKL : K ≤ L) : H ≤ L := by
+private protected theorem le_trans {H K L : Subgroup G} (hHK : H ≤ K) (hKL : K ≤ L) : H ≤ L := by
   apply le_def.mpr
   intro _ hxh; exact hKL (hHK hxh)
 
-protected theorem le_antisymm {H K : Subgroup G} (hHK : H ≤ K) (hKH : K ≤ H) : H = K := by
+private protected theorem le_antisymm {H K : Subgroup G} (hHK : H ≤ K) (hKH : K ≤ H) : H = K := by
   apply ext
   intro _
   constructor
