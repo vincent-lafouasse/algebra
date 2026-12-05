@@ -232,8 +232,10 @@ protected def congrRight {r r' : α → α → Prop} (eq : ∀ a₁ a₂, r a₁
 
 /-- `e : α ≃ β` carries `r` over to `β`, and the quotients are equivalent. -/
 protected def congrLeft {r : α → α → Prop} (e : α ≃ β) :
-    Quot r ≃ Quot (λ b b' => r (e.symm b) (e.symm b')) :=
-  sorry
+    Quot r ≃ Quot (λ b b' => r (e.symm b) (e.symm b')) := by
+  apply Quot.congr e
+  intro a b
+  repeat rw [Equiv.symm_apply_apply]
 
 end Quot
 
