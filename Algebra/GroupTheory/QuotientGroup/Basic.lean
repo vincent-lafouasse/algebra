@@ -30,12 +30,23 @@ theorem eq_of_leftRel_of_le_ker {N : Subgroup G} {φ : G →* H} (HN : N ≤ φ.
   exact h.symm
 
 def lift (N : Subgroup G) [N.Normal] (φ : G →* H) (HN : N ≤ φ.ker) : G ⧸ N →* H := by
-  let f := Quotient.lift φ.toFun <| eq_of_leftRel_of_le_ker HN
-  sorry
+  let f : G ⧸ N → H := Quotient.lift φ.toFun <| eq_of_leftRel_of_le_ker HN
+  apply MonoidHom.mk' f
+  intro qa qb
+  induction qa using QuotientGroup.induction_on with
+  | h a => ?_
+  induction qb using QuotientGroup.induction_on with
+  | h b => ?_
+  rw [← @mk_mul]
+  show
+    Quotient.lift φ _ (Quotient.mk _ (a * b)) =
+      Quotient.lift φ _ (Quotient.mk _ a) * Quotient.lift φ _ (Quotient.mk _ b)
+  repeat rw [Quotient.lift_mk]
+  exact φ.map_mul' a b
 
 theorem lift_mk (N : Subgroup G) [N.Normal] {φ : G →* H} (HN : N ≤ φ.ker) (g : G) :
     lift N φ HN g = φ g :=
-  sorry
+  rfl
 
 /-! ### Through the kernel -/
 
@@ -47,8 +58,7 @@ def kerLift : G ⧸ φ.ker →* H :=
 theorem kerLift_mk (g : G) : kerLift φ g = φ g :=
   sorry
 
-theorem kerLift_injective : Function.Injective (kerLift φ) := by
-  sorry
+theorem kerLift_injective : Function.Injective (kerLift φ) := by sorry
 
 -- the same map, with its codomain cut down to the range
 def rangeKerLift : G ⧸ φ.ker →* φ.range :=
@@ -57,13 +67,11 @@ def rangeKerLift : G ⧸ φ.ker →* φ.range :=
 theorem rangeKerLift_mk (a : G) : (rangeKerLift φ ⟦a⟧).val = φ a :=
   sorry
 
-theorem rangeKerLift_injective : Function.Injective (rangeKerLift φ) := by
-  sorry
+theorem rangeKerLift_injective : Function.Injective (rangeKerLift φ) := by sorry
 
 -- *theorem* **MonoidHom.rangeRestrict_surjective** `(f : G →* H)` : **`Function.Surjective f.rangeRestrict`**
 
-theorem rangeKerLift_surjective : Function.Surjective (rangeKerLift φ) := by
-  sorry
+theorem rangeKerLift_surjective : Function.Surjective (rangeKerLift φ) := by sorry
 
 /-! ### The theorem -/
 
