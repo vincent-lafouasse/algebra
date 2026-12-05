@@ -97,11 +97,13 @@ theorem sup_eq_right : a ⊔ b = b ↔ a ≤ b := by
   rw [@sup_comm]
   exact sup_eq_left
 
-theorem left_eq_sup : a = a ⊔ b ↔ b ≤ a :=
-  sorry
+theorem left_eq_sup : a = a ⊔ b ↔ b ≤ a := by
+  rw [eq_comm]
+  exact sup_eq_left
 
-theorem right_eq_sup : b = a ⊔ b ↔ a ≤ b :=
-  sorry
+theorem right_eq_sup : b = a ⊔ b ↔ a ≤ b := by
+  rw [eq_comm]
+  exact sup_eq_right
 
 -- the two directions of `sup_eq_left` and `sup_eq_right` (Mathlib: `alias`es)
 theorem sup_of_le_left : b ≤ a → a ⊔ b = a :=
