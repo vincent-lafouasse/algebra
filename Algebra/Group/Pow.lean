@@ -370,8 +370,9 @@ theorem zpow_mul (g : G) (k l : Int) : g ^ (k * l) = (g ^ k) ^ l := by
 
 /-! ### More integer-power laws: the `Nat` ones, again over `Int` -/
 
-theorem zpow_mul' (g : G) (k l : Int) : g ^ (k * l) = (g ^ l) ^ k :=
-  sorry
+theorem zpow_mul' (g : G) (k l : Int) : g ^ (k * l) = (g ^ l) ^ k := by
+  rw [Int.mul_comm]
+  exact zpow_mul g l k
 
 theorem zpow_comm (g : G) (k l : Int) : (g ^ k) ^ l = (g ^ l) ^ k :=
   sorry
