@@ -412,8 +412,18 @@ namespace Commute
 
 variable {a b : G}
 
-theorem zpow_right (h : Commute a b) (k : Int) : Commute a (b ^ k) :=
-  sorry
+theorem zpow_right (h : Commute a b) (k : Int) : Commute a (b ^ k) := by
+  induction k using Int.induction_on with
+  | zero =>
+    rw [zpow_zero]
+    exact one_right a
+  | succ n ih =>
+    rw [@zpow_add_one]
+    exact mul_right ih h
+  | pred n ih =>
+    rw [@zpow_sub_one]
+    replace h : Commute a b⁻¹ := inv_right h
+    exact mul_right ih h
 
 theorem zpow_left (h : Commute a b) (k : Int) : Commute (a ^ k) b :=
   sorry
