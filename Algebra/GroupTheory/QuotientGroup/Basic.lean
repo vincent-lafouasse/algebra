@@ -79,7 +79,7 @@ def rangeKerLift : G ⧸ φ.ker →* φ.range :=
   lifted
 
 theorem rangeKerLift_mk (a : G) : (rangeKerLift φ ⟦a⟧).val = φ a :=
-  sorry
+  rfl
 
 theorem rangeKerLift_injective : Function.Injective (rangeKerLift φ) := by sorry
 
