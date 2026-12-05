@@ -103,8 +103,8 @@ variable (A : Type u) {B : Type v}
 
 -- `p ≤ q` when every member of `p` is a member of `q`
 @[reducible]
-def LE.ofMembership [Membership B A] : LE A :=
-  sorry
+def LE.ofMembership [Membership B A] : LE A where
+  le p q := ∀ x, x ∈ p → x ∈ q
 
 instance [Membership B A] :
     letI := LE.ofMembership A;
