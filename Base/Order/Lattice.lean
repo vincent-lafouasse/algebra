@@ -319,8 +319,16 @@ theorem inf_le_sup : a ⊓ b ≤ a ⊔ b :=
   have h' : a ≤ a ⊔ b := SemilatticeSup.le_sup_left a b
   le_trans h h'
 
-theorem sup_le_inf : a ⊔ b ≤ a ⊓ b ↔ a = b :=
-  sorry
+theorem sup_le_inf : a ⊔ b ≤ a ⊓ b ↔ a = b := by
+  apply Iff.intro
+  · intro h
+    have h₁ : a ≤ a ⊔ b := SemilatticeSup.le_sup_left a b
+    sorry
+  · intro h
+    subst h
+    rw [sup_idem]
+    rw [inf_idem]
+    exact le_refl a
 
 theorem inf_left_le_sup_right : a ⊓ b ≤ b ⊔ c :=
   sorry
