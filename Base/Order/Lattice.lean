@@ -67,6 +67,13 @@ theorem sup_assoc (a b c : α) : a ⊔ b ⊔ c = a ⊔ (b ⊔ c) := by
   repeat rw [sup_le_iff]
   exact and_assoc
 
+theorem sup_le_sup {a b c d : α} (hab : a ≤ b) (hdc : c ≤ d) : a ⊔ c ≤ b ⊔ d := by
+  apply sup_le
+  have h : b ≤ b ⊔ d := SemilatticeSup.le_sup_left b d
+  exact le_trans hab h
+  have h : d ≤ b ⊔ d := SemilatticeSup.le_sup_right b d
+  exact le_trans hdc h
+
 end SemilatticeSup
 
 section SemilatticeInf
@@ -123,13 +130,6 @@ variable {α : Type u} [DistribLattice α]
 
 theorem le_sup_inf {x y z : α} : (x ⊔ y) ⊓ (x ⊔ z) ≤ x ⊔ y ⊓ z :=
   DistribLattice.le_sup_inf x y z
-
-theorem sup_le_sup {a b c d : α} (hab : a ≤ b) (hdc : c ≤ d) : a ⊔ c ≤ b ⊔ d := by
-  apply sup_le
-  have h : b ≤ b ⊔ d := SemilatticeSup.le_sup_left b d
-  exact le_trans hab h
-  have h : d ≤ b ⊔ d := SemilatticeSup.le_sup_right b d
-  exact le_trans hdc h
 
 theorem sup_inf_le {a b c : α} : a ⊔ b ⊓ c ≤ (a ⊔ b) ⊓ (a ⊔ c) := by
   apply le_inf
