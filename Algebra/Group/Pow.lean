@@ -455,7 +455,16 @@ protected theorem mul_zpow (h : Commute a b) (k : Int) : (a * b) ^ k = a ^ k * b
       _ = a ^ ↑n * (a * b ^ ↑n) * b := by rw [Commute.eq <| pow_right h n]
       _ = a ^ ↑n * a * (b ^ ↑n * b) := by ac_rfl
   | pred n ih =>
-    sorry
+    repeat rw [@zpow_sub_one]
+    rw [ih]
+    rw [@mul_inv_rev]
+    calc
+      a ^ (-↑n) * b ^ (-↑n) * (b⁻¹ * a⁻¹)
+      _ = a ^ (-↑n) * b ^ (-↑n) * (a⁻¹ * b⁻¹) := by rw [Commute.eq <| inv_inv h]
+      _ = a ^ (-↑n) * (b ^ (-↑n) * a⁻¹) * b⁻¹ := by ac_rfl
+      _ = a ^ (-↑n) * (a⁻¹ * b ^ (-↑n)) * b⁻¹ := by
+        rw [Commute.eq <| zpow_right (inv_left h) (-NatCast.natCast n)]
+      _ = a ^ (-↑n) * a⁻¹ * (b ^ (-↑n) * b⁻¹) := by ac_rfl
 
 end Commute
 
