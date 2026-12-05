@@ -356,11 +356,13 @@ theorem sup_inf_self : a ⊔ a ⊓ b = a := by
   rw [@sup_eq_left]
   exact SemilatticeInf.inf_le_left a b
 
-theorem sup_eq_iff_inf_eq : a ⊔ b = b ↔ a ⊓ b = a :=
-  sorry
+theorem sup_eq_iff_inf_eq : a ⊔ b = b ↔ a ⊓ b = a := by
+  rw [sup_eq_right]
+  exact Iff.symm inf_eq_left
 
-theorem inf_eq_iff_sup_eq : a ⊓ b = b ↔ a ⊔ b = a :=
-  sorry
+theorem inf_eq_iff_sup_eq : a ⊓ b = b ↔ a ⊔ b = a := by
+  rw [@inf_eq_right]
+  exact Iff.symm sup_eq_left
 
 end Lattice
 
