@@ -82,8 +82,12 @@ theorem inf_le_right : a ⊓ b ≤ b :=
 theorem le_inf : a ≤ b → a ≤ c → a ≤ b ⊓ c :=
   SemilatticeInf.le_inf a b c
 
-theorem le_inf_iff : a ≤ b ⊓ c ↔ a ≤ b ∧ a ≤ c :=
-  sorry
+theorem le_inf_iff : a ≤ b ⊓ c ↔ a ≤ b ∧ a ≤ c := by
+  refine Iff.intro ?_ λ ⟨hac, hbc⟩ => le_inf hac hbc
+  intro h
+  refine And.intro ?_ ?_
+  exact le_trans h inf_le_left
+  exact le_trans h inf_le_right
 
 theorem inf_idem (a : α) : a ⊓ a = a :=
   sorry
