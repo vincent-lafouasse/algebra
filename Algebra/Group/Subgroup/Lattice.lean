@@ -80,13 +80,10 @@ protected theorem eq_bot_iff_forall (H : Subgroup G) : H = ⊥ ↔ ∀ x, x ∈ 
   · exact λ h => Subgroup.le_antisymm (le_def.mpr h) Subgroup.bot_le
 
 protected theorem eq_top_iff' (H : Subgroup G) : H = ⊤ ↔ ∀ x : G, x ∈ H := by
-  constructor
+  apply Iff.intro
   · intro h; subst h
     exact λ x => Subgroup.mem_top x
-  · intro h
-    apply Subgroup.ext
-    intro x
-    exact ⟨λ _ => Subgroup.mem_top x, λ _ => h x⟩
+  · exact λ h => Subgroup.le_antisymm Subgroup.le_top <| le_def.mpr λ x a => h x
 
 protected theorem inf_le_left (H K : Subgroup G) : H ⊓ K ≤ H :=
   sorry
