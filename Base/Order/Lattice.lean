@@ -94,7 +94,11 @@ theorem inf_idem (a : α) : a ⊓ a = a := by
   exact le_inf (le_refl a) (le_refl a)
 
 theorem inf_comm (a b : α) : a ⊓ b = b ⊓ a :=
-  sorry
+  have h (a b : α) : a ⊓ b ≤ b ⊓ a := by
+    have ha : a ⊓ b ≤ a := inf_le_left
+    have hb : a ⊓ b ≤ b := inf_le_right
+    exact le_inf hb ha
+  le_antisymm (h a b) (h b a)
 
 theorem inf_assoc (a b c : α) : a ⊓ b ⊓ c = a ⊓ (b ⊓ c) :=
   sorry
