@@ -18,7 +18,6 @@ namespace Subgroup
 
 variable {G : Type u} [Group G]
 
-
 instance : Bot (Subgroup G) := by
   let carrier : Set G := {1}
   have nonempty : carrier.Nonempty := by
@@ -78,33 +77,18 @@ instance : SemilatticeInf (Subgroup G) where
   inf_le_right _ _ := λ _ ⟨_, hK⟩ => hK
   le_inf _ _ _ hK hL _ h := And.intro (hK h) (hL h)
 
-protected theorem le_top {H : Subgroup G} : H ≤ ⊤ := λ x _ => Subgroup.mem_top x
-
-protected theorem bot_le {H : Subgroup G} : ⊥ ≤ H := by
-  intro _ h
-  rw [Subgroup.mem_bot] at h
-  rw [h]
-  exact H.one_mem
-
 protected theorem eq_bot_iff_forall (H : Subgroup G) : H = ⊥ ↔ ∀ x, x ∈ H → x = 1 := by
   apply Iff.intro
   · intro h _ hx
     subst h
     exact Subgroup.mem_bot.mp hx
-  · exact λ h => Subgroup.le_antisymm (le_def.mpr h) Subgroup.bot_le
+  · refine λ h => Subgroup.le_antisymm (le_def.mpr h) bot_le
 
 protected theorem eq_top_iff' (H : Subgroup G) : H = ⊤ ↔ ∀ x : G, x ∈ H := by
   apply Iff.intro
   · intro h; subst h
     exact λ x => Subgroup.mem_top x
-  · exact λ h => Subgroup.le_antisymm Subgroup.le_top <| le_def.mpr λ x a => h x
-
-protected theorem inf_le_left (H K : Subgroup G) : H ⊓ K ≤ H := λ _ ⟨hH, _⟩ => hH
-
-protected theorem inf_le_right (H K : Subgroup G) : H ⊓ K ≤ K := λ _ ⟨_, hK⟩ => hK
-
-protected theorem le_inf {H K L : Subgroup G} (hK : L ≤ H) (hL : L ≤ K) : L ≤ H ⊓ K := λ _ h =>
-  And.intro (hK h) (hL h)
+  · exact λ h => Subgroup.le_antisymm le_top <| le_def.mpr λ x a => h x
 
 end Subgroup
 

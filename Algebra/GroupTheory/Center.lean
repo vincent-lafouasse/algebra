@@ -42,7 +42,7 @@ instance : (center G).Normal :=
 end Subgroup
 
 theorem CommGroup.center_eq_top {G : Type u} [CommGroup G] : Subgroup.center G = ⊤ := by
-  refine Subgroup.le_antisymm Subgroup.le_top ?_
+  refine le_antisymm le_top ?_
   intro x _
   rw [Subgroup.mem_center_iff]
   intro g
