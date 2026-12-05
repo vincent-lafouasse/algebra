@@ -181,8 +181,9 @@ variable {G : Type u} [Group G]
 /-! ### Natural powers in a group -/
 
 -- `m - n` is truncated subtraction on `Nat`, hence `h`
-theorem pow_sub (g : G) {m n : Nat} (h : n ≤ m) : g ^ (m - n) = g ^ m * (g ^ n)⁻¹ :=
-  sorry
+theorem pow_sub (g : G) {m n : Nat} (h : n ≤ m) : g ^ (m - n) = g ^ m * (g ^ n)⁻¹ := by
+  rw [@eq_mul_inv_iff_mul_eq]
+  rw [pow_sub_mul_pow g h]
 
 theorem inv_pow (g : G) (n : Nat) : g⁻¹ ^ n = (g ^ n)⁻¹ :=
   sorry
