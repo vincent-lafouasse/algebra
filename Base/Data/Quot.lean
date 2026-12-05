@@ -202,13 +202,9 @@ protected def congr {ra : α → α → Prop} {rb : β → β → Prop} (e : α 
     intro a b hr
     let x := e.invFun a
     let y := e.invFun b
-    have hx : e.toFun x = a := by rw [e.right_inv]
-    have hy : e.toFun y = b := by rw [e.right_inv]
-    rw [← hx, ← hy] at hr
-    have h := (eq x y).mpr hr
-    rw [← hx, ← hy]
-    rw [e.left_inv, e.left_inv]
-    exact h
+    rw [eq x y]
+    rw [e.right_inv, e.right_inv]
+    exact hr
   let invFun := Quot.map e.invFun eq'
   have left : Function.LeftInverse invFun toFun := by
     intro qα
