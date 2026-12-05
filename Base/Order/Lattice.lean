@@ -139,35 +139,35 @@ instance : Std.Commutative (α := α) (· ⊔ ·) where
 instance : Std.Associative (α := α) (· ⊔ ·) where
   assoc := sup_assoc
 
-theorem sup_left_right_swap (a b c : α) : a ⊔ b ⊔ c = c ⊔ b ⊔ a :=
-  sorry
+theorem sup_left_right_swap (a b c : α) : a ⊔ b ⊔ c = c ⊔ b ⊔ a := by
+  ac_rfl
 
-theorem sup_left_idem (a b : α) : a ⊔ (a ⊔ b) = a ⊔ b :=
-  sorry
+theorem sup_left_idem (a b : α) : a ⊔ (a ⊔ b) = a ⊔ b := by
+  ac_rfl
 
-theorem sup_right_idem (a b : α) : a ⊔ b ⊔ b = a ⊔ b :=
-  sorry
+theorem sup_right_idem (a b : α) : a ⊔ b ⊔ b = a ⊔ b := by
+  ac_rfl
 
-theorem sup_left_comm (a b c : α) : a ⊔ (b ⊔ c) = b ⊔ (a ⊔ c) :=
-  sorry
+theorem sup_left_comm (a b c : α) : a ⊔ (b ⊔ c) = b ⊔ (a ⊔ c) := by
+  ac_rfl
 
-theorem sup_right_comm (a b c : α) : a ⊔ b ⊔ c = a ⊔ c ⊔ b :=
-  sorry
+theorem sup_right_comm (a b c : α) : a ⊔ b ⊔ c = a ⊔ c ⊔ b := by
+  ac_rfl
 
-theorem sup_sup_sup_comm (a b c d : α) : a ⊔ b ⊔ (c ⊔ d) = a ⊔ c ⊔ (b ⊔ d) :=
-  sorry
+theorem sup_sup_sup_comm (a b c d : α) : a ⊔ b ⊔ (c ⊔ d) = a ⊔ c ⊔ (b ⊔ d) := by
+  ac_rfl
 
-theorem sup_rotate (a b c : α) : a ⊔ b ⊔ c = b ⊔ c ⊔ a :=
-  sorry
+theorem sup_rotate (a b c : α) : a ⊔ b ⊔ c = b ⊔ c ⊔ a := by
+  ac_rfl
 
-theorem sup_rotate' (a b c : α) : a ⊔ (b ⊔ c) = b ⊔ (c ⊔ a) :=
-  sorry
+theorem sup_rotate' (a b c : α) : a ⊔ (b ⊔ c) = b ⊔ (c ⊔ a) := by
+  ac_rfl
 
-theorem sup_sup_distrib_left (a b c : α) : a ⊔ (b ⊔ c) = a ⊔ b ⊔ (a ⊔ c) :=
-  sorry
+theorem sup_sup_distrib_left (a b c : α) : a ⊔ (b ⊔ c) = a ⊔ b ⊔ (a ⊔ c) := by
+  ac_rfl
 
-theorem sup_sup_distrib_right (a b c : α) : a ⊔ b ⊔ c = a ⊔ c ⊔ (b ⊔ c) :=
-  sorry
+theorem sup_sup_distrib_right (a b c : α) : a ⊔ b ⊔ c = a ⊔ c ⊔ (b ⊔ c) := by
+  ac_rfl
 
 end SemilatticeSup
 
