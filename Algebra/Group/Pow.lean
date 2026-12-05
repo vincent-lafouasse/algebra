@@ -430,7 +430,7 @@ theorem zpow_left (h : Commute a b) (k : Int) : Commute (a ^ k) b := by
   exact zpow_right h.symm k
 
 theorem zpow_zpow (h : Commute a b) (k l : Int) : Commute (a ^ k) (b ^ l) :=
-  sorry
+  zpow_right (zpow_left h k) l
 
 theorem self_zpow (g : G) (k : Int) : Commute g (g ^ k) :=
   sorry
