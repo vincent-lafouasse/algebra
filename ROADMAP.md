@@ -47,11 +47,10 @@ to **Galois** (12), where the branches meet.
 Done (🎉 in `check.py`): `Set`, `Logic/Function`, `Logic/Equiv`, `Group/Semigroup`,
 `Group/Monoid`, `Group/Basic`, `Group/Commute`, `Group/Hom`, `Group/Equiv`, `MinimalAxioms`,
 `Subgroup/Defs`, `Subgroup/Ker`, `Coset`, `Set/Image`, `Data/Quot`, `Setoid/Basic`,
-`Subgroup/Lattice`, `Subgroup/Map` (but `subgroupOf`), `Order/Lattice`, `Order/BoundedOrder`. Left:
+`Subgroup/Lattice`, `Subgroup/Map` (but `subgroupOf`), `Order/Lattice`, `Order/BoundedOrder`,
+`Order/Basic`, `SetLike/Basic`. Left:
 
-- `Group/Pow`: the remaining power laws (mostly `zpow`)
-- `SetLike/Basic`: `≤` as inclusion (`IsMemLE`, `PartialOrder.ofSetLike`, `coe_subset_coe`),
-  ⇒ `PartialOrder.lift` (`Base/Order/Basic`); then `Subgroup` takes its order from it
+- `Group/Pow`: the remaining power laws (25 of 59 proved; mostly `zpow` left)
 
 Files in the same areas that belong elsewhere, so they don't hold 0 open:
 - milestone 2: `Subgroup/ZPowers`
@@ -280,7 +279,7 @@ source (`Environment.lean`: `readModuleData`, `importModules`; `Util/FoldConsts`
   stage 2a. `div` goes last, after `to_additive`.
 - **Where ℚ and ℝ live** (open): in Base, with Algebra adding the instances (as core does for
   `Rat`), or after the algebra (Mathlib). Settle before the side quest builds ℝ.
-- **`Subgroup` as a `SetLike`**: decided, switched. `≤` via `PartialOrder.ofSetLike` ○ (`SetLike/Basic`, ⇒ `PartialOrder.lift` ○ in `Base/Order/Basic`); `Subgroup` switches once those are proved.
+- **`Subgroup` as a `SetLike`**: decided, switched; `≤` and the partial order come from it (`PartialOrder.ofSetLike`).
 - **Units `Mˣ`**: unblocked, not stubbed. Needed (hard) by `Perm.sign`, `(ℤ ⧸ nℤ)ˣ`, Euler.
 - **`Nat` and `Int` as `My.Preorder`s.** Without them there's no `Monotone`/`Antitone` over `ℕ`
   (`derivedSeries_antitone` is stated by hand for now).
