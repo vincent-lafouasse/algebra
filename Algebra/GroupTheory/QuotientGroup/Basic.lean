@@ -81,7 +81,12 @@ def rangeKerLift : G ⧸ φ.ker →* φ.range :=
 theorem rangeKerLift_mk (a : G) : (rangeKerLift φ ⟦a⟧).val = φ a :=
   rfl
 
-theorem rangeKerLift_injective : Function.Injective (rangeKerLift φ) := by sorry
+theorem rangeKerLift_injective : Function.Injective (rangeKerLift φ) := by
+  intro qa qb h
+  let ⟨a, ha⟩ := Quotient.exists_rep qa
+  let ⟨b, hb⟩ := Quotient.exists_rep qb
+  rw [← ha, ← hb]
+  sorry
 
 theorem rangeKerLift_surjective : Function.Surjective (rangeKerLift φ) := by
   intro ⟨y, ⟨x, hx⟩⟩
