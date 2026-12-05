@@ -113,11 +113,13 @@ noncomputable def quotientKerEquivRange : G ⧸ φ.ker ≃* φ.range :=
 
 -- a surjective hom: G ⧸ ker φ ≃* H
 noncomputable def quotientKerEquivOfSurjective (hφ : Function.Surjective φ) : G ⧸ φ.ker ≃* H :=
-  let f : G ⧸ φ.ker →* H := kerLift φ
-  have hi : Function.Injective f := kerLift_injective φ
-  have hs : Function.Surjective f := sorry
-  have hf : Function.Bijective f := ⟨hi, hs⟩
-  MulEquiv.ofBijective f hf
+  have hi : Function.Injective (kerLift φ) := kerLift_injective φ
+  have hs : Function.Surjective (kerLift φ) := by
+    intro y
+    have ⟨x, hx⟩ := hφ y
+    exists x
+  have hf : Function.Bijective (kerLift φ) := ⟨hi, hs⟩
+  MulEquiv.ofBijective (kerLift φ) hf
 
 /-! ### Maps between quotients
 
