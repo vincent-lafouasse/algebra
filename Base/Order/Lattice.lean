@@ -407,10 +407,14 @@ theorem inf_sup_left (a b c : α) : a ⊓ (b ⊔ c) = a ⊓ b ⊔ a ⊓ c :=
     _ = a ⊓ b ⊔ a ⊓ c := by rw [sup_inf_left]
 
 theorem inf_sup_le {x y z : α} : x ⊓ (y ⊔ z) ≤ x ⊓ y ⊔ x ⊓ z :=
-  sorry
+  le_of_eq (inf_sup_left x y z)
 
 theorem inf_sup_right (a b c : α) : (a ⊔ b) ⊓ c = a ⊓ c ⊔ b ⊓ c :=
-  sorry
+  calc
+    (a ⊔ b) ⊓ c
+    _ = c ⊓ (a ⊔ b) := inf_comm (a ⊔ b) c
+    _ = c ⊓ a ⊔ c ⊓ b := inf_sup_left c a b
+    _ = a ⊓ c ⊔ b ⊓ c := by rw [inf_comm c a, inf_comm c b]
 
 -- cancellation: `x` is pinned down by its meet and its join with `z`
 theorem le_of_inf_le_sup_le {x y z : α} (h₁ : x ⊓ z ≤ y ⊓ z) (h₂ : x ⊔ z ≤ y ⊔ z) : x ≤ y :=
