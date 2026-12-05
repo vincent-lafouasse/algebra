@@ -322,8 +322,25 @@ theorem zpow_sub_one (g : G) (k : Int) : g ^ (k - 1) = g ^ k * g⁻¹ := by
     rw [← @pow_succ]
     exact Commute.self_pow g (n + (1 : Nat))
 
-theorem zpow_add (g : G) (k l : Int) : g ^ (k + l) = g ^ k * g ^ l :=
-  sorry
+theorem zpow_add (g : G) (k l : Int) : g ^ (k + l) = g ^ k * g ^ l := by
+  induction l using Int.induction_on with
+  | zero =>
+    show g ^ (k + (0 : Int)) = g ^ k * g ^ (0 : Int)
+    rw [Int.add_zero]
+    rw [@zpow_zero]
+    rw [@left_eq_mul]
+  | succ n ih =>
+    show g ^ (k + (n + 1 : Int)) = g ^ k * g ^ (n + 1 : Int)
+    rw [← Int.add_assoc k n 1]
+    rw [@zpow_add_one, @zpow_add_one]
+    rw [ih]
+    exact mul_assoc (g ^ k) (g ^ ↑n) g
+  | pred n ih =>
+    show g ^ (k + (-↑n - (1 : Int))) = g ^ k * g ^ (-↑n - (1 : Int))
+    rw [← Int.add_sub_assoc]
+    rw [@zpow_sub_one, @zpow_sub_one]
+    rw [ih]
+    rw [mul_assoc]
 
 theorem zpow_sub (g : G) (k l : Int) : g ^ (k - l) = g ^ k * (g ^ l)⁻¹ :=
   sorry
