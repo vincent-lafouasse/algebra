@@ -50,6 +50,7 @@ theorem conj_apply (c a : G) : conj c a = c * a * c⁻¹ :=
 theorem MulAut.conj_apply_eq_conj (c a : G) : MulAut.conj c a = conj c a :=
   rfl
 
+-- (not in Mathlib: `isConj_iff` read through `conj`)
 theorem isConj_iff_conj {a b : G} : IsConj a b ↔ ∃ c : G, conj c a = b :=
   Iff.rfl
 

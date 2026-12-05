@@ -7,8 +7,9 @@ import Base.Order.BoundedOrder
 Mathlib: `Mathlib/Algebra/Group/Subgroup/Lattice.lean`.
 
 `⊥` is the trivial subgroup `{1}`, `⊤` is all of `G`, `H ⊓ K` is the intersection.
-Mathlib makes `Subgroup G` a complete lattice and gets `bot_le`, `le_top`, `inf_le_left`, …
-for free; here they are proved by hand. -/
+They make `Subgroup G` an `OrderTop`, `OrderBot` and `SemilatticeInf`, so the general order
+lemmas (`bot_le`, `le_top`, `inf_le_left`, `inf_top_eq`, …) apply. Mathlib gets all of this from
+the complete lattice on subgroups (`Subgroup/Closure`, not done here yet). -/
 
 universe u
 

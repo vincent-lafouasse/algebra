@@ -219,6 +219,7 @@ protected def Pairwise (s : Set α) (r : α → α → Prop) : Prop :=
 theorem nonempty_def {s : Set α} : s.Nonempty ↔ ∃ x, x ∈ s :=
   Iff.rfl
 
+-- (not in Mathlib, where `Set.Pairwise` unfolds by `Iff.rfl`)
 theorem pairwise_def {s : Set α} {r : α → α → Prop} :
     s.Pairwise r ↔ ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → x ≠ y → r x y :=
   Iff.rfl

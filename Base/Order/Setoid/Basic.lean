@@ -50,6 +50,7 @@ theorem ker_apply_mk_out {f : α → β} (a : α) :
 
 /-! ### `f`, on the quotient by its kernel -/
 
+-- (not in Mathlib) `f` is constant on each class of its kernel: what `Quotient.lift` asks for
 theorem piecewise_constant (f : α → β) : ∀ (a b : α), Setoid.ker f a b → f a = f b := by
   intro _ _
   rw [ker_def]
@@ -82,6 +83,7 @@ theorem range_kerLift_eq_range (f : α → β) : Set.range (kerLift f) = Set.ran
     rw [← kerLift_mk f x] at hx
     exact Exists.intro ⟦x⟧ hx
 
+-- (not in Mathlib)
 theorem kerLift_surjective {f : α → β} (hf : Function.Surjective f) :
     Function.Surjective (kerLift f) := by
   rw [← Set.range_eq_univ]
