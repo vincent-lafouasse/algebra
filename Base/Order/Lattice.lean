@@ -55,7 +55,11 @@ theorem sup_idem (a : α) : a ⊔ a = a := by
   exact sup_le (le_refl a) (le_refl a)
 
 theorem sup_comm (a b : α) : a ⊔ b = b ⊔ a :=
-  sorry
+  have h (a b : α) : a ⊔ b ≤ b ⊔ a :=
+    have ha : a ≤ b ⊔ a := le_sup_right
+    have hb : b ≤ b ⊔ a := le_sup_left
+    sup_le ha hb
+  le_antisymm (h a b) (h b a)
 
 theorem sup_assoc (a b c : α) : a ⊔ b ⊔ c = a ⊔ (b ⊔ c) :=
   sorry
