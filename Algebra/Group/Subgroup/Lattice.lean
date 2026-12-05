@@ -39,7 +39,7 @@ instance : Top (Subgroup G) := by
   have this_mul_mem : ∀ {a b : G}, a ∈ carrier → b ∈ carrier → a * b ∈ carrier := λ {_ _} _ _ =>
     trivial
   have this_inv_mem : ∀ {x : G}, x ∈ carrier → x⁻¹ ∈ carrier := λ {_} _ => trivial
-  refine Top.mk <| Subgroup.mk carrier this_mul_mem this_one_mem this_inv_mem
+  exact Top.mk <| Subgroup.mk carrier this_mul_mem this_one_mem this_inv_mem
 
 instance : Min (Subgroup G) :=
   Min.mk λ H K =>
