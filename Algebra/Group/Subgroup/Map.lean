@@ -7,11 +7,7 @@ import Base.Order.GaloisConnection.Defs
 Mathlib: `Mathlib/Algebra/Group/Subgroup/Map.lean`.
 
 `map f H` is the image `f(H)`, `comap f K` the preimage `f⁻¹(K)`. Both live in the
-`Subgroup` namespace and take the hom first.
-
-Their carriers are the set image `f '' H` and preimage `f ⁻¹' K`, so the set lemmas of
-`Base/Data/Set/Image.lean` apply through `coe_map` and `coe_comap`. In particular,
-`map_le_iff_le_comap` is `Set.image_subset_iff` read through `coe_subset_coe`. -/
+`Subgroup` namespace and take the hom first. -/
 
 universe u v w
 
