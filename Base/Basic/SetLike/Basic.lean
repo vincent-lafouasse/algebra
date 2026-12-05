@@ -95,7 +95,7 @@ class IsMemLE (A : Type u) (B : outParam (Type v)) [Membership B A] [LE A] where
 export IsMemLE (le_iff_mem_imp_mem)
 
 instance (α : Type u) : IsMemLE (Set α) α where
-  le_iff_mem_imp_mem := sorry
+  le_iff_mem_imp_mem := Iff.rfl
 
 section default
 
