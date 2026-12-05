@@ -125,8 +125,10 @@ theorem sup_le_sup_left (h₁ : a ≤ b) (c : α) : c ⊔ a ≤ c ⊔ b := by
   exact SemilatticeSup.le_sup_right c b
 
 theorem sup_le_sup_right (h₁ : a ≤ b) (c : α) : a ⊔ c ≤ b ⊔ c := by
-  conv => lhs; rw [@sup_comm]
-  conv => rhs; rw [@sup_comm]
+  conv =>
+    lhs; rw [@sup_comm]
+  conv =>
+    rhs; rw [@sup_comm]
   exact sup_le_sup_left h₁ c
 
 -- (core's classes for `ac_rfl`: `⊔` is idempotent, commutative, associative)
@@ -139,35 +141,25 @@ instance : Std.Commutative (α := α) (· ⊔ ·) where
 instance : Std.Associative (α := α) (· ⊔ ·) where
   assoc := sup_assoc
 
-theorem sup_left_right_swap (a b c : α) : a ⊔ b ⊔ c = c ⊔ b ⊔ a := by
-  ac_rfl
+theorem sup_left_right_swap (a b c : α) : a ⊔ b ⊔ c = c ⊔ b ⊔ a := by ac_rfl
 
-theorem sup_left_idem (a b : α) : a ⊔ (a ⊔ b) = a ⊔ b := by
-  ac_rfl
+theorem sup_left_idem (a b : α) : a ⊔ (a ⊔ b) = a ⊔ b := by ac_rfl
 
-theorem sup_right_idem (a b : α) : a ⊔ b ⊔ b = a ⊔ b := by
-  ac_rfl
+theorem sup_right_idem (a b : α) : a ⊔ b ⊔ b = a ⊔ b := by ac_rfl
 
-theorem sup_left_comm (a b c : α) : a ⊔ (b ⊔ c) = b ⊔ (a ⊔ c) := by
-  ac_rfl
+theorem sup_left_comm (a b c : α) : a ⊔ (b ⊔ c) = b ⊔ (a ⊔ c) := by ac_rfl
 
-theorem sup_right_comm (a b c : α) : a ⊔ b ⊔ c = a ⊔ c ⊔ b := by
-  ac_rfl
+theorem sup_right_comm (a b c : α) : a ⊔ b ⊔ c = a ⊔ c ⊔ b := by ac_rfl
 
-theorem sup_sup_sup_comm (a b c d : α) : a ⊔ b ⊔ (c ⊔ d) = a ⊔ c ⊔ (b ⊔ d) := by
-  ac_rfl
+theorem sup_sup_sup_comm (a b c d : α) : a ⊔ b ⊔ (c ⊔ d) = a ⊔ c ⊔ (b ⊔ d) := by ac_rfl
 
-theorem sup_rotate (a b c : α) : a ⊔ b ⊔ c = b ⊔ c ⊔ a := by
-  ac_rfl
+theorem sup_rotate (a b c : α) : a ⊔ b ⊔ c = b ⊔ c ⊔ a := by ac_rfl
 
-theorem sup_rotate' (a b c : α) : a ⊔ (b ⊔ c) = b ⊔ (c ⊔ a) := by
-  ac_rfl
+theorem sup_rotate' (a b c : α) : a ⊔ (b ⊔ c) = b ⊔ (c ⊔ a) := by ac_rfl
 
-theorem sup_sup_distrib_left (a b c : α) : a ⊔ (b ⊔ c) = a ⊔ b ⊔ (a ⊔ c) := by
-  ac_rfl
+theorem sup_sup_distrib_left (a b c : α) : a ⊔ (b ⊔ c) = a ⊔ b ⊔ (a ⊔ c) := by ac_rfl
 
-theorem sup_sup_distrib_right (a b c : α) : a ⊔ b ⊔ c = a ⊔ c ⊔ (b ⊔ c) := by
-  ac_rfl
+theorem sup_sup_distrib_right (a b c : α) : a ⊔ b ⊔ c = a ⊔ c ⊔ (b ⊔ c) := by ac_rfl
 
 end SemilatticeSup
 
@@ -266,8 +258,10 @@ theorem inf_le_inf_left (c : α) (h₁ : a ≤ b) : c ⊓ a ≤ c ⊓ b := by
   exact SemilatticeInf.inf_le_right c a
 
 theorem inf_le_inf_right (c : α) (h₁ : a ≤ b) : a ⊓ c ≤ b ⊓ c := by
-  conv => lhs; rw [@inf_comm]
-  conv => rhs; rw [@inf_comm]
+  conv =>
+    lhs; rw [@inf_comm]
+  conv =>
+    rhs; rw [@inf_comm]
   exact inf_le_inf_left c h₁
 
 -- (core's classes for `ac_rfl`: `⊓` is idempotent, commutative, associative)
@@ -280,35 +274,25 @@ instance : Std.Commutative (α := α) (· ⊓ ·) where
 instance : Std.Associative (α := α) (· ⊓ ·) where
   assoc := inf_assoc
 
-theorem inf_left_right_swap (a b c : α) : a ⊓ b ⊓ c = c ⊓ b ⊓ a := by
-  ac_rfl
+theorem inf_left_right_swap (a b c : α) : a ⊓ b ⊓ c = c ⊓ b ⊓ a := by ac_rfl
 
-theorem inf_left_idem (a b : α) : a ⊓ (a ⊓ b) = a ⊓ b := by
-  ac_rfl
+theorem inf_left_idem (a b : α) : a ⊓ (a ⊓ b) = a ⊓ b := by ac_rfl
 
-theorem inf_right_idem (a b : α) : a ⊓ b ⊓ b = a ⊓ b := by
-  ac_rfl
+theorem inf_right_idem (a b : α) : a ⊓ b ⊓ b = a ⊓ b := by ac_rfl
 
-theorem inf_left_comm (a b c : α) : a ⊓ (b ⊓ c) = b ⊓ (a ⊓ c) := by
-  ac_rfl
+theorem inf_left_comm (a b c : α) : a ⊓ (b ⊓ c) = b ⊓ (a ⊓ c) := by ac_rfl
 
-theorem inf_right_comm (a b c : α) : a ⊓ b ⊓ c = a ⊓ c ⊓ b := by
-  ac_rfl
+theorem inf_right_comm (a b c : α) : a ⊓ b ⊓ c = a ⊓ c ⊓ b := by ac_rfl
 
-theorem inf_inf_inf_comm (a b c d : α) : a ⊓ b ⊓ (c ⊓ d) = a ⊓ c ⊓ (b ⊓ d) := by
-  ac_rfl
+theorem inf_inf_inf_comm (a b c d : α) : a ⊓ b ⊓ (c ⊓ d) = a ⊓ c ⊓ (b ⊓ d) := by ac_rfl
 
-theorem inf_rotate (a b c : α) : a ⊓ b ⊓ c = b ⊓ c ⊓ a := by
-  ac_rfl
+theorem inf_rotate (a b c : α) : a ⊓ b ⊓ c = b ⊓ c ⊓ a := by ac_rfl
 
-theorem inf_rotate' (a b c : α) : a ⊓ (b ⊓ c) = b ⊓ (c ⊓ a) := by
-  ac_rfl
+theorem inf_rotate' (a b c : α) : a ⊓ (b ⊓ c) = b ⊓ (c ⊓ a) := by ac_rfl
 
-theorem inf_inf_distrib_left (a b c : α) : a ⊓ (b ⊓ c) = a ⊓ b ⊓ (a ⊓ c) := by
-  ac_rfl
+theorem inf_inf_distrib_left (a b c : α) : a ⊓ (b ⊓ c) = a ⊓ b ⊓ (a ⊓ c) := by ac_rfl
 
-theorem inf_inf_distrib_right (a b c : α) : a ⊓ b ⊓ c = a ⊓ c ⊓ (b ⊓ c) := by
-  ac_rfl
+theorem inf_inf_distrib_right (a b c : α) : a ⊓ b ⊓ c = a ⊓ c ⊓ (b ⊓ c) := by ac_rfl
 
 end SemilatticeInf
 
@@ -370,7 +354,8 @@ class DistribLattice (α : Type u) extends Lattice α where
 
 -- distributivity from the dual law (Mathlib: a `DistribLattice` built from `inf_sup_le`)
 abbrev DistribLattice.ofInfSupLe {α : Type u} [Lattice α]
-    (inf_sup_le : ∀ a b c : α, a ⊓ (b ⊔ c) ≤ a ⊓ b ⊔ a ⊓ c) : DistribLattice α where
+    (inf_sup_le : ∀ a b c : α, a ⊓ (b ⊔ c) ≤ a ⊓ b ⊔ a ⊓ c) : DistribLattice α
+    where
   le_sup_inf := sorry
 
 section DistribLattice
