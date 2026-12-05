@@ -1,4 +1,5 @@
 import Base.Data.Set
+import Base.Order.Basic
 
 /-! # Set-like structures
 
@@ -13,9 +14,9 @@ lemmas below once, instead of copying them structure by structure.
 The payoff for statements like `map_map`: two subobjects are equal as soon as their carriers
 are (`ext'`), so an equation of subgroups can be proved as an equation of sets.
 
-Not here yet: the order. Mathlib defines `≤` through membership and records that with a class
-`IsMemLE A B` (`p ≤ q ↔ ∀ x, x ∈ p → x ∈ q`), then proves `coe_subset_coe` and friends for any
-such `A`; `PartialOrder.ofSetLike` builds the order itself.
+The order (below): `≤` is inclusion. `IsMemLE A B` records `p ≤ q ↔ ∀ x, x ∈ p → x ∈ q`, and
+`coe_subset_coe` is proved once for any such `A`. `PartialOrder.ofSetLike` builds the order; a
+structure opts in with `instance : PartialOrder A := PartialOrder.ofSetLike A`.
 
 `Subgroup G` is an instance (`Algebra/Group/Subgroup/Defs.lean`), and gets its `∈`, `↑` and `↥`
 from here. -/
@@ -80,6 +81,50 @@ theorem coe_mem (x : p) : (x : B) ∈ p :=
 -- two elements of `↥p` are equal when their values in `B` are
 theorem coe_eq_coe {x y : p} : (x : B) = y ↔ x = y :=
   Iff.symm Subtype.ext_iff
+
+end SetLike
+
+
+/-! ### The order: inclusion
+
+Mathlib: same file. -/
+
+-- the order on `A` is inclusion of members
+class IsMemLE (A : Type u) (B : outParam (Type v)) [Membership B A] [LE A] where
+  le_iff_mem_imp_mem {S T : A} : S ≤ T ↔ ∀ ⦃x⦄, x ∈ S → x ∈ T
+
+export IsMemLE (le_iff_mem_imp_mem)
+
+instance (α : Type u) : IsMemLE (Set α) α where
+  le_iff_mem_imp_mem := sorry
+
+section default
+
+variable (A : Type u) {B : Type v}
+
+-- `p ≤ q` when every member of `p` is a member of `q`
+@[reducible] def LE.ofMembership [Membership B A] : LE A :=
+  sorry
+
+instance [Membership B A] : letI := LE.ofMembership A; IsMemLE A B :=
+  letI := LE.ofMembership A
+  { le_iff_mem_imp_mem := sorry }
+
+@[reducible] def Preorder.ofMembership [Membership B A] : Preorder A :=
+  sorry
+
+-- (Mathlib: `Preorder.ofMembership` for `≤`, `PartialOrder.lift SetLike.coe` for antisymmetry)
+@[reducible] def PartialOrder.ofSetLike [SetLike A B] : PartialOrder A :=
+  sorry
+
+end default
+
+namespace SetLike
+
+variable {A : Type u} {B : Type v} [SetLike A B] [LE A] [IsMemLE A B] {p q : A}
+
+theorem coe_subset_coe : (p : Set B) ⊆ q ↔ p ≤ q :=
+  sorry
 
 end SetLike
 

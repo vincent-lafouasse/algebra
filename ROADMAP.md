@@ -46,23 +46,17 @@ to **Galois** (12), where the branches meet.
 
 Done (🎉 in `check.py`): `Set`, `Logic/Function`, `Logic/Equiv`, `Group/Semigroup`,
 `Group/Monoid`, `Group/Basic`, `Group/Commute`, `Group/Hom`, `Group/Equiv`, `MinimalAxioms`,
-`Subgroup/Defs`, `Subgroup/Ker`, `Coset`. Left, about 55 stubs:
+`Subgroup/Defs`, `Subgroup/Ker`, `Coset`, `Set/Image`, `Data/Quot`, `Setoid/Basic`,
+`Subgroup/Lattice`, `Subgroup/Map` (but `subgroupOf`), `Order/Lattice`, `Order/BoundedOrder`. Left:
 
-- `Set/Image`: the image/preimage algebra (`image_union`, `preimage_inter`, `image_comp`, …),
-  and the corestriction `rangeFactorization`
-- `Group/Pow`: wiped for a redo, all stubs (`npowRec`, `zpowRec` and every law)
-- `Subgroup/Lattice`: the `OrderTop`, `OrderBot`, `SemilatticeInf` instances (⇒ `Base/Order/BoundedOrder` ○)
-- `Subgroup/Map`: `comap_comap`, `map_le_iff_le_comap`, `gc_map_comap`, `le_comap_map`,
-  `range_eq_map` (not `subgroupOf`: milestone 3)
-- `Data/Quot`: `Quot.map`, the equivalences of quotients `Quot.congr` (the general one),
-  `congr_mk`, `congrRight`, `congrLeft`, and their `Quotient` versions
-- `Setoid/Basic`: Noether 1 for sets, in the order `quotientKerEquivOfRightInverse` →
-  `quotientKerEquivOfSurjective` → `quotientKerEquivRange` (the surjective case applied to
-  `rangeFactorization`, via `ker_rangeFactorization` and `Quotient.congrRight`)
+- `Group/Pow`: the remaining power laws (mostly `zpow`)
+- `SetLike/Basic`: `≤` as inclusion (`IsMemLE`, `PartialOrder.ofSetLike`, `coe_subset_coe`),
+  ⇒ `PartialOrder.lift` (`Base/Order/Basic`); then `Subgroup` takes its order from it
 
 Files in the same areas that belong elsewhere, so they don't hold 0 open:
 - milestone 2: `Subgroup/ZPowers`
-- milestone 3: `subgroupOf`, `normal_subgroupOf`, `Subgroup/Pointwise`, `Subgroup/Closure` (`⊔`)
+- milestone 3: `subgroupOf`, `normal_subgroupOf`, `Subgroup/Pointwise`, `Subgroup/Closure` (`⊔`,
+  the `CompleteLattice`; then derive `OrderTop`, `OrderBot`, `SemilatticeInf` from it)
 - presentations (`FreeGroup`, `PresentedGroup`): `Subgroup/Basic` (`normalClosure`),
   `Logic/Relation` (`EqvGen`)
 - the Order theme: `Set/Lattice` (`Set α` as a complete Boolean algebra)
@@ -286,7 +280,7 @@ in Lean 4* (`Paulino2024metaprogramming`).
   stage 2a. `div` goes last, after `to_additive`.
 - **Where ℚ and ℝ live** (open): in Base, with Algebra adding the instances (as core does for
   `Rat`), or after the algebra (Mathlib). Settle before the side quest builds ℝ.
-- **`Subgroup` as a `SetLike`**: decided, switched. `≤` waits for `PartialOrder.ofSetLike`.
+- **`Subgroup` as a `SetLike`**: decided, switched. `≤` via `PartialOrder.ofSetLike` ○ (`SetLike/Basic`, ⇒ `PartialOrder.lift` ○ in `Base/Order/Basic`); `Subgroup` switches once those are proved.
 - **Units `Mˣ`**: unblocked, not stubbed. Needed (hard) by `Perm.sign`, `(ℤ ⧸ nℤ)ˣ`, Euler.
 - **`Nat` and `Int` as `My.Preorder`s.** Without them there's no `Monotone`/`Antitone` over `ℕ`
   (`derivedSeries_antitone` is stated by hand for now).
