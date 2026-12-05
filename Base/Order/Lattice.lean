@@ -348,11 +348,13 @@ theorem inf_left_le_sup_left : a ⊓ b ≤ c ⊔ b :=
   le_trans inf_le_right le_sup_right
 
 -- the absorption laws
-theorem inf_sup_self : a ⊓ (a ⊔ b) = a :=
-  sorry
+theorem inf_sup_self : a ⊓ (a ⊔ b) = a := by
+  rw [@inf_eq_left]
+  exact SemilatticeSup.le_sup_left a b
 
-theorem sup_inf_self : a ⊔ a ⊓ b = a :=
-  sorry
+theorem sup_inf_self : a ⊔ a ⊓ b = a := by
+  rw [@sup_eq_left]
+  exact SemilatticeInf.inf_le_left a b
 
 theorem sup_eq_iff_inf_eq : a ⊔ b = b ↔ a ⊓ b = a :=
   sorry
