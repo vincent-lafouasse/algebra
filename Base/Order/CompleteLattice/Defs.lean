@@ -39,16 +39,16 @@ class CompleteLattice (α : Type u) extends Lattice α, SupSet α, InfSet α, Or
 variable {α : Type u} [CompleteLattice α] {s : Set α} {a : α}
 
 theorem le_sSup (h : a ∈ s) : a ≤ sSup s :=
-  sorry
+  CompleteLattice.le_sSup s a h
 
 theorem sSup_le (h : ∀ b ∈ s, b ≤ a) : sSup s ≤ a :=
-  sorry
+  CompleteLattice.sSup_le s a h
 
 theorem sInf_le (h : a ∈ s) : sInf s ≤ a :=
-  sorry
+  CompleteLattice.sInf_le s a h
 
 theorem le_sInf (h : ∀ b ∈ s, a ≤ b) : a ≤ sInf s :=
-  sorry
+  CompleteLattice.le_sInf s a h
 
 -- the universal properties as equivalences
 theorem sSup_le_iff : sSup s ≤ a ↔ ∀ b ∈ s, b ≤ a :=
