@@ -121,6 +121,9 @@ section DistribLattice
 
 variable {α : Type u} [DistribLattice α]
 
+theorem le_sup_inf {x y z : α} : (x ⊔ y) ⊓ (x ⊔ z) ≤ x ⊔ y ⊓ z :=
+  DistribLattice.le_sup_inf x y z
+
 theorem sup_le_sup {a b c d : α} (hab : a ≤ b) (hdc : c ≤ d) : a ⊔ c ≤ b ⊔ d := by
   apply sup_le
   have h : b ≤ b ⊔ d := SemilatticeSup.le_sup_left b d
