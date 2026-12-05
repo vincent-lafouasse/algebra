@@ -18,6 +18,7 @@ namespace Subgroup
 
 variable {G : Type u} [Group G]
 
+
 instance : Bot (Subgroup G) := by
   let carrier : Set G := {1}
   have nonempty : carrier.Nonempty := by
@@ -54,8 +55,6 @@ instance : Min (Subgroup G) :=
       Set.mem_inter (H.inv_mem hH) (K.inv_mem hK)
     Subgroup.mk carrier this_mul_mem this_one_mem this_inv_mul
 
--- no Max unless we consider closures
-
 protected theorem mem_bot {x : G} : x ∈ (⊥ : Subgroup G) ↔ x = 1 :=
   Iff.rfl
 
@@ -64,6 +63,20 @@ protected theorem mem_top (x : G) : x ∈ (⊤ : Subgroup G) :=
 
 protected theorem mem_inf {p p' : Subgroup G} {x : G} : x ∈ p ⊓ p' ↔ x ∈ p ∧ x ∈ p' :=
   Iff.rfl
+
+instance : OrderTop (Subgroup G) where
+  le_top _ _ _ := trivial
+
+instance : OrderBot (Subgroup G) where
+  bot_le H x h := by
+    rw [Subgroup.mem_bot] at h
+    rw [h]
+    exact H.one_mem
+
+instance : SemilatticeInf (Subgroup G) where
+  inf_le_left _ _ := λ _ ⟨hH, _⟩ => hH
+  inf_le_right _ _ := λ _ ⟨_, hK⟩ => hK
+  le_inf _ _ _ hK hL _ h := And.intro (hK h) (hL h)
 
 protected theorem le_top {H : Subgroup G} : H ≤ ⊤ := λ x _ => Subgroup.mem_top x
 
@@ -92,17 +105,6 @@ protected theorem inf_le_right (H K : Subgroup G) : H ⊓ K ≤ K := λ _ ⟨_, 
 
 protected theorem le_inf {H K L : Subgroup G} (hK : L ≤ H) (hL : L ≤ K) : L ≤ H ⊓ K := λ _ h =>
   And.intro (hK h) (hL h)
-
-instance : OrderTop (Subgroup G) where
-  le_top := λ _ => Subgroup.le_top
-
-instance : OrderBot (Subgroup G) where
-  bot_le := λ _ => Subgroup.bot_le
-
-instance : SemilatticeInf (Subgroup G) where
-  inf_le_left := Subgroup.inf_le_left
-  inf_le_right := Subgroup.inf_le_right
-  le_inf := λ _ _ _ => Subgroup.le_inf
 
 end Subgroup
 
