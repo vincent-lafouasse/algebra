@@ -137,8 +137,17 @@ theorem pow_mul' (g : M) (m n : Nat) : g ^ (m * n) = (g ^ n) ^ m := by
   exact pow_mul g n m
 
 -- (ab)ⁿa = a(ba)ⁿ: no commutativity needed
-theorem mul_pow_mul (a b : M) (n : Nat) : (a * b) ^ n * a = a * (b * a) ^ n :=
-  sorry
+theorem mul_pow_mul (a b : M) (n : Nat) : (a * b) ^ n * a = a * (b * a) ^ n := by
+  induction n with
+  | zero => rw [pow_zero, pow_zero, one_mul, mul_one]
+  | succ n ih =>
+    calc
+      (a * b) ^ (n + 1) * a
+      _ = (a * b) * (a * b) ^ n * a := by rw [@pow_succ']
+      _ = (a * b) * ((a * b) ^ n * a) := by ac_rfl
+      _ = (a * b) * (a * (b * a) ^ n) := by rw [ih]
+      _ = a * ((b * a) * (b * a) ^ n) := by ac_rfl
+      _ = a * (b * a) ^ (n + 1) := by rw [@pow_succ']
 
 theorem pow_right_comm (g : M) (m n : Nat) : (g ^ m) ^ n = (g ^ n) ^ m :=
   Eq.trans (pow_mul g m n).symm (pow_mul' g m n)
