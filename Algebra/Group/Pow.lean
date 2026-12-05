@@ -249,7 +249,8 @@ theorem zpow_neg (g : G) (k : Int) : g ^ (-k) = (g ^ k)⁻¹ :=
       show g ^ (0 : Nat) * g ^ (0 : Nat) = (1 : G)
       rw [pow_zero]
       exact Monoid.one_mul (1 : G)
-    | .ofNat (n + 1) =>
+    |
+    .ofNat (n + 1) =>
       show g ^ (Int.negSucc (n : Nat)) * g ^ (n + 1 : Nat) = (1 : G)
       rw [zpow_negSucc]
       show (g ^ (n + 1 : Nat))⁻¹ * g ^ (n + (1 : Nat)) = (1 : G)
