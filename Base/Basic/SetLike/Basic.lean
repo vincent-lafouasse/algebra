@@ -104,7 +104,7 @@ variable (A : Type u) {B : Type v}
 -- `p ≤ q` when every member of `p` is a member of `q`
 @[reducible]
 def LE.ofMembership [Membership B A] : LE A where
-  le p q := ∀ x, x ∈ p → x ∈ q
+  le p q := ∀ ⦃x⦄, x ∈ p → x ∈ q
 
 instance [Membership B A] :
     letI := LE.ofMembership A;
@@ -116,16 +116,16 @@ instance [Membership B A] :
 def Preorder.ofMembership [Membership B A] : Preorder A where
   toLE := LE.ofMembership A
   le_refl _ _ h := h
-  le_trans _a _b _c hab hbc x ha := hbc x (hab x ha)
+  le_trans _S _T _U hst htu _ hs := htu (hst hs)
 
 -- (Mathlib: `Preorder.ofMembership` for `≤`, `PartialOrder.lift SetLike.coe` for antisymmetry)
 @[reducible]
 def PartialOrder.ofSetLike [SetLike A B] : PartialOrder A where
   toPreorder := Preorder.ofMembership A
-  le_antisymm a b hab hba := by
+  le_antisymm S T hst hts := by
     refine SetLike.ext ?_
     intro x
-    exact Iff.intro (hab x) (hba x)
+    exact Iff.intro (λ h => hst h) (λ h => hts h)
 
 end default
 
