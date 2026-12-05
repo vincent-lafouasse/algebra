@@ -1,8 +1,10 @@
 import Lean
 
-def fs_root := System.mkFilePath [".lake", "build", "lib", "lean"]
+def fs_root :=
+  System.mkFilePath [".lake", "build", "lib", "lean"]
 
-def dfs (node : Lean.ModuleData) (name : Lean.Name) (visited : Std.HashSet Lean.Name) : IO (Std.HashSet Lean.Name) := do
+def dfs (node : Lean.ModuleData) (name : Lean.Name) (visited : Std.HashSet Lean.Name) :
+    IO (Std.HashSet Lean.Name) := do
   sorry
 
 def traverse (root : Lean.ModuleData) (name : Lean.Name) : IO (Std.HashSet Lean.Name) :=
