@@ -47,14 +47,14 @@ to **Galois** (12), where the branches meet.
 Done (🎉 in `check.py`): `Set`, `Logic/Function`, `Logic/Equiv`, `Group/Semigroup`,
 `Group/Monoid`, `Group/Basic`, `Group/Commute`, `Group/Hom`, `Group/Equiv`, `MinimalAxioms`,
 `Subgroup/Defs`, `Subgroup/Ker`, `Coset`, `Set/Image`, `Data/Quot`, `Setoid/Basic`,
-`Subgroup/Lattice`, `Subgroup/Map` (but `subgroupOf`), `Order/Lattice`, `Order/BoundedOrder`,
+`Subgroup/Lattice`, `Subgroup/Map`, `Subgroup/Normal`, `Order/Lattice`, `Order/BoundedOrder`,
 `Order/Basic`, `SetLike/Basic`. Left:
 
 - `Group/Pow`: the remaining power laws (25 of 59 proved; mostly `zpow` left)
 
 Files in the same areas that belong elsewhere, so they don't hold 0 open:
 - milestone 2: `Subgroup/ZPowers`
-- milestone 3: `subgroupOf`, `normal_subgroupOf`, `Subgroup/Pointwise`, `Subgroup/Closure` (`⊔`,
+- milestone 3: `Subgroup/Pointwise`, `Subgroup/Closure` (`⊔`,
   the `CompleteLattice`; then derive `OrderTop`, `OrderBot`, `SemilatticeInf` from it)
 - presentations (`FreeGroup`, `PresentedGroup`): `Subgroup/Basic` (`normalClosure`),
   `Logic/Relation` (`EqvGen`)
@@ -97,7 +97,7 @@ Independent of Noether: only the coset relation `leftRel` and `G ⧸ H` *as a se
 ### 3. Noether 2, 3, correspondence — hard prerequisites
 
 - ⇒ everything in 1
-- ⇒ Noether 2: `subgroupOf` (`Subgroup/Map`) ○, `normal_subgroupOf` (`Subgroup/Normal`) ○,
+- ⇒ Noether 2: `subgroupOf` (`Subgroup/Map`) ✓, `normal_subgroupOf` (`Subgroup/Normal`) ✓,
   `mem_sup_of_normal_right` (`Subgroup/Pointwise`) ○
   - ⇒ `closure_induction` (`Subgroup/Closure`) ○
 - ⇒ Noether 3: `QuotientGroup.map`, `Normal.map` for surjective homs, `map`/`comap` (`Subgroup/Map`) ◐
