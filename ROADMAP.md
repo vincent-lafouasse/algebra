@@ -292,6 +292,9 @@ in Lean 4* (`Paulino2024metaprogramming`).
   (`derivedSeries_antitone` is stated by hand for now).
 - **`to_additive`** (·): halves every additive copy. Needed in practice before rings. `/` and
   `div` lemmas wait for it.
+- **`to_dual`** (·): Mathlib's order-duality twin of `to_additive` (same machinery): `sup` ↔ `inf`,
+  `⊤` ↔ `⊥`, `≤` flipped. Alternative without metaprogramming: `OrderDual`. For now the `inf`/`bot`
+  halves are proved by hand.
 - **Power laws from the universal property of ℕ and ℤ** (open, undecided): prove `pow_add` and
   `zpow_add` (powers form a hom), plus uniqueness (`MonoidHom.ext_mnat`, `ext_mint`); most other
   laws are then "two homs agree at 1". Mathlib: `powersHom`, `zpowersHom`. ⇒ `Multiplicative ℤ`
