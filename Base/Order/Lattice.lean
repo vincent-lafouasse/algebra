@@ -379,7 +379,17 @@ class DistribLattice (α : Type u) extends Lattice α where
 abbrev DistribLattice.ofInfSupLe {α : Type u} [Lattice α]
     (inf_sup_le : ∀ a b c : α, a ⊓ (b ⊔ c) ≤ a ⊓ b ⊔ a ⊓ c) : DistribLattice α
     where
-  le_sup_inf := sorry
+  le_sup_inf x y z := by
+    -- distribute the outer meet
+    have h₁ : (x ⊔ y) ⊓ (x ⊔ z) ≤ (x ⊔ y) ⊓ x ⊔ (x ⊔ y) ⊓ z := inf_sup_le (x ⊔ y) x z
+    -- the left piece is below `x`
+    have hA : (x ⊔ y) ⊓ x ≤ x ⊔ y ⊓ z := le_trans inf_le_right le_sup_left
+    -- the right piece: distribute a second time
+    have hB : (x ⊔ y) ⊓ z ≤ x ⊔ y ⊓ z := by
+      rw [inf_comm (x ⊔ y) z]
+      refine le_trans (inf_sup_le z x y) ?_
+      exact sup_le_sup inf_le_right (le_of_eq (inf_comm z y))
+    exact le_trans h₁ (sup_le hA hB)
 
 section DistribLattice
 
