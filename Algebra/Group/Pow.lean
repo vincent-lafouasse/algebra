@@ -397,7 +397,16 @@ theorem zpow_mul_comm (g : G) (k l : Int) : g ^ k * g ^ l = g ^ l * g ^ k :=
     _ = g ^ l * g ^ k := zpow_add g l k
 
 theorem mul_zpow_mul (a b : G) (k : Int) : (a * b) ^ k * a = a * (b * a) ^ k :=
-  sorry
+  match k with
+  | .ofNat n => mul_pow_mul a b n
+  | .negSucc n => by
+    rw [@zpow_negSucc, @zpow_negSucc]
+    let m : Nat := n + 1
+    show ((a * b) ^ m)⁻¹ * a = a * ((b * a) ^ m)⁻¹
+    rw [@eq_mul_inv_iff_mul_eq]
+    show ((a * b) ^ m)⁻¹ * a * (b * a) ^ m = a
+    rw [mul_assoc, inv_mul_eq_iff_eq_mul]
+    exact Eq.symm (mul_pow_mul a b m)
 
 namespace Commute
 
