@@ -74,8 +74,9 @@ theorem sup_le_sup {a b c d : α} (hab : a ≤ b) (hdc : c ≤ d) : a ⊔ c ≤ 
   have h : d ≤ b ⊔ d := SemilatticeSup.le_sup_right b d
   exact le_trans hdc h
 
-theorem le_sup_of_le_left (h : c ≤ a) : c ≤ a ⊔ b :=
-  sorry
+theorem le_sup_of_le_left (h : c ≤ a) : c ≤ a ⊔ b := by
+  have : a ≤ a ⊔ b := SemilatticeSup.le_sup_left a b
+  exact le_trans h this
 
 theorem le_sup_of_le_right (h : c ≤ b) : c ≤ a ⊔ b :=
   sorry
