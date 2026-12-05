@@ -40,13 +40,13 @@ section OrderBot
 variable {α : Type u} [PartialOrder α] [OrderBot α] {a : α}
 
 theorem bot_le : ⊥ ≤ a :=
-  sorry
+  OrderBot.bot_le a
 
 theorem le_bot_iff : a ≤ ⊥ ↔ a = ⊥ :=
-  sorry
+  Iff.intro (λ h => le_antisymm h bot_le) (λ h => ge_of_eq h.symm)
 
 theorem eq_bot_iff : a = ⊥ ↔ a ≤ ⊥ :=
-  sorry
+  Iff.symm le_bot_iff
 
 end OrderBot
 
