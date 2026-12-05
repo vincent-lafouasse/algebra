@@ -64,6 +64,14 @@ protected theorem mem_top (x : G) : x ∈ (⊤ : Subgroup G) :=
 protected theorem mem_inf {p p' : Subgroup G} {x : G} : x ∈ p ⊓ p' ↔ x ∈ p ∧ x ∈ p' :=
   Iff.rfl
 
+protected theorem le_top {H : Subgroup G} : H ≤ ⊤ := λ x _ => Subgroup.mem_top x
+
+protected theorem bot_le {H : Subgroup G} : ⊥ ≤ H := by
+  intro _ h
+  rw [Subgroup.mem_bot] at h
+  rw [h]
+  exact H.one_mem
+
 -- bot_le might come in handy. refactor later
 protected theorem eq_bot_iff_forall (H : Subgroup G) : H = ⊥ ↔ ∀ x, x ∈ H → x = 1 := by
   constructor
@@ -88,16 +96,6 @@ protected theorem eq_top_iff' (H : Subgroup G) : H = ⊤ ↔ ∀ x : G, x ∈ H 
     apply Subgroup.ext
     intro x
     exact ⟨λ _ => Subgroup.mem_top x, λ _ => h x⟩
-
--- (Mathlib: the general order lemmas `bot_le`, `le_top`, `inf_le_left`, `inf_le_right`, `le_inf`)
-
-protected theorem le_top {H : Subgroup G} : H ≤ ⊤ := λ x _ => Subgroup.mem_top x
-
-protected theorem bot_le {H : Subgroup G} : ⊥ ≤ H := by
-  intro _ h
-  rw [Subgroup.mem_bot] at h
-  rw [h]
-  exact H.one_mem
 
 protected theorem inf_le_left (H K : Subgroup G) : H ⊓ K ≤ H :=
   sorry
