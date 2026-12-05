@@ -74,13 +74,13 @@ section SemilatticeInf
 variable {α : Type u} [SemilatticeInf α] {a b c : α}
 
 theorem inf_le_left : a ⊓ b ≤ a :=
-  sorry
+  SemilatticeInf.inf_le_left a b
 
 theorem inf_le_right : a ⊓ b ≤ b :=
-  sorry
+  SemilatticeInf.inf_le_right a b
 
 theorem le_inf : a ≤ b → a ≤ c → a ≤ b ⊓ c :=
-  sorry
+  SemilatticeInf.le_inf a b c
 
 theorem le_inf_iff : a ≤ b ⊓ c ↔ a ≤ b ∧ a ≤ c :=
   sorry
