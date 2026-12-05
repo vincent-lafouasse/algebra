@@ -261,8 +261,8 @@ the DAG of which declarations each proof uses (viewer TBD). Easy version only. E
 statements vs from proofs; the cone of a theorem coloured by `check.py` status; dead ends (lemmas
 with no dependents).
 
-Started with the module level: `Tools/Imports` ○ (`importGraph`, `restrictTo`, `toDot`) and
-`lake exe imports` ○, the import graph of `Base` and `Algebra` as DOT. Later: hard error on a missing build, warning on a stale one. Reference: the toolchain's Lean
+Started with the module level: `lake exe imports` ◐ (`Tools/ImportsMain`, its own traversal of the
+`.olean` headers), the import graph of `Base` and `Algebra` as DOT. Later: hard error on a missing build, warning on a stale one. Reference: the toolchain's Lean
 source (`Environment.lean`: `readModuleData`, `importModules`; `Util/FoldConsts`, `Util/CollectAxioms`).
 
 ---
