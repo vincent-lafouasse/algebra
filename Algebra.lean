@@ -29,3 +29,4 @@ import Algebra.GroupTheory.QuotientGroup.Basic
 import Algebra.GroupTheory.Out
 import Algebra.GroupTheory.GroupAction
 import Algebra.GroupTheory.Simple
+import Algebra.GroupTheory.Centralizer

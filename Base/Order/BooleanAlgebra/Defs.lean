@@ -1,4 +1,5 @@
 import Base.Order.Lattice
+import Base.Order.BoundedOrder
 
 /-! # Boolean algebras
 
@@ -12,18 +13,17 @@ from the two complement laws and distributivity.
 
 Mathlib's class also has an implication `x ⇨ y` (from Heyting algebras) and gives `\` and `⇨`
 default definitions; here there is no `⇨`, and `sdiff_eq` is a plain field (not in Mathlib).
-`le_top` and `bot_le` are fields of this class, not the general lemmas of
-`CompleteLattice/Defs.lean`: unifying them needs Mathlib's `OrderTop`/`OrderBot`, for later. -/
+`⊤` and `⊥` come from `OrderTop` and `OrderBot` (`Base/Order/BoundedOrder.lean`), so `le_top`,
+`bot_le` and the rest of that file apply. -/
 
 universe u
 
 namespace My
 
-class BooleanAlgebra (α : Type u) extends DistribLattice α, Compl α, SDiff α, Top α, Bot α where
+class BooleanAlgebra (α : Type u) extends DistribLattice α, Compl α, SDiff α, OrderTop α,
+    OrderBot α where
   protected inf_compl_le_bot : ∀ x : α, x ⊓ xᶜ ≤ ⊥
   protected top_le_sup_compl : ∀ x : α, ⊤ ≤ x ⊔ xᶜ
-  protected le_top : ∀ a : α, a ≤ ⊤
-  protected bot_le : ∀ a : α, ⊥ ≤ a
   protected sdiff_eq : ∀ x y : α, x \ y = x ⊓ yᶜ
 
 variable {α : Type u} [BooleanAlgebra α] {x y : α}

@@ -20,3 +20,8 @@ import Base.Order.CompleteLattice.Defs
 import Base.Basic.Nontrivial.Defs
 import Base.Data.Fin.Embedding
 import Base.Basic.Finite.Defs
+import Base.Basic.ExistsUnique
+import Base.Order.Setoid.Partition
+import Base.Order.BooleanAlgebra.Defs
+import Base.Data.Set.Lattice
+import Base.Logic.Relation
