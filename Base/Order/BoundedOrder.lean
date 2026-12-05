@@ -24,13 +24,14 @@ section OrderTop
 variable {α : Type u} [PartialOrder α] [OrderTop α] {a : α}
 
 theorem le_top : a ≤ ⊤ :=
-  sorry
+  OrderTop.le_top a
 
-theorem top_le_iff : ⊤ ≤ a ↔ a = ⊤ :=
-  sorry
+theorem top_le_iff : ⊤ ≤ a ↔ a = ⊤ := by
+  apply Iff.intro <| λ h => PartialOrder.le_antisymm ⊤ a h le_top |> Eq.symm
+  exact λ eq => ge_of_eq eq
 
 theorem eq_top_iff : a = ⊤ ↔ ⊤ ≤ a :=
-  sorry
+  Iff.symm top_le_iff
 
 end OrderTop
 
