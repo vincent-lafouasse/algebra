@@ -24,95 +24,48 @@ variable {G : Type u} {H : Type v} [Group G] [Group H]
 -- (not in Mathlib, where `lift` goes through congruence relations, `Con`). `a b` explicit, the
 -- shape `Quotient.lift` asks for.
 theorem eq_of_leftRel_of_le_ker {N : Subgroup G} {φ : G →* H} (HN : N ≤ φ.ker) (a b : G)
-    (h : leftRel N a b) : φ a = φ b := by
-  rw [leftRel_apply] at h
-  rw [@MonoidHom.eq_iff]
-  rw [← Subgroup.inv_mem_iff]
-  rw [@mul_inv_rev]
-  rw [inv_inv]
-  exact HN h
+    (h : leftRel N a b) : φ a = φ b :=
+  sorry
 
 def lift (N : Subgroup G) [N.Normal] (φ : G →* H) (HN : N ≤ φ.ker) : G ⧸ N →* H :=
-  let r := leftRel N
-  let h : ∀ (a b : G), r a b → φ a = φ b := eq_of_leftRel_of_le_ker HN
-  let f : G ⧸ N → H := Quotient.lift φ h
-  let this_map_mul : ∀ (qa qb : G ⧸ N), f (qa * qb) = f qa * f qb := by
-    intro qa qb
-    obtain ⟨a, ha⟩ := mk_surjective qa
-    obtain ⟨b, hb⟩ := mk_surjective qb
-    rw [← ha, ← hb]
-    repeat rw [← @mk_mul]
-    unfold f
-    show Quotient.lift (↑φ) h ⟦a * b⟧ = Quotient.lift (↑φ) h ⟦a⟧ * Quotient.lift (↑φ) h ⟦b⟧
-    show φ (a * b) = φ a * φ b
-    exact φ.map_mul a b
-  MonoidHom.mk' f this_map_mul
+  sorry
 
 theorem lift_mk (N : Subgroup G) [N.Normal] {φ : G →* H} (HN : N ≤ φ.ker) (g : G) :
     lift N φ HN g = φ g :=
-  let r := leftRel N
-  let h : ∀ (a b : G), r a b → φ a = φ b := eq_of_leftRel_of_le_ker HN
-  Quotient.lift_mk φ h g
+  sorry
 
 /-! ### Through the kernel -/
 
 variable (φ : G →* H)
 
 def kerLift : G ⧸ φ.ker →* H :=
-  lift φ.ker φ <| Subgroup.le_refl φ.ker
+  sorry
 
 theorem kerLift_mk (g : G) : kerLift φ g = φ g :=
-  lift_mk φ.ker (Subgroup.le_refl φ.ker) g
+  sorry
 
 theorem kerLift_injective : Function.Injective (kerLift φ) := by
-  intro qa qb he
-  obtain ⟨a, ha⟩ := mk_surjective qa
-  obtain ⟨b, hb⟩ := mk_surjective qb
-  rw [← ha, ← hb]
-  rw [← ha, ← hb] at he
-  rw [kerLift_mk, kerLift_mk] at he
-  rw [@QuotientGroup.eq]
-  rw [eq_comm] at he
-  rw [@MonoidHom.eq_iff] at he
-  exact he
+  sorry
 
 -- the same map, with its codomain cut down to the range
 def rangeKerLift : G ⧸ φ.ker →* φ.range :=
-  let ψ : G →* { x // x ∈ φ.range } := MonoidHom.rangeRestrict φ
-  let h : ψ.ker = φ.ker := MonoidHom.ker_rangeRestrict φ
-  let le : φ.ker ≤ ψ.ker := by
-    rw [h]
-    exact Subgroup.le_refl φ.ker
-  lift φ.ker ψ le
+  sorry
 
 theorem rangeKerLift_mk (a : G) : (rangeKerLift φ ⟦a⟧).val = φ a :=
-  rfl
+  sorry
 
 theorem rangeKerLift_injective : Function.Injective (rangeKerLift φ) := by
-  intro qa qb he
-  obtain ⟨a, ha⟩ := mk_surjective qa
-  obtain ⟨b, hb⟩ := mk_surjective qb
-  rw [← ha, ← hb]
-  rw [← ha, ← hb] at he
-  show ⟦a⟧ = ⟦b⟧
-  rw [← @MonoidHom.ker_rangeRestrict]
-  rw [Subtype.ext_iff] at he
-  rw [← rangeKerLift_mk, ← rangeKerLift_mk] at he
   sorry
 
 -- *theorem* **MonoidHom.rangeRestrict_surjective** `(f : G →* H)` : **`Function.Surjective f.rangeRestrict`**
 
 theorem rangeKerLift_surjective : Function.Surjective (rangeKerLift φ) := by
-  intro ⟨y, ⟨x, hx⟩⟩
-  refine ⟨x, ?_⟩
   sorry
 
 /-! ### The theorem -/
 
 noncomputable def quotientKerEquivRange : G ⧸ φ.ker ≃* φ.range :=
-  let bijection : Function.Bijective (rangeKerLift φ) :=
-    ⟨rangeKerLift_injective φ, rangeKerLift_surjective φ⟩
-  MulEquiv.ofBijective (rangeKerLift φ) bijection
+  sorry
 
 -- a surjective hom: G ⧸ ker φ ≃* H
 noncomputable def quotientKerEquivOfSurjective (hφ : Function.Surjective φ) : G ⧸ φ.ker ≃* H :=
