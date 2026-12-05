@@ -235,7 +235,7 @@ theorem zpow_two (g : G) : g ^ (2 : Int) = g * g :=
   pow_two g
 
 theorem one_zpow (k : Int) : (1 : G) ^ k = 1 := by
-  induction k with
+  cases k with
   | ofNat n => exact one_pow n
   | negSucc n =>
     rw [zpow_negSucc]
