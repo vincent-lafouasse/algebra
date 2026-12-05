@@ -110,7 +110,7 @@ instance [Membership B A] :
     letI := LE.ofMembership A;
     IsMemLE A B :=
   letI := LE.ofMembership A
-  { le_iff_mem_imp_mem := sorry }
+  { le_iff_mem_imp_mem := Iff.rfl }
 
 @[reducible]
 def Preorder.ofMembership [Membership B A] : Preorder A :=
