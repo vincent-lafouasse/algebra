@@ -201,8 +201,11 @@ theorem inv_pow_sub (g : G) {m n : Nat} (h : n ≤ m) : g⁻¹ ^ (m - n) = (g ^ 
   rw [inv_pow, inv_pow]
   rw [@inv_inv]
 
-theorem pow_inv_comm (g : G) (m n : Nat) : g⁻¹ ^ m * g ^ n = g ^ n * g⁻¹ ^ m :=
-  sorry
+theorem pow_inv_comm (g : G) (m n : Nat) : g⁻¹ ^ m * g ^ n = g ^ n * g⁻¹ ^ m := by
+  have h : Commute (g⁻¹ ^ m) (g ^ n) := by
+    refine Commute.pow_pow ?_ m n
+    exact Commute.inv_left_self g
+  rw [Commute.eq h]
 
 /-! ### Integer powers -/
 
