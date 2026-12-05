@@ -145,8 +145,8 @@ theorem mem_ofDiv {s : Set G} {hsn : s.Nonempty} {hs : ∀ x ∈ s, ∀ y ∈ s,
 Mathlib gets `≤` from `H ⊆ K` on carriers and proves `le_refl` etc. once for every partial
 order; here they are stated for subgroups only. -/
 
-instance : LE (Subgroup G) :=
-  LE.mk λ H K => ∀ ⦃x⦄, x ∈ H → x ∈ K
+instance : PartialOrder (Subgroup G) :=
+  PartialOrder.ofSetLike (Subgroup G)
 
 theorem le_def {H K : Subgroup G} : H ≤ K ↔ ∀ ⦃x⦄, x ∈ H → x ∈ K :=
   Iff.rfl
@@ -154,28 +154,6 @@ theorem le_def {H K : Subgroup G} : H ≤ K ↔ ∀ ⦃x⦄, x ∈ H → x ∈ K
 -- (Mathlib: `SetLike.coe_subset_coe`)
 theorem coe_subset_coe {H K : Subgroup G} : (H : Set G) ⊆ (K : Set G) ↔ H ≤ K :=
   Iff.rfl
-
-private protected theorem le_refl (H : Subgroup G) : H ≤ H := by
-  apply le_def.mpr
-  intro _ h; exact h
-
-private protected theorem le_trans {H K L : Subgroup G} (hHK : H ≤ K) (hKL : K ≤ L) : H ≤ L := by
-  apply le_def.mpr
-  intro _ hxh; exact hKL (hHK hxh)
-
-private protected theorem le_antisymm {H K : Subgroup G} (hHK : H ≤ K) (hKH : K ≤ H) : H = K := by
-  apply ext
-  intro _
-  constructor
-  · intro hh; exact hHK hh
-  · intro hk; exact hKH hk
-
--- the three lemmas above, packaged: subgroups form a partial order, so the general order
--- lemmas (`le_trans`, `le_antisymm`, `Monotone`, `GaloisConnection`, …) apply to them
-instance : PartialOrder (Subgroup G) where
-  le_refl := Subgroup.le_refl
-  le_antisymm _ _ := Subgroup.le_antisymm
-  le_trans _ _ _ := Subgroup.le_trans
 
 /-! ### A subgroup as a group -/
 
