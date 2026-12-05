@@ -133,11 +133,11 @@ theorem sup_le_sup_right (h₁ : a ≤ b) (c : α) : a ⊔ c ≤ b ⊔ c := by
 instance : Std.IdempotentOp (α := α) (· ⊔ ·) where
   idempotent := sup_idem
 
-instance : Std.Commutative (α := α) (· ⊔ ·) :=
-  sorry
+instance : Std.Commutative (α := α) (· ⊔ ·) where
+  comm := sup_comm
 
-instance : Std.Associative (α := α) (· ⊔ ·) :=
-  sorry
+instance : Std.Associative (α := α) (· ⊔ ·) where
+  assoc := sup_assoc
 
 theorem sup_left_right_swap (a b c : α) : a ⊔ b ⊔ c = c ⊔ b ⊔ a :=
   sorry
