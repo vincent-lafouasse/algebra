@@ -34,13 +34,13 @@ section SemilatticeSup
 variable {α : Type u} [SemilatticeSup α] {a b c : α}
 
 theorem le_sup_left : a ≤ a ⊔ b :=
-  sorry
+  SemilatticeSup.le_sup_left a b
 
 theorem le_sup_right : b ≤ a ⊔ b :=
-  sorry
+  SemilatticeSup.le_sup_right a b
 
 theorem sup_le : a ≤ c → b ≤ c → a ⊔ b ≤ c :=
-  sorry
+  SemilatticeSup.sup_le a b c
 
 -- the universal property as one equivalence
 theorem sup_le_iff : a ⊔ b ≤ c ↔ a ≤ c ∧ b ≤ c :=
