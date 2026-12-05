@@ -14,8 +14,10 @@ namespace My
 
 variable {α : Type u} {β : Type v}
 
-abbrev Preorder.lift [Preorder β] (f : α → β) : Preorder α :=
-  sorry
+abbrev Preorder.lift [Preorder β] (f : α → β) : Preorder α where
+  le a b := f a ≤ f b
+  le_refl a := le_refl (f a)
+  le_trans _a _b _c hab hbc := le_trans hab hbc
 
 abbrev PartialOrder.lift [PartialOrder β] (f : α → β) (inj : Function.Injective f) :
     PartialOrder α :=
