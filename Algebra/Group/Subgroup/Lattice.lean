@@ -95,10 +95,11 @@ protected theorem le_inf {H K L : Subgroup G} (hK : L ≤ H) (hL : L ≤ K) : L 
   λ _ h => And.intro (hK h) (hL h)
 
 protected theorem min_bot_absorbing {H : Subgroup G} : H ⊓ ⊥ = ⊥ :=
-  sorry
+  Subgroup.le_antisymm (Subgroup.inf_le_right H ⊥) Subgroup.bot_le
 
-protected theorem min_top_id {H : Subgroup G} : H ⊓ ⊤ = H :=
-  sorry
+protected theorem min_top_id {H : Subgroup G} : H ⊓ ⊤ = H := by
+  refine Subgroup.le_antisymm (Subgroup.inf_le_left H ⊤) ?_
+  refine Subgroup.le_inf (Subgroup.le_refl H) Subgroup.le_top
 
 -- protected theorem max_bot_id {H : Subgroup G} : H ⊔ ⊥ = H := sorry
 -- protected theorem max_top_absorbing {H : Subgroup G} : H ⊔ ⊤ = ⊤ := sorry
