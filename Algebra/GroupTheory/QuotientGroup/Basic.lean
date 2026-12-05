@@ -58,7 +58,17 @@ def kerLift : G ⧸ φ.ker →* H :=
 theorem kerLift_mk (g : G) : kerLift φ g = φ g :=
   rfl
 
-theorem kerLift_injective : Function.Injective (kerLift φ) := by sorry
+theorem kerLift_injective : Function.Injective (kerLift φ) := by
+  intro qa qb h
+  induction qa using QuotientGroup.induction_on with
+  | h a => ?_
+  induction qb using QuotientGroup.induction_on with
+  | h b => ?_
+  rw [kerLift_mk φ a] at h
+  rw [kerLift_mk φ b] at h
+  rw [MonoidHom.eq_iff] at h
+  rw [← QuotientGroup.eq] at h
+  exact Eq.symm h
 
 -- the same map, with its codomain cut down to the range
 def rangeKerLift : G ⧸ φ.ker →* φ.range :=
