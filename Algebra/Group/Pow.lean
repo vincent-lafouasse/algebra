@@ -245,9 +245,19 @@ theorem one_zpow (k : Int) : (1 : G) ^ k = 1 := by
 theorem zpow_neg (g : G) (k : Int) : g ^ (-k) = (g ^ k)⁻¹ :=
   have h : g ^ (-k) * g ^ k = 1 := by
     match k with
-    | .ofNat 0 => sorry
-    | .ofNat (n + 1) => sorry
-    | .negSucc n => sorry
+    | .ofNat 0 =>
+      show g ^ (0 : Nat) * g ^ (0 : Nat) = (1 : G)
+      rw [pow_zero]
+      exact Monoid.one_mul (1 : G)
+    | .ofNat (n + 1) =>
+      show g ^ (Int.negSucc (n : Nat)) * g ^ (n + 1 : Nat) = (1 : G)
+      rw [zpow_negSucc]
+      show (g ^ (n + 1 : Nat))⁻¹ * g ^ (n + (1 : Nat)) = (1 : G)
+      exact inv_mul_cancel (g ^ (n + (1 : Nat)))
+    | .negSucc n =>
+      show g ^ (n + 1 : Nat) * g ^ Int.negSucc n = (1 : G)
+      rw [zpow_negSucc]
+      exact mul_inv_cancel (g ^ (n + (1 : Nat)))
   by exact eq_inv_iff_mul_eq_one.mpr h
 
 theorem zpow_neg_one (g : G) : g ^ (-1 : Int) = g⁻¹ :=
