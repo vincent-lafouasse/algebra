@@ -73,7 +73,7 @@ Files in the same areas that belong elsewhere, so they don't hold 0 open:
   - ⇒ `Group.ofLeftAxioms` (`MinimalAxioms`) ✓
 - ⇒ `rangeRestrict`, `ker`, `range` (`Subgroup/Ker`) ✓
 - ⇒ `MulEquiv.ofBijective` (`Group/Equiv`) ✓
-- → `Setoid.quotientKerEquivRange`, the same theorem for sets (`Base/Order/Setoid/Basic`) ○
+- → `Setoid.quotientKerEquivRange`, the same theorem for sets (`Base/Order/Setoid/Basic`) ✓
 
 ### 2. Lagrange — hard prerequisites
 
@@ -104,7 +104,7 @@ Independent of Noether: only the coset relation `leftRel` and `G ⧸ H` *as a se
 - ⇒ Noether 3: `QuotientGroup.map`, `Normal.map` for surjective homs, `map`/`comap` (`Subgroup/Map`) ◐
 - ⇒ correspondence: `comap`, `≃o`, `Set.Ici` (`Base/Order/Hom/Basic`) ○
 - → the diamond isomorphism (`Base/Order/ModularLattice`) ○: Noether 2 read in the lattice of subgroups
-- → `Subgroup.gc_map_comap` (`Subgroup/Map`) ○
+- → `Subgroup.gc_map_comap` (`Subgroup/Map`) ✓
 
 ### 4. Zassenhaus, Schreier, Jordan–Hölder — hard prerequisites
 
@@ -112,7 +112,7 @@ Not in Mathlib for groups: `Order/JordanHolder.lean` proves it for an abstract l
 subgroup instance is a TODO.
 
 - ⇒ 3: **Zassenhaus** (two applications of Noether 2) ⇒ **Schreier refinement** ⇒
-  **Jordan–Hölder** (⇒ `IsSimpleGroup` ○)
+  **Jordan–Hölder** (⇒ `IsSimpleGroup` ✓)
 - ⇒ subnormal series and their equivalence (·)
 - → the lattice route: `Base/Order/ModularLattice` ○, or Ω-groups (see Decisions pending)
 - No cardinality layer needed.
@@ -133,7 +133,7 @@ solvable group", which is Galois proper (12).
 4. **Counting**: `M` cosets of `N` elements, `|G| = M · N`: Lagrange (2).
    - ⇒ the cardinality layer ○ (`Nat.card`), pigeonhole `Fin.le_of_injective` ○
 5. **Successive proper decompositions**: subnormal series · (4); no Jordan–Hölder needed.
-6. **Indecomposable groups**: simple groups, `IsSimpleGroup` ◐ (`Simple`). Galois: the smallest
+6. **Indecomposable groups**: simple groups, `IsSimpleGroup` ✓ (`Simple`). Galois: the smallest
    one of non-prime order has 5·4·3 elements: **`A₅` simple** (`alternatingGroup.isSimpleGroup_five`).
    - ⇒ `Perm` ◐ (`End`), `sign`, `alternatingGroup`, cycle types · (8)
    - → "the smallest" needs Sylow (7): stretch
@@ -148,7 +148,7 @@ solvable group", which is Galois proper (12).
 ### Quotients
 
 ```
-Quot (core) ─┬─ Base/Data/Quot ✓ ── Setoid.ker ◐ ── leftRel ✓ ── G ⧸ N ○ ── Noether 1 ○
+Quot (core) ─┬─ Base/Data/Quot ✓ ── Setoid.ker ✓ ── leftRel ✓ ── G ⧸ N ✓ ── Noether 1 ✓
              │                                                      ├── Abelianization ○
              │                                                      ├── PresentedGroup ○
              │                                                      └── Solvable (quotients) ○
@@ -179,7 +179,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
      └─ bounds, IsMax, Maximal ○ ─ IsChain ─ Zorn ○
 ```
 
-- Everything here is ○: the Order layer is a stub skeleton, except `Monotone` (2/4).
+- Done ✓: `PartialOrder`, `Lattice`, `BoundedOrder` (`OrderTop`, `OrderBot`), `Setoid/Basic`. The rest is ○.
 - `ClosureOperator` ⇒ `OrderHom`, `GaloisConnection`.
 - `FixedPoints` ⇒ `CompleteLattice` (instance stubs), `OrderHom`, bounds.
   → `Base/Logic/SchroederBernstein` (Mathlib proves Schröder–Bernstein with `lfp`).
@@ -216,7 +216,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 | center, centralizer | `GroupTheory/Center`, `Centralizer` | ○ | — |
 | conjugacy classes | `Group/Conj` | ◐ | `MulAut.conj` |
 | `⁅g, h⁆`, `⁅H, K⁆`, `G'` | `GroupTheory/Commutator` | ○ | `closure`, `Normal`, `map`, `centralizer`, `center` |
-| simple groups | `GroupTheory/Simple` | ○ | `Normal`, `Nontrivial` |
+| simple groups | `GroupTheory/Simple` | ✓ | `Normal`, `Nontrivial` |
 | solvable groups | `GroupTheory/Solvable` | ○ | `⁅H, K⁆`, `map`, `G ⧸ N` (quotient instance), `Simple` |
 | right cosets `op a • H`; normal iff left and right cosets agree (Galois's *décomposition propre*) | `GroupTheory/Coset` | ○ | `MulOpposite` (`Group/Opposite`), `Normal` |
 | double cosets | `GroupTheory/DoubleCoset` | ○ | see Quotients |
@@ -250,8 +250,8 @@ The Tao repo builds its own ℝ; a link between the two is optional.
 
 Mirroring Bourbaki (Algèbre I, ch. 1) as much as Mathlib. Done ✓: `Regular/Defs`,
 `Group/Semigroup` (`Semigroup`, `CommMagma`, cancellation mixins), `Group/Monoid` (`MulOneClass`,
-`Monoid` on top, cancel monoids), `Group.toCancelMonoid`. Stubbed ○: `Group/Quasigroup`
-(`Quasigroup`, `Loop`, `Group.toLoop`, `Group.ofLoop`; not in Mathlib),
+`Monoid` on top, cancel monoids), `Group.toCancelMonoid`, `Group/Quasigroup`
+(`Quasigroup`, `Loop`, `Group.toLoop`, `Group.ofLoop`; not in Mathlib). Stubbed ○:
 `RightCancelMonoid.groupOfFinite` (⇒ `Finite.surjective_of_injective` ○ ⇒ pigeonhole
 `Fin.le_of_injective` ○). Then, a bit at a time: lower existing theorems to their minimal class
 (the group cancellation lemmas in `Group/Basic` first). Not yet: **general associativity**,
@@ -265,8 +265,8 @@ statements vs from proofs; the cone of a theorem coloured by `check.py` status; 
 with no dependents).
 
 Started with the module level: `Tools/Imports` ○ (`importGraph`, `restrictTo`, `toDot`) and
-`lake exe imports` ○, the import graph of `Base` and `Algebra` as DOT. Reference: *Metaprogramming
-in Lean 4* (`Paulino2024metaprogramming`).
+`lake exe imports` ○, the import graph of `Base` and `Algebra` as DOT. Reference: the toolchain's Lean
+source (`Environment.lean`: `readModuleData`, `importModules`; `Util/FoldConsts`, `Util/CollectAxioms`).
 
 ---
 
