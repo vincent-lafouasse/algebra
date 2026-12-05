@@ -83,13 +83,16 @@ theorem rangeKerLift_mk (a : G) : (rangeKerLift φ ⟦a⟧).val = φ a :=
 
 theorem rangeKerLift_injective : Function.Injective (rangeKerLift φ) := by
   intro qa qb h
-  induction qa using QuotientGroup.induction_on with
-  | h a => ?_
-  induction qb using QuotientGroup.induction_on with
-  | h b => ?_
+  have ⟨a, ha⟩ := Quotient.exists_rep qa
+  have ⟨b, hb⟩ := Quotient.exists_rep qb
+  subst ha
+  subst hb
   replace h := congrArg Subtype.val h
-  have he : (kerLift φ) a = (kerLift φ) b := sorry
-  exact kerLift_injective φ he
+  rw [rangeKerLift_mk φ a] at h
+  rw [rangeKerLift_mk φ b] at h
+  rw [← kerLift_mk φ a] at h
+  rw [← kerLift_mk φ b] at h
+  exact kerLift_injective φ h
 
 theorem rangeKerLift_surjective : Function.Surjective (rangeKerLift φ) := by
   intro ⟨y, ⟨x, hx⟩⟩
