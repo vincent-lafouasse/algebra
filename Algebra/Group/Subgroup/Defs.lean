@@ -148,10 +148,6 @@ order; here they are stated for subgroups only. -/
 instance : PartialOrder (Subgroup G) :=
   PartialOrder.ofSetLike (Subgroup G)
 
--- (Mathlib: `SetLike.coe_subset_coe`)
-theorem coe_subset_coe {H K : Subgroup G} : (H : Set G) ⊆ (K : Set G) ↔ H ≤ K :=
-  Iff.rfl
-
 /-! ### A subgroup as a group -/
 
 section AsGroup
