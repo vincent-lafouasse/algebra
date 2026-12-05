@@ -302,10 +302,10 @@ variable {α : Type u} [Lattice α] {a b c : α}
 
 theorem sup_inf_le : a ⊔ b ⊓ c ≤ (a ⊔ b) ⊓ (a ⊔ c) := by
   apply le_inf
-  apply sup_le (SemilatticeSup.le_sup_left a b)
-  sorry
-  apply sup_le (SemilatticeSup.le_sup_left a c)
-  sorry
+  apply sup_le_sup_left
+  exact SemilatticeInf.inf_le_left b c
+  apply sup_le_sup_left
+  exact SemilatticeInf.inf_le_right b c
 
 theorem le_inf_sup : a ⊓ b ⊔ a ⊓ c ≤ a ⊓ (b ⊔ c) :=
   sorry
