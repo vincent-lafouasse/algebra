@@ -87,8 +87,9 @@ theorem rangeKerLift_surjective : Function.Surjective (rangeKerLift φ) := by
   intro ⟨y, ⟨x, hx⟩⟩
   exists x
   apply Subtype.ext
-  show (rangeKerLift φ) x = y
-  sorry
+  show (rangeKerLift φ) ⟦x⟧ = y
+  rw [rangeKerLift_mk]
+  exact hx
 
 /-! ### The theorem -/
 
