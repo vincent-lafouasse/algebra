@@ -90,10 +90,8 @@ theorem sup_eq_left : a ⊔ b = a ↔ b ≤ a := by
     exact le_trans h' h
   · intro h
     refine le_antisymm ?_ <| SemilatticeSup.le_sup_left a b
-    have h' : a ⊔ b ≤ b := by
-      refine sup_le ?_ (le_refl b)
-      sorry
-    exact le_trans h' h
+    rw [@sup_le_iff]
+    exact And.intro (le_refl a) h
 
 theorem sup_eq_right : a ⊔ b = b ↔ a ≤ b :=
   sorry
