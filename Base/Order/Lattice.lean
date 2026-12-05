@@ -208,85 +208,107 @@ theorem inf_assoc (a b c : α) : a ⊓ b ⊓ c = a ⊓ (b ⊓ c) := by
   repeat rw [le_inf_iff]
   exact and_assoc
 
-theorem inf_le_inf {d : α} (h₁ : a ≤ b) (h₂ : c ≤ d) : a ⊓ c ≤ b ⊓ d :=
-  sorry
+theorem inf_le_inf {d : α} (h₁ : a ≤ b) (h₂ : c ≤ d) : a ⊓ c ≤ b ⊓ d := by
+  apply le_inf
+  have h : a ⊓ c ≤ a := SemilatticeInf.inf_le_left a c
+  exact le_trans h h₁
+  have h : a ⊓ c ≤ c := SemilatticeInf.inf_le_right a c
+  exact le_trans h h₂
 
-theorem inf_le_of_left_le (h : a ≤ c) : a ⊓ b ≤ c :=
-  sorry
+theorem inf_le_of_left_le (h : a ≤ c) : a ⊓ b ≤ c := by
+  have : a ⊓ b ≤ a := SemilatticeInf.inf_le_left a b
+  exact le_trans this h
 
-theorem inf_le_of_right_le (h : b ≤ c) : a ⊓ b ≤ c :=
-  sorry
+theorem inf_le_of_right_le (h : b ≤ c) : a ⊓ b ≤ c := by
+  have : a ⊓ b ≤ b := SemilatticeInf.inf_le_right a b
+  exact le_trans this h
 
-theorem inf_eq_left : a ⊓ b = a ↔ a ≤ b :=
-  sorry
+theorem inf_eq_left : a ⊓ b = a ↔ a ≤ b := by
+  apply Iff.intro
+  · intro h
+    have h : a ≤ a ⊓ b := ge_of_eq h
+    have h' : a ⊓ b ≤ b := SemilatticeInf.inf_le_right a b
+    exact le_trans h h'
+  · intro h
+    refine le_antisymm (SemilatticeInf.inf_le_left a b) ?_
+    rw [@le_inf_iff]
+    exact And.intro (le_refl a) h
 
-theorem inf_eq_right : a ⊓ b = b ↔ b ≤ a :=
-  sorry
+theorem inf_eq_right : a ⊓ b = b ↔ b ≤ a := by
+  rw [@inf_comm]
+  exact inf_eq_left
 
-theorem left_eq_inf : a = a ⊓ b ↔ a ≤ b :=
-  sorry
+theorem left_eq_inf : a = a ⊓ b ↔ a ≤ b := by
+  rw [eq_comm]
+  exact inf_eq_left
 
-theorem right_eq_inf : b = a ⊓ b ↔ b ≤ a :=
-  sorry
+theorem right_eq_inf : b = a ⊓ b ↔ b ≤ a := by
+  rw [eq_comm]
+  exact inf_eq_right
 
 -- the two directions of `inf_eq_left` and `inf_eq_right` (Mathlib: `alias`es)
 theorem inf_of_le_left : a ≤ b → a ⊓ b = a :=
-  sorry
+  inf_eq_left.mpr
 
 theorem le_of_inf_eq : a ⊓ b = a → a ≤ b :=
-  sorry
+  inf_eq_left.mp
 
 theorem inf_of_le_right : b ≤ a → a ⊓ b = b :=
-  sorry
+  inf_eq_right.mpr
 
 theorem le_of_inf_eq' : a ⊓ b = b → b ≤ a :=
-  sorry
+  inf_eq_right.mp
 
-theorem inf_le_inf_left (c : α) (h₁ : a ≤ b) : c ⊓ a ≤ c ⊓ b :=
-  sorry
+theorem inf_le_inf_left (c : α) (h₁ : a ≤ b) : c ⊓ a ≤ c ⊓ b := by
+  rw [@le_inf_iff]
+  apply And.intro <| SemilatticeInf.inf_le_left c a
+  refine le_trans ?_ h₁
+  exact SemilatticeInf.inf_le_right c a
 
-theorem inf_le_inf_right (c : α) (h₁ : a ≤ b) : a ⊓ c ≤ b ⊓ c :=
-  sorry
+theorem inf_le_inf_right (c : α) (h₁ : a ≤ b) : a ⊓ c ≤ b ⊓ c := by
+  conv => lhs; rw [@inf_comm]
+  conv => rhs; rw [@inf_comm]
+  exact inf_le_inf_left c h₁
 
 -- (core's classes for `ac_rfl`: `⊓` is idempotent, commutative, associative)
-instance : Std.IdempotentOp (α := α) (· ⊓ ·) :=
-  sorry
+instance : Std.IdempotentOp (α := α) (· ⊓ ·) where
+  idempotent := inf_idem
 
-instance : Std.Commutative (α := α) (· ⊓ ·) :=
-  sorry
+instance : Std.Commutative (α := α) (· ⊓ ·) where
+  comm := inf_comm
 
-instance : Std.Associative (α := α) (· ⊓ ·) :=
-  sorry
+instance : Std.Associative (α := α) (· ⊓ ·) where
+  assoc := inf_assoc
 
-theorem inf_left_right_swap (a b c : α) : a ⊓ b ⊓ c = c ⊓ b ⊓ a :=
-  sorry
+theorem inf_left_right_swap (a b c : α) : a ⊓ b ⊓ c = c ⊓ b ⊓ a := by
+  ac_rfl
 
-theorem inf_left_idem (a b : α) : a ⊓ (a ⊓ b) = a ⊓ b :=
-  sorry
+theorem inf_left_idem (a b : α) : a ⊓ (a ⊓ b) = a ⊓ b := by
+  ac_rfl
 
-theorem inf_right_idem (a b : α) : a ⊓ b ⊓ b = a ⊓ b :=
-  sorry
+theorem inf_right_idem (a b : α) : a ⊓ b ⊓ b = a ⊓ b := by
+  ac_rfl
 
-theorem inf_left_comm (a b c : α) : a ⊓ (b ⊓ c) = b ⊓ (a ⊓ c) :=
-  sorry
+theorem inf_left_comm (a b c : α) : a ⊓ (b ⊓ c) = b ⊓ (a ⊓ c) := by
+  ac_rfl
 
-theorem inf_right_comm (a b c : α) : a ⊓ b ⊓ c = a ⊓ c ⊓ b :=
-  sorry
+theorem inf_right_comm (a b c : α) : a ⊓ b ⊓ c = a ⊓ c ⊓ b := by
+  ac_rfl
 
-theorem inf_inf_inf_comm (a b c d : α) : a ⊓ b ⊓ (c ⊓ d) = a ⊓ c ⊓ (b ⊓ d) :=
-  sorry
+theorem inf_inf_inf_comm (a b c d : α) : a ⊓ b ⊓ (c ⊓ d) = a ⊓ c ⊓ (b ⊓ d) := by
+  ac_rfl
 
-theorem inf_rotate (a b c : α) : a ⊓ b ⊓ c = b ⊓ c ⊓ a :=
-  sorry
+theorem inf_rotate (a b c : α) : a ⊓ b ⊓ c = b ⊓ c ⊓ a := by
+  ac_rfl
 
-theorem inf_rotate' (a b c : α) : a ⊓ (b ⊓ c) = b ⊓ (c ⊓ a) :=
-  sorry
+theorem inf_rotate' (a b c : α) : a ⊓ (b ⊓ c) = b ⊓ (c ⊓ a) := by
+  ac_rfl
 
-theorem inf_inf_distrib_left (a b c : α) : a ⊓ (b ⊓ c) = a ⊓ b ⊓ (a ⊓ c) :=
-  sorry
+theorem inf_inf_distrib_left (a b c : α) : a ⊓ (b ⊓ c) = a ⊓ b ⊓ (a ⊓ c) := by
+  ac_rfl
 
-theorem inf_inf_distrib_right (a b c : α) : a ⊓ b ⊓ c = a ⊓ c ⊓ (b ⊓ c) :=
-  sorry
+theorem inf_inf_distrib_right (a b c : α) : a ⊓ b ⊓ c = a ⊓ c ⊓ (b ⊓ c) := by
+  ac_rfl
 
 end SemilatticeInf
 
