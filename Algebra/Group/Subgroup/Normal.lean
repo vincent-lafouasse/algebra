@@ -110,9 +110,7 @@ theorem normal_iff_map_conj_eq {H : Subgroup G} :
   · intro h
     rw [normal_iff_map_conj_le]
     intro g
-    replace h := h g
-    rw [h]
-    exact le_refl H
+    exact le_of_eq (h g)
 
 -- the forward direction, for an instance (`gHg⁻¹ = H`)
 theorem Normal.map_conj_eq {H : Subgroup G} [H.Normal] (g : G) :
