@@ -1,5 +1,6 @@
 import Algebra.Group.Subgroup.Defs
 import Base.Order.Notation
+import Base.Order.BoundedOrder
 
 /-! # `⊥`, `⊤` and `⊓` for subgroups
 
@@ -100,6 +101,19 @@ protected theorem min_bot_absorbing {H : Subgroup G} : H ⊓ ⊥ = ⊥ :=
 protected theorem min_top_id {H : Subgroup G} : H ⊓ ⊤ = H := by
   refine Subgroup.le_antisymm (Subgroup.inf_le_left H ⊤) ?_
   refine Subgroup.le_inf (Subgroup.le_refl H) Subgroup.le_top
+
+-- the hand-proved lemmas above, packaged: the general lemmas (`le_top`, `bot_le`, `top_le_iff`,
+-- `inf_comm`, `le_inf_iff`, `inf_top_eq`, …) then apply to subgroups
+instance : OrderTop (Subgroup G) where
+  le_top := sorry
+
+instance : OrderBot (Subgroup G) where
+  bot_le := sorry
+
+instance : SemilatticeInf (Subgroup G) where
+  inf_le_left := sorry
+  inf_le_right := sorry
+  le_inf := sorry
 
 -- protected theorem max_bot_id {H : Subgroup G} : H ⊔ ⊥ = H := sorry
 -- protected theorem max_top_absorbing {H : Subgroup G} : H ⊔ ⊤ = ⊤ := sorry

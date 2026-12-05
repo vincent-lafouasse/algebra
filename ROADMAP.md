@@ -51,7 +51,7 @@ Done (🎉 in `check.py`): `Set`, `Logic/Function`, `Logic/Equiv`, `Group/Semigr
 - `Set/Image`: the image/preimage algebra (`image_union`, `preimage_inter`, `image_comp`, …),
   and the corestriction `rangeFactorization`
 - `Group/Pow`: wiped for a redo, all stubs (`npowRec`, `zpowRec` and every law)
-- `Subgroup/Lattice`: `inf_le_left`, `inf_le_right`, `le_inf`
+- `Subgroup/Lattice`: the `OrderTop`, `OrderBot`, `SemilatticeInf` instances (⇒ `Base/Order/BoundedOrder` ○)
 - `Subgroup/Map`: `comap_comap`, `map_le_iff_le_comap`, `gc_map_comap`, `le_comap_map`,
   `range_eq_map` (not `subgroupOf`: milestone 3)
 - `Data/Quot`: `Quot.map`, the equivalences of quotients `Quot.congr` (the general one),
@@ -177,6 +177,7 @@ Setoid ── classes ⇄ partitions (Base/Order/Setoid/Partition) ○ ⇐ ∃! 
 ```
 PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Subgroup.gi ○
      │                                       └─ ClosureOperator ○
+     ├─ OrderTop, OrderBot ○
      ├─ Lattice ─┬─ DistribLattice ─ BooleanAlgebra ─ Set α
      │           ├─ IsModularLattice ○ (diamond isomorphism)
      │           └─ CompleteLattice ─ Knaster–Tarski ○ (lfp, gfp)

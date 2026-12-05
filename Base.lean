@@ -14,6 +14,7 @@ import Base.Order.Monotone.Defs
 import Base.Order.GaloisConnection.Defs
 import Base.Order.Hom.Basic
 import Base.Order.Lattice
+import Base.Order.BoundedOrder
 import Base.Order.CompleteLattice.Defs
 import Base.Basic.Nontrivial.Defs
 import Base.Data.Fin.Embedding

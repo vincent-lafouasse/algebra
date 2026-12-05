@@ -116,9 +116,19 @@ theorem map_le_iff_le_comap {f : G →* N} {K : Subgroup G} {H : Subgroup N} :
 theorem gc_map_comap (f : G →* N) : GaloisConnection (map f) (comap f) := λ _K _H =>
   map_le_iff_le_comap
 
+theorem map_mono {f : G →* N} {K K' : Subgroup G} : K ≤ K' → map f K ≤ map f K' :=
+  sorry
+
+theorem comap_mono {f : G →* N} {K K' : Subgroup N} : K ≤ K' → comap f K ≤ comap f K' :=
+  sorry
+
 -- the unit of that connection
 theorem le_comap_map (f : G →* N) (H : Subgroup G) : H ≤ comap f (map f H) :=
   Set.subset_preimage_image f H
+
+-- the counit of that connection
+theorem map_comap_le (f : G →* N) (H : Subgroup N) : map f (comap f H) ≤ H :=
+  sorry
 
 theorem map_comap_le_range_inf (f : G →* N) (H : Subgroup N) : map f (comap f H) ≤ f.range ⊓ H := by
   intro y ⟨x, ⟨hx, hf⟩⟩
@@ -160,6 +170,9 @@ theorem map_top_of_surjective (f : G →* N) (h : Function.Surjective f) : map f
   intro y _
   obtain ⟨x, _⟩ := h y
   exists x
+
+theorem comap_top (f : G →* N) : comap f ⊤ = ⊤ :=
+  sorry
 
 /-! ### A subgroup of `K`, from a subgroup of `G`
 
