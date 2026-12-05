@@ -103,15 +103,15 @@ protected theorem min_top_id {H : Subgroup G} : H ⊓ ⊤ = H := by
 -- the hand-proved lemmas above, packaged: the general lemmas (`le_top`, `bot_le`, `top_le_iff`,
 -- `inf_comm`, `le_inf_iff`, `inf_top_eq`, …) then apply to subgroups
 instance : OrderTop (Subgroup G) where
-  le_top := sorry
+  le_top := λ _ => Subgroup.le_top
 
 instance : OrderBot (Subgroup G) where
-  bot_le := sorry
+  bot_le := λ _ => Subgroup.bot_le
 
 instance : SemilatticeInf (Subgroup G) where
-  inf_le_left := sorry
-  inf_le_right := sorry
-  le_inf := sorry
+  inf_le_left := Subgroup.inf_le_left
+  inf_le_right := Subgroup.inf_le_right
+  le_inf := λ _ _ _ => Subgroup.le_inf
 
 -- protected theorem max_bot_id {H : Subgroup G} : H ⊔ ⊥ = H := sorry
 -- protected theorem max_top_absorbing {H : Subgroup G} : H ⊔ ⊤ = ⊤ := sorry
