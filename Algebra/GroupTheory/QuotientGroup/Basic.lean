@@ -78,15 +78,16 @@ def rangeKerLift : G ⧸ φ.ker →* φ.range :=
   let lifted : G ⧸ φ.ker →* φ.range := lift φ.ker φr h
   lifted
 
-theorem rangeKerLift_mk (a : G) : (rangeKerLift φ ⟦a⟧).val = φ a :=
+-- (not in Mathlib)
+theorem rangeKerLift_mk (a : G) : (rangeKerLift φ (a : G ⧸ φ.ker)).val = φ a :=
   rfl
 
 theorem rangeKerLift_injective : Function.Injective (rangeKerLift φ) := by
   intro qa qb h
-  have ⟨a, ha⟩ := Quotient.exists_rep qa
-  have ⟨b, hb⟩ := Quotient.exists_rep qb
-  subst ha
-  subst hb
+  induction qa using QuotientGroup.induction_on with
+  | h a => ?_
+  induction qb using QuotientGroup.induction_on with
+  | h b => ?_
   replace h := congrArg Subtype.val h
   rw [rangeKerLift_mk φ a] at h
   rw [rangeKerLift_mk φ b] at h
@@ -98,7 +99,7 @@ theorem rangeKerLift_surjective : Function.Surjective (rangeKerLift φ) := by
   intro ⟨y, ⟨x, hx⟩⟩
   exists x
   apply Subtype.ext
-  show (rangeKerLift φ) ⟦x⟧ = y
+  show (rangeKerLift φ) (x : G ⧸ φ.ker) = y
   rw [rangeKerLift_mk]
   exact hx
 
