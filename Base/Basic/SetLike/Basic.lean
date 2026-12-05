@@ -113,8 +113,10 @@ instance [Membership B A] :
   { le_iff_mem_imp_mem := Iff.rfl }
 
 @[reducible]
-def Preorder.ofMembership [Membership B A] : Preorder A :=
-  sorry
+def Preorder.ofMembership [Membership B A] : Preorder A where
+  toLE := LE.ofMembership A
+  le_refl _ _ h := h
+  le_trans _a _b _c hab hbc x ha := hbc x (hab x ha)
 
 -- (Mathlib: `Preorder.ofMembership` for `≤`, `PartialOrder.lift SetLike.coe` for antisymmetry)
 @[reducible]
