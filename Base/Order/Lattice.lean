@@ -89,8 +89,9 @@ theorem le_inf_iff : a ≤ b ⊓ c ↔ a ≤ b ∧ a ≤ c := by
   exact le_trans h inf_le_left
   exact le_trans h inf_le_right
 
-theorem inf_idem (a : α) : a ⊓ a = a :=
-  sorry
+theorem inf_idem (a : α) : a ⊓ a = a := by
+  refine PartialOrder.le_antisymm (a ⊓ a) a inf_le_left ?_
+  exact le_inf (le_refl a) (le_refl a)
 
 theorem inf_comm (a b : α) : a ⊓ b = b ⊓ a :=
   sorry
