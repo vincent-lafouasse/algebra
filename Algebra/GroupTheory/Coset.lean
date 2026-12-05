@@ -140,7 +140,7 @@ theorem leftCoset_eq_iff (H : Subgroup G) {a b : G} :
   rw [Set.ext_iff]
   simp only [mem_leftCoset_iff a]
   simp only [mem_leftCoset_iff b]
-  simp only [Subgroup.mem_coe]
+  simp only [SetLike.mem_coe]
   apply Iff.intro
   · intro h
     apply (h b).mpr

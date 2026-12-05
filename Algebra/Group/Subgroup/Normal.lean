@@ -76,7 +76,7 @@ theorem normal_iff_map_conj_le {H : Subgroup G} :
   apply Iff.intro
   · intro h_normal g
     intro x ⟨n, hn, h⟩
-    rw [mem_coe] at hn
+    rw [SetLike.mem_coe] at hn
     rw [MulEquiv.coe_toMonoidHom] at h
     rw [MulAut.conj_apply] at h
     rw [← h]

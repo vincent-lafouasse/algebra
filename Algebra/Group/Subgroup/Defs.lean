@@ -49,10 +49,6 @@ instance : SetLike (Subgroup G) G :=
 theorem mem_carrier {H : Subgroup G} {x : G} : x ∈ H.carrier ↔ x ∈ H :=
   Iff.rfl
 
--- (Mathlib: `SetLike.mem_coe`)
-theorem mem_coe {H : Subgroup G} {x : G} : x ∈ (H : Set G) ↔ x ∈ H :=
-  Iff.rfl
-
 -- two subgroups with the same elements are equal (the closure proofs don't matter)
 theorem ext {H K : Subgroup G} (h : ∀ x, x ∈ H ↔ x ∈ K) : H = K := by
   obtain ⟨ch, hmh, h1h, hih⟩ := H
