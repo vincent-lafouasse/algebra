@@ -140,10 +140,7 @@ theorem mem_ofDiv {s : Set G} {hsn : s.Nonempty} {hs : ∀ x ∈ s, ∀ y ∈ s,
     x ∈ ofDiv s hsn hs ↔ x ∈ s :=
   Iff.rfl
 
-/-! ### Inclusion `H ≤ K`
-
-Mathlib gets `≤` from `H ⊆ K` on carriers and proves `le_refl` etc. once for every partial
-order; here they are stated for subgroups only. -/
+/-! ### Inclusion `H ≤ K` -/
 
 instance : PartialOrder (Subgroup G) :=
   PartialOrder.ofSetLike (Subgroup G)
