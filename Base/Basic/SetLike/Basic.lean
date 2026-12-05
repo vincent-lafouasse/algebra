@@ -120,8 +120,12 @@ def Preorder.ofMembership [Membership B A] : Preorder A where
 
 -- (Mathlib: `Preorder.ofMembership` for `≤`, `PartialOrder.lift SetLike.coe` for antisymmetry)
 @[reducible]
-def PartialOrder.ofSetLike [SetLike A B] : PartialOrder A :=
-  sorry
+def PartialOrder.ofSetLike [SetLike A B] : PartialOrder A where
+  toPreorder := Preorder.ofMembership A
+  le_antisymm a b hab hba := by
+    refine SetLike.ext ?_
+    intro x
+    exact Iff.intro (hab x) (hba x)
 
 end default
 
