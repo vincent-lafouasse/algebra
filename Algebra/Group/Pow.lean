@@ -446,7 +446,7 @@ protected theorem mul_zpow (h : Commute a b) (k : Int) : (a * b) ^ k = a ^ k * b
 end Commute
 
 theorem mul_zpow {G : Type u} [CommGroup G] (a b : G) (k : Int) : (a * b) ^ k = a ^ k * b ^ k :=
-  sorry
+  Commute.mul_zpow (Commute.all a b) k
 
 end Group
 
