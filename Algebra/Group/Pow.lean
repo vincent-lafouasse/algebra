@@ -278,7 +278,7 @@ theorem inv_zpow (g : G) (k : Int) : g⁻¹ ^ k = (g ^ k)⁻¹ := by
     rw [@inv_pow, inv_inv]
 
 theorem inv_zpow' (g : G) (k : Int) : g⁻¹ ^ k = g ^ (-k) :=
-  sorry
+  Eq.trans (inv_zpow g k) (zpow_neg g k).symm
 
 theorem zpow_add_one (g : G) (k : Int) : g ^ (k + 1) = g ^ k * g :=
   sorry
