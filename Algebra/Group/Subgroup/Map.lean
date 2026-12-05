@@ -174,8 +174,10 @@ theorem map_top_of_surjective (f : G →* N) (h : Function.Surjective f) : map f
   obtain ⟨x, _⟩ := h y
   exists x
 
-theorem comap_top (f : G →* N) : comap f ⊤ = ⊤ :=
-  sorry
+theorem comap_top (f : G →* N) : comap f ⊤ = ⊤ := by
+  refine Subgroup.le_antisymm le_top ?_
+  rw [← map_le_iff_le_comap]
+  exact le_top
 
 /-! ### A subgroup of `K`, from a subgroup of `G`
 
