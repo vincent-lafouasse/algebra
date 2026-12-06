@@ -18,21 +18,18 @@ def load_module (name : Lean.Name) : IO (Option Lean.ModuleData) := do
     IO.println s!"{name} ok"
     pure (Option.some mod)
 
-partial def dfs (node : Lean.ModuleData) (name : Lean.Name) (visited : Std.HashSet Lean.Name) : IO (Std.HashSet Lean.Name) := do
+partial def dfs (name : Lean.Name) (visited : Std.HashSet Lean.Name) : IO (Std.HashSet Lean.Name) := do
   let rec recurse (xs : List Lean.Import) (visited : Std.HashSet Lean.Name) :
     IO (Std.HashSet Lean.Name) :=
     match xs with
     | [] => pure visited
     | .cons imp tail => do
       sorry
-  recurse node.imports.toList (visited.insert name)
+  sorry
 
-def traverse (root : Lean.ModuleData) (name : Lean.Name) : IO (Std.HashSet Lean.Name) :=
-  dfs root name ∅
+def traverse (name : String) : IO (Std.HashSet Lean.Name) :=
+  dfs (Lean.Name.mkStr1 name) ∅
 
 def main : IO Unit := do
-  let root := fs_root / "Algebra.olean"
-  let some root_name := root.fileStem | throw (IO.userError "eat shit")
-  let (mod, _mod_owner) ← Lean.readModuleData root
-  let visited ← traverse mod (Lean.Name.mkSimple root_name)
+  let visited ← traverse "Algebra"
   IO.println s!"{visited.size} modules"
