@@ -26,7 +26,10 @@ partial def dfs (name : Lean.Name) (visited : Std.HashSet Lean.Name) : IO (Std.H
     | [] => pure visited
     | .cons imp tail => do
       sorry
-  sorry
+  let maybe_module ← load_module name 
+  match maybe_module with
+  | Option.some mod => recurse mod.imports.toList (visited.insert name)
+  | Option.none => pure visited
 
 def traverse (name : String) : IO (Std.HashSet Lean.Name) :=
   dfs (Lean.Name.mkStr1 name) ∅
