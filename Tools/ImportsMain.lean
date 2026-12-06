@@ -3,14 +3,16 @@ import Lean
 def fs_root :=
   System.mkFilePath [".lake", "build", "lib", "lean"]
 
-def root_module_names := ["`Algebra", "`Base"]
+def root_module_names :=
+  ["`Algebra", "`Base"]
 
-def find_lname (name : Lean.Name) (xs : List String) : Bool := sorry
+def contains_lname (name : Lean.Name) (xs : List String) : Bool :=
+  List.foldl (λ acc s => if acc then true else name.toString = s) false xs
 
 def load_module (name : Lean.Name) : IO (Option Lean.ModuleData) := do
   IO.println s!"trying {name}"
-  if ¬find_lname name.getRoot root_module_names
-  then pure Option.none
+  if ¬contains_lname name.getRoot root_module_names then
+    pure Option.none
   else
     let path := Lean.modToFilePath fs_root name "olean"
     let (mod, _owner) ← Lean.readModuleData path
@@ -22,10 +24,10 @@ partial def dfs (node : Lean.ModuleData) (name : Lean.Name) (visited : Std.HashS
     IO (Std.HashSet Lean.Name) :=
     let accept (imp : Lean.Import) (tail : List Lean.Import) (visited : Std.HashSet Lean.Name) :
       IO (Std.HashSet Lean.Name) := do
-        let path := Lean.modToFilePath fs_root imp.module "olean"
-        let (mod, _mod_owner) ← Lean.readModuleData path
-        let visited ← dfs mod imp.module visited
-        recurse tail visited
+      let path := Lean.modToFilePath fs_root imp.module "olean"
+      let (mod, _mod_owner) ← Lean.readModuleData path
+      let visited ← dfs mod imp.module visited
+      recurse tail visited
     match xs with
     | [] => pure visited
     | .cons imp tail =>
