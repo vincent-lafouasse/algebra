@@ -1,15 +1,20 @@
 import Lean
 
+/-! # Detective
+
+Walks the import graph of the compiled libraries (their `.olean` files), from the library roots.
+Run from the repository root, after `lake build`. -/
+
 namespace Detective
 
 def fs_root :=
   System.mkFilePath [".lake", "build", "lib", "lean"]
 
-def root_module_names :=
-  ["Base", "Algebra"]
+def root_module_names : List Lean.Name :=
+  [`Base, `Algebra]
 
 def recognise_name (name : Lean.Name) : Bool :=
-  root_module_names.contains name.getRoot.toString
+  root_module_names.contains name.getRoot
 
 def load_module (name : Lean.Name) : IO Lean.ModuleData := do
   let path := Lean.modToFilePath fs_root name "olean"
@@ -34,12 +39,8 @@ partial def dfs (name : Lean.Name) (visited : Std.HashSet Lean.Name) : IO (Std.H
   else
     pure visited
 
-def traverse (name : String) (visited : Std.HashSet Lean.Name) : IO (Std.HashSet Lean.Name) :=
-  dfs (Lean.Name.mkStr1 name) visited
-
 end Detective
 
 def main : IO Unit := do
-  let visited ← Detective.traverse "Base" ∅
-  let visited ← Detective.traverse "Algebra" visited
+  let visited ← Detective.root_module_names.foldlM (λ visited root => Detective.dfs root visited) ∅
   IO.println s!"{visited.size} modules"
