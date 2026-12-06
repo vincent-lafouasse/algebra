@@ -18,7 +18,8 @@ def load_module (name : Lean.Name) : IO (Option Lean.ModuleData) := do
     IO.println s!"{name} ok"
     pure (Option.some mod)
 
-partial def dfs (name : Lean.Name) (visited : Std.HashSet Lean.Name) : IO (Std.HashSet Lean.Name) := do
+partial def dfs (name : Lean.Name) (visited : Std.HashSet Lean.Name) : IO (Std.HashSet Lean.Name) :=
+  do
   let rec recurse (xs : List Lean.Import) (visited : Std.HashSet Lean.Name) :
     IO (Std.HashSet Lean.Name) :=
     match xs with
