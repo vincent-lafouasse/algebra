@@ -21,8 +21,8 @@ def load_module (name : Lean.Name) : IO Lean.ModuleData := do
   let (mod, _owner) ← Lean.readModuleData path
   pure mod
 
-partial def dfs (name : Lean.Name) (visited : Std.HashMap Lean.Name (Option Unit)) : IO (Std.HashMap Lean.Name (Option Unit)) :=
-  do
+partial def dfs (name : Lean.Name) (visited : Std.HashMap Lean.Name (Option Unit)) :
+    IO (Std.HashMap Lean.Name (Option Unit)) := do
   let rec recurse (xs : List Lean.Import) (visited : Std.HashMap Lean.Name (Option Unit)) :
     IO (Std.HashMap Lean.Name (Option Unit)) :=
     match xs with
