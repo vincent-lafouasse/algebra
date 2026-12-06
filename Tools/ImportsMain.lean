@@ -4,7 +4,7 @@ def fs_root :=
   System.mkFilePath [".lake", "build", "lib", "lean"]
 
 def root_module_names :=
-  ["`Algebra", "`Base"]
+  ["Algebra", "Base"]
 
 def load_module (name : Lean.Name) : IO (Option Lean.ModuleData) := do
   IO.println s!"trying {name}"
