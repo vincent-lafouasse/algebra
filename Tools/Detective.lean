@@ -45,4 +45,5 @@ end Detective
 
 def main : IO Unit := do
   let visited ← Detective.root_module_names.foldlM (λ visited root => Detective.dfs root visited) ∅
-  IO.println s!"{visited.size} modules"
+  let modules := Std.HashMap.filterMap (λ _key value => value) visited
+  IO.println s!"{modules.size} modules"
