@@ -3,6 +3,8 @@ import Lean
 def fs_root :=
   System.mkFilePath [".lake", "build", "lib", "lean"]
 
+def load_module (name : Lean.Name) : IO Lean.ModuleData := sorry
+
 partial def dfs (node : Lean.ModuleData) (name : Lean.Name) (visited : Std.HashSet Lean.Name) :
     IO (Std.HashSet Lean.Name) := do
   let rec recurse (xs : List Lean.Import) (visited : Std.HashSet Lean.Name) :
