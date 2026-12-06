@@ -12,8 +12,9 @@ def load_module (name : Lean.Name) : IO (Option Lean.ModuleData) := do
   if ¬find_lname name.getRoot root_module_names
   then pure Option.none
   else
-    let (mod, _owner) ← Lean.readModuleData sorry
-    sorry
+    let path := Lean.modToFilePath fs_root name "olean"
+    let (mod, _owner) ← Lean.readModuleData path
+    pure (Option.some mod)
 
 partial def dfs (node : Lean.ModuleData) (name : Lean.Name) (visited : Std.HashSet Lean.Name) :
     IO (Std.HashSet Lean.Name) := do
