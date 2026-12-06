@@ -6,7 +6,7 @@ def fs_root :=
   System.mkFilePath [".lake", "build", "lib", "lean"]
 
 def root_module_names :=
-  ["Algebra", "Base"]
+  ["Base", "Algebra"]
 
 def recognise_name (name : Lean.Name) : Bool :=
   root_module_names.contains name.getRoot.toString
