@@ -1,5 +1,7 @@
 import Lean
 
+namespace Detective
+
 def fs_root :=
   System.mkFilePath [".lake", "build", "lib", "lean"]
 
@@ -39,6 +41,8 @@ partial def dfs (name : Lean.Name) (visited : Std.HashSet Lean.Name) : IO (Std.H
 def traverse (name : String) : IO (Std.HashSet Lean.Name) :=
   dfs (Lean.Name.mkStr1 name) ∅
 
+end Detective
+
 def main : IO Unit := do
-  let visited ← traverse "Algebra"
+  let visited ← Detective.traverse "Algebra"
   IO.println s!"{visited.size} modules"

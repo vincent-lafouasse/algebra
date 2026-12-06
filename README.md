@@ -81,7 +81,7 @@ compiled libraries (nothing in `Base` or `Algebra` imports it; not built by defa
 
 | File | Contents |
 |---|---|
-| `Tools/ImportsMain.lean` | the import graph, as DOT: `lake exe imports` |
+| `Tools/Detective.lean` | Detective: the import graph (later, theorem dependencies): `lake exe detective` |
 
 ## Building
 

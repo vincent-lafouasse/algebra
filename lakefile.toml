@@ -27,10 +27,10 @@ name = "Exercises"
 [[lean_lib]]
 name = "Tools"
 
-# `lake exe imports`: the import graph of `Base` and `Algebra`, as DOT
+# `lake exe detective`: the import graph of `Base` and `Algebra` (later: theorem dependencies)
 [[lean_exe]]
-name = "imports"
-root = "Tools.ImportsMain"
+name = "detective"
+root = "Tools.Detective"
 supportInterpreter = true
 
 # dev tooling only (`scripts/lint.sh`); `Algebra` never imports it
