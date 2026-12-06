@@ -18,20 +18,13 @@ def load_module (name : Lean.Name) : IO (Option Lean.ModuleData) := do
     IO.println s!"{name} ok"
     pure (Option.some mod)
 
-partial def dfs (node : Lean.ModuleData) (name : Lean.Name) (visited : Std.HashSet Lean.Name) :
-    IO (Std.HashSet Lean.Name) := do
+partial def dfs (node : Lean.ModuleData) (name : Lean.Name) (visited : Std.HashSet Lean.Name) : IO (Std.HashSet Lean.Name) := do
   let rec recurse (xs : List Lean.Import) (visited : Std.HashSet Lean.Name) :
     IO (Std.HashSet Lean.Name) :=
-    let accept (imp : Lean.Import) (tail : List Lean.Import) (visited : Std.HashSet Lean.Name) :
-      IO (Std.HashSet Lean.Name) := do
-      let path := Lean.modToFilePath fs_root imp.module "olean"
-      let (mod, _mod_owner) ← Lean.readModuleData path
-      let visited ← dfs mod imp.module visited
-      recurse tail visited
     match xs with
     | [] => pure visited
-    | .cons imp tail =>
-      if visited.contains imp.module then recurse tail visited else accept imp tail visited
+    | .cons imp tail => do
+      sorry
   recurse node.imports.toList (visited.insert name)
 
 def traverse (root : Lean.ModuleData) (name : Lean.Name) : IO (Std.HashSet Lean.Name) :=
