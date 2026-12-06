@@ -21,10 +21,10 @@ def load_module (name : Lean.Name) : IO Lean.ModuleData := do
   let (mod, _owner) ← Lean.readModuleData path
   pure mod
 
-partial def dfs (name : Lean.Name) (visited : Std.HashSet Lean.Name) : IO (Std.HashSet Lean.Name) :=
+partial def dfs (name : Lean.Name) (visited : Std.HashMap Lean.Name (Option Unit)) : IO (Std.HashMap Lean.Name (Option Unit)) :=
   do
-  let rec recurse (xs : List Lean.Import) (visited : Std.HashSet Lean.Name) :
-    IO (Std.HashSet Lean.Name) :=
+  let rec recurse (xs : List Lean.Import) (visited : Std.HashMap Lean.Name (Option Unit)) :
+    IO (Std.HashMap Lean.Name (Option Unit)) :=
     match xs with
     | [] => pure visited
     | .cons imp tail => do
@@ -35,7 +35,7 @@ partial def dfs (name : Lean.Name) (visited : Std.HashSet Lean.Name) : IO (Std.H
         recurse tail visited'
   if recognise_name name then
     let mod ← load_module name
-    recurse mod.imports.toList (visited.insert name)
+    recurse mod.imports.toList (visited.insert name (Option.some ()))
   else
     pure visited
 
