@@ -52,4 +52,10 @@ def main : IO Unit := do
   let visited ← Detective.root_module_names.foldlM (λ visited root => Detective.dfs root visited) ∅
   let modules : Std.HashMap Lean.Name Detective.Imports :=
     Std.HashMap.filterMap (λ _key value => value) visited
+  let sorted : Array Lean.Name := modules.keysArray.qsort (λ a b => a.toString < b.toString)
+  -- each module, then its direct imports (indented, also sorted)
+  sorted.forM λ name => do
+    IO.println name
+    let imports := (modules.getD name #[]).qsort (λ a b => a.toString < b.toString)
+    imports.forM λ imp => IO.println s!"  {imp}"
   IO.println s!"{modules.size} modules"
