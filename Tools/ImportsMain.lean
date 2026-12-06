@@ -7,12 +7,13 @@ def dfs (node : Lean.ModuleData) (name : Lean.Name) (visited : Std.HashSet Lean.
     IO (Std.HashSet Lean.Name) := do
   let rec recurse (xs : List Lean.Import) (visited : Std.HashSet Lean.Name) :
     IO (Std.HashSet Lean.Name) :=
+    let accept (imp : Lean.Import) (tail : List Lean.Import) (visited : Std.HashSet Lean.Name) : IO (Std.HashSet Lean.Name) :=
+      sorry
     match xs with
     | [] => pure visited
     | .cons imp tail =>
-      if visited.contains imp.module
-      then recurse tail visited
-      else sorry
+      if visited.contains imp.module then recurse tail visited
+      else accept imp tail visited
   recurse node.imports.toList (visited.insert name)
 
 def traverse (root : Lean.ModuleData) (name : Lean.Name) : IO (Std.HashSet Lean.Name) :=
