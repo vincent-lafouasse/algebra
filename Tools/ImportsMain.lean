@@ -3,7 +3,17 @@ import Lean
 def fs_root :=
   System.mkFilePath [".lake", "build", "lib", "lean"]
 
-def load_module (name : Lean.Name) : IO Lean.ModuleData := sorry
+def root_module_names := ["`Algebra", "`Base"]
+
+def find_lname (name : Lean.Name) (xs : List String) : Bool := sorry
+
+def load_module (name : Lean.Name) : IO (Option Lean.ModuleData) := do
+  IO.println s!"trying {name}"
+  if ¬find_lname name.getRoot root_module_names
+  then pure Option.none
+  else
+    let (mod, _owner) ← Lean.readModuleData sorry
+    sorry
 
 partial def dfs (node : Lean.ModuleData) (name : Lean.Name) (visited : Std.HashSet Lean.Name) :
     IO (Std.HashSet Lean.Name) := do
