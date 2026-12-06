@@ -3,16 +3,19 @@ import Lean
 def fs_root :=
   System.mkFilePath [".lake", "build", "lib", "lean"]
 
-def dfs (node : Lean.ModuleData) (name : Lean.Name) (visited : Std.HashSet Lean.Name) :
+partial def dfs (node : Lean.ModuleData) (name : Lean.Name) (visited : Std.HashSet Lean.Name) :
     IO (Std.HashSet Lean.Name) := do
   let rec recurse (xs : List Lean.Import) (visited : Std.HashSet Lean.Name) :
     IO (Std.HashSet Lean.Name) :=
-    let accept (imp : Lean.Import) (tail : List Lean.Import) (visited : Std.HashSet Lean.Name) :
-      IO (Std.HashSet Lean.Name) := sorry
+    let accept (imp : Lean.Import) (visited : Std.HashSet Lean.Name) :
+      IO (Std.HashSet Lean.Name) := do
+        let path := Lean.modToFilePath fs_root imp.module "olean"
+        let (mod, _mod_owner) ← Lean.readModuleData path
+        dfs mod imp.module visited
     match xs with
     | [] => pure visited
     | .cons imp tail =>
-      if visited.contains imp.module then recurse tail visited else accept imp tail visited
+      if visited.contains imp.module then recurse tail visited else accept imp visited
   recurse node.imports.toList (visited.insert name)
 
 def traverse (root : Lean.ModuleData) (name : Lean.Name) : IO (Std.HashSet Lean.Name) :=
