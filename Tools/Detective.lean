@@ -11,13 +11,10 @@ def root_module_names :=
 def recognise_name (name : Lean.Name) : Bool :=
   root_module_names.contains name.getRoot.toString
 
-def load_module (name : Lean.Name) : IO (Option Lean.ModuleData) := do
-  if ¬recognise_name name then
-    pure Option.none
-  else
-    let path := Lean.modToFilePath fs_root name "olean"
-    let (mod, _owner) ← Lean.readModuleData path
-    pure (Option.some mod)
+def load_module (name : Lean.Name) : IO Lean.ModuleData := do
+  let path := Lean.modToFilePath fs_root name "olean"
+  let (mod, _owner) ← Lean.readModuleData path
+  pure mod
 
 partial def dfs (name : Lean.Name) (visited : Std.HashSet Lean.Name) : IO (Std.HashSet Lean.Name) :=
   do
@@ -31,11 +28,10 @@ partial def dfs (name : Lean.Name) (visited : Std.HashSet Lean.Name) : IO (Std.H
       else
         let visited' ← dfs imp.module visited
         recurse tail visited'
-  let maybe_module ← load_module name
-  match maybe_module with
-  | Option.some mod =>
+  if recognise_name name then
+    let mod ← load_module name
     recurse mod.imports.toList (visited.insert name)
-  | Option.none =>
+  else
     pure visited
 
 def traverse (name : String) (visited : Std.HashSet Lean.Name) : IO (Std.HashSet Lean.Name) :=
