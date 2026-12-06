@@ -9,7 +9,7 @@ namespace Detective
 
 -- dummy for now
 abbrev Imports :=
-  Unit
+  Array Lean.Name
 
 def fs_root :=
   System.mkFilePath [".lake", "build", "lib", "lean"]
@@ -39,7 +39,8 @@ partial def dfs (name : Lean.Name) (visited : Std.HashMap Lean.Name (Option Impo
         recurse tail visited
   if recognise_name name then
     let mod ← load_module name
-    recurse mod.imports.toList (visited.insert name (Option.some ()))
+    let imports := Array.map (λ imp => imp.module) mod.imports
+    recurse mod.imports.toList (visited.insert name (Option.some imports))
   else
     -- this file/module isn't mine. let's mark it so
     let visited := visited.insert name Option.none
