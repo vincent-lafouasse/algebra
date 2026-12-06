@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run the Batteries environment linters on `Base` and `Algebra`, ignoring missing docstrings
+# Run the Batteries environment linters on `Core` and `Algebra`, ignoring missing docstrings
 # (`docBlame`: this project documents with `--` comments). Bash 3.2 compatible.
 #
 #     scripts/lint.sh
@@ -18,11 +18,11 @@ CACHE=.lake/lint-cache
 # everything the report depends on, file names included (a rename changes the hash)
 key=$(
   {
-    for f in lean-toolchain lakefile.toml lake-manifest.json Base.lean Algebra.lean scripts/lint.sh; do
+    for f in lean-toolchain lakefile.toml lake-manifest.json Core.lean Algebra.lean scripts/lint.sh; do
       printf '%s\0' "$f"
       cat "$f"
     done
-    find Base Algebra -name '*.lean' | LC_ALL=C sort | while read -r f; do
+    find Core Algebra -name '*.lean' | LC_ALL=C sort | while read -r f; do
       printf '%s\0' "$f"
       cat "$f"
     done
@@ -36,12 +36,12 @@ if [ -f "$CACHE" ] && [ "$(head -n 1 "$CACHE")" = "$key" ]; then
 fi
 
 # build first, straight to the terminal (`--log-level=error` hides the `sorry` warnings)
-lake build --log-level=error Base Algebra || exit 1
+lake build --log-level=error Core Algebra || exit 1
 
 # the two libraries in parallel: each run spends most of its time loading the environment
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-lake exe runLinter Base >"$tmp/base" 2>&1 &
+lake exe runLinter Core >"$tmp/core" 2>&1 &
 pid1=$!
 lake exe runLinter Algebra >"$tmp/algebra" 2>&1 &
 pid2=$!
@@ -50,7 +50,7 @@ status=$?
 wait "$pid2"
 status2=$?
 [ "$status" -eq 0 ] && status=$status2
-out=$(cat "$tmp/base" "$tmp/algebra")
+out=$(cat "$tmp/core" "$tmp/algebra")
 
 ignored=$(printf '%s\n' "$out" | grep -c 'missing documentation string')
 errors=$(printf '%s\n' "$out" | grep 'error:' | grep -v 'missing documentation string')

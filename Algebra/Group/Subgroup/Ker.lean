@@ -1,5 +1,5 @@
 import Algebra.Group.Subgroup.Lattice
-import Base.Data.Set.Image
+import Core.Data.Set.Image
 
 /-! # Kernel and range
 

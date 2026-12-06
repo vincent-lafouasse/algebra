@@ -1,7 +1,7 @@
 import Algebra.GroupTheory.QuotientGroup.Defs
 import Algebra.Group.Subgroup.Closure
 import Algebra.Group.Subgroup.Ker
-import Base.Order.Hom.Basic
+import Core.Order.Hom.Basic
 
 /-! # The first isomorphism theorem
 

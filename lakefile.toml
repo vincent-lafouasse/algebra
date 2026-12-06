@@ -1,7 +1,7 @@
 name = "algebra"
 version = "0.1.0"
-defaultTargets = ["Base", "Algebra"]
-# defaultTargets = ["Base", "Algebra", "Exercises"]
+defaultTargets = ["Core", "Algebra"]
+# defaultTargets = ["Core", "Algebra", "Exercises"]
 
 [leanOptions]
 linter.all = true
@@ -12,7 +12,7 @@ warn.sorry = false
 # foundations: logic, functions, bijections, sets, order. Imports nothing but core.
 # Its own lib (and module prefix) so it can move to its own repo without renaming imports.
 [[lean_lib]]
-name = "Base"
+name = "Core"
 
 # the from-scratch library: never imports Mathlib
 [[lean_lib]]
@@ -27,7 +27,7 @@ name = "Exercises"
 [[lean_lib]]
 name = "Tools"
 
-# `lake exe detective`: the import graph of `Base` and `Algebra` (later: theorem dependencies)
+# `lake exe detective`: the import graph of `Core` and `Algebra` (later: theorem dependencies)
 [[lean_exe]]
 name = "detective"
 root = "Tools.Detective"

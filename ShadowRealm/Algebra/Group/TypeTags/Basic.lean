@@ -1,5 +1,5 @@
 import Algebra.Group.MinimalAxioms
-import Base.Logic.Equiv
+import Core.Logic.Equiv
 
 /-! # `Multiplicative α`: an additive structure, written multiplicatively
 

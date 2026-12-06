@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = []
 # ///
-"""Bird's-eye view of the library: every declaration in Base/ and Algebra/, as data for the
+"""Bird's-eye view of the library: every declaration in Core/ and Algebra/, as data for the
 viewer in `api/` (`index.html`, `api.css`, `api.js`, hand-written). This script only writes
 the data, `api/data.js` (git-ignored: a build product). A stopgap until doc-gen4.
 
@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRCS = [ROOT / "Base", ROOT / "Algebra"]
+SRCS = [ROOT / "Core", ROOT / "Algebra"]
 OUT = ROOT / "api" / "data.js"
 
 DECL = re.compile(

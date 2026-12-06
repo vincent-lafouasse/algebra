@@ -1,5 +1,5 @@
 import Algebra.Group.Commute
-import Base.Data.Int
+import Core.Data.Int
 
 set_option pp.numericTypes true
 

@@ -1,7 +1,7 @@
 import Algebra.Group.Subgroup.Defs
-import Base.Data.Set.Image
+import Core.Data.Set.Image
 import Algebra.Quotient
-import Base.Data.Quot
+import Core.Data.Quot
 import Algebra.Group.Opposite
 import Algebra.Group.Subgroup.Normal
 

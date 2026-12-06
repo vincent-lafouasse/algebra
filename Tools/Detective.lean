@@ -14,7 +14,7 @@ def fs_root :=
   System.mkFilePath [".lake", "build", "lib", "lean"]
 
 def root_module_names : List Lean.Name :=
-  [`Base, `Algebra]
+  [`Core, `Algebra]
 
 def recognise_name (name : Lean.Name) : Bool :=
   root_module_names.contains name.getRoot

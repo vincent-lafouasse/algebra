@@ -1,6 +1,6 @@
 import Algebra.Group.Hom
-import Base.Logic.Relation
-import Base.Logic.Equiv
+import Core.Logic.Relation
+import Core.Logic.Equiv
 
 /-! # Free groups
 
@@ -12,7 +12,7 @@ The free group on `α` is words in the letters `x` and `x⁻¹` (`x : α`), wher
 
 `Red.Step` cancels one adjacent pair `(x, b) (x, !b)`; `Red` is any number of steps
 (`ReflTransGen`). Mathlib's `FreeGroup α` is `Quot Red.Step`: a quotient by a relation that is
-*not* an equivalence, so `Relation.EqvGen` and `Quot.eq` (`Base/Logic/Relation.lean`) are what
+*not* an equivalence, so `Relation.EqvGen` and `Quot.eq` (`Core/Logic/Relation.lean`) are what
 tell you when two words are equal in it.
 
 The universal property (`lift`): a map `α → G` into any group extends to exactly one hom

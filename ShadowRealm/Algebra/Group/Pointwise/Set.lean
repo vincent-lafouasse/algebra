@@ -1,4 +1,4 @@
-import Base.Data.Set
+import Core.Data.Set
 
 /-! # Products of sets
 

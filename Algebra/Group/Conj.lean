@@ -1,5 +1,5 @@
 import Algebra.Group.End
-import Base.Data.Set.Image
+import Core.Data.Set.Image
 
 /-! # Conjugacy
 

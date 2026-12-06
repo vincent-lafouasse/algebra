@@ -1,5 +1,5 @@
 import Algebra.Group.Basic
-import Base.Logic.Function.Conjugate
+import Core.Logic.Function.Conjugate
 
 /-! # Commuting elements
 

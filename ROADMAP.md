@@ -23,7 +23,7 @@ their ○ entries below still apply.
 | 3 | **Noether 2, 3**, correspondence theorem | ○ | `QuotientGroup/Basic` |
 | 4 | **Zassenhaus → Schreier → Jordan–Hölder**: composition series are unique up to order and isomorphism | · | not in Mathlib for groups |
 | 5 | Actions: orbit–stabilizer, Cayley | ○ | `GroupAction`, `ConjAct` |
-| 6 | `Finset` and `∑` | · | `Base/Data/` |
+| 6 | `Finset` and `∑` | · | `Core/Data/` |
 | 7 | Class equation, Cauchy, p-groups, **Sylow** | · | |
 | 8 | Permutations: cycles, **sign**, `Aₙ` simple for `n ≥ 5` | · | |
 | 9 | Rings, ideals, quotient rings, CRT, PID/UFD | · | |
@@ -66,22 +66,22 @@ Files in the same areas that belong elsewhere, so they don't hold 0 open:
 - ⇒ `G ⧸ N` as a group: the instance, `mk'`, `ker_mk'` (`QuotientGroup/Defs`) ✓
   - ⇒ `G ⧸ H` as a set: `QuotientGroup.mk`, `eq`, `induction_on` (`Coset`) ✓
   - ⇒ `leftRel`, `leftRel_apply` (`Coset`) ✓
-  - ⇒ `Quotient.map₂`, `Quotient.out` (`Base/Data/Quot`) ✓
+  - ⇒ `Quotient.map₂`, `Quotient.out` (`Core/Data/Quot`) ✓
   - ⇒ `Group.ofLeftAxioms` (`MinimalAxioms`) ✓
 - ⇒ `rangeRestrict`, `ker`, `range` (`Subgroup/Ker`) ✓
 - ⇒ `MulEquiv.ofBijective` (`Group/Equiv`) ✓
-- → `Setoid.quotientKerEquivRange`, the same theorem for sets (`Base/Order/Setoid/Basic`) ✓
+- → `Setoid.quotientKerEquivRange`, the same theorem for sets (`Core/Order/Setoid/Basic`) ✓
 
 ### 2. Lagrange — hard prerequisites
 
 Independent of Noether: only the coset relation `leftRel` and `G ⧸ H` *as a set*, both in
 `Coset` (✓), for any subgroup, normal or not.
 
-- ⇒ a cardinality layer ○: `Nat.card` (`Base/SetTheory/Cardinal/Finite`), same name, `0`
+- ⇒ a cardinality layer ○: `Nat.card` (`Core/SetTheory/Cardinal/Finite`), same name, `0`
   convention and interface as Mathlib's, but defined from `Fin` instead of `Cardinal` (too heavy:
   ordinals, Zorn, universe lifts). `card_eq_of_equiv_fin`, `card_congr`, `card_prod`, …
-  - ⇒ pigeonhole `Fin.equiv_iff_eq` (`Base/Data/Fin/Embedding`) ○
-  - ⇒ `Finite`, `Infinite` (`Base/Basic/Finite/Defs`) ○
+  - ⇒ pigeonhole `Fin.equiv_iff_eq` (`Core/Data/Fin/Embedding`) ○
+  - ⇒ `Finite`, `Infinite` (`Core/Basic/Finite/Defs`) ○
 - ⇒ `groupEquivQuotientProdSubgroup : G ≃ (G ⧸ H) × H` (·)
   - ⇒ `Quotient.out` ✓, `Equiv.mulLeft` (`Group/Units/Equiv`) ○
 - ⇒ `zpowers`, `mem_zpowers_iff` (`Subgroup/ZPowers`) ○: for `orderOf` and cyclic groups
@@ -99,8 +99,8 @@ Independent of Noether: only the coset relation `leftRel` and `G ⧸ H` *as a se
   `mem_sup_of_normal_right` (`Subgroup/Pointwise`) ○
   - ⇒ `closure_induction` (`Subgroup/Closure`) ○
 - ⇒ Noether 3: `QuotientGroup.map`, `Normal.map` for surjective homs, `map`/`comap` (`Subgroup/Map`) ◐
-- ⇒ correspondence: `comap`, `≃o`, `Set.Ici` (`Base/Order/Hom/Basic`) ○
-- → the diamond isomorphism (`Base/Order/ModularLattice`) ○: Noether 2 read in the lattice of subgroups
+- ⇒ correspondence: `comap`, `≃o`, `Set.Ici` (`Core/Order/Hom/Basic`) ○
+- → the diamond isomorphism (`Core/Order/ModularLattice`) ○: Noether 2 read in the lattice of subgroups
 - → `Subgroup.gc_map_comap` (`Subgroup/Map`) ✓
 
 ### 4. Zassenhaus, Schreier, Jordan–Hölder — hard prerequisites
@@ -111,7 +111,7 @@ subgroup instance is a TODO.
 - ⇒ 3: **Zassenhaus** (two applications of Noether 2) ⇒ **Schreier refinement** ⇒
   **Jordan–Hölder** (⇒ `IsSimpleGroup` ✓)
 - ⇒ subnormal series and their equivalence (·)
-- → the lattice route: `Base/Order/ModularLattice` ○, or Ω-groups (see Decisions pending)
+- → the lattice route: `Core/Order/ModularLattice` ○, or Ω-groups (see Decisions pending)
 - No cardinality layer needed.
 
 ---
@@ -124,7 +124,7 @@ solvable group", which is Galois proper (12).
 
 1. **Two decompositions** of `G` by `H`, into left and into right cosets, each a partition.
    - ⇒ `leftRel`, `rightRel`, `eq_class_eq_leftCoset` ✓ (`Coset`); right cosets `op a • H` ○
-   - ⇒ classes are a partition: `Setoid.isPartition_classes` ○ (`Base/Order/Setoid/Partition`)
+   - ⇒ classes are a partition: `Setoid.isPartition_classes` ○ (`Core/Order/Setoid/Partition`)
 2. **Décomposition propre ⇔ normal**: `normal_iff_eq_cosets` ○ (`Coset`). ⇒ 1, `Normal` ✓.
 3. **The group of the cosets**: `G ⧸ N` ✓ (`QuotientGroup/Defs`).
 4. **Counting**: `M` cosets of `N` elements, `|G| = M · N`: Lagrange (2).
@@ -145,23 +145,23 @@ solvable group", which is Galois proper (12).
 ### Quotients
 
 ```
-Quot (core) ─┬─ Base/Data/Quot ✓ ── Setoid.ker ✓ ── leftRel ✓ ── G ⧸ N ✓ ── Noether 1 ✓
+Quot (core) ─┬─ Core/Data/Quot ✓ ── Setoid.ker ✓ ── leftRel ✓ ── G ⧸ N ✓ ── Noether 1 ✓
              │                                                      ├── Abelianization ○
              │                                                      ├── PresentedGroup ○
              │                                                      └── Solvable (quotients) ○
-             └─ Base/Logic/Relation ○ (EqvGen, Quot.eq) ── FreeGroup ○ ── PresentedGroup ○
+             └─ Core/Logic/Relation ○ (EqvGen, Quot.eq) ── FreeGroup ○ ── PresentedGroup ○
 Setoid.ker ── DoubleCoset.setoid ○
-Setoid ── classes ⇄ partitions (Base/Order/Setoid/Partition) ○ ⇐ ∃! (Base/Basic/ExistsUnique) ○
+Setoid ── classes ⇄ partitions (Core/Order/Setoid/Partition) ○ ⇐ ∃! (Core/Basic/ExistsUnique) ○
 ```
 
-- `Base/Logic/Relation`: ⇒ `Quot.lean` ✓. The proof of `Quot.eqvGen_exact` lifts into a second
+- `Core/Logic/Relation`: ⇒ `Quot.lean` ✓. The proof of `Quot.eqvGen_exact` lifts into a second
   quotient. A good next step after `Quot.lean`.
 - `FreeGroup/Basic`: ⇒ `Relation` (`ReflTransGen`, `Join`). `of_injective` ⇒ `church_rosser`, the
   hardest lemma in the file. `FreeGroup/Reduce` is the other route (unique reduced words).
 - `PresentedGroup`: ⇒ `FreeGroup`, `normalClosure` (`Subgroup/Basic`), `QuotientGroup.lift`.
-- `Setoid/Partition`: ⇒ `∃!` (`Base/Basic/ExistsUnique`) ○, `Set.Nonempty` ✓. → the textbook
+- `Setoid/Partition`: ⇒ `∃!` (`Core/Basic/ExistsUnique`) ○, `Set.Nonempty` ✓. → the textbook
   Lagrange ("the cosets partition `G`"); the repo's route is the bijection `G ≃ (G ⧸ H) × H`.
-- `DoubleCoset`: ⇒ `Setoid.ker` ✓, `s * t` (`Group/Pointwise/Set`), `Disjoint` (`Base/Order/Disjoint`).
+- `DoubleCoset`: ⇒ `Setoid.ker` ✓, `s * t` (`Group/Pointwise/Set`), `Disjoint` (`Core/Order/Disjoint`).
 
 ### Order
 
@@ -179,7 +179,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 - Done ✓: `PartialOrder`, `Lattice`, `BoundedOrder` (`OrderTop`, `OrderBot`), `Setoid/Basic`. The rest is ○.
 - `ClosureOperator` ⇒ `OrderHom`, `GaloisConnection`.
 - `FixedPoints` ⇒ `CompleteLattice` (instance stubs), `OrderHom`, bounds.
-  → `Base/Logic/SchroederBernstein` (Mathlib proves Schröder–Bernstein with `lfp`).
+  → `Core/Logic/SchroederBernstein` (Mathlib proves Schröder–Bernstein with `lfp`).
 - `Zorn` ⇒ bounds, `IsMax`, `Set.Pairwise`, `Classical.choice`. Needed later (hard) by: every vector
   space has a basis, Krull (maximal ideals exist), existence of algebraic closures.
 - `ModularLattice` ⇒ `Lattice`, `Icc`, `≃o`.
@@ -262,7 +262,7 @@ statements vs from proofs; the cone of a theorem coloured by `check.py` status; 
 with no dependents).
 
 Started with the module level: Detective, `lake exe detective` ◐ (`Tools/Detective`, its own traversal of the
-`.olean` headers), the import graph of `Base` and `Algebra` as DOT. Next: transitive reduction. Later: hard error on a missing build, warning on a stale one. With constants: subgraph queries (cones) and an interactive viewer. Reference: the toolchain's Lean
+`.olean` headers), the import graph of `Core` and `Algebra` as DOT. Next: transitive reduction. Later: hard error on a missing build, warning on a stale one. With constants: subgraph queries (cones) and an interactive viewer. Reference: the toolchain's Lean
 source (`Environment.lean`: `readModuleData`, `importModules`; `Util/FoldConsts`, `Util/CollectAxioms`).
 
 ---
@@ -275,7 +275,7 @@ source (`Environment.lean`: `readModuleData`, `importModules`; `Util/FoldConsts`
 - **`npow`, `zpow`, `div` as fields** (Mathlib's forgetful inheritance), so that core's
   operations (`Nat.pow`, `Int.sub`, `Rat.div`) plug into `My` instances. Trigger: side quest
   stage 2a. `div` goes last, after `to_additive`.
-- **Where ℚ and ℝ live** (open): in Base, with Algebra adding the instances (as core does for
+- **Where ℚ and ℝ live** (open): in Core, with Algebra adding the instances (as core does for
   `Rat`), or after the algebra (Mathlib). Settle before the side quest builds ℝ.
 - **`Subgroup` as a `SetLike`**: decided, switched; `≤` and the partial order come from it (`PartialOrder.ofSetLike`).
 - **Units `Mˣ`**: unblocked, not stubbed. Needed (hard) by `Perm.sign`, `(ℤ ⧸ nℤ)ˣ`, Euler.
@@ -292,7 +292,7 @@ source (`Environment.lean`: `readModuleData`, `importModules`; `Util/FoldConsts`
   (`Group/TypeTags` ○).
 - **Documentation generator** (·): leaning doc-gen4 (a dependency: ask first). Until then,
   `scripts/api.py` feeds an ad hoc viewer in `api/`.
-- **This repo as a monorepo** (open, undecided): one Lake build with parallel libraries (`Base`,
+- **This repo as a monorepo** (open, undecided): one Lake build with parallel libraries (`Core`,
   `Algebra`, `CategoryTheory`, `Topology`, `Analysis`, `Lambda` for λ-calculus and combinatory
   logic) and bridges between siblings. The Tao repo stays separate either way.
 

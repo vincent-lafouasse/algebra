@@ -1,6 +1,6 @@
 import Algebra.Group.Subgroup.Defs
-import Base.Order.Notation
-import Base.Order.BoundedOrder
+import Core.Order.Notation
+import Core.Order.BoundedOrder
 
 /-! # `⊥`, `⊤` and `⊓` for subgroups
 

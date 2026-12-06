@@ -1,7 +1,7 @@
 import Algebra.Group.Hom
 import Algebra.Group.MinimalAxioms
-import Base.Basic.SetLike.Basic
-import Base.Order.Defs.PartialOrder
+import Core.Basic.SetLike.Basic
+import Core.Order.Defs.PartialOrder
 
 /-! # Subgroups
 

@@ -13,8 +13,8 @@ comment says "(not in Mathlib)".
 
 What each file needs and where it leads: [ROADMAP.md](ROADMAP.md).
 
-Two libraries. `Base` holds the foundations that are not algebra (functions, bijections,
-sets, order) and imports nothing but core; `Algebra` is built on it. `Base` has its own
+Two libraries. `Core` holds the foundations that are not algebra (functions, bijections,
+sets, order) and imports nothing but core; `Algebra` is built on it. `Core` has its own
 module prefix so that it can later move to its own repository without changing any import.
 
 Files that are all stubs and that nothing imports wait in [`ShadowRealm/`](ShadowRealm/README.md),
@@ -22,33 +22,33 @@ which mirrors the tree and is not built.
 
 | File | Contents | Mathlib |
 |---|---|---|
-| `Base/Logic/Function.lean` | injective/surjective/bijective, `surjInv`, `invFun` | `Logic/Function/{Defs,Basic}` |
-| `Base/Logic/Function/Conjugate.lean` | `Function.Semiconj`, `Function.Commute` | `Logic/Function/Conjugate` |
-| `Base/Logic/Equiv.lean` | bijections `α ≃ β`, permutations `Equiv.Perm α` | `Logic/Equiv/Defs` |
-| `Base/Logic/Relation.lean` | `ReflTransGen`, `EqvGen`, `Join`; `Quot.eq` for any relation | `Logic/Relation`, `Data/Quot` |
-| `Base/Basic/Nontrivial/Defs.lean` | `Nontrivial α`: two distinct elements | `Basic/Nontrivial/Defs` |
-| `Base/Basic/Finite/Defs.lean` | `Finite α` (in bijection with some `Fin n`), `Infinite α` | `Basic/Finite/Defs` |
-| `Base/Data/Fin/Embedding.lean` | pigeonhole: `Fin m ≃ Fin n` forces `m = n` | `Data/Fin/Embedding` |
-| `Base/Data/Set.lean` | `Set α`, `{x \| p x}`, `⊆` (= `≤`, a partial order), `{a}`, `univ`, `∅`, `∩ ∪ \`, `↥s`, `Set.Nonempty`, `Set.Pairwise` | `Data/Set/{Defs,Basic}` |
-| `Base/Basic/SetLike/Basic.lean` | `SetLike A B`: structures with an injective coercion to `Set B`; `ext'`, `mem_coe`; `≤` as inclusion (`IsMemLE`, `PartialOrder.ofSetLike`) | `Basic/SetLike/Basic` |
-| `Base/Basic/ExistsUnique.lean` | `∃! x, p x` and `∃! x ∈ s, p x` (core has no `∃!`) | `Basic/ExistsUnique` |
-| `Base/Data/Set/Image.lean` | images `f '' s`, preimages `f ⁻¹' t`, `range f`, `Set.image_preimage` | `Data/Set/{Defs,Operations,Image,Lattice/Image}` |
-| `Base/Data/Set/Lattice.lean` | `Set α` as a complete lattice (`⊔ = ∪`, `sSup` = union of a family) and a Boolean algebra (`sᶜ`) | `Order/BooleanAlgebra/Set`, `Data/Set/Lattice` |
-| `Base/Data/Set/Function.lean` | `MapsTo`, `InjOn`, `SurjOn`, `BijOn`, `EqOn`, `InvOn`, `BijOn.equiv` | `Data/Set/Function` |
-| `Base/Data/Int.lean` | `Int.induction_on`, `negSucc` stepping facts | `Data/Int/Init` |
-| `Base/Data/Quot.lean` | `⟦a⟧`, `Quotient.eq`, `Quotient.map₂`, `Quotient.out` | `Data/Quot` |
-| `Base/Order/Notation.lean` | `⊥`, `⊤`, `⊓`, `⊔`, `ᶜ` | `Order/Notation` |
-| `Base/Order/Defs/PartialOrder.lean` | `Preorder`, `PartialOrder` | `Order/Defs/PartialOrder` |
-| `Base/Order/Basic.lean` | `Preorder.lift`, `PartialOrder.lift`: an order pulled back along a function | `Order/Basic` |
-| `Base/Order/Monotone/Defs.lean` | `Monotone`, `Antitone` | `Order/Monotone/Defs` |
-| `Base/Order/GaloisConnection/Defs.lean` | `GaloisConnection l u`, `GaloisInsertion` | `Order/GaloisConnection/Defs` |
-| `Base/Order/Hom/Basic.lean` | order isomorphisms `α ≃o β`, order homs `α →o β`, `Subtype.le`, `Set.Ici`, `Set.Icc` | `Order/Hom/Basic`, `Order/Basic`, `Order/Interval/Set/Defs` |
-| `Base/Order/BoundedOrder.lean` | `OrderTop`, `OrderBot`, `le_top`, `bot_le`, `inf_top_eq`, … | `Order/BoundedOrder/Basic`, `Order/BoundedOrder/Lattice` |
-| `Base/Order/Lattice.lean` | `SemilatticeSup`, `SemilatticeInf`, `Lattice`, `DistribLattice` | `Order/Defs/Lattice` |
-| `Base/Order/BooleanAlgebra/Defs.lean` | `BooleanAlgebra`: complements `xᶜ`, De Morgan | `Order/BooleanAlgebra/{Defs,Basic}`, `Order/Heyting/Basic` |
-| `Base/Order/CompleteLattice/Defs.lean` | `sSup`, `sInf`, `CompleteLattice` | `Order/SetNotation`, `Order/CompleteLattice/Defs` |
-| `Base/Order/Setoid/Basic.lean` | `Setoid.ker f`, the first isomorphism theorem for sets | `Order/Setoid/Basic` |
-| `Base/Order/Setoid/Partition.lean` | equivalence relations are partitions: `classes`, `mkClasses`, `IsPartition` | `Order/Setoid/Partition` |
+| `Core/Logic/Function.lean` | injective/surjective/bijective, `surjInv`, `invFun` | `Logic/Function/{Defs,Basic}` |
+| `Core/Logic/Function/Conjugate.lean` | `Function.Semiconj`, `Function.Commute` | `Logic/Function/Conjugate` |
+| `Core/Logic/Equiv.lean` | bijections `α ≃ β`, permutations `Equiv.Perm α` | `Logic/Equiv/Defs` |
+| `Core/Logic/Relation.lean` | `ReflTransGen`, `EqvGen`, `Join`; `Quot.eq` for any relation | `Logic/Relation`, `Data/Quot` |
+| `Core/Basic/Nontrivial/Defs.lean` | `Nontrivial α`: two distinct elements | `Basic/Nontrivial/Defs` |
+| `Core/Basic/Finite/Defs.lean` | `Finite α` (in bijection with some `Fin n`), `Infinite α` | `Basic/Finite/Defs` |
+| `Core/Data/Fin/Embedding.lean` | pigeonhole: `Fin m ≃ Fin n` forces `m = n` | `Data/Fin/Embedding` |
+| `Core/Data/Set.lean` | `Set α`, `{x \| p x}`, `⊆` (= `≤`, a partial order), `{a}`, `univ`, `∅`, `∩ ∪ \`, `↥s`, `Set.Nonempty`, `Set.Pairwise` | `Data/Set/{Defs,Basic}` |
+| `Core/Basic/SetLike/Basic.lean` | `SetLike A B`: structures with an injective coercion to `Set B`; `ext'`, `mem_coe`; `≤` as inclusion (`IsMemLE`, `PartialOrder.ofSetLike`) | `Basic/SetLike/Basic` |
+| `Core/Basic/ExistsUnique.lean` | `∃! x, p x` and `∃! x ∈ s, p x` (core has no `∃!`) | `Basic/ExistsUnique` |
+| `Core/Data/Set/Image.lean` | images `f '' s`, preimages `f ⁻¹' t`, `range f`, `Set.image_preimage` | `Data/Set/{Defs,Operations,Image,Lattice/Image}` |
+| `Core/Data/Set/Lattice.lean` | `Set α` as a complete lattice (`⊔ = ∪`, `sSup` = union of a family) and a Boolean algebra (`sᶜ`) | `Order/BooleanAlgebra/Set`, `Data/Set/Lattice` |
+| `Core/Data/Set/Function.lean` | `MapsTo`, `InjOn`, `SurjOn`, `BijOn`, `EqOn`, `InvOn`, `BijOn.equiv` | `Data/Set/Function` |
+| `Core/Data/Int.lean` | `Int.induction_on`, `negSucc` stepping facts | `Data/Int/Init` |
+| `Core/Data/Quot.lean` | `⟦a⟧`, `Quotient.eq`, `Quotient.map₂`, `Quotient.out` | `Data/Quot` |
+| `Core/Order/Notation.lean` | `⊥`, `⊤`, `⊓`, `⊔`, `ᶜ` | `Order/Notation` |
+| `Core/Order/Defs/PartialOrder.lean` | `Preorder`, `PartialOrder` | `Order/Defs/PartialOrder` |
+| `Core/Order/Basic.lean` | `Preorder.lift`, `PartialOrder.lift`: an order pulled back along a function | `Order/Basic` |
+| `Core/Order/Monotone/Defs.lean` | `Monotone`, `Antitone` | `Order/Monotone/Defs` |
+| `Core/Order/GaloisConnection/Defs.lean` | `GaloisConnection l u`, `GaloisInsertion` | `Order/GaloisConnection/Defs` |
+| `Core/Order/Hom/Basic.lean` | order isomorphisms `α ≃o β`, order homs `α →o β`, `Subtype.le`, `Set.Ici`, `Set.Icc` | `Order/Hom/Basic`, `Order/Basic`, `Order/Interval/Set/Defs` |
+| `Core/Order/BoundedOrder.lean` | `OrderTop`, `OrderBot`, `le_top`, `bot_le`, `inf_top_eq`, … | `Order/BoundedOrder/Basic`, `Order/BoundedOrder/Lattice` |
+| `Core/Order/Lattice.lean` | `SemilatticeSup`, `SemilatticeInf`, `Lattice`, `DistribLattice` | `Order/Defs/Lattice` |
+| `Core/Order/BooleanAlgebra/Defs.lean` | `BooleanAlgebra`: complements `xᶜ`, De Morgan | `Order/BooleanAlgebra/{Defs,Basic}`, `Order/Heyting/Basic` |
+| `Core/Order/CompleteLattice/Defs.lean` | `sSup`, `sInf`, `CompleteLattice` | `Order/SetNotation`, `Order/CompleteLattice/Defs` |
+| `Core/Order/Setoid/Basic.lean` | `Setoid.ker f`, the first isomorphism theorem for sets | `Order/Setoid/Basic` |
+| `Core/Order/Setoid/Partition.lean` | equivalence relations are partitions: `classes`, `mkClasses`, `IsPartition` | `Order/Setoid/Partition` |
 | `Algebra/Regular/Defs.lean` | `IsLeftRegular`, `IsRightRegular` | `Algebra/Regular/Defs` |
 | `Algebra/Group/Semigroup.lean` | `Semigroup`, `CommMagma`, `CommSemigroup`, cancellation mixins | `Algebra/Group/Semigroup` |
 | `Algebra/Group/Monoid.lean` | `MulOneClass`, `Monoid`, `CommMonoid`, cancellative monoids | `Algebra/Group/Monoid` |
@@ -77,7 +77,7 @@ which mirrors the tree and is not built.
 | `Exercises/` | exercise sheets, stated with the library above | |
 
 Tooling, outside the two libraries: `Tools/` is a third `lean_lib`, for meta-Lean that reads the
-compiled libraries (nothing in `Base` or `Algebra` imports it; not built by default).
+compiled libraries (nothing in `Core` or `Algebra` imports it; not built by default).
 
 | File | Contents |
 |---|---|
@@ -99,7 +99,7 @@ is a development dependency, used only for linting.
 scripts/deps.sh --open
 ```
 
-builds the libraries, runs Detective (`lake exe detective`) and renders the import graph of `Base`
+builds the libraries, runs Detective (`lake exe detective`) and renders the import graph of `Core`
 and `Algebra` with Graphviz into `.lake/detective/imports.svg` (`--open` opens it).
 
 ## Linting
@@ -108,7 +108,7 @@ and `Algebra` with Graphviz into `.lake/detective/imports.svg` (`--open` opens i
 scripts/lint.sh
 ```
 
-runs the default Batteries environment linters on `Base` and `Algebra` (unused arguments,
+runs the default Batteries environment linters on `Core` and `Algebra` (unused arguments,
 unused `have`s, `simp` lemmas in bad form, tautological statements, ill-typed instances, …) and
 ignores missing docstrings. It builds first (the linters read the compiled files), and caches
 the report in `.lake/lint-cache` under a hash of the sources, so a run on an unchanged tree is
@@ -156,7 +156,7 @@ For a single declaration, `--why NAME` names the postulates it rests on (`#print
 uv run scripts/api.py && open api/index.html
 ```
 
-writes `api/data.js` (git-ignored) for the viewer in `api/`: every declaration in `Base` and `Algebra` with its signature
+writes `api/data.js` (git-ignored) for the viewer in `api/`: every declaration in `Core` and `Algebra` with its signature
 and comment, per file, with a search box (`/`) and filters by kind and by status (proved,
 postulated, conditional, from `check.py`'s cache when it is up to date). A stopgap until
 doc-gen4.

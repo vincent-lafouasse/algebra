@@ -20,7 +20,7 @@ namespace My
 
 /-! ### Permutations
 
-`Equiv.Perm α` (`α ≃ α`, in `Base/Logic/Equiv.lean`) is a group under composition, with the
+`Equiv.Perm α` (`α ≃ α`, in `Core/Logic/Equiv.lean`) is a group under composition, with the
 same conventions as `MulAut` below: `f * g` is "first `g`, then `f`". -/
 
 namespace Equiv.Perm

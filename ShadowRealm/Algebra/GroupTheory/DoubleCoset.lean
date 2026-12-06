@@ -1,7 +1,7 @@
 import Algebra.GroupTheory.Coset
 import Algebra.Group.Pointwise.Set
-import Base.Order.Setoid.Basic
-import Base.Order.Disjoint
+import Core.Order.Setoid.Basic
+import Core.Order.Disjoint
 import Algebra.Group.Subgroup.Lattice
 
 /-! # Double cosets `H \ G / K`
@@ -10,7 +10,7 @@ Mathlib: `Mathlib/GroupTheory/DoubleCoset.lean`.
 
 The double coset of `a` is `H a K = {h * a * k | h ∈ H, k ∈ K}`. Like left cosets they
 partition `G`: two double cosets are equal or disjoint. Mathlib's setoid is
-`Setoid.ker (λ x => doubleCoset x H K)`, your `Base/Order/Setoid/Basic.lean` kernel: `x` and `y`
+`Setoid.ker (λ x => doubleCoset x H K)`, your `Core/Order/Setoid/Basic.lean` kernel: `x` and `y`
 are related when they have the same double coset.
 
 With `H = ⊥` they are the left cosets `a K`, and with `K = ⊥` the right cosets `H a`

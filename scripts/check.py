@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = []
 # ///
-"""Progress report: which declarations in Base/ and Algebra/ are proved, per file.
+"""Progress report: which declarations in Core/ and Algebra/ are proved, per file.
 
     uv run scripts/check.py                  # per-file table + anything conditional
     uv run scripts/check.py Algebra/Group    # only files whose path matches a regex (`re.search`)
@@ -50,7 +50,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # `sorryAx`, comma-separated (tab-separated).
 LEAN = r"""
 import Lean
-import Base
+import Core
 import Algebra
 open Lean Elab Command in
 #eval show CommandElabM Unit from do
@@ -114,9 +114,9 @@ def source_hash() -> str:
     h = hashlib.sha256(LEAN.encode())
     files = [
         ROOT / n
-        for n in ("lean-toolchain", "lakefile.toml", "Base.lean", "Algebra.lean")
+        for n in ("lean-toolchain", "lakefile.toml", "Core.lean", "Algebra.lean")
     ]
-    files += sorted(p for d in ("Base", "Algebra") for p in (ROOT / d).rglob("*.lean"))
+    files += sorted(p for d in ("Core", "Algebra") for p in (ROOT / d).rglob("*.lean"))
     for p in files:
         h.update(str(p.relative_to(ROOT)).encode() + b"\0" + p.read_bytes() + b"\0")
     return h.hexdigest()
@@ -133,7 +133,7 @@ def lean_output() -> str:
     # build first, straight to the terminal (so lake keeps its colors and progress bar): after
     # an edit low in the import graph this is most of the running time. `--log-level=error`
     # hides the `sorry` warnings, which this report counts anyway.
-    build = ["lake", "build", "--log-level=error", "Base", "Algebra"]
+    build = ["lake", "build", "--log-level=error", "Core", "Algebra"]
     if subprocess.run(build, cwd=ROOT).returncode != 0:
         sys.exit("check: build failed")
     with tempfile.TemporaryDirectory() as tmp:
@@ -158,8 +158,8 @@ def run_lean() -> list[Row]:
         rows.append(
             (status, kind, name, path, int(lineno), axioms.split(",") if axioms else [])
         )
-    # Base first: it comes first in the import graph
-    return sorted(rows, key=lambda r: (not r[3].startswith("Base"), r[3], r[4]))
+    # Core first: it comes first in the import graph
+    return sorted(rows, key=lambda r: (not r[3].startswith("Core"), r[3], r[4]))
 
 
 # For `--why`: each `My` constant (auxiliary ones included) → (mentions `sorryAx` itself, the
@@ -354,11 +354,11 @@ def main() -> None:
     print(paint(f"\n{'':<{width}}   theorems      defs", BOLD))
     totals = {"theorem": [0, 0], "def": [0, 0]}
 
-    # Base first, then Algebra; inside each, a directory's subdirectories before its own files.
+    # Core first, then Algebra; inside each, a directory's subdirectories before its own files.
     # A blank line whenever the directory changes, and a rule between libraries.
     def order(path: str) -> tuple:
         *dirs, file = path.split("/")
-        return (dirs[0] != "Base", *((0, d) for d in dirs), (1, file))
+        return (dirs[0] != "Core", *((0, d) for d in dirs), (1, file))
 
     directory = library = None
     for path in sorted(table, key=order):

@@ -1,4 +1,4 @@
-import Base.Logic.Function
+import Core.Logic.Function
 
 /-! # Regular elements
 

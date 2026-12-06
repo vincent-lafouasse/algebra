@@ -1,5 +1,5 @@
 import Algebra.Group.Monoid
-import Base.Basic.Finite.Defs
+import Core.Basic.Finite.Defs
 
 /-! # Groups
 

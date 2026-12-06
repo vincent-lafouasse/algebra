@@ -1,6 +1,6 @@
 import Algebra.Group.Subgroup.Ker
 import Algebra.Group.Equiv
-import Base.Order.GaloisConnection.Defs
+import Core.Order.GaloisConnection.Defs
 
 /-! # Image and preimage of a subgroup
 
