@@ -6,16 +6,16 @@ def fs_root :=
 def root_module_names :=
   ["`Algebra", "`Base"]
 
-def contains_lname (name : Lean.Name) (xs : List String) : Bool :=
-  List.foldl (λ acc s => if acc then true else name.toString = s) false xs
-
 def load_module (name : Lean.Name) : IO (Option Lean.ModuleData) := do
   IO.println s!"trying {name}"
-  if ¬contains_lname name.getRoot root_module_names then
+  let root : String := name.getRoot.toString
+  if ¬root_module_names.contains root then
+    IO.println s!"{root} root denied"
     pure Option.none
   else
     let path := Lean.modToFilePath fs_root name "olean"
     let (mod, _owner) ← Lean.readModuleData path
+    IO.println s!"{name} ok"
     pure (Option.some mod)
 
 partial def dfs (node : Lean.ModuleData) (name : Lean.Name) (visited : Std.HashSet Lean.Name) :
