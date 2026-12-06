@@ -262,7 +262,7 @@ statements vs from proofs; the cone of a theorem coloured by `check.py` status; 
 with no dependents).
 
 Started with the module level: Detective, `lake exe detective` ◐ (`Tools/Detective`, its own traversal of the
-`.olean` headers), the import graph of `Base` and `Algebra` as DOT. Later: hard error on a missing build, warning on a stale one. Reference: the toolchain's Lean
+`.olean` headers), the import graph of `Base` and `Algebra` as DOT. Next: transitive reduction. Later: hard error on a missing build, warning on a stale one. With constants: subgraph queries (cones) and an interactive viewer. Reference: the toolchain's Lean
 source (`Environment.lean`: `readModuleData`, `importModules`; `Util/FoldConsts`, `Util/CollectAxioms`).
 
 ---

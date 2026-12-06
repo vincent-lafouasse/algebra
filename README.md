@@ -93,6 +93,15 @@ Requires the toolchain in `lean-toolchain` (Lean 4.35.0). The library itself imp
 nothing but core Lean; [Batteries](https://github.com/leanprover-community/batteries)
 is a development dependency, used only for linting.
 
+## Import graph
+
+```
+scripts/deps.sh --open
+```
+
+builds the libraries, runs Detective (`lake exe detective`) and renders the import graph of `Base`
+and `Algebra` with Graphviz into `.lake/detective/imports.svg` (`--open` opens it).
+
 ## Linting
 
 ```

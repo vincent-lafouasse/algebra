@@ -56,8 +56,13 @@ def main : IO Unit := do
     Std.HashMap.filterMap
       (λ _key value => value.map (λ imports => imports.filter Detective.recognise_name)) visited
   let sorted : Array Lean.Name := modules.keysArray.qsort (λ a b => a.toString < b.toString)
+  -- DOT on stdout: one node per module, an edge `A -> B` when `A` imports `B` (importers on the left)
+  IO.println "digraph imports {"
+  IO.println "  rankdir=LR;"
   sorted.forM λ name => do
-      IO.println name
+      IO.println s!"  \"{name}\";"
       let imports := (modules.getD name #[]).qsort (λ a b => a.toString < b.toString)
-      imports.forM λ imp => IO.println s!"  {imp}"
-  IO.println s!"{modules.size} modules"
+      imports.forM λ imp => IO.println s!"  \"{name}\" -> \"{imp}\";"
+  IO.println "}"
+  -- the count goes to stderr, so it doesn't end up in the DOT file
+  IO.eprintln s!"{modules.size} modules"
