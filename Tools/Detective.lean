@@ -53,10 +53,11 @@ end Detective
 def main : IO Unit := do
   let visited ← Detective.traverse
   let modules : Std.HashMap Lean.Name Detective.Imports :=
-    Std.HashMap.filterMap (λ _key value => value.map (λ imports => imports.filter Detective.recognise_name)) visited
+    Std.HashMap.filterMap
+      (λ _key value => value.map (λ imports => imports.filter Detective.recognise_name)) visited
   let sorted : Array Lean.Name := modules.keysArray.qsort (λ a b => a.toString < b.toString)
   sorted.forM λ name => do
-    IO.println name
-    let imports := (modules.getD name #[]).qsort (λ a b => a.toString < b.toString)
-    imports.forM λ imp => IO.println s!"  {imp}"
+      IO.println name
+      let imports := (modules.getD name #[]).qsort (λ a b => a.toString < b.toString)
+      imports.forM λ imp => IO.println s!"  {imp}"
   IO.println s!"{modules.size} modules"
