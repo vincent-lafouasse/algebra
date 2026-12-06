@@ -25,15 +25,17 @@ partial def dfs (name : Lean.Name) (visited : Std.HashSet Lean.Name) : IO (Std.H
     match xs with
     | [] => pure visited
     | .cons imp tail => do
-      if visited.contains imp.module
-      then recurse tail visited
+      if visited.contains imp.module then
+        recurse tail visited
       else
         let visited' ← dfs imp.module visited
         recurse tail visited'
-  let maybe_module ← load_module name 
+  let maybe_module ← load_module name
   match maybe_module with
-  | Option.some mod => recurse mod.imports.toList (visited.insert name)
-  | Option.none => pure visited
+  | Option.some mod =>
+    recurse mod.imports.toList (visited.insert name)
+  | Option.none =>
+    pure visited
 
 def traverse (name : String) : IO (Std.HashSet Lean.Name) :=
   dfs (Lean.Name.mkStr1 name) ∅
