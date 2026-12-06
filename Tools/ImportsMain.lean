@@ -25,7 +25,11 @@ partial def dfs (name : Lean.Name) (visited : Std.HashSet Lean.Name) : IO (Std.H
     match xs with
     | [] => pure visited
     | .cons imp tail => do
-      sorry
+      if visited.contains imp.module
+      then recurse tail visited
+      else
+        let visited' ← dfs imp.module visited
+        recurse tail visited'
   let maybe_module ← load_module name 
   match maybe_module with
   | Option.some mod => recurse mod.imports.toList (visited.insert name)
