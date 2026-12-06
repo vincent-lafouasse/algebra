@@ -7,6 +7,9 @@ Run from the repository root, after `lake build`. -/
 
 namespace Detective
 
+-- dummy for now
+abbrev Data := Unit
+
 def fs_root :=
   System.mkFilePath [".lake", "build", "lib", "lean"]
 
@@ -21,10 +24,10 @@ def load_module (name : Lean.Name) : IO Lean.ModuleData := do
   let (mod, _owner) ← Lean.readModuleData path
   pure mod
 
-partial def dfs (name : Lean.Name) (visited : Std.HashMap Lean.Name (Option Unit)) :
-    IO (Std.HashMap Lean.Name (Option Unit)) := do
-  let rec recurse (xs : List Lean.Import) (visited : Std.HashMap Lean.Name (Option Unit)) :
-    IO (Std.HashMap Lean.Name (Option Unit)) :=
+partial def dfs (name : Lean.Name) (visited : Std.HashMap Lean.Name (Option Data)) :
+    IO (Std.HashMap Lean.Name (Option Data)) := do
+  let rec recurse (xs : List Lean.Import) (visited : Std.HashMap Lean.Name (Option Data)) :
+    IO (Std.HashMap Lean.Name (Option Data)) :=
     match xs with
     | [] => pure visited
     | .cons imp tail => do
@@ -45,5 +48,5 @@ end Detective
 
 def main : IO Unit := do
   let visited ← Detective.root_module_names.foldlM (λ visited root => Detective.dfs root visited) ∅
-  let modules := Std.HashMap.filterMap (λ _key value => value) visited
+  let modules : Std.HashMap Lean.Name Detective.Data := Std.HashMap.filterMap (λ _key value => value) visited
   IO.println s!"{modules.size} modules"
