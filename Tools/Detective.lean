@@ -38,11 +38,12 @@ partial def dfs (name : Lean.Name) (visited : Std.HashSet Lean.Name) : IO (Std.H
   | Option.none =>
     pure visited
 
-def traverse (name : String) : IO (Std.HashSet Lean.Name) :=
-  dfs (Lean.Name.mkStr1 name) ∅
+def traverse (name : String) (visited : Std.HashSet Lean.Name) : IO (Std.HashSet Lean.Name) :=
+  dfs (Lean.Name.mkStr1 name) visited
 
 end Detective
 
 def main : IO Unit := do
-  let visited ← Detective.traverse "Algebra"
+  let visited ← Detective.traverse "Base" ∅
+  let visited ← Detective.traverse "Algebra" visited
   IO.println s!"{visited.size} modules"
