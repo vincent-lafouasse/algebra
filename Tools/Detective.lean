@@ -7,7 +7,6 @@ Run from the repository root, after `lake build`. -/
 
 namespace Detective
 
--- dummy for now
 abbrev Imports :=
   Array Lean.Name
 
@@ -46,10 +45,13 @@ partial def dfs (name : Lean.Name) (visited : Std.HashMap Lean.Name (Option Impo
     let visited := visited.insert name Option.none
     pure visited
 
+def traverse : IO (Std.HashMap Lean.Name (Option Imports)) :=
+  root_module_names.foldlM (λ visited root => dfs root visited) ∅
+
 end Detective
 
 def main : IO Unit := do
-  let visited ← Detective.root_module_names.foldlM (λ visited root => Detective.dfs root visited) ∅
+  let visited ← Detective.traverse
   let modules : Std.HashMap Lean.Name Detective.Imports :=
     Std.HashMap.filterMap (λ _key value => value.map (λ imports => imports.filter Detective.recognise_name)) visited
   let sorted : Array Lean.Name := modules.keysArray.qsort (λ a b => a.toString < b.toString)
