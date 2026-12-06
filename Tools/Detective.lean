@@ -31,12 +31,14 @@ partial def dfs (name : Lean.Name) (visited : Std.HashMap Lean.Name (Option Unit
       if visited.contains imp.module then
         recurse tail visited
       else
-        let visited' ← dfs imp.module visited
-        recurse tail visited'
+        let visited ← dfs imp.module visited
+        recurse tail visited
   if recognise_name name then
     let mod ← load_module name
     recurse mod.imports.toList (visited.insert name (Option.some ()))
   else
+    -- this file/module isn't mine. let's mark it so
+    let visited := visited.insert name Option.none
     pure visited
 
 end Detective
