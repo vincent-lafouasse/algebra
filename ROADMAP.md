@@ -265,6 +265,16 @@ Started with the module level: Detective, `lake exe detective` ◐ (`Tools/Detec
 `.olean` headers), the import graph of `Core` and `Algebra` as DOT. Next: transitive reduction. Later: hard error on a missing build, warning on a stale one. With constants: subgraph queries (cones) and an interactive viewer. Reference: the toolchain's Lean
 source (`Environment.lean`: `readModuleData`, `importModules`; `Util/FoldConsts`, `Util/CollectAxioms`).
 
+## Side quest: normalisation tactics (meta-Lean)
+
+In the new `Base` library, alongside `to_additive`. Mathlib's names:
+- `group`: equalities in groups, exponents included (⇒ `zpow` ✓; Mathlib normalises the
+  exponents with `ring`)
+- `abel`: commutative additive monoids and groups (⇒ `to_additive`, `nsmul`/`zsmul`)
+- `ring` (⇒ milestone 9), `noncomm_ring`; later `field_simp`, `linarith`
+
+Core already has `ac_rfl` (used for `⊔`, `⊓`, `*`) and `omega`.
+
 ---
 
 ## Decisions pending
