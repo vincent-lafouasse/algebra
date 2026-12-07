@@ -55,6 +55,6 @@ theorem sSup_le_iff : sSup s ≤ a ↔ ∀ b ∈ s, b ≤ a :=
   Iff.intro (λ h _b hb => le_trans (le_sSup hb) h) sSup_le
 
 theorem le_sInf_iff : a ≤ sInf s ↔ ∀ b ∈ s, a ≤ b :=
-  sorry
+  flip Iff.intro le_sInf λ h _b hb => le_trans h (sInf_le hb)
 
 end My
