@@ -275,6 +275,12 @@ In the new `Base` library, alongside `to_additive`. Mathlib's names:
 
 Core already has `ac_rfl` (used for `⊔`, `⊓`, `*`) and `omega`.
 
+## Side quest: the Rubik's cube
+
+The cube group as an index-12 subgroup of `(ℤ₃⁷ ⋊ S₈) × (ℤ₂¹¹ ⋊ S₁₂)`: the three invariants
+(twist, flip, parity) and that they are the only ones. Commutators and conjugates as moves.
+- ⇒ `Prod`, `SemidirectProduct`, `Perm.sign` (8), `Commutator`, `ℤ ⧸ nℤ`, `closure`.
+
 ---
 
 ## Decisions pending
