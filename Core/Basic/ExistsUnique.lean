@@ -36,8 +36,8 @@ namespace ExistsUnique
 variable {α : Sort u} {p : α → Prop}
 
 -- a witness, and a proof that every other witness equals it
-theorem intro (w : α) (h₁ : p w) (h₂ : ∀ y, p y → y = w) : ∃! x, p x :=
-  sorry
+theorem intro (w : α) (h₁ : p w) (h₂ : ∀ y, p y → y = w) : ∃! x, p x := by
+  exists w
 
 protected theorem «exists» : (∃! x, p x) → ∃ x, p x :=
   sorry
