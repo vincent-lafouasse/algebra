@@ -25,3 +25,7 @@ import Core.Order.Setoid.Partition
 import Core.Order.BooleanAlgebra.Defs
 import Core.Data.Set.Lattice
 import Core.Logic.Relation
+import Core.Order.Max
+import Core.Order.Bounds.Defs
+import Core.Order.Disjoint
+import Core.SetTheory.Cardinal.Finite

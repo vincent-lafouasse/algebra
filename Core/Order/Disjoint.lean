@@ -4,15 +4,14 @@ import Core.Data.Set.Lattice
 
 Mathlib: `Mathlib/Order/Disjoint.lean`, `Mathlib/Data/Set/Disjoint.lean` (`Set.disjoint_left`).
 
-`Disjoint a b`: the only thing below both is `⊥`. For sets that is "no common element". Mathlib
-asks for `[OrderBot α]` (a `⊥` that is below everything); here `[Bot α]` stands in. Double cosets
-use it: two double cosets are equal or disjoint. -/
+`Disjoint a b`: the only thing below both is `⊥`. For sets that is "no common element".
+Double cosets use it: two double cosets are equal or disjoint. -/
 
 universe u
 
 namespace My
 
-variable {α : Type u} [PartialOrder α] [Bot α]
+variable {α : Type u} [PartialOrder α] [OrderBot α]
 
 def Disjoint (a b : α) : Prop :=
   sorry
