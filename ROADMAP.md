@@ -204,6 +204,12 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 - `Zorn` ⇒ bounds, `IsMax`, `Set.Pairwise`, `Classical.choice`. Needed later (hard) by: every vector
   space has a basis, Krull (maximal ideals exist), existence of algebraic closures.
 - `ModularLattice` ⇒ `Lattice`, `Icc`, `≃o`.
+- Boolean algebras, beyond `BooleanAlgebra/Defs` ○ (complements, De Morgan):
+  - Heyting algebras (`⇨`), `GeneralizedBooleanAlgebra` (`\` without `⊤`) ·
+  - symmetric difference `∆`: `(Set α, ∆)` is an abelian group ·
+  - Boolean rings ⇄ Boolean algebras · (⇒ 9)
+  - atoms; finite Boolean algebras are power sets of their atoms · (⇒ cardinality layer)
+  - Stone's representation theorem · (⇒ ultrafilters, Zorn)
 - `Nat` and `Int` as `My.Preorder`s (·): without them there's no `Monotone`/`Antitone` over `ℕ`
   (`derivedSeries_antitone` is stated by hand for now).
 
