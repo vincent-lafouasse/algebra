@@ -57,7 +57,17 @@ theorem CommGroup.center_eq_top {G : Type u} [CommGroup G] : Subgroup.center G =
 
 -- (not in Mathlib) conjugation by g is the identity exactly when g is central
 theorem MulAut.ker_conj {G : Type u} [Group G] :
-    (MulAut.conj : G →* MulAut G).ker = Subgroup.center G :=
-  sorry
+    MulAut.conj.ker = Subgroup.center G := by
+  apply Subgroup.ext
+  intro z
+  rw [MonoidHom.mem_ker]
+  rw [MulEquiv.ext_iff]
+  rw [Subgroup.mem_center_iff]
+  apply forall_congr'
+  intro g
+  rw [@conj_apply]
+  rw [@one_apply]
+  rw [@mul_inv_eq_iff_eq_mul]
+  exact eq_comm
 
 end My
