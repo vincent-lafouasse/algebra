@@ -32,7 +32,9 @@ theorem mem_center_iff_commute {x : G} : x ∈ center G ↔ ∀ g : G, Commute x
   Iff.rfl
 
 theorem mem_center_iff {z : G} : z ∈ center G ↔ ∀ g, g * z = z * g :=
-  sorry
+  have hab : z ∈ center G ↔ ∀ g : G, Commute z g := sorry
+  have hbc : (∀ g : G, Commute z g) ↔ (∀ g, g * z = z * g) := sorry
+  Iff.trans hab hbc
 
 instance : (center G).Normal :=
   have h : ∀ n, n ∈ (center G) → ∀ g : G, g * n * g⁻¹ ∈ (center G) := by
