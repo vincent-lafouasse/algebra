@@ -51,7 +51,9 @@ theorem le_sInf (h : ∀ b ∈ s, a ≤ b) : a ≤ sInf s :=
   CompleteLattice.le_sInf s a h
 
 -- the universal properties as equivalences
-theorem sSup_le_iff : sSup s ≤ a ↔ ∀ b ∈ s, b ≤ a :=
+theorem sSup_le_iff : sSup s ≤ a ↔ ∀ b ∈ s, b ≤ a := by
+  apply Iff.intro λ h b hb => le_trans (le_sSup hb) h
+  intro h
   sorry
 
 theorem le_sInf_iff : a ≤ sInf s ↔ ∀ b ∈ s, a ≤ b :=
