@@ -48,17 +48,18 @@ Done (🎉 in `check.py`): `Set`, `Logic/Function`, `Logic/Equiv`, `Group/Semigr
 `Group/Monoid`, `Group/Basic`, `Group/Commute`, `Group/Hom`, `Group/Equiv`, `MinimalAxioms`,
 `Subgroup/Defs`, `Subgroup/Ker`, `Coset`, `Set/Image`, `Data/Quot`, `Setoid/Basic`,
 `Subgroup/Lattice`, `Subgroup/Map`, `Subgroup/Normal`, `Order/Lattice`, `Order/BoundedOrder`,
-`Order/Basic`, `SetLike/Basic`, `Group/Pow`.
+`Order/Basic`, `SetLike/Basic`, `Group/Pow`, `Center`, `ExistsUnique`.
 
-Files in the same areas that belong elsewhere, so they don't hold 0 open:
-- milestone 2: `Subgroup/ZPowers`
-- milestone 3: `Subgroup/Pointwise`, `Subgroup/Closure` (`⊔`,
-  the `CompleteLattice`; then derive `OrderTop`, `OrderBot`, `SemilatticeInf` from it)
+Live files in the same areas that belong elsewhere, so they don't hold 0 open:
+- milestone 2: `Subgroup/ZPowers`, `Cardinal/Finite`
+- milestone 3: `Subgroup/Closure` (`⊔`, the `CompleteLattice`; then derive `OrderTop`, `OrderBot`,
+  `SemilatticeInf` from it)
 - presentations (`FreeGroup`, `PresentedGroup`): `Subgroup/Basic` (`normalClosure`),
   `Logic/Relation` (`EqvGen`)
-- the Order theme: `Set/Lattice` (`Set α` as a complete Boolean algebra)
+- the Order theme: `Set/Lattice`, `Order/Max`, `Order/Bounds/Defs`, `Order/Disjoint`
+- double cosets: `Group/Pointwise/Set`
 - no consumer yet: `Set/Function` (`MapsTo`, `InjOn`, `BijOn`), `Logic/Function/Conjugate`,
-  `Setoid/Partition`, `SchroederBernstein`
+  `Setoid/Partition`
 
 ### 1. Noether 1 — hard prerequisites
 
@@ -114,6 +115,26 @@ subgroup instance is a TODO.
 - → the lattice route: `Core/Order/ModularLattice` ○, or Ω-groups (see Decisions pending)
 - No cardinality layer needed.
 
+### 5–14. Later
+
+- 5: Burnside's lemma, Poincaré.
+- 6: `List`, `Multiset`, `Finset`, `∑`/`∏`.
+- 7: the N/C theorem, the class equation, Cauchy, **Sylow I–III**, Frattini, finite nilpotent
+  groups.
+- 8: cycles, `Perm.sign` (⇒ Units `Mˣ`), `A₅` simple.
+- 9: `Ring`, `Ideal`, `ZMod`, Euclidean domains, PID, UFD; **Wedderburn's little theorem**, Gauss,
+  Eisenstein, **Hilbert's basis theorem**.
+- 10–11: **Cayley–Hamilton**, Smith normal form.
+- 10 → 12: the degree of an extension, the **tower law**.
+- 9 → 12: symmetric polynomials and their **fundamental theorem**, Vieta, Newton's identities.
+- 12: the **Galois correspondence**, **finite fields**, the **primitive element theorem**,
+  constructibility, the **fundamental theorem of algebra** (Artin); rational functions `K(X)`
+  (the fraction field, one construction with ℚ from ℤ), **partial fractions**, **Lüroth**
+  (optional).
+- 13: Schur, **Maschke**, **Burnside's `pᵃqᵇ`**.
+- 14: **Engel**, **Lie**, Cartan's criterion. Lie groups are out of scope.
+- Off the main line: **Nielsen–Schreier**, **Schur–Zassenhaus**.
+
 ---
 
 ## Track: Galois light
@@ -151,7 +172,7 @@ Quot (core) ─┬─ Core/Data/Quot ✓ ── Setoid.ker ✓ ── leftRel �
              │                                                      └── Solvable (quotients) ○
              └─ Core/Logic/Relation ○ (EqvGen, Quot.eq) ── FreeGroup ○ ── PresentedGroup ○
 Setoid.ker ── DoubleCoset.setoid ○
-Setoid ── classes ⇄ partitions (Core/Order/Setoid/Partition) ○ ⇐ ∃! (Core/Basic/ExistsUnique) ○
+Setoid ── classes ⇄ partitions (Core/Order/Setoid/Partition) ○ ⇐ ∃! (Core/Basic/ExistsUnique) ✓
 ```
 
 - `Core/Logic/Relation`: ⇒ `Quot.lean` ✓. The proof of `Quot.eqvGen_exact` lifts into a second
@@ -159,16 +180,16 @@ Setoid ── classes ⇄ partitions (Core/Order/Setoid/Partition) ○ ⇐ ∃! 
 - `FreeGroup/Basic`: ⇒ `Relation` (`ReflTransGen`, `Join`). `of_injective` ⇒ `church_rosser`, the
   hardest lemma in the file. `FreeGroup/Reduce` is the other route (unique reduced words).
 - `PresentedGroup`: ⇒ `FreeGroup`, `normalClosure` (`Subgroup/Basic`), `QuotientGroup.lift`.
-- `Setoid/Partition`: ⇒ `∃!` (`Core/Basic/ExistsUnique`) ○, `Set.Nonempty` ✓. → the textbook
-  Lagrange ("the cosets partition `G`"); the repo's route is the bijection `G ≃ (G ⧸ H) × H`.
-- `DoubleCoset`: ⇒ `Setoid.ker` ✓, `s * t` (`Group/Pointwise/Set`), `Disjoint` (`Core/Order/Disjoint`).
+- `Setoid/Partition`: ⇒ `∃!` ✓, `Set.Nonempty` ✓. → the textbook Lagrange ("the cosets partition
+  `G`"); the repo's route is the bijection `G ≃ (G ⧸ H) × H`.
+- `DoubleCoset`: ⇒ `Setoid.ker` ✓, `s * t` (`Group/Pointwise/Set`) ○, `Disjoint` (`Core/Order/Disjoint`) ○.
 
 ### Order
 
 ```
 PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Subgroup.gi ○
      │                                       └─ ClosureOperator ○
-     ├─ OrderTop, OrderBot ○
+     ├─ OrderTop, OrderBot ✓ ─ Disjoint ○
      ├─ Lattice ─┬─ DistribLattice ─ BooleanAlgebra ─ Set α
      │           ├─ IsModularLattice ○ (diamond isomorphism)
      │           └─ CompleteLattice ─ Knaster–Tarski ○ (lfp, gfp)
@@ -183,6 +204,8 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 - `Zorn` ⇒ bounds, `IsMax`, `Set.Pairwise`, `Classical.choice`. Needed later (hard) by: every vector
   space has a basis, Krull (maximal ideals exist), existence of algebraic closures.
 - `ModularLattice` ⇒ `Lattice`, `Icc`, `≃o`.
+- `Nat` and `Int` as `My.Preorder`s (·): without them there's no `Monotone`/`Antitone` over `ℕ`
+  (`derivedSeries_antitone` is stated by hand for now).
 
 ### Constructions of groups
 
@@ -193,6 +216,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 | `Gᵐᵒᵖ` | `Group/Opposite` | ○ | — |
 | `Multiplicative α` | `Group/TypeTags/Basic` | ○ | — |
 | `Perm α`, `MulAut G` | `Group/End` | ◐ | `Equiv`, `MulEquiv` |
+| `Mˣ` | · | · | — (needed by `Perm.sign`, `(ℤ ⧸ nℤ)ˣ`, Euler) |
 | `N ⋊[φ] G` | `GroupTheory/SemidirectProduct` | ○ | `MulAut` (`End`), `MulAut.conj` |
 | `G ⧸ N` | `QuotientGroup/` | ◐ | see milestone 1 |
 | `Gᵃᵇ` | `GroupTheory/Abelianization` | ○ | `commutator G`, `QuotientGroup.lift` |
@@ -210,7 +234,8 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 | `Normal` | `Subgroup/Normal` | ◐ | `normal_iff_map_conj_eq` ⇒ `normal_iff_map_conj_le` ○, `mem_map_equiv` ○ (`Subgroup/Map`), `MulAut.conj_symm_apply` ✓ |
 | `normalClosure` | `Subgroup/Basic` | ○ | `closure`, `Normal` |
 | `H * N`, `H ⊔ N` with `N` normal | `Subgroup/Pointwise` | ○ | `s * t`, `closure_induction`, `Normal` |
-| center, centralizer | `GroupTheory/Center`, `Centralizer` | ○ | — |
+| center | `GroupTheory/Center` | ✓ | `Commute`, `MulAut.conj` |
+| centralizer | `GroupTheory/Centralizer` | ○ | — |
 | conjugacy classes | `Group/Conj` | ◐ | `MulAut.conj` |
 | `⁅g, h⁆`, `⁅H, K⁆`, `G'` | `GroupTheory/Commutator` | ○ | `closure`, `Normal`, `map`, `centralizer`, `center` |
 | simple groups | `GroupTheory/Simple` | ✓ | `Normal`, `Nontrivial` |
@@ -229,7 +254,9 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 
 ---
 
-## Side quest: ℤ → ℚ → ℝ (hefty)
+## Side quests
+
+### ℤ → ℚ → ℝ (hefty)
 
 Construct each number system as a quotient, then make it an algebraic structure. Core's `Int`
 and `Rat` stay the library's ℤ and ℚ; each construction ends in `≃` with core's type.
@@ -243,7 +270,7 @@ and `Rat` stay the library's ℤ and ℚ; each construction ends in `≃` with c
 
 The Tao repo builds its own ℝ; a link between the two is optional.
 
-## Side quest: down to magmas
+### Down to magmas
 
 Mirroring Bourbaki (Algèbre I, ch. 1) as much as Mathlib. Done ✓: `Regular/Defs`,
 `Group/Semigroup` (`Semigroup`, `CommMagma`, cancellation mixins), `Group/Monoid` (`MulOneClass`,
@@ -252,51 +279,26 @@ Mirroring Bourbaki (Algèbre I, ch. 1) as much as Mathlib. Done ✓: `Regular/De
 `RightCancelMonoid.groupOfFinite` (⇒ `Finite.surjective_of_injective` ○ ⇒ pigeonhole
 `Fin.le_of_injective` ○). Then, a bit at a time: lower existing theorems to their minimal class
 (the group cancellation lemmas in `Group/Basic` first). Not yet: **general associativity**,
-`FreeMagma`, the **Grothendieck group** (→ the ℤ → ℚ → ℝ side quest), `GroupWithZero`.
+`FreeMagma`, the **Grothendieck group** (→ ℤ → ℚ → ℝ), `GroupWithZero`.
 
-## Side quest: the dependency graph of proofs (meta-Lean)
-
-A metaprogram (a `Tools/` `lean_lib`) that walks the elaborated proof terms and emits, as markup,
-the DAG of which declarations each proof uses (viewer TBD). Easy version only. Edges from
-statements vs from proofs; the cone of a theorem coloured by `check.py` status; dead ends (lemmas
-with no dependents).
-
-Started with the module level: Detective, `lake exe detective` ◐ (`Tools/Detective`, its own traversal of the
-`.olean` headers), the import graph of `Core` and `Algebra` as DOT. Next: transitive reduction. Later: hard error on a missing build, warning on a stale one. With constants: subgraph queries (cones) and an interactive viewer. Reference: the toolchain's Lean
-source (`Environment.lean`: `readModuleData`, `importModules`; `Util/FoldConsts`, `Util/CollectAxioms`).
-
-## Side quest: normalisation tactics (meta-Lean)
-
-In the new `Base` library, alongside `to_additive`. Mathlib's names:
-- `group`: equalities in groups, exponents included (⇒ `zpow` ✓; Mathlib normalises the
-  exponents with `ring`)
-- `abel`: commutative additive monoids and groups (⇒ `to_additive`, `nsmul`/`zsmul`)
-- `ring` (⇒ milestone 9), `noncomm_ring`; later `field_simp`, `linarith`
-
-Core already has `ac_rfl` (used for `⊔`, `⊓`, `*`) and `omega`.
-
-## Side quest: the Rubik's cube
+### The Rubik's cube
 
 The cube group as an index-12 subgroup of `(ℤ₃⁷ ⋊ S₈) × (ℤ₂¹¹ ⋊ S₁₂)`: the three invariants
 (twist, flip, parity) and that they are the only ones. Commutators and conjugates as moves.
 - ⇒ `Prod`, `SemidirectProduct`, `Perm.sign` (8), `Commutator`, `ℤ ⧸ nℤ`, `closure`.
 
+### Set theory
+
+**Schröder–Bernstein** ○ (`Core/Logic/SchroederBernstein`); **Cantor's theorem** (→ Lawvere's
+fixed-point theorem); countability (`ℕ × ℕ ≃ ℕ`, ℚ countable, **ℝ uncountable**); **Zermelo's
+well-ordering theorem** (⇒ Zorn).
+
 ---
 
-## Decisions pending
+## Infrastructure (meta-Lean)
 
-- **Jordan–Hölder, once for groups and modules** (open, decide at milestone 4): Bourbaki's groups
-  with operators (Ω-groups; normal = stable under conjugation) or Mathlib's `JordanHolderLattice`
-  (the lattice of subobjects). Both cover groups and modules; Mathlib has no Ω-group hierarchy.
-- **`npow`, `zpow`, `div` as fields** (Mathlib's forgetful inheritance), so that core's
-  operations (`Nat.pow`, `Int.sub`, `Rat.div`) plug into `My` instances. Trigger: side quest
-  stage 2a. `div` goes last, after `to_additive`.
-- **Where ℚ and ℝ live** (open): in Core, with Algebra adding the instances (as core does for
-  `Rat`), or after the algebra (Mathlib). Settle before the side quest builds ℝ.
-- **`Subgroup` as a `SetLike`**: decided, switched; `≤` and the partial order come from it (`PartialOrder.ofSetLike`).
-- **Units `Mˣ`**: unblocked, not stubbed. Needed (hard) by `Perm.sign`, `(ℤ ⧸ nℤ)ˣ`, Euler.
-- **`Nat` and `Int` as `My.Preorder`s.** Without them there's no `Monotone`/`Antitone` over `ℕ`
-  (`derivedSeries_antitone` is stated by hand for now).
+### `to_additive` and `to_dual`
+
 - **`to_additive`** (·): halves every additive copy. Needed in practice before rings. `/` and
   `div` lemmas wait for it. Lives in a new `Base` library under `Core` (an attribute is only
   usable in modules that import it). Scope, in order: translate a theorem's `Expr`s through a
@@ -307,39 +309,53 @@ The cube group as an index-12 subgroup of `(ℤ₃⁷ ⋊ S₈) × (ℤ₂¹¹ �
   `⊤` ↔ `⊥`, `≤` flipped (a reorder on `LE.le`). Names mostly given explicitly
   (`le_sup_left` ↔ `inf_le_left`), plus self-dual and existing pairs. Alternative without
   metaprogramming: `OrderDual`. For now the `inf`/`bot` halves are proved by hand.
-- **Power laws from the universal property of ℕ and ℤ** (open, undecided): prove `pow_add` and
-  `zpow_add` (powers form a hom), plus uniqueness (`MonoidHom.ext_mnat`, `ext_mint`); most other
-  laws are then "two homs agree at 1". Mathlib: `powersHom`, `zpowersHom`. ⇒ `Multiplicative ℤ`
-  (`Group/TypeTags` ○).
-- **Documentation generator** (·): leaning doc-gen4 (a dependency: ask first). Until then,
-  `scripts/api.py` feeds an ad hoc viewer in `api/`.
-- **This repo as a monorepo** (open, undecided): one Lake build with parallel libraries (`Core`,
-  `Algebra`, `CategoryTheory`, `Topology`, `Analysis`, `Lambda` for λ-calculus and combinatory
-  logic) and bridges between siblings. The Tao repo stays separate either way.
 
-## Not yet in the repo, by milestone
+### Normalisation tactics
 
-- 2: `orderOf`, `index`, cyclic groups; Fermat, Euler, Wilson; index-2 subgroups are normal.
-- 5: Burnside's lemma, Poincaré.
-- 6: `List`, `Multiset`, `Finset`, `∑`/`∏`.
-- 7: the N/C theorem, the class equation, Cauchy, **Sylow I–III**, Frattini, finite nilpotent
-  groups.
-- 8: cycles, `Perm.sign`, `A₅` simple.
-- 9: `Ring`, `Ideal`, `ZMod`, Euclidean domains, PID, UFD; **Wedderburn's little theorem**, Gauss,
-  Eisenstein, **Hilbert's basis theorem**.
-- 10–11: **Cayley–Hamilton**, Smith normal form.
-- 10 → 12: the degree of an extension, the **tower law**.
-- 9 → 12: symmetric polynomials and their **fundamental theorem**, Vieta, Newton's identities.
-- 12: the **Galois correspondence**, **finite fields**, the **primitive element theorem**,
-  constructibility, the **fundamental theorem of algebra** (Artin); rational functions `K(X)`
-  (the fraction field, one construction with ℚ from ℤ), **partial fractions**, **Lüroth**
-  (optional).
-- 13: Schur, **Maschke**, **Burnside's `pᵃqᵇ`**.
-- 14: **Engel**, **Lie**, Cartan's criterion. Lie groups are out of scope.
-- Off the main line: **Nielsen–Schreier**, **Schur–Zassenhaus**.
-- Set theory, off the main line: **Cantor's theorem** (→ Lawvere's fixed-point theorem);
-  countability (`ℕ × ℕ ≃ ℕ`, ℚ countable, **ℝ uncountable**); **Zermelo's well-ordering
-  theorem** (⇒ Zorn).
+In `Base`, alongside `to_additive`. Mathlib's names:
+- `group`: equalities in groups, exponents included (⇒ `zpow` ✓; Mathlib normalises the
+  exponents with `ring`)
+- `abel`: commutative additive monoids and groups (⇒ `to_additive`, `nsmul`/`zsmul`)
+- `ring` (⇒ milestone 9), `noncomm_ring`; later `field_simp`, `linarith`
+
+Core already has `ac_rfl` (used for `⊔`, `⊓`, `*`) and `omega`.
+
+### The dependency graph
+
+Module level: Detective, `lake exe detective` ◐ (`Tools/Detective`, its own traversal of the
+`.olean` headers), the import graph of `Core` and `Algebra` as DOT (`scripts/deps.sh`). Next:
+transitive reduction. Later: hard error on a missing build, warning on a stale one.
+
+Constant level: walk the elaborated proof terms for the DAG of which declarations each proof uses.
+Edges from statements vs from proofs; the cone of a theorem coloured by `check.py` status; dead
+ends (lemmas with no dependents); subgraph queries and an interactive viewer.
+
+Reference: the toolchain's Lean source (`Environment.lean`: `readModuleData`, `importModules`;
+`Util/FoldConsts`, `Util/CollectAxioms`).
+
+### Documentation
+
+Leaning doc-gen4 (a dependency: ask first). Until then, `scripts/api.py` feeds an ad hoc viewer
+in `api/`.
+
+---
+
+## Decisions pending
+
+- **Jordan–Hölder, once for groups and modules** (decide at milestone 4): Bourbaki's groups
+  with operators (Ω-groups; normal = stable under conjugation) or Mathlib's `JordanHolderLattice`
+  (the lattice of subobjects). Both cover groups and modules; Mathlib has no Ω-group hierarchy.
+- **`npow`, `zpow`, `div` as fields** (Mathlib's forgetful inheritance), so that core's
+  operations (`Nat.pow`, `Int.sub`, `Rat.div`) plug into `My` instances. Trigger: ℤ → ℚ → ℝ
+  stage 2a. `div` goes last, after `to_additive`.
+- **Where ℚ and ℝ live**: in Core, with Algebra adding the instances (as core does for `Rat`), or
+  after the algebra (Mathlib). Settle before ℤ → ℚ → ℝ builds ℝ.
+- **Power laws from the universal property of ℕ and ℤ**: prove `pow_add` and `zpow_add` (powers
+  form a hom), plus uniqueness (`MonoidHom.ext_mnat`, `ext_mint`); most other laws are then "two
+  homs agree at 1". Mathlib: `powersHom`, `zpowersHom`. ⇒ `Multiplicative ℤ` (`Group/TypeTags` ○).
+- **This repo as a monorepo**: one Lake build with parallel libraries (`Core`, `Algebra`,
+  `CategoryTheory`, `Topology`, `Analysis`, `Lambda` for λ-calculus and combinatory logic) and
+  bridges between siblings. The Tao repo stays separate either way.
 
 ---
 
