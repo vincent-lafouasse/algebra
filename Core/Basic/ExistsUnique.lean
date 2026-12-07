@@ -15,7 +15,7 @@ namespace My
 
 -- (Mathlib: the root `ExistsUnique`)
 def ExistsUnique {α : Sort u} (p : α → Prop) : Prop :=
-  sorry
+  ∃ x, (p x) ∧ (∀ y, p y → y = x)
 
 /-- `∃! x, p x`: there is exactly one `x` with `p x`. -/
 syntax "∃! " ident ", " term : term
