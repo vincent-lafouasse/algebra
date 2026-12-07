@@ -43,8 +43,11 @@ protected theorem «exists» : (∃! x, p x) → ∃ x, p x :=
   λ ⟨x, ⟨h, _⟩⟩ => ⟨x, h⟩
 
 -- any two witnesses are equal
-theorem unique (h : ∃! x, p x) {y₁ y₂ : α} (py₁ : p y₁) (py₂ : p y₂) : y₁ = y₂ :=
-  sorry
+theorem unique (h : ∃! x, p x) {y₁ y₂ : α} (py₁ : p y₁) (py₂ : p y₂) : y₁ = y₂ := by
+  obtain ⟨_, ⟨_, h_unique⟩⟩ := h
+  have h₁ := h_unique y₁ py₁
+  have h₂ := h_unique y₂ py₂
+  exact Eq.trans h₁ h₂.symm
 
 end ExistsUnique
 
