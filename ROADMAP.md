@@ -131,7 +131,11 @@ subgroup instance is a TODO.
   constructibility, the **fundamental theorem of algebra** (Artin); rational functions `K(X)`
   (the fraction field, one construction with ℚ from ℤ), **partial fractions**, **Lüroth**
   (optional).
-- 13: Schur, **Maschke**, **Burnside's `pᵃqᵇ`**.
+- 13: representation theory: `Representation k G V := G →* (V →ₗ[k] V)`, Schur, **Maschke**
+  (⇒ `|G|` invertible in `k`, division), **Burnside's `pᵃqᵇ`**. Characters: `χ(g) = tr ρ(g)`,
+  class functions, **orthonormality** (`char_orthonormal`; ⇒ `k` algebraically closed, char 0),
+  #irreducibles = #conjugacy classes, `Σ (dim)² = |G|` (⇒ 6). Side quest: point groups and
+  molecule symmetry (below).
 - 14: **Engel**, **Lie**, Cartan's criterion. Out of scope for `Algebra`: limits,
   ε proofs, analytic differentiation (Lie groups); formal derivatives stay. ℝ lives in `Core`.
   Earlier entry, ⇒ 9 only: `LieRing` (no scalars), `LieAlgebra` over a commutative ring, every
@@ -299,6 +303,14 @@ Mirroring Bourbaki (Algèbre I, ch. 1) as much as Mathlib. Done ✓: `Regular/De
 The cube group as an index-12 subgroup of `(ℤ₃⁷ ⋊ S₈) × (ℤ₂¹¹ ⋊ S₁₂)`: the three invariants
 (twist, flip, parity) and that they are the only ones. Commutators and conjugates as moves.
 - ⇒ `Prod`, `SemidirectProduct`, `Perm.sign` (8), `Commutator`, `ℤ ⧸ nℤ`, `closure`.
+
+### Point groups and molecule symmetry
+
+Character tables in Lean: point groups as abstract finite groups (`C₂ᵥ ≅ ℤ/2 × ℤ/2`,
+`C₃ᵥ ≅ S₃`, `T_d ≅ S₄`) with their irreducible representations and characters; the reduction
+formula `⟨χ, χᵢ⟩` (vibrational modes, orbital symmetry). Last: point groups as finite subgroups of
+`O(3)` acting on a molecule.
+- ⇒ 13 (characters, orthonormality), `Prod`, `Perm`, ℂ (or `ℚ(√3)`); `O(3)` ⇒ ℝ³.
 
 ### Anticommutation (low priority)
 
