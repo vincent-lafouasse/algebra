@@ -132,7 +132,11 @@ subgroup instance is a TODO.
   (the fraction field, one construction with ℚ from ℤ), **partial fractions**, **Lüroth**
   (optional).
 - 13: Schur, **Maschke**, **Burnside's `pᵃqᵇ`**.
-- 14: **Engel**, **Lie**, Cartan's criterion. Lie groups are out of scope.
+- 14: **Engel**, **Lie**, Cartan's criterion. Out of scope for `Algebra`: limits,
+  ε proofs, analytic differentiation (Lie groups); formal derivatives stay. ℝ lives in `Core`.
+  Earlier entry, ⇒ 9 only: `LieRing` (no scalars), `LieAlgebra` over a commutative ring, every
+  ring a Lie ring (`LieRing.ofAssociativeRing`). From groups: Hall–Witt ↔ Jacobi; the Lie ring of
+  the lower central series (Lazard) (⇒ `Commutator`, nilpotent groups).
 - Off the main line: **Nielsen–Schreier**, **Schur–Zassenhaus**.
 
 ---
