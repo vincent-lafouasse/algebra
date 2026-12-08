@@ -293,6 +293,16 @@ The cube group as an index-12 subgroup of `(ℤ₃⁷ ⋊ S₈) × (ℤ₂¹¹ �
 (twist, flip, parity) and that they are the only ones. Commutators and conjugates as moves.
 - ⇒ `Prod`, `SemidirectProduct`, `Perm.sign` (8), `Commutator`, `ℤ ⧸ nℤ`, `closure`.
 
+### Anticommutation (low priority)
+
+Groups: `ab = z·ba` for a central `z` of order 2; `QuaternionGroup` ·, Pauli group ·,
+extraspecial 2-groups · (commutation as a symplectic form on `G ⧸ Z(G)` over `𝔽₂`).
+- ⇒ `center` ✓, `Commutator`, `ℤ ⧸ nℤ`.
+
+Rings: anticommutator `ab + ba`, `CliffordAlgebra` ·, exterior algebra ·, Jordan algebras
+(`IsCommJordan`) ·. No `Anticommute` in Mathlib.
+- ⇒ rings, quotients by ideals; → linear algebra.
+
 ### Set theory
 
 **Schröder–Bernstein** ○ (`Core/Logic/SchroederBernstein`); **Cantor's theorem** (→ Lawvere's
