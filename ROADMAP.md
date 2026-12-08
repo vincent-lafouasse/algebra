@@ -167,6 +167,24 @@ solvable group", which is Galois proper (12).
    (`Equiv.Perm.not_isSolvable_fin_5`). ⇒ 6. Via subnormal series with abelian factors, so no
    `closure`; → Mathlib's `derivedSeries` (⇒ `⁅H, K⁆` ⇒ `closure`).
 
+## Track: linear algebra fast
+
+Straight to vector spaces and characters, skipping group theory in width (2–5, 7–8, the Rubik's
+cube; actions come back as representations). Built on the partly proved 0–4 layer, on purpose.
+No ℝ on the path: characters over `[Field k] [IsAlgClosed k] [CharZero k]`; ℝ stays a `Core`
+branch.
+
+1. **`to_additive`** · (Infrastructure): modules are additive groups.
+2. **`Finset`, `∑`** · (6).
+3. **Rings, fields**: definitions and basic lemmas only (9 minus ideals, PID, UFD). ⇒ 1.
+4. **Modules, vector spaces**: submodules, linear maps `→ₗ`, quotients (10). ⇒ 3, `G ⧸ N` ✓.
+5. **Finite dimension**: span, linear independence, bases, invariance of dimension (Steinitz). ⇒ 2, 4.
+6. **Matrices, trace**: `tr(AB) = tr(BA)`, basis independence. ⇒ 5.
+7. **Polynomials, eigenvalues**: an endomorphism over an algebraically closed field has an
+   eigenvalue (minimal polynomial). ⇒ 3, 5. Shared with Galois (12).
+8. **Representations, characters** (13): Schur, Maschke, orthonormality. ⇒ 6, 7, division.
+   → point groups and molecule symmetry (side quest).
+
 ---
 
 ## Themes
