@@ -1,7 +1,12 @@
 name = "algebra"
 version = "0.1.0"
-defaultTargets = ["Base", "Core", "Algebra"]
-# defaultTargets = ["Core", "Algebra", "Exercises"]
+defaultTargets = [
+    "Base",
+    "Core",
+    "Algebra",
+    # "Exercises",
+    # "Applications",
+]
 
 [leanOptions]
 linter.all = true
