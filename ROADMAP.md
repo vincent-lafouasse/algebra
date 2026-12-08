@@ -289,7 +289,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 ## Side quests
 
 Applications (puzzles, chemistry, physics) have their own roadmap:
-[`Algebra/Applications/README.md`](Algebra/Applications/README.md). The Rubik's cube and point
+[`Applications/README.md`](Applications/README.md). The Rubik's cube and point
 groups below are listed there too.
 
 ### ℤ → ℚ → ℝ (hefty)

@@ -79,8 +79,8 @@ which mirrors the tree and is not built.
 | `Algebra/GroupTheory/Out.lean` | `Inn G`, `Out G`, `G ⧸ center G ≃* Inn G` | (not in Mathlib; uses `MulAut.conj.range`) |
 | `Algebra/GroupTheory/GroupAction.lean` | `MulAction`, `orbit`, `stabilizer`, `orbitRel`, orbit–stabilizer, `toPerm`, Cayley | `Algebra/Group/Action/{Defs,Basic,End,Faithful}`, `GroupTheory/GroupAction/{Defs,Quotient}`, `GroupTheory/Perm/Subgroup` |
 | `Algebra/GroupTheory/Simple.lean` | `IsSimpleGroup` | `GroupTheory/Subgroup/Simple` |
-| `Algebra/Applications/README.md` | roadmap of applications: Rubik's cube, molecule symmetry, finite-dimensional QM, … (no Lean yet) | not in Mathlib |
 | `Exercises/` | exercise sheets, stated with the library above | |
+| `Applications/README.md` | leaf applications (Rubik's cube, chemistry, finite-dimensional QM, …), outside `Algebra`'s Mathlib scope; roadmap only, no Lean yet | `Archive/` (the role, not the content) |
 
 Tooling, outside the two libraries: `Tools/` is a third `lean_lib`, for meta-Lean that reads the
 compiled libraries (nothing in `Core` or `Algebra` imports it; not built by default).

@@ -1,6 +1,7 @@
 # Applications
 
-Leaf modules: nothing in `Algebra` imports them. Each application is a leaf, or a leaf subtree
+Leaf modules at the root, beside `Algebra/`, so that `Algebra/` keeps Mathlib's scope and the
+layout shows the dependency: nothing imports `Applications`. Each application is a leaf, or a leaf subtree
 (the chemistry files may import each other). The role of Mathlib's `Archive/`: what is out of the
 library's scope, not what happens to be a leaf. Pure algebra stays at its Mathlib path in
 `Algebra/` even when nothing builds on it yet (Jordan–Hölder, Burnside's `pᵃqᵇ`, Wedderburn); a
