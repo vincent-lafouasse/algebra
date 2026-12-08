@@ -28,6 +28,14 @@ Nothing here yet; this is the roadmap. Legend as in `ROADMAP.md`: ⇒ hard prere
 - **Point groups and molecule symmetry**: character tables (`C₂ᵥ`, `C₃ᵥ`, `T_d`), the reduction
   formula (vibrational modes, orbital symmetry), point groups in `O(3)` acting on a molecule.
   ⇒ characters (13), ℂ or `ℚ(√3)`; `O(3)` ⇒ ℝ³.
+- **Neumann's principle**: a property of a molecule or crystal is invariant under its point
+  group `G ⊆ O(3)`, so it lies in the fixed subspace `V^G = ⋂ ker(g − I)`. Dipoles: an inversion
+  centre or two non-collinear axes force `p = 0`; polar groups `C₁`, `C_s`, `C_n`, `C_nv`. First
+  with explicit matrices and kernels (over ℚ, `ℚ(√3)`), then
+  `dim V^G = (1/|G|) Σ tr g` (`average_char_eq_finrank_invariants`). Higher properties on
+  tensor powers: polarizability (rank 2), piezoelectricity (rank 3, none with an inversion
+  centre), optical activity (pseudoscalar). ⇒ point groups as matrices, kernels; tensor
+  products; → characters.
 - **Finite-dimensional QM**: qubits, the Pauli group, spin, Hermitian and unitary operators,
   tensor products. ⇒ inner product spaces over ℂ, the finite-dimensional spectral theorem.
   → Anticommutation (`ROADMAP.md`).
@@ -79,6 +87,10 @@ Chemistry:
 Physics:
 - **Crystallographic restriction**: lattice rotations have order 1, 2, 3, 4, 6; the 32
   crystallographic point groups. ⇒ matrices over ℤ, trace.
+- **Crystal tensors, engineering**: Neumann's principle on symmetric tensors. Independent elastic
+  constants (Hooke's law, rank 4): 21 triclinic, 5 hexagonal, 3 cubic, 2 isotropic (Lamé);
+  conductivity and thermal expansion are scalar in a cubic crystal. ⇒ Neumann's principle,
+  symmetric powers.
 - **Spin, angular momentum**: representations of `sl₂`, ladder operators, Clebsch–Gordan.
   ⇒ Lie algebras (14), characters.
 - **Fermions and bosons**: Slater determinants in the exterior algebra (Pauli exclusion), the
