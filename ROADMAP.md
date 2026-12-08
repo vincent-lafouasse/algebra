@@ -332,9 +332,15 @@ In `Base`, alongside `to_additive`. Mathlib's names:
 - `group`: equalities in groups, exponents included (⇒ `zpow` ✓; Mathlib normalises the
   exponents with `ring`)
 - `abel`: commutative additive monoids and groups (⇒ `to_additive`, `nsmul`/`zsmul`)
-- `ring` (⇒ milestone 9), `noncomm_ring`; later `field_simp`, `linarith`
+- `ring` (⇒ milestone 9), `noncomm_ring`; later `field_simp`
+- `push_neg`: negations through quantifiers (→ Order, the Tao repo)
+- `gcongr`: monotonicity side goals, `a + c ≤ b + d` from `a ≤ b`, `c ≤ d` (→ the Tao repo)
 
-Core already has `ac_rfl` (used for `⊔`, `⊓`, `*`) and `omega`.
+Core already has `ac_rfl` (used for `⊔`, `⊓`, `*`), `omega` and `grind` (commutative rings and
+linear arithmetic, through `Lean.Grind.CommRing` instances).
+
+Not implementing: `ext` (the manual `apply X.ext; intro x` is not tedious), `linarith` (`grind`
+and `omega` cover it).
 
 ### The dependency graph
 
