@@ -195,6 +195,8 @@ The BibTeX entries are in [`references.bib`](references.bib).
 
 [Jor70] C. Jordan, *Traité des substitutions et des équations algébriques*, Gauthier-Villars, Paris, 1870, <https://archive.org/details/traitdessubsti00jorduoft>.
 
+[LY99] E. H. Lieb and J. Yngvason, “The physics and mathematics of the second law of thermodynamics”, *Physics Reports* **310** (1999), no. 1, 1–96, <https://doi.org/10.1016/S0370-1573(98)00082-9>.
+
 [mC20] The mathlib Community, “The Lean Mathematical Library”, in *Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs* (CPP 2020), ACM, 2020, 367–381, <https://doi.org/10.1145/3372885.3373824>. The Lean 4 library this project tracks is at <https://github.com/leanprover-community/mathlib4>.
 
 [mC-docs] The mathlib Community, *Mathlib documentation*, <https://leanprover-community.github.io/mathlib4_docs/>. Consulted constantly: the names, statements and file layout here track it.
