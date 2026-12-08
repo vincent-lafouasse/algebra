@@ -135,7 +135,11 @@ subgroup instance is a TODO.
   (⇒ `|G|` invertible in `k`, division), **Burnside's `pᵃqᵇ`**. Characters: `χ(g) = tr ρ(g)`,
   class functions, **orthonormality** (`char_orthonormal`; ⇒ `k` algebraically closed, char 0),
   #irreducibles = #conjugacy classes, `Σ (dim)² = |G|` (⇒ 6). Side quest: point groups and
-  molecule symmetry (below).
+  molecule symmetry (below). Compact groups (`SO(3)`, `SU(2)`): `Σ` becomes the Haar integral
+  (Peter–Weyl) ⇒ measure theory, the analysis repo; their finite-dimensional representations
+  stay reachable through `sl₂` (14).
+- 12 →: profinite groups, infinite Galois theory (the Krull topology, open subgroups of finite
+  index) ⇒ topology (Set theory and topology, below).
 - 14: **Engel**, **Lie**, Cartan's criterion. Out of scope for `Algebra`: limits,
   ε proofs, analytic differentiation (Lie groups); formal derivatives stay. ℝ lives in `Core`.
   Earlier entry, ⇒ 9 only: `LieRing` (no scalars), `LieAlgebra` over a commutative ring, every
@@ -350,6 +354,11 @@ Rings: anticommutator `ab + ba`, `CliffordAlgebra` ·, exterior algebra ·, Jord
 fixed-point theorem); countability (`ℕ × ℕ ≃ ℕ`, ℚ countable, **ℝ uncountable**); **Zermelo's
 well-ordering theorem** (⇒ Zorn).
 
+**Topology** (in `Core`; set theory and order, no ε): `TopologicalSpace` as open sets, the
+discrete topology, continuity, compactness (finite subcovers), topological groups. Filters and
+limits: see Decisions pending. "Discrete subgroups of ℝⁿ are lattices" ⇒ ℝ's metric; crystallography
+avoids it with algebraic lattices (`Applications`).
+
 ---
 
 ## Infrastructure (meta-Lean)
@@ -406,6 +415,8 @@ in `api/`.
 
 ## Decisions pending
 
+- **Filters and limits in `Core`**: limits as filters are order theory, not ε; `Algebra`'s scope
+  line excludes limits. Decide with topology.
 - **Jordan–Hölder, once for groups and modules** (decide at milestone 4): Bourbaki's groups
   with operators (Ω-groups; normal = stable under conjugation) or Mathlib's `JordanHolderLattice`
   (the lattice of subobjects). Both cover groups and modules; Mathlib has no Ω-group hierarchy.
