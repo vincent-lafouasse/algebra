@@ -36,6 +36,24 @@ Nothing here yet; this is the roadmap. Legend as in `ROADMAP.md`: ⇒ hard prere
   tensor powers: polarizability (rank 2), piezoelectricity (rank 3, none with an inversion
   centre), optical activity (pseudoscalar). ⇒ point groups as matrices, kernels; tensor
   products; → characters.
+- **Crystallography: Bravais lattices, space groups, X-ray diffraction**:
+  - *Lattices*: `Λ ≅ ℤ³` in ℝ³, a ℤ-module. The 14 Bravais lattices: point groups acting on `ℤ³`
+    up to `GL₃(ℤ)` conjugacy, plus centring (P, I, F, C).
+  - *Space groups*: `1 → Λ → G → P → 1`, `P` finite (crystallographic restriction). Split:
+    `Λ ⋊ P`, the 73 symmorphic groups; non-split: screw axes, glide planes. Stretch: all 230 via
+    `H²(P, ℝ³/Λ)`.
+  - *Reciprocal lattice*: the dual `Λ* = Hom(Λ, ℤ)`; Bragg peaks at its points (Laue); F and I
+    are each other's duals.
+  - *Systematic absences*: the structure factor as a character sum over `Λ'/Λ` (centring),
+    zero unless the character is trivial: I, `h + k + l` odd; F, mixed parity. Glides and screws:
+    zonal and serial absences.
+  - *Friedel's law*: `|F(h)| = |F(−h)|`, so diffraction sees the 11 Laue classes, not the 32
+    point groups; absolute chirality needs anomalous scattering.
+  - Out of scope: intensities, Fourier synthesis (analysis). Phases at rational positions are
+    roots of unity.
+  - ⇒ ℤ-modules, free abelian groups, `GL₃(ℤ)`, `SemidirectProduct`, group extensions, dual
+    lattices, characters of finite abelian groups. → crystallographic restriction, crystal
+    tensors.
 - **Finite-dimensional QM**: qubits, the Pauli group, spin, Hermitian and unitary operators,
   tensor products. ⇒ inner product spaces over ℂ, the finite-dimensional spectral theorem.
   → Anticommutation (`ROADMAP.md`).
