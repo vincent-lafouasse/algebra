@@ -54,6 +54,19 @@ Nothing here yet; this is the roadmap. Legend as in `ROADMAP.md`: ⇒ hard prere
   - ⇒ ℤ-modules, free abelian groups, `GL₃(ℤ)`, `SemidirectProduct`, group extensions, dual
     lattices, characters of finite abelian groups. → crystallographic restriction, crystal
     tensors.
+- **LCAO, algebraic part**: everything after the integrals, with `H` and `S` given.
+  - *Symmetry*: SALCs by the projections `P_Γ = (d_Γ/|G|) Σ_g χ_Γ(g)* g`; `H`, `S` commute with
+    the point group, so by Schur they split into one block per irrep. The shape of an MO diagram
+    (which AOs mix, degeneracies; water's `2a₁, 1b₂, 3a₁, 1b₁`) needs no integrals.
+  - *Secular equation*: `H c = E S c`, `S` symmetric positive definite; reduced by Cholesky or
+    Löwdin `S^{-1/2}`. Finite Rayleigh–Ritz: the minimum of `cᵀHc / cᵀSc` is the lowest
+    eigenvalue.
+  - *Special cases*: Hückel (`S = I`, `H = αI + βA`), extended Hückel (Wolfsberg–Helmholz
+    `H_ij = K S_ij (H_ii + H_jj)/2`).
+  - Out of scope: computing `S_ij`, `H_ij` (integrals over ℝ³); the variational bound against the
+    true Hamiltonian (infinite-dimensional).
+  - ⇒ characters (13), Schur, the finite-dimensional spectral theorem over an ordered field.
+    → Hückel, matrix shell.
 - **Finite-dimensional QM**: qubits, the Pauli group, spin, Hermitian and unitary operators,
   tensor products. ⇒ inner product spaces over ℂ, the finite-dimensional spectral theorem.
   → Anticommutation (`ROADMAP.md`).
