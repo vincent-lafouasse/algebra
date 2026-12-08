@@ -51,6 +51,12 @@ Nothing here yet; this is the roadmap. Legend as in `ROADMAP.md`: ⇒ hard prere
     Gibbs–Duhem, Carathéodory.
   - ⇒ vector spaces over ℚ, kernel, rank, basis, dual space and annihilator; → balancing
     chemical equations.
+- **Matrix shell**: an interactive calculator (`lean_exe`, `IO`) for the pedestrian parts, first
+  diagonalisation. Exact arithmetic over ℚ and simple extensions (`ℚ(i)`, `ℚ(√d)`); the
+  characteristic polynomial factored over ℚ, stopping where the roots leave reach. Certificates:
+  any method finds `P`, `D`, Lean checks `A · P = P · D` and `P` invertible. ⇒ computable
+  matrices (`Fin n → Fin n → K`, decidable equality, no `Classical.choice`), eigenvalues,
+  polynomials over ℚ. → its own repo once it has a real interface or the library is extracted.
 
 ## Suggested
 
