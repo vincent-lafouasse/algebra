@@ -330,7 +330,8 @@ well-ordering theorem** (⇒ Zorn).
 
 In `Base`, alongside `to_additive`. Mathlib's names:
 - `group`: equalities in groups, exponents included (⇒ `zpow` ✓; Mathlib normalises the
-  exponents with `ring`)
+  exponents with `ring`). Next up: a `macro` over a `register_simp_attr` set, as the
+  attribute/`initialize` warm-up for `to_additive`
 - `abel`: commutative additive monoids and groups (⇒ `to_additive`, `nsmul`/`zsmul`)
 - `ring` (⇒ milestone 9), `noncomm_ring`; later `field_simp`
 - `push_neg`: negations through quantifiers (→ Order, the Tao repo)
