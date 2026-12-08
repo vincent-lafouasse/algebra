@@ -3,6 +3,15 @@
 Leaf modules: nothing in `Algebra` imports them. Puzzles, chemistry and physics built on the
 library. Same scope rule as `Algebra`: no limits, no ε, no analytic derivatives.
 
+The aims of this directory:
+1. **Algebraic coolness, explained**: an algebraic theorem accounts for a phenomenon (isomer
+   counts, `4n + 2`, no 5-fold crystal axes). The structure does the work; the numbers follow.
+2. **Algebraic coolness, displayed**: compute and show the library's objects (`#eval` a character
+   table, the Cayley table of `D₄`, the conjugacy classes of `S₄`). ⇒ computable definitions
+   (`DecidablePred`, `Finset`, no `Classical.choice`); decide at the first one.
+3. **Serviceability**: use the library on concrete things to prove it works, and to find missing
+   lemmas, awkward statements and instances that don't fire. "Numbers in arrays" fits here.
+
 Nothing here yet; this is the roadmap. Legend as in `ROADMAP.md`: ⇒ hard prerequisite,
 → soft.
 
