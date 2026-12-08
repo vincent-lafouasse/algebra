@@ -2,7 +2,7 @@ import Algebra.Group.Defs
 
 /-! # Division classes
 
-Mathlib: `Mathlib/Algebra/Group/Defs.lean` (`InvolutiveInv`, `DivInvMonoid`, `DivisionMonoid`,
+Mathlib: `Mathlib/Algebra/Group/DivInvMonoid.lean` (`InvolutiveInv`, `DivInvMonoid`, `DivisionMonoid`,
 `DivisionCommMonoid`), `Mathlib/Algebra/Group/Ext.lean` (`DivInvMonoid.ext`).
 
 `/` itself is core's `Div` class, as `*`, `1`, `⁻¹` are core's `Mul`, `One`, `Inv`.
