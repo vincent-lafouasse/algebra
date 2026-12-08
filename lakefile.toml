@@ -1,6 +1,6 @@
 name = "algebra"
 version = "0.1.0"
-defaultTargets = ["Core", "Algebra"]
+defaultTargets = ["Base", "Core", "Algebra"]
 # defaultTargets = ["Core", "Algebra", "Exercises"]
 
 [leanOptions]
@@ -8,6 +8,10 @@ linter.all = true
 linter.missingDocs = false
 # no "declaration uses `sorry`" warnings: `scripts/check.py` counts stubs from the axioms instead
 warn.sorry = false
+
+# meta-Lean that the libraries use (`lemma`, tactics, attributes). Imports nothing but Lean.
+[[lean_lib]]
+name = "Base"
 
 # foundations: logic, functions, bijections, sets, order. Imports nothing but core.
 # Its own lib (and module prefix) so it can move to its own repo without renaming imports.
