@@ -22,6 +22,8 @@ Not here: all-stub files that a live file imports (`Pow`, `Opposite`, `Subgroup/
 | `Core/Order/ModularLattice.lean` | `IsModularLattice`, the diamond isomorphism | `Order/ModularLattice` |
 | `Algebra/Group/Prod.lean` | `G × H`, `fst`, `snd`, `inl`, `inr`, `MonoidHom.prod` | `Algebra/Notation/Prod`, `Algebra/Group/Prod` |
 | `Algebra/Group/TypeTags/Basic.lean` | `Multiplicative α`, the group `Multiplicative ℤ` | `Algebra/Group/TypeTags/Basic` |
+| `Algebra/Group/Ext.lean` | `X.ext` for every class from `Semigroup` to `CommGroup`, `Quasigroup`, `Loop` | `Algebra/Group/Ext`, `Algebra/Group/Monoid` |
+| `Algebra/Group/Division.lean` | `InvolutiveInv`, `DivInvMonoid`, `DivisionMonoid`, `DivisionCommMonoid`, `DivInvMonoid.ext` | `Algebra/Group/Defs`, `Algebra/Group/Ext` |
 | `Algebra/Group/Pi.lean` | products of families `∀ i, f i`, `Pi.evalMonoidHom`, `MonoidHom.pi` | `Algebra/Notation/Pi/Defs`, `Algebra/Group/Pi/{Basic,Hom}` |
 | `Algebra/GroupTheory/ConjAct.lean` | conjugation as an action: orbits = classes, stabilizers = centralizers | `GroupTheory/GroupAction/ConjAct` |
 | `Algebra/GroupTheory/Commutator.lean` | `⁅g, h⁆`, `⁅H, K⁆`, the commutator subgroup `commutator G` | `Algebra/Group/Commutator`, `GroupTheory/Commutator/Basic` |

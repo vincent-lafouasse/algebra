@@ -287,7 +287,10 @@ Mirroring Bourbaki (Algèbre I, ch. 1) as much as Mathlib. Done ✓: `Regular/De
 `Monoid` on top, cancel monoids), `Group.toCancelMonoid`, `Group/Quasigroup`
 (`Quasigroup`, `Loop`, `Group.toLoop`, `Group.ofLoop`; not in Mathlib). Stubbed ○:
 `RightCancelMonoid.groupOfFinite` (⇒ `Finite.surjective_of_injective` ○ ⇒ pigeonhole
-`Fin.le_of_injective` ○). Then, a bit at a time: lower existing theorems to their minimal class
+`Fin.le_of_injective` ○). Low priority, in `ShadowRealm/`: extensionality of every class up to
+`CommGroup`, loops included (`Group/Ext` ○), and the division classes `InvolutiveInv`,
+`DivInvMonoid`, `DivisionMonoid`, `DivisionCommMonoid` (`Group/Division` ○; ⇒ the
+"`npow`, `zpow`, `div` as fields" decision). Then, a bit at a time: lower existing theorems to their minimal class
 (the group cancellation lemmas in `Group/Basic` first). Not yet: **general associativity**,
 `FreeMagma`, the **Grothendieck group** (→ ℤ → ℚ → ℝ), `GroupWithZero`.
 
