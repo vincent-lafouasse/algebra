@@ -380,7 +380,7 @@ In `Base`, alongside `to_additive`. Mathlib's names:
 Core already has `ac_rfl` (used for `⊔`, `⊓`, `*`), `omega` and `grind` (commutative rings and
 linear arithmetic, through `Lean.Grind.CommRing` instances).
 
-Not implementing: `ext`, `linarith` (`grind` and `omega` cover it).
+Not implementing: `ext`, `linarith` (core's `grind_linarith` and `lia` cover it: `grind` restricted to one solver, no e-matching). Bare `grind` is avoided, like unconstrained `simp`.
 
 ### The dependency graph
 
