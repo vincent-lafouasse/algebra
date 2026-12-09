@@ -126,6 +126,14 @@ Physics:
   symmetric powers.
 - **Spin, angular momentum**: representations of `sl₂`, ladder operators, Clebsch–Gordan.
   ⇒ Lie algebras (14), characters.
+- **Harmonic oscillator, algebraically**: `[a, a†] = 1`, the ladder `|n⟩`, the spectrum
+  `ħω(n + ½)`, Fock space as the span of the `|n⟩`. ⇒ the Weyl algebra, modules over it.
+- **The hydrogen spectrum (Pauli 1926)**: the Runge–Lenz vector, the hidden `so(4)`, the `n²`
+  degeneracy as a representation dimension. ⇒ Lie algebras (14), spin.
+- **No finite-dimensional `[x, p] = iħ`**: the trace of a commutator is zero. ⇒ trace (fast
+  track 6).
+- Out of scope: the position representation (`ψ(r)`, `p = −iħ∇`, `L²`), completeness of the
+  spectrum.
 - **Fermions and bosons**: Slater determinants in the exterior algebra (Pauli exclusion), the
   symmetric algebra. ⇒ exterior algebra.
 - **Quantum information**: no-cloning, teleportation, CHSH (classical `≤ 2`, quantum `2√2`).
