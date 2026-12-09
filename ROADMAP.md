@@ -9,7 +9,7 @@ Files that are all stubs and that nothing imports wait in `ShadowRealm/` (same p
 their ○ entries below still apply.
 
 **Prerequisites:** ⇒ *hard*: the statement or the proof cannot be written without it.
-→ *soft*: motivation, an analogy, or a shortcut; you can go without.
+→ *soft*: motivation, an analogy or a shortcut; optional.
 
 ---
 
@@ -181,7 +181,7 @@ solvable group", which is Galois proper (12).
 ## Track: linear algebra fast
 
 Straight to vector spaces and characters, skipping group theory in width (2–5, 7–8, the Rubik's
-cube; actions come back as representations). Built on the partly proved 0–4 layer, on purpose.
+cube; actions come back as representations). Built on the partly proved 0–4 layer.
 No ℝ on the path: characters over `[Field k] [IsAlgClosed k] [CharZero k]`; ℝ stays a `Core`
 branch.
 
@@ -324,7 +324,7 @@ Mirroring Bourbaki (Algèbre I, ch. 1) as much as Mathlib. Done ✓: `Regular/De
 `Fin.le_of_injective` ○). Low priority, in `ShadowRealm/`: extensionality of every class up to
 `CommGroup`, loops included (`Group/Ext` ○), and the division classes `InvolutiveInv`,
 `DivInvMonoid`, `DivisionMonoid`, `DivisionCommMonoid` (`Group/Division` ○; ⇒ the
-"`npow`, `zpow`, `div` as fields" decision). Then, a bit at a time: lower existing theorems to their minimal class
+"`npow`, `zpow`, `div` as fields" decision). Then: lower existing theorems to their minimal class
 (the group cancellation lemmas in `Group/Basic` first). Not yet: **general associativity**,
 `FreeMagma`, the **Grothendieck group** (→ ℤ → ℚ → ℝ), `GroupWithZero`.
 
@@ -378,8 +378,7 @@ In `Base`, alongside `to_additive`. Mathlib's names:
 Core already has `ac_rfl` (used for `⊔`, `⊓`, `*`), `omega` and `grind` (commutative rings and
 linear arithmetic, through `Lean.Grind.CommRing` instances).
 
-Not implementing: `ext` (the manual `apply X.ext; intro x` is not tedious), `linarith` (`grind`
-and `omega` cover it).
+Not implementing: `ext`, `linarith` (`grind` and `omega` cover it).
 
 ### The dependency graph
 

@@ -9,13 +9,7 @@ Mathlib: no named `Inn` / `Out`; it works with `MulAut.conj.range` directly (see
 `Inn G` is the image of `MulAut.conj : G →* MulAut G`, the automorphisms `x ↦ g * x * g⁻¹`.
 It is normal in `MulAut G`, so `Out G := MulAut G ⧸ Inn G` is a group. Since the kernel of
 `conj` is the center (`MulAut.ker_conj`), the first isomorphism theorem gives
-`G ⧸ center G ≃* Inn G`.
-
-Hints for the normality proof (a thinking exercise):
-- An element of `Inn G` is `conj g` for some `g`. Conjugating it by `φ : MulAut G` gives
-  `φ * conj g * φ⁻¹`. What does that do to an element `x`? (Use `MulAut.mul_apply`.)
-- The answer is again of the form `conj _`. Of which element?
-- Two automorphisms that agree on every `x` are equal (`MulEquiv.ext`). -/
+`G ⧸ center G ≃* Inn G`. -/
 
 universe u
 
@@ -36,7 +30,7 @@ theorem mem_inn_iff {φ : MulAut G} : φ ∈ Inn G ↔ ∃ g : G, MulAut.conj g 
 theorem conj_mem_inn (g : G) : MulAut.conj g ∈ Inn G :=
   sorry
 
--- the thinking exercise: see the hints above (Mathlib states this for `MulAut.conj.range`)
+-- Mathlib states this for `MulAut.conj.range`
 instance : (Inn G).Normal :=
   sorry
 
@@ -52,8 +46,8 @@ instance : Group (Out G) :=
 
 /-- `G ⧸ Z(G) ≃* Inn(G)` (not in Mathlib under this name). The first isomorphism theorem
 applied to `MulAut.conj`, whose kernel is the center (`MulAut.ker_conj`). The two quotients
-`G ⧸ ker conj` and `G ⧸ center G` are different types, so the equation has to be used to
-move across: look up the `▸` notation. -/
+`G ⧸ ker conj` and `G ⧸ center G` are different types, related by the equation
+`ker conj = center G`. -/
 noncomputable def quotientCenterEquivInn : G ⧸ Subgroup.center G ≃* Inn G :=
   sorry
 

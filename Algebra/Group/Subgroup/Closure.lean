@@ -10,13 +10,8 @@ Mathlib: `Mathlib/Algebra/Group/Subgroup/Lattice.lean` (`Subgroup.closure`, `clo
 
 `closure s` is the smallest subgroup containing `s`. It is built *from above*: the
 intersection of every subgroup that contains `s` (Mathlib: `sInf {K | s ⊆ K}`; here the
-intersection is written out). That makes "smallest" easy (`closure_le`) and "what are its
-elements?" hard: the answer, products of elements of `s` and their inverses, is what
-`closure_induction` gives you without ever listing them.
-
-Hints for `closure_induction` (a thinking exercise): a predicate `p` that holds on `s` and
-survives `1`, `*` and `⁻¹` carves out a subgroup. Which one? Where does `closure s` sit
-relative to it? -/
+intersection is written out). Minimality is `closure_le`. Its elements, products of elements of `s` and their inverses, are
+not listed; `closure_induction` is the corresponding induction principle. -/
 
 universe u
 

@@ -36,7 +36,7 @@ variable {α : Sort u} {β : Sort v}
 
 /-! ### Notation -/
 
--- `s x y` for `s.r x y`; goals print it `↑s x y`, so you can see a setoid is being used as a
+-- `s x y` for `s.r x y`; goals print it `↑s x y`, showing that a setoid is used as a
 -- relation. Registered by hand: `Setoid` is a class, so in `@Setoid.r α s x y` the setoid `s`
 -- is instance-implicit, and a plain `attribute [coe]` takes the first explicit argument (`x`)
 -- as the one coerced, printing `↑x y`. Here it is argument 1 (`numArgs := 2`: `α` and `s`).

@@ -387,7 +387,7 @@ theorem inv_mul_eq_one : a⁻¹ * b = 1 ↔ a = b := by
   rw [mul_eq_one_iff_eq_inv]
   exact inv_inj
 
--- the `→` halves, for when you have the hypothesis in hand
+-- the `→` halves
 theorem eq_of_inv_mul_eq_one (h : a⁻¹ * b = 1) : a = b :=
   inv_mul_eq_one.mp h
 

@@ -102,7 +102,6 @@ theorem preimage_mono {f : α → β} {s t : Set β} (h : s ⊆ t) : f ⁻¹' s 
   exact Subset.trans (image_preimage_subset f s) h
 
 -- the two inclusions above become equalities under the right hypothesis on `f`.
--- Find a counterexample to each without it.
 theorem preimage_image_eq {f : α → β} (s : Set α) (hf : Function.Injective f) :
     f ⁻¹' (f '' s) = s := by
   refine Subset.antisymm ?_ (subset_preimage_image f s)

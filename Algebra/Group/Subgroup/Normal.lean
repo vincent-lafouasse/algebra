@@ -8,8 +8,8 @@ Mathlib: `Mathlib/Algebra/Group/Subgroup/Defs.lean` (the class),
 `Mathlib/Algebra/Group/Subgroup/Map.lean`.
 
 `Normal` is a class, so that a quotient `G ⧸ N` can find the proof by itself. Lemmas that
-*use* normality take it as an explicit argument `(nH : H.Normal)` (Mathlib's convention), so
-you write `nH.mem_comm h`. -/
+*use* normality take it as an explicit argument `(nH : H.Normal)` (Mathlib's convention), as in
+`nH.mem_comm h`. -/
 
 universe u v
 

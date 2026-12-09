@@ -5,7 +5,7 @@ import Core.Logic.Equiv
 Mathlib: `Mathlib/Data/Fin/Pigeonhole.lean` (`le_of_injective`), `Mathlib/Data/Fin/Embedding.lean`
 (`equiv_iff_eq`).
 
-There is no injection `Fin m → Fin n` when `n < m`: you cannot put `m` pigeons in `n` holes
+There is no injection `Fin m → Fin n` when `n < m`: `m` pigeons do not fit in `n` holes
 without sharing. So `Fin m ≃ Fin n` forces `m = n`, which is what makes "the number of elements
 of a finite type" well defined (`Core/SetTheory/Cardinal/Finite.lean`). -/
 

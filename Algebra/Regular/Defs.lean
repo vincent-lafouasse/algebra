@@ -4,7 +4,7 @@ import Core.Logic.Function
 
 Mathlib: `Mathlib/Algebra/Regular/Defs.lean`.
 
-`c` is left regular when `c * ·` is injective: `c * a = c * b` lets you cancel `c`. Right regular is
+`c` is left regular when `c * ·` is injective: `c * a = c * b` implies `a = b`. Right regular is
 the mirror image. These are the field types of the cancellation mixins (`IsLeftCancelMul`, …, in
 `Algebra/Group/Semigroup.lean`): a magma is left cancellative when every element is left regular. -/
 

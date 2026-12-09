@@ -8,7 +8,7 @@ Mathlib: `Mathlib/Algebra/Group/MinimalAxioms.lean`.
 the same side, plus associativity. These two constructors build a `Group` from three
 equations and prove the two missing ones.
 
-They are `abbrev`s, not `instance`s (Mathlib: "reducible non-instances"): you use one by
+They are `abbrev`s, not `instance`s (Mathlib: "reducible non-instances"), used by
 writing `instance : Group G := Group.ofLeftAxioms h_assoc h_one_mul h_inv_mul`, after
 `Mul G`, `One G` and `Inv G` instances for the operations.
 
@@ -131,9 +131,5 @@ abbrev Group.ofRightAxioms {G : Type u} [Mul G] [Inv G] [One G]
   mul_one := mul_one
   inv_mul_cancel := And.left (Group.left_laws_of_right_axioms assoc mul_one mul_inv_cancel)
   mul_inv_cancel := mul_inv_cancel
-
-/- Exercise (no stub): what about a left identity `1 * a = a` with a *right* inverse
-`a * a⁻¹ = 1`? Either build `Group.ofMixedAxioms`, or find a type with `*`, `1`, `⁻¹`
-satisfying all three equations that is not a group. -/
 
 end My

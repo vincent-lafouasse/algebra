@@ -9,7 +9,7 @@ the library. Same scope rule as `Algebra`: no limits, no ε, no analytic derivat
 
 The aims of this directory:
 1. **Algebraic coolness, explained**: an algebraic theorem accounts for a phenomenon (isomer
-   counts, `4n + 2`, no 5-fold crystal axes). The structure does the work; the numbers follow.
+   counts, `4n + 2`, no 5-fold crystal axes).
 2. **Algebraic coolness, displayed**: compute and show the library's objects (`#eval` a character
    table, the Cayley table of `D₄`, the conjugacy classes of `S₄`). ⇒ computable definitions
    (`DecidablePred`, `Finset`, no `Classical.choice`); decide at the first one.
@@ -19,7 +19,7 @@ The aims of this directory:
 Nothing here yet; this is the roadmap. Legend as in `ROADMAP.md`: ⇒ hard prerequisite,
 → soft.
 
-## The user's ideas
+## Planned
 
 - **The Rubik's cube**: the cube group as an index-12 subgroup of `(ℤ₃⁷ ⋊ S₈) × (ℤ₂¹¹ ⋊ S₁₂)`;
   the three invariants (twist, flip, parity). ⇒ `Prod`, `SemidirectProduct`, `Perm.sign`,
@@ -100,7 +100,7 @@ Nothing here yet; this is the roadmap. Legend as in `ROADMAP.md`: ⇒ hard prere
   `Archive/`. Practice happens in `Exercises/`; a finished, showcase-worthy solution lives here.
   A reusable lemma it needs goes to `Algebra/` at its Mathlib path; only the problem stays here.
 
-## Suggested
+## Candidates
 
 Chemistry:
 - **Counting isomers**: dichlorobenzenes, substituted methanes; Burnside, Pólya's cycle index.

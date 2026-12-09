@@ -2,12 +2,8 @@
 
 Group theory in Lean 4, from the axioms up, without Mathlib.
 
-The `Group` class has five axioms (associativity, identity and inverse on both sides), but
-three are enough: `Group.ofLeftAxioms` and `Group.ofRightAxioms` build a group from one side's
-laws. Everything else is proved here. The library tracks Mathlib: names, statements, namespaces
-and file layout follow Mathlib's, so that reading this code teaches you Mathlib. Each file's
-header names the Mathlib files it mirrors. Where something has no Mathlib counterpart, a
-comment says "(not in Mathlib)".
+Names, statements, namespaces and file layout follow Mathlib. Each file's header names the
+Mathlib files it mirrors; declarations with no Mathlib counterpart are marked "(not in Mathlib)".
 
 ## Layout
 
@@ -81,8 +77,8 @@ which mirrors the tree and is not built.
 | `Exercises/` | exercise sheets, stated with the library above | |
 | `Applications/README.md` | leaf applications (Rubik's cube, chemistry, finite-dimensional QM, …), outside `Algebra`'s Mathlib scope; roadmap only, no Lean yet | `Archive/` (the role, not the content) |
 
-Tooling: `Tools/` is a `lean_lib` for meta-Lean that reads the
-compiled libraries (nothing in `Core` or `Algebra` imports it; not built by default).
+`Tools/` is a `lean_lib` of meta-Lean programs that read the compiled libraries; nothing in
+`Core` or `Algebra` imports it, and it is not built by default.
 
 | File | Contents |
 |---|---|
@@ -125,12 +121,9 @@ instant. To configure:
 
 ## Status
 
-Every proof starts as a `sorry` stub to fill in. `lake build` lists them as warnings. The goal is
-`QuotientGroup.quotientKerEquivRange`, the first isomorphism theorem.
-
-Each `sorry` is an axiom, and anything that uses a `sorry`'d lemma inherits it,
-while the build warning only marks the declaration where the `sorry` is written. To check
-that no proof you consider finished leans on a stub:
+Unproved declarations are `sorry` stubs. Each `sorry` is an axiom, and anything that uses a
+`sorry`'d lemma inherits it, while a build warning only marks the declaration where the `sorry`
+is written. `check.py` reports which declarations rest on stubs:
 
 ```
 uv run scripts/check.py                 # per-file progress; exits 1 and lists anything conditional
@@ -196,7 +189,7 @@ The BibTeX entries are in [`references.bib`](references.bib).
 
 [mC20] The mathlib Community, “The Lean Mathematical Library”, in *Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs* (CPP 2020), ACM, 2020, 367–381, <https://doi.org/10.1145/3372885.3373824>. The Lean 4 library this project tracks is at <https://github.com/leanprover-community/mathlib4>.
 
-[mC-docs] The mathlib Community, *Mathlib documentation*, <https://leanprover-community.github.io/mathlib4_docs/>. Consulted constantly: the names, statements and file layout here track it.
+[mC-docs] The mathlib Community, *Mathlib documentation*, <https://leanprover-community.github.io/mathlib4_docs/>.
 
 [PTA+] A. Paulino, D. Testa, E. Ayers, E. Karunus, H. Böving, J. Limperg, S. Gadgil, S. Bhat, *Metaprogramming in Lean 4*, <https://leanprover-community.github.io/lean4-metaprogramming-book/>.
 

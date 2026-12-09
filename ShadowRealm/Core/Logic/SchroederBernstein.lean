@@ -8,13 +8,7 @@ Mathlib: `Mathlib/SetTheory/Cardinal/SchroederBernstein.lean`.
 Injections both ways give a bijection. Mathlib states it for embeddings and proves it with a
 least fixed point on `Set α`; here it is stated for plain functions (Mathlib's exact statement
 takes `Function.Injective` hypotheses too), and nothing beyond `Set`, `invFun` and `Nat`
-recursion is needed.
-
-Things to settle on the way:
-- which subset of `α` gets sent by `f`, and which by "undo `g`";
-- `invFun g : α → β` needs `[Nonempty β]`: where does it come from (and what if `α` is
-  empty)?
-- the case split "`x` is in the subset or not" is not decidable: `open Classical`. -/
+recursion is needed. -/
 
 universe u v
 

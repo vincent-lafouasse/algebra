@@ -11,8 +11,9 @@ Generators `α` and relations `rels : Set (FreeGroup α)`: the group is
 (and so are its conjugates, products and inverses, which is why the *normal* closure).
 
 The universal property (`toGroup`): a map `f : α → G` whose extension kills every relation
-gives a hom `PresentedGroup rels →* G`. That is how you check a presentation: to show the
-dihedral group is `⟨r, s | rⁿ, s², srsr⟩`, map the generators and check three equations. -/
+gives a hom `PresentedGroup rels →* G`. A hom out of a presented group is thus given by images of
+the generators satisfying the relations: three equations for the dihedral group
+`⟨r, s | rⁿ, s², srsr⟩`. -/
 
 universe u v
 

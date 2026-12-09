@@ -35,8 +35,8 @@ theorem isConj_iff {a b : G} : IsConj a b ↔ ∃ c : G, c * a * c⁻¹ = b :=
 
 `conj c a` is `c * a * c⁻¹`, as a plain function: a name for the expression, for reading.
 Mathlib has none; it writes the product, or uses `MulAut.conj c`, the same map packaged as an
-automorphism. Lemmas you `rw` with (`conj_mul`, `Normal.conj_mem`, …) stay about the
-product, since that is what shows up in goals: `conj_apply` goes back and forth. -/
+automorphism. Rewriting lemmas (`conj_mul`, `Normal.conj_mem`, …) are stated about the
+product, the form that appears in goals; `conj_apply` converts between the two. -/
 
 def conj (c a : G) : G :=
   c * a * c⁻¹

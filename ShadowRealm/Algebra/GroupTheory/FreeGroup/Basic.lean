@@ -12,13 +12,13 @@ The free group on `α` is words in the letters `x` and `x⁻¹` (`x : α`), wher
 
 `Red.Step` cancels one adjacent pair `(x, b) (x, !b)`; `Red` is any number of steps
 (`ReflTransGen`). Mathlib's `FreeGroup α` is `Quot Red.Step`: a quotient by a relation that is
-*not* an equivalence, so `Relation.EqvGen` and `Quot.eq` (`Core/Logic/Relation.lean`) are what
-tell you when two words are equal in it.
+*not* an equivalence, so `Relation.EqvGen` and `Quot.eq` (`Core/Logic/Relation.lean`) describe
+when two words are equal in it.
 
 The universal property (`lift`): a map `α → G` into any group extends to exactly one hom
 `FreeGroup α →* G`. That is what "free" means: no relations beyond the group axioms.
 
-The hard theorem is that two words are equal in `FreeGroup α` iff they reduce to a common word
+The main theorem is that two words are equal in `FreeGroup α` iff they reduce to a common word
 (`Red.exact`), which rests on Church–Rosser for `Red` (`church_rosser`): two reductions of the
 same word can always be brought back together. The other route, `Reduce.lean`, picks the unique
 fully reduced word.

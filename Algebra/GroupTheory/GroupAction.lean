@@ -19,12 +19,6 @@ group, so every `g • ·` is a bijection (`inv_smul_smul`).
 
 Orbit–stabilizer, as a bijection: `orbit G a ≃ G ⧸ stabilizer G a`. No finiteness is needed.
 
-Hints for orbit–stabilizer (a thinking exercise):
-- Which map `G ⧸ stabilizer G a → orbit G a` is the obvious candidate? Define it on
-  representatives first.
-- When do `g • a` and `h • a` coincide? Compare your answer with `QuotientGroup.eq`.
-- That one fact gives both "well defined" and "injective". Surjective is `mem_orbit_iff`.
-
 Conjugation (`g • x = g * x * g⁻¹`, orbits are conjugacy classes, stabilizers are
 centralizers) is also an action of `G` on `G`, which clashes with left multiplication below.
 Mathlib separates them with a type synonym, `ConjAct G`. -/
@@ -50,7 +44,7 @@ theorem one_smul (a : α) : (1 : G) • a = a :=
 theorem mul_smul (g h : G) (a : α) : (g * h) • a = g • h • a :=
   sorry
 
--- `mul_smul` read backwards, the direction you usually rewrite in
+-- `mul_smul` read backwards
 theorem smul_smul (g h : G) (a : α) : g • h • a = (g * h) • a :=
   sorry
 
