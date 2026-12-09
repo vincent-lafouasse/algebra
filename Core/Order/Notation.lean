@@ -21,7 +21,7 @@ notation "⊥" => Bot.bot
 
 notation "⊤" => Top.top
 
--- complement: `sᶜ` for sets, `xᶜ` in a Boolean algebra (typed `\^c`)
+-- complement: `sᶜ` for sets, `xᶜ` in a Boolean algebra
 class Compl (α : Type u) where
   compl : α → α
 

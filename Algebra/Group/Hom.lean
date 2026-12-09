@@ -86,7 +86,7 @@ def comp (g : N →* P) (f : M →* N) : M →* P where
     rw [MonoidHom.map_mul f]
     rw [MonoidHom.map_mul g]
 
--- `g ∘* f` (typed `\o*`) for `g.comp f` (not in Mathlib, which writes `.comp`).
+-- `g ∘* f` for `g.comp f` (not in Mathlib, which writes `.comp`).
 infixr:90 " ∘* " => MonoidHom.comp
 
 theorem comp_apply (g : N →* P) (f : M →* N) (x : M) : (g ∘* f) x = g (f x) :=

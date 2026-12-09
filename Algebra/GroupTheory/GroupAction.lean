@@ -9,7 +9,7 @@ Mathlib: `Mathlib/Algebra/Group/Action/Defs.lean` (`MulAction`, `smul_smul`, …
 `Mathlib/GroupTheory/GroupAction/Defs.lean` (`orbit`, `stabilizer`, `orbitRel`),
 `Mathlib/GroupTheory/GroupAction/Quotient.lean` (`orbitEquivQuotientStabilizer`).
 
-An action of `G` on a type `α` is an operation `g • a : α` (core's `SMul`, typed `\bu`) with
+An action of `G` on a type `α` is an operation `g • a : α` (core's `SMul`) with
 `1 • a = a` and `(g * h) • a = g • (h • a)`. Mathlib asks only for a monoid; here `G` is a
 group, so every `g • ·` is a bijection (`inv_smul_smul`).
 

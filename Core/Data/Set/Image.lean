@@ -38,7 +38,7 @@ def range (f : α → β) : Set β :=
 /-- `f '' s`: the image of `s` under `f` -/
 infixl:80 " '' " => image
 
-/-- `f ⁻¹' t`: the preimage of `t` under `f` (typed `\-1'`) -/
+/-- `f ⁻¹' t`: the preimage of `t` under `f` -/
 infixl:80 " ⁻¹' " => preimage
 
 /-! ### Membership: the interface -/
