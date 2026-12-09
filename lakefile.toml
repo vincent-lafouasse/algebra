@@ -14,7 +14,8 @@ linter.missingDocs = false
 # no "declaration uses `sorry`" warnings: `scripts/check.py` counts stubs from the axioms instead
 warn.sorry = false
 
-# meta-Lean that the libraries use (`lemma`, tactics, attributes). Imports nothing but Lean.
+# meta-Lean that imports nothing but Lean (`lemma`, `to_additive`, attributes). Tactics about
+# algebraic classes live with those classes (`Algebra/Tactic/`).
 [[lean_lib]]
 name = "Base"
 

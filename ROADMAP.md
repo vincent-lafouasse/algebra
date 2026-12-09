@@ -369,7 +369,8 @@ avoids it with algebraic lattices (`Applications`).
 
 ### Normalisation tactics
 
-In `Base`, alongside `to_additive`. Mathlib's names:
+Each in the library of the classes it handles, at Mathlib's `Tactic/` path (`Algebra/Tactic/Group.lean`);
+`Base` only for what imports nothing but Lean. Mathlib's names:
 - `group`: equalities in groups, exponents included (⇒ `zpow` ✓; Mathlib normalises the
   exponents with `ring`). Next: a `macro` over a `register_simp_attr` set
 - `abel`: commutative additive monoids and groups (⇒ `to_additive`, `nsmul`/`zsmul`)
