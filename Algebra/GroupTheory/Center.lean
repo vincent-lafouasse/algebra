@@ -56,8 +56,7 @@ theorem CommGroup.center_eq_top {G : Type u} [CommGroup G] : Subgroup.center G =
   exact Commute.all x g
 
 -- (not in Mathlib) conjugation by g is the identity exactly when g is central
-theorem MulAut.ker_conj {G : Type u} [Group G] :
-    MulAut.conj.ker = Subgroup.center G := by
+theorem MulAut.ker_conj {G : Type u} [Group G] : MulAut.conj.ker = Subgroup.center G := by
   apply Subgroup.ext
   intro z
   rw [MonoidHom.mem_ker]
