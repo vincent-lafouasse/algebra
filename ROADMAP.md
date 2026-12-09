@@ -343,8 +343,8 @@ fixed-point theorem); countability (`ℕ × ℕ ≃ ℕ`, ℚ countable, **ℝ u
 well-ordering theorem** (⇒ Zorn).
 
 **Topology** (in `Core`; set theory and order, no ε): `TopologicalSpace` as open sets, the
-discrete topology, continuity, compactness (finite subcovers), topological groups. Filters and
-limits: see Decisions pending. "Discrete subgroups of ℝⁿ are lattices" ⇒ ℝ's metric; crystallography
+discrete topology, continuity, compactness (finite subcovers), topological groups. A cap of the
+library: beyond it is the analysis repo. Filters and limits: see Decisions pending. "Discrete subgroups of ℝⁿ are lattices" ⇒ ℝ's metric; crystallography
 avoids it with algebraic lattices (`Applications`).
 
 **Metric tower** (in `Core`, ⇒ ℝ): Mathlib builds it bottom-up, `TopologicalSpace` →
