@@ -6,8 +6,7 @@ import Core.Order.Notation
 Mathlib: `Mathlib/Order/BoundedOrder/Basic.lean` (`OrderTop`, `OrderBot`, `le_top`, `bot_le`,
 `top_le_iff`, …), `Mathlib/Order/BoundedOrder/Lattice.lean` (`inf_top_eq`, `inf_bot_eq`, …).
 
-`OrderTop α`: `⊤` is above everything; `OrderBot α`: `⊥` is below everything. Stated once here,
-they apply to every bounded order: sets, subgroups, and every complete lattice. -/
+`OrderTop α`: `⊤` is above everything; `OrderBot α`: `⊥` is below everything. -/
 
 universe u
 

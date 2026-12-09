@@ -136,7 +136,7 @@ theorem one_eq_mk_one : (1 : ConjClasses G) = ConjClasses.mk 1 :=
 theorem mk_eq_mk_iff_isConj {a b : G} : ConjClasses.mk a = ConjClasses.mk b ↔ IsConj a b :=
   sorry
 
--- to prove something for every class, prove it for every `mk a`
+-- induction on classes
 theorem forall_isConj {p : ConjClasses G → Prop} : (∀ q, p q) ↔ ∀ a, p (ConjClasses.mk a) :=
   sorry
 

@@ -12,21 +12,8 @@ A `Setoid α` is a relation `r` on `α` with a proof `iseqv` that it is an equiv
 `a : α`, and `⟦a⟧ = ⟦b⟧` exactly when `a ≈ b`. Both `G ⧸ H` and `ConjClasses G` are built this
 way.
 
-Core already has the primitives:
-- `Quotient.mk s a`, the class of `a`;
-- `Quotient.sound : a ≈ b → ⟦a⟧ = ⟦b⟧` and `Quotient.exact : ⟦a⟧ = ⟦b⟧ → a ≈ b`;
-- `Quotient.lift f h`: a function on classes, from `f` on representatives and a proof `h`
-  that `f` doesn't depend on the choice; `Quotient.lift₂` for two arguments;
-- `Quotient.ind`, `Quotient.inductionOn`, `Quotient.inductionOn₂`: to prove something for every
-  class, prove it for every `⟦a⟧`;
-- `Quotient.exists_rep : ∃ a, ⟦a⟧ = q`.
-
 Naming, in this library: `a b : α` are elements (representatives), `q q₁ q₂` classes, and
-`qa` the class of a given `a` (`hqa : ⟦a⟧ = qa`).
-
-The lemmas here are `My.Quotient.eq` etc. Inside `namespace My`, `Quotient.eq` names this one,
-but dot notation on `q : Quotient s` looks in core's namespace: write `Quotient.out q`, not
-`q.out`. -/
+`qa` the class of a given `a` (`hqa : ⟦a⟧ = qa`). -/
 
 universe u v w
 
@@ -36,12 +23,7 @@ variable {α : Sort u} {β : Sort v}
 
 /-! ### Notation -/
 
--- `s x y` for `s.r x y`; goals print it `↑s x y`, showing that a setoid is used as a
--- relation. Registered by hand: `Setoid` is a class, so in `@Setoid.r α s x y` the setoid `s`
--- is instance-implicit, and a plain `attribute [coe]` takes the first explicit argument (`x`)
--- as the one coerced, printing `↑x y`. Here it is argument 1 (`numArgs := 2`: `α` and `s`).
--- Mathlib registers it as `.coeFun`, which prints `s x y` with no arrow (not in Mathlib: `.coe`,
--- for the arrow).
+-- `s x y` for `s.r x y`, printed `↑s x y` (Mathlib: `.coeFun`, printed `s x y`)
 run_cmd
   Lean.Elab.Command.liftTermElabM do
       Lean.Meta.registerCoercion ``Setoid.r (some { numArgs := 2, coercee := 1, type := .coe })
@@ -174,9 +156,7 @@ Mathlib: `Quot.map` in `Mathlib/Data/Quot.lean`; `congr`, `congrRight`, `congrLe
 
 `Quot.congr` is the general one: an equivalence `e : α ≃ β` that turns `ra` into `rb` passes to
 the quotients. `congrRight` is the case `e = Equiv.refl`: one type, two relations relating the
-same pairs. The `Quotient` versions are the `Quot` ones for setoids. (A `rw` along the relations
-would also turn `Quot r` into `Quot r'`, but then terms get stuck on `Eq.mpr` and stop
-computing; these are honest functions, and `congr_mk` is `rfl`.) -/
+same pairs. The `Quotient` versions are the `Quot` ones for setoids. -/
 
 namespace Quot
 

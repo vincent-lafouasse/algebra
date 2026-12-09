@@ -12,8 +12,7 @@ explains the reversed order in `Equiv.mulRight_mul`: right translation is a hom 
 
 Mathlib defines `MulOpposite α` as a `def` over a one-field structure, with `op` and `unop`
 as `def`s; here it is the structure itself, with constructor `op` and field `unop` (not in
-Mathlib). `op` is a different type on purpose: Lean must not confuse `a * b` in `G` with
-`op a * op b` in `Gᵐᵒᵖ`. -/
+Mathlib). -/
 
 universe u
 

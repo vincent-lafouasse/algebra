@@ -4,8 +4,7 @@ import Core.Data.Set.Lattice
 
 Mathlib: `Mathlib/Order/Disjoint.lean`, `Mathlib/Data/Set/Disjoint.lean` (`Set.disjoint_left`).
 
-`Disjoint a b`: the only thing below both is `⊥`. For sets that is "no common element".
-Double cosets use it: two double cosets are equal or disjoint. -/
+`Disjoint a b`: the only thing below both is `⊥`. For sets that is "no common element". -/
 
 universe u
 

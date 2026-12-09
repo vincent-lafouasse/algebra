@@ -4,8 +4,7 @@ import Core.Order.Defs.PartialOrder
 
 Mathlib: `Mathlib/Order/Monotone/Defs.lean`.
 
-`Monotone f`: `a ≤ b → f a ≤ f b`. `Antitone f`: the order is reversed, `a ≤ b → f b ≤ f a`.
-Both are stated with `⦃a b⦄`, so `hf h` works directly on `h : a ≤ b`. -/
+`Monotone f`: `a ≤ b → f a ≤ f b`. `Antitone f`: the order is reversed, `a ≤ b → f b ≤ f a`. -/
 
 universe u v w
 

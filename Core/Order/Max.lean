@@ -6,8 +6,7 @@ Mathlib: `Mathlib/Order/Max.lean` (`IsMax`, `IsTop`, …), `Mathlib/Order/Minima
 (`Maximal`, `Minimal`).
 
 `IsMax a`: nothing is above `a` (Mathlib spells it `∀ ⦃b⦄, a ≤ b → b ≤ a`, without `<`).
-`IsTop a`: `a` is above everything, which is stronger. Zorn gives the weak one: a maximal
-ideal is `IsMax` among proper ideals, but there can be many.
+`IsTop a`: `a` is above everything, which is stronger.
 
 `Maximal P x`: `x` is maximal among the elements satisfying `P`.
 

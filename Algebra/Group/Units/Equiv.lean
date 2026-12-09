@@ -6,8 +6,7 @@ Mathlib: `Mathlib/Algebra/Group/Units/Equiv.lean`.
 
 Left translation `x ↦ a * x` is a permutation of `G`, with inverse `x ↦ a⁻¹ * x`: that is
 `Equiv.mulLeft a`. It is *not* a hom (it sends `1` to `a`), so it lives in `Perm G`, not in
-`MulAut G`. How translations compose (`mulLeft_mul`, …) needs the group `Perm G`, so it is in
-`Algebra/Group/End.lean`. -/
+`MulAut G`. -/
 
 universe u
 

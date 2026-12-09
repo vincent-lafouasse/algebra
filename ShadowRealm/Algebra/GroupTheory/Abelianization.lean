@@ -6,8 +6,7 @@ import Algebra.GroupTheory.QuotientGroup.Basic
 Mathlib: `Mathlib/GroupTheory/Abelianization/Defs.lean`.
 
 Quotienting by the commutator subgroup forces everything to commute, and nothing more: every
-hom from `G` to a commutative group factors through `Gᵃᵇ`, uniquely (`lift`). It is the
-"best commutative approximation" of `G`.
+hom from `G` to a commutative group factors through `Gᵃᵇ`, uniquely (`lift`).
 
 Mathlib states `lift` for `[Group A] [IsMulCommutative A]`; here `[CommGroup A]`. -/
 

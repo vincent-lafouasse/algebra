@@ -6,8 +6,7 @@ Mathlib: `Mathlib/Logic/Relation.lean` (`ReflTransGen`, `EqvGen`, `Join`), `Math
 (`Quot.eq`).
 
 `EqvGen r` is the smallest equivalence relation containing `r`. `Quot r` works for *any* relation `r`, not just an equivalence, and
-`Quot.mk r a = Quot.mk r b` holds exactly when `EqvGen r a b` (`Quot.eq`). The hard direction,
-`eqvGen_exact`, lifts `Quot r` into a second quotient, by `EqvGen.setoid r`.
+`Quot.mk r a = Quot.mk r b` holds exactly when `EqvGen r a b` (`Quot.eq`).
 
 `ReflTransGen r` ("zero or more `r`-steps") is what the free group uses: a word reduces to another
 by a chain of cancellations.

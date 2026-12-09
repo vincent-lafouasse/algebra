@@ -9,14 +9,14 @@ Mathlib: `Mathlib/Order/GaloisConnection/Defs.lean`.
 Examples: image and preimage of sets (`Set.image_subset_iff`), `map f` and `comap f` of
 subgroups (`Subgroup.gc_map_comap`), `closure` and the carrier of a subgroup.
 
-Everything follows from the one equivalence, at `a := u b` or `b := l a` and `le_refl`:
+Consequences:
 - `le_u_l : a ≤ u (l a)` and `l_u_le : l (u b) ≤ b`;
 - `monotone_l`, `monotone_u`;
 - in a partial order, `u (l (u b)) = u b` and `l (u (l a)) = l a`.
 
 A Galois *insertion* is a connection where `l ∘ u` is the identity: `β` sits inside `α` as the
 "closed" elements. `closure` and the carrier make `Subgroup G` one inside `Set G`
-(`Subgroup.gi`), and that alone builds the complete lattice of subgroups in Mathlib. The
+(`Subgroup.gi`). The
 `choice` field lets `l` be computed on elements already known to be closed. -/
 
 universe u v w

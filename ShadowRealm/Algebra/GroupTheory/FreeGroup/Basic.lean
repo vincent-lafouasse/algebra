@@ -16,7 +16,7 @@ The free group on `α` is words in the letters `x` and `x⁻¹` (`x : α`), wher
 when two words are equal in it.
 
 The universal property (`lift`): a map `α → G` into any group extends to exactly one hom
-`FreeGroup α →* G`. That is what "free" means: no relations beyond the group axioms.
+`FreeGroup α →* G`.
 
 The main theorem is that two words are equal in `FreeGroup α` iff they reduce to a common word
 (`Red.exact`), which rests on Church–Rosser for `Red` (`church_rosser`): two reductions of the

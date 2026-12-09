@@ -18,8 +18,7 @@ that holds in any monoid is stated for `[Monoid M]`, and groups get it through
 (`mul_left_cancel`), `a * b = a ↔ b = 1`, and the uniqueness of inverses all fail in monoids.
 In the monoid `ℕ → ℕ` under composition, a surjection has many right inverses.
 
-`mul_one` and `mul_inv_cancel` follow from the other three, so an instance should not prove
-them by hand: `Group.ofLeftAxioms` and `Group.ofRightAxioms` (in
+`mul_one` and `mul_inv_cancel` follow from the other three: `Group.ofLeftAxioms` and `Group.ofRightAxioms` (in
 `Algebra/Group/MinimalAxioms.lean`) build a group from three of the five.
 
 A group is also a `Loop` (`Group.toLoop`), and an associative loop is a group (`Group.ofLoop`):

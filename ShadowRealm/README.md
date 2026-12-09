@@ -9,9 +9,7 @@ To bring a file back: move it to the same path at the root, add its `import` to 
 imports may include other files still here: bring those first. Their entries in `ROADMAP.md`
 (○, stubbed) still apply.
 
-Not here: all-stub files that a live file imports (`Pow`, `Opposite`, `Subgroup/Closure`,
-`Subgroup/ZPowers`, `Units/Equiv`, `Center`, `Finite/Defs`, `Nontrivial/Defs`, `Fin/Embedding`,
-`CompleteLattice/Defs`, `Order/Hom/Basic`).
+Not here: all-stub files that a live file imports.
 
 | File | Contents | Mathlib |
 |---|---|---|

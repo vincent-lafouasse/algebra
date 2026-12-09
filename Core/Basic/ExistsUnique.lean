@@ -3,8 +3,7 @@
 Mathlib: `Mathlib/Basic/ExistsUnique.lean` (core Lean has no `∃!`).
 
 `∃! x, p x` says there is an `x` with `p x`, and any `y` with `p y` is that `x`. The bounded form
-`∃! x ∈ s, p x` means `∃! x, x ∈ s ∧ p x`. Use it through `intro`, `exists` and `unique` rather
-than by unfolding.
+`∃! x ∈ s, p x` means `∃! x, x ∈ s ∧ p x`.
 
 Not in Mathlib's form: the notation here takes a single identifier (`∃! x, …`, `∃! x : α, …`,
 `∃! x ∈ s, …`); Mathlib also accepts general binders and binder predicates (`∃! x ≤ n, …`). -/

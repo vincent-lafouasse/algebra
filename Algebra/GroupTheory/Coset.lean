@@ -18,7 +18,7 @@ The two decompositions of `G` agree exactly when `H` is normal (`normal_iff_eq_c
 *décomposition propre*, the first notion in his letter to Chevalier.
 
 `leftRel H` is the relation "same left coset", `x ~ y ↔ x⁻¹ * y ∈ H`, packaged as a
-`Setoid` (core's structure: a relation `r` with a proof `iseqv` that it is an equivalence).
+`Setoid`.
 Its quotient is `G ⧸ H`, the set of left cosets (below); for `N` normal, it is a group
 (`Algebra/GroupTheory/QuotientGroup/Defs.lean`). -/
 
@@ -241,7 +241,7 @@ protected theorem eq {a b : G} : (a : G ⧸ H) = b ↔ a⁻¹ * b ∈ H := by
 theorem mk_surjective : Function.Surjective (mk : G → G ⧸ H) :=
   Quotient.mk_surjective
 
--- to prove something for every element of the quotient, prove it for every `↑a`
+-- induction on the quotient
 -- (Mathlib calls the hypothesis `H`; here that is the subgroup)
 theorem induction_on {C : G ⧸ H → Prop} (q : G ⧸ H) (h : ∀ a : G, C a) : C q := by
   let ⟨a, ha⟩ := Quotient.exists_rep q

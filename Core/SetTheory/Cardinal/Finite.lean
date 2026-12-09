@@ -5,14 +5,8 @@ import Core.Basic.Finite.Defs
 Mathlib: `Mathlib/SetTheory/Cardinal/Finite.lean`.
 
 `Nat.card α` is the number of elements of `α` if `α` is finite, and `0` if it is infinite. Mathlib
-defines it through cardinals (`Cardinal.toNat (Cardinal.mk α)`), which brings ordinals, Zorn and
-universe lifts along; here it is defined directly from `Fin`, with the same name, the same `0`
-convention and the same interface, so downstream statements (`Subgroup.index`,
-`Subgroup.card_subgroup_dvd_card`, `orderOf_dvd_card`, …) read as in Mathlib.
-
-Use it through the lemmas below, never by unfolding: `card_eq_of_equiv_fin` is the one that
-looks inside, and it is where pigeonhole (`Fin.equiv_iff_eq`) is needed, to make the `n`
-unique. -/
+defines it through cardinals (`Cardinal.toNat (Cardinal.mk α)`); here it is defined directly
+from `Fin`, with the same name, the same `0` convention and the same interface. -/
 
 universe u v
 
@@ -55,7 +49,7 @@ theorem finite_of_card_ne_zero (h : Nat.card α ≠ 0) : Finite α :=
 theorem card_pos_iff : 0 < Nat.card α ↔ Nonempty α ∧ Finite α :=
   sorry
 
--- the count of a product: what Lagrange's `G ≃ (G ⧸ H) × H` turns into `|G| = [G : H] · |H|`
+-- the count of a product
 theorem card_prod (α : Type u) (β : Type v) : Nat.card (α × β) = Nat.card α * Nat.card β :=
   sorry
 

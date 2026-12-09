@@ -1,7 +1,7 @@
 /-! # Lists: structural induction and `simp`
 
-`induction l with | nil => _ | cons x xs ih => _`, `simp [defs, ih]`, `simp only`, `simp?`
-(prints the lemmas `simp` used, so you can turn a `simp` into a `simp only`), `exact?`. -/
+`induction l with | nil => _ | cons x xs ih => _`, `simp [defs, ih]`, `simp only`, `simp?`,
+`exact?`. -/
 
 namespace Exercises.Lists
 
@@ -15,7 +15,7 @@ def rev : List α → List α
 theorem length_rev (l : List α) : (rev l).length = l.length :=
   sorry
 
--- you'll need associativity of `++`: find its name with `exact?` or `simp?`
+-- needs associativity of `++`
 theorem rev_append (l₁ l₂ : List α) : rev (l₁ ++ l₂) = rev l₂ ++ rev l₁ :=
   sorry
 

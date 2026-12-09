@@ -2,9 +2,7 @@
 
 Mathlib: `Mathlib/Basic/Nontrivial/Defs.lean`.
 
-A type is nontrivial when it has two distinct elements. A simple group is required to be
-nontrivial (the trivial group has only one normal subgroup, not two), so `IsSimpleGroup`
-extends this class. -/
+A type is nontrivial when it has two distinct elements. -/
 
 universe u
 

@@ -36,7 +36,7 @@ section
 variable {G : Type u} {α : Type v} [Group G] [MulAction G α]
 
 -- the axioms, as theorems outside the `MulAction` namespace (as in Mathlib)
--- `G` explicit (as in Mathlib): `one_smul G a`, since nothing in `a` tells Lean which group
+-- `G` explicit (as in Mathlib): `one_smul G a`
 variable (G) in
 theorem one_smul (a : α) : (1 : G) • a = a :=
   sorry
@@ -91,7 +91,7 @@ theorem orbit_eq_iff {a b : α} : orbit G a = orbit G b ↔ a ∈ orbit G b :=
 
 variable (G α)
 
--- `a ~ b` when `a ∈ orbit G b`: reflexive by `one_smul`, symmetric by `⁻¹`, transitive by `*`
+-- `a ~ b` when `a ∈ orbit G b`
 def orbitRel : Setoid α where
   r a b := sorry
   iseqv := sorry
@@ -127,7 +127,7 @@ theorem mem_fixedPoints {a : α} : a ∈ fixedPoints G α ↔ ∀ g : G, g • a
 /-! ### Orbit–stabilizer
 
 The orbit is a set, so its type is the subtype `{b // b ∈ orbit G a}` (Mathlib writes
-`orbit G a`, coerced to a type). See the hints at the top. -/
+`orbit G a`, coerced to a type). -/
 
 variable (G)
 
@@ -194,7 +194,7 @@ instance Group.toMulAction : MulAction G G :=
 theorem smul_eq_mul (g x : G) : g • x = g * x :=
   sorry
 
--- the action on itself is faithful: compare at `1` (Mathlib: for any `MulOneClass`)
+-- the action on itself is faithful (Mathlib: for any `MulOneClass`)
 instance : FaithfulSMul G G :=
   sorry
 

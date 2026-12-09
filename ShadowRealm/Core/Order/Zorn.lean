@@ -5,9 +5,7 @@ import Core.Order.Max
 
 Mathlib: `Mathlib/Order/Preorder/Chain.lean` (`IsChain`), `Mathlib/Order/Zorn.lean`.
 
-If every chain has an upper bound, there is a maximal element. It is proved from
-`Classical.choice`, and it is what makes infinite objects exist: a basis of every vector space,
-a maximal ideal in every nonzero ring (Krull), an algebraic closure of every field.
+If every chain has an upper bound, there is a maximal element.
 
 `isChain_def` is not in Mathlib, where `IsChain` unfolds by `Iff.rfl`. -/
 

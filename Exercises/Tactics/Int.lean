@@ -6,7 +6,7 @@ on the `Nat` inside, `nofun`/`injection` on constructors, and rewriting between 
 and `↑n` (`Int.ofNat_eq_natCast`).
 
 Each statement here is already in core under the name in the comment: prove it without that
-lemma (the primed name avoids the clash). -/
+lemma. -/
 
 namespace Exercises.Int
 

@@ -125,8 +125,7 @@ theorem InvOn.bijOn {f : α → β} {f' : β → α} {s : Set α} {t : Set β} (
     (hf : MapsTo f s t) (hf' : MapsTo f' t s) : BijOn f s t :=
   sorry
 
-/-- A bijection between sets is a bijection between their types. Build it from
-`MapsTo.restrict` and `Equiv.ofBijective`: the work is showing the restriction is bijective. -/
+/-- A bijection between sets is a bijection between their types. -/
 noncomputable def BijOn.equiv (f : α → β) {s : Set α} {t : Set β} (h : BijOn f s t) : s ≃ t :=
   sorry
 

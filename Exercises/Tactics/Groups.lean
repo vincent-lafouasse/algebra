@@ -14,7 +14,7 @@ variable {G : Type} [Group G]
 theorem reassoc (a b c d : G) : (a * b) * (c * d) = a * (b * c) * d :=
   sorry
 
--- cancellation lemmas in a `simp only`; `simp?` would tell you which ones
+-- cancellation lemmas in a `simp only`
 theorem telescope (a b : G) : a * b * b⁻¹ * a⁻¹ = 1 :=
   sorry
 

@@ -5,8 +5,7 @@ import Core.Logic.Function.Conjugate
 
 Mathlib: `Mathlib/Algebra/Group/Commute/Defs.lean`, `Mathlib/Algebra/Group/Commute/Basic.lean`.
 
-`Commute a b` says `a * b = b * a`. It is a definition, so that lemmas about it can be used
-with dot notation (`h.symm`, `h.inv_right`); `commute_iff_eq` is the way in and out.
+`Commute a b` says `a * b = b * a`; `commute_iff_eq` is the way in and out.
 (Mathlib defines it as `SemiconjBy a b b`, which unfolds to the same equation.) -/
 
 universe u
@@ -140,7 +139,7 @@ theorem inv_right_self (a : G) : Commute a a⁻¹ :=
 theorem inv_inv (h : Commute a b) : Commute a⁻¹ b⁻¹ :=
   h |> inv_left |> inv_right
 
--- oriented like Mathlib's: the inverses are on the left, so `rw` removes them
+-- oriented like Mathlib's: the inverses on the left
 theorem inv_inv_iff : Commute a⁻¹ b⁻¹ ↔ Commute a b := by rw [inv_left_iff, inv_right_iff]
 
 -- conjugating b by an element it commutes with does nothing

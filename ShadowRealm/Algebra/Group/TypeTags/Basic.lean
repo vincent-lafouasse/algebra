@@ -10,7 +10,7 @@ copy of `ℤ` whose `*` is `+`, `1` is `0` and `⁻¹` is `-`. `ofAdd` and `toAd
 are the identity underneath: `ofAdd (x + y) = ofAdd x * ofAdd y`.
 
 Mathlib makes `Multiplicative α` a group for any additive group `α`; here only
-`Multiplicative ℤ` is (not in Mathlib: the instance is for `ℤ` only). -/
+`Multiplicative ℤ` is. -/
 
 universe u
 

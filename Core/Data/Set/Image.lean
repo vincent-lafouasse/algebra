@@ -15,8 +15,7 @@ For `f : α → β`:
 Preimage is the well-behaved one: it commutes with `∩` and `∪` on the nose. Image commutes
 with `∪` but only gets `⊆` for `∩`; equality needs `f` injective.
 
-`image_subset_iff` is the key fact: `f '' s ⊆ t ↔ s ⊆ f ⁻¹' t`. Many of the others follow
-from it. -/
+`image_subset_iff`: `f '' s ⊆ t ↔ s ⊆ f ⁻¹' t`. -/
 
 universe u v w
 

@@ -22,8 +22,7 @@ variable {G : Type u} {H : Type v} [Group G] [Group H]
 /-! ### The universal property -/
 
 -- `φ` is constant on the cosets of any `N ≤ ker φ`: the condition for `φ` to descend to `G ⧸ N`
--- (not in Mathlib, where `lift` goes through congruence relations, `Con`). `a b` explicit, the
--- shape `Quotient.lift` asks for.
+-- (not in Mathlib, where `lift` goes through congruence relations, `Con`).
 theorem eq_of_leftRel_of_le_ker {N : Subgroup G} {φ : G →* H} (HN : N ≤ φ.ker) (a b : G)
     (h : leftRel N a b) : φ a = φ b := by
   replace h : a⁻¹ * b ∈ φ.ker := HN h
@@ -144,8 +143,7 @@ end Map
 
 `H ⧸ (H ∩ N) ≃* HN ⧸ N`, for `N` normal. `H ∩ N` and `N` are written `N.subgroupOf H` and
 `N.subgroupOf (H ⊔ N)`: subgroups of `↥H` and of `↥(H ⊔ N)`, since a quotient `K ⧸ L` needs
-`L` to be a subgroup of `K`. Proof idea: the first isomorphism theorem, for
-`H → H ⊔ N → (H ⊔ N) ⧸ N`. -/
+`L` to be a subgroup of `K`. -/
 
 section SndIsomorphismThm
 
@@ -160,8 +158,7 @@ end SndIsomorphismThm
 /-! ### The third isomorphism theorem
 
 `(G ⧸ N) ⧸ (K ⧸ N) ≃* G ⧸ K`, for `N ≤ K` both normal. `K ⧸ N` is written
-`K.map (mk' N)`: the image of `K` in `G ⧸ N`. Proof idea: `map N K (MonoidHom.id G) h`
-is surjective, with kernel `K.map (mk' N)`. -/
+`K.map (mk' N)`: the image of `K` in `G ⧸ N`. -/
 
 section ThirdIsoThm
 

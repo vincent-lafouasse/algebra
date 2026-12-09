@@ -10,8 +10,6 @@ Mathlib: `Mathlib/Order/FixedPoints.lean`, `Mathlib/Logic/Function/Defs.lean` (`
 In a complete lattice, a monotone `f` has a least fixed point
 `lfp f = sInf {a | f a ≤ a}` and a greatest one, `gfp f = sSup {a | a ≤ f a}`.
 
-Mathlib proves Schröder–Bernstein with a fixed point of a monotone map on `Set α` (`F.lfp`).
-
 Mathlib bundles `lfp` itself as a monotone map, `(α →o α) →o α`; here it is a plain function on
 `α →o α`. -/
 

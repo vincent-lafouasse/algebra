@@ -8,15 +8,10 @@ Mathlib: `Mathlib/Basic/SetLike/Basic.lean`.
 A `SetLike A B` instance says: an `A` is a set of `B`s with extra structure, and the extra
 structure is a property, not data. Two `A`s with the same carrier are equal
 (`coe_injective`). `Subgroup G`, `Submonoid M`, `Ideal R`, `Submodule R M` and
-`IntermediateField K L` are all instances, and each gets `∈`, `↑s : Set B`, `↥s` and the
-lemmas below once, instead of copying them structure by structure.
-
-The payoff for statements like `map_map`: two subobjects are equal as soon as their carriers
-are (`ext'`), so an equation of subgroups can be proved as an equation of sets.
+`IntermediateField K L` are all instances, with `∈`, `↑s : Set B` and `↥s`.
 
 The order (below): `≤` is inclusion. `IsMemLE A B` records `p ≤ q ↔ ∀ x, x ∈ p → x ∈ q`, and
-`coe_subset_coe` is proved once for any such `A`. `PartialOrder.ofSetLike` builds the order; a
-structure opts in with `instance : PartialOrder A := PartialOrder.ofSetLike A`. -/
+`coe_subset_coe` holds for any such `A`. `PartialOrder.ofSetLike` builds the order. -/
 
 universe u v
 
@@ -30,8 +25,6 @@ namespace SetLike
 
 variable {A : Type u} {B : Type v} [SetLike A B]
 
--- explicit `[SetLike A B]` on the instances, not the section `variable`: an instance body that
--- doesn't mention it (e.g. a `sorry` stub) would drop it, leaving nothing to determine `B`
 instance {A : Type u} {B : Type v} [SetLike A B] : CoeTC A (Set B) :=
   CoeTC.mk SetLike.coe
 
@@ -67,9 +60,7 @@ theorem mem_coe {x : B} : x ∈ (p : Set B) ↔ x ∈ p :=
 theorem mem_of_subset {s : Set B} (hp : s ⊆ (p : Set B)) {x : B} (hx : x ∈ s) : x ∈ p :=
   hp hx
 
-/-! ### Elements of `↥p`
-
-An element `x : ↥p` is a pair `⟨val, property⟩`; `(x : B)` is its `val`. -/
+/-! ### Elements of `↥p` -/
 
 -- an element of `↥p`, read as a `B`, is in `p`
 theorem coe_mem (x : p) : (x : B) ∈ p :=

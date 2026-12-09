@@ -7,8 +7,7 @@ Mathlib: `Mathlib/SetTheory/Cardinal/SchroederBernstein.lean`.
 
 Injections both ways give a bijection. Mathlib states it for embeddings and proves it with a
 least fixed point on `Set α`; here it is stated for plain functions (Mathlib's exact statement
-takes `Function.Injective` hypotheses too), and nothing beyond `Set`, `invFun` and `Nat`
-recursion is needed. -/
+takes `Function.Injective` hypotheses too). -/
 
 universe u v
 

@@ -30,8 +30,7 @@ theorem mk_one : ((1 : G) : G ⧸ N) = 1 :=
 -- from here on, `*` and `⁻¹` need `N` normal
 variable [nH : N.Normal]
 
--- `Quotient.lift₂ f h` defines a function on two classes from `f` on representatives;
--- `h` says `f` doesn't depend on the choice of representatives: that is where normality is used
+-- well defined because `N` is normal
 instance : Mul (G ⧸ N) := by
   apply Mul.mk
   let mul : G → G → G := (· * ·)

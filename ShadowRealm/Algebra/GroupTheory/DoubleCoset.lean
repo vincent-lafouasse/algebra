@@ -14,8 +14,7 @@ partition `G`: two double cosets are equal or disjoint. Mathlib's setoid is
 coset.
 
 With `H = ⊥` they are the left cosets `a K`, and with `K = ⊥` the right cosets `H a`
-(`bot_rel_eq_leftRel`, `rel_bot_eq_right_group_rel`). They are a counting tool:
-Sylow's theorems and Mackey's formula split `G` into double cosets. -/
+(`bot_rel_eq_leftRel`, `rel_bot_eq_right_group_rel`). -/
 
 universe u
 

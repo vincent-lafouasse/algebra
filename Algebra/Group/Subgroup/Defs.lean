@@ -34,7 +34,6 @@ variable {G : Type u} [Group G]
 attribute [coe] Subgroup.carrier
 
 -- the carrier is the underlying set, and it determines the subgroup (the other fields are proofs).
--- Gives `x ∈ H`, `(H : Set G)` and `↥H`.
 instance : SetLike (Subgroup G) G :=
   let coe : Subgroup G → Set G := Subgroup.carrier
   let coe_injective : Function.Injective coe := by
@@ -64,9 +63,7 @@ theorem ext_iff {H K : Subgroup G} : H = K ↔ ∀ x, x ∈ H ↔ x ∈ K := by
   subst he
   rfl
 
-/-! ### Membership: the unprimed API
-
-`H` is explicit, so `H.one_mem` and `H.inv_mem h` read well with dot notation. -/
+/-! ### Membership: the unprimed API -/
 
 section Membership
 
@@ -164,7 +161,7 @@ instance toGroup : Group H :=
   let this_inv_mul_cancel : ∀ x : H, x⁻¹ * x = 1 := λ ⟨x, _⟩ => Subtype.ext <| inv_mul_cancel x
   Group.ofLeftAxioms this_mul_assoc this_one_mul this_inv_mul_cancel
 
--- the operations of `↥H` are those of `G` (`↑x` is `x.val`; equality in `↥H` is `Subtype.ext`)
+-- the operations of `↥H` are those of `G`
 theorem coe_mul (x y : H) : ((x * y : H) : G) = x * y :=
   rfl
 

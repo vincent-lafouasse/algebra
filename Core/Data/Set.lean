@@ -6,8 +6,7 @@ Mathlib: `Mathlib/Data/Set/Defs.lean`, `Mathlib/Data/Set/Basic.lean`.
 
 A set of elements of `α` is a predicate on `α`, wrapped in a structure: `Set.ofPred p` builds
 one, and the field `s.Mem` gets the predicate back. Being a structure (not `def Set := α → Prop`),
-`Set α` does not unfold to a function: go through `a ∈ s` and
-`{x | p x}` (which is `ofPred`), and use the `mem_` lemmas. -/
+`Set α` does not unfold to a function. -/
 
 universe u
 
@@ -36,7 +35,7 @@ macro_rules
   | `({$x:ident | $p}) => `(ofPred λ $x:ident => $p)
   | `({$x:ident : $t | $p}) => `(ofPred λ $x:ident : $t => $p)
 
--- the defining property of `{x | p x}` (an `=` of Props, so it `rw`s like an iff)
+-- the defining property of `{x | p x}`
 theorem mem_ofPred_eq {x : α} {p : α → Prop} : (x ∈ {y | p y}) = p x :=
   rfl
 
@@ -60,8 +59,7 @@ theorem ext_iff {s t : Set α} : s = t ↔ ∀ x, x ∈ s ↔ x ∈ t := by
 protected def Subset (s₁ s₂ : Set α) : Prop :=
   ∀ ⦃a⦄, a ∈ s₁ → a ∈ s₂
 
--- `≤` first, then `⊆` as the same relation (Mathlib's order: it helps the unifier when lattice
--- lemmas meet subset hypotheses). `s ≤ t` and `s ⊆ t` are interchangeable by `Iff.rfl`.
+-- `≤` first, then `⊆` as the same relation (Mathlib's order)
 instance : LE (Set α) :=
   LE.mk Set.Subset
 
@@ -102,9 +100,7 @@ theorem mem_empty_iff_false (x : α) : x ∈ (∅ : Set α) ↔ False :=
 `↥s` is the subtype `{x // x ∈ s}`: an element is a value with a proof that it lies in `s`
 (the same move as `↥H` for a subgroup). -/
 
--- (Mathlib: `Set.Elem`, with the same coercion). Reducible, as in Mathlib, so that instances
--- for subtypes (e.g. the order `Subtype.le`) apply to `↥s`; `coe` makes goals print `↥s`
--- instead of `Set.Elem s`.
+-- (Mathlib: `Set.Elem`, with the same coercion)
 @[coe, reducible]
 def Elem (s : Set α) : Type u :=
   { x // x ∈ s }
@@ -112,17 +108,14 @@ def Elem (s : Set α) : Type u :=
 instance : CoeSort (Set α) (Type u) :=
   CoeSort.mk Elem
 
-/-! ### `⊆` is a partial order
-
-There is no dot notation on `h : s ⊆ t` (its head is `HasSubset.Subset`, not `Set`): write
-`Subset.trans h h'`. -/
+/-! ### `⊆` is a partial order -/
 
 protected theorem Subset.refl (s : Set α) : s ⊆ s := λ _ h => h
 
 protected theorem Subset.trans {s t u : Set α} (hst : s ⊆ t) (htu : t ⊆ u) : s ⊆ u := λ _ hs =>
   hs |> hst |> htu
 
--- the way to prove two sets equal by double inclusion
+-- double inclusion
 protected theorem Subset.antisymm {s t : Set α} (hst : s ⊆ t) (hts : t ⊆ s) : s = t :=
   Set.ext λ x => Iff.intro (@hst x) (@hts x)
 
@@ -154,7 +147,7 @@ instance : SDiff (Set α) :=
 theorem mem_inter_iff (x : α) (s t : Set α) : x ∈ s ∩ t ↔ x ∈ s ∧ x ∈ t :=
   Iff.rfl
 
--- the introduction form: everything implicit, inferred from the two memberships
+-- the introduction form
 theorem mem_inter {x : α} {a b : Set α} (ha : x ∈ a) (hb : x ∈ b) : x ∈ a ∩ b :=
   mem_inter_iff x a b |> Iff.mpr <| And.intro ha hb
 
@@ -202,7 +195,7 @@ theorem sdiff_subset {s t : Set α} : s \ t ⊆ s := λ x h =>
 Mathlib: `Mathlib/Data/Set/Defs.lean` (`Set.Nonempty`), `Mathlib/Logic/Pairwise.lean`
 (`Set.Pairwise`). -/
 
--- `s` has an element (Mathlib prefers it to `s ≠ ∅`: it is positive, and gives a witness)
+-- `s` has an element
 protected def Nonempty (s : Set α) : Prop :=
   ∃ x : α, x ∈ s
 

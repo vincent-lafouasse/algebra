@@ -23,7 +23,7 @@ def Inn : Subgroup (MulAut G) :=
 
 variable {G}
 
--- the interface: read membership through this, not through `range` (not in Mathlib)
+-- the interface (not in Mathlib)
 theorem mem_inn_iff {φ : MulAut G} : φ ∈ Inn G ↔ ∃ g : G, MulAut.conj g = φ :=
   sorry
 
@@ -40,14 +40,12 @@ variable (G)
 def Out : Type u :=
   MulAut G ⧸ Inn G
 
--- `Out G` is the quotient group, unfolded once (`inferInstanceAs` finds `Quotient.group`)
+-- `Out G` is the quotient group
 instance : Group (Out G) :=
   sorry
 
 /-- `G ⧸ Z(G) ≃* Inn(G)` (not in Mathlib under this name). The first isomorphism theorem
-applied to `MulAut.conj`, whose kernel is the center (`MulAut.ker_conj`). The two quotients
-`G ⧸ ker conj` and `G ⧸ center G` are different types, related by the equation
-`ker conj = center G`. -/
+applied to `MulAut.conj`, whose kernel is the center (`MulAut.ker_conj`). -/
 noncomputable def quotientCenterEquivInn : G ⧸ Subgroup.center G ≃* Inn G :=
   sorry
 

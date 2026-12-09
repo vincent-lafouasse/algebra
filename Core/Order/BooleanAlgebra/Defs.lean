@@ -7,14 +7,12 @@ Mathlib: `Mathlib/Order/BooleanAlgebra/Defs.lean` (the class),
 `Mathlib/Order/BooleanAlgebra/Basic.lean` and `Mathlib/Order/Heyting/Basic.lean` (the lemmas).
 
 A Boolean algebra is a distributive lattice with a top `⊤`, a bottom `⊥`, and a complement
-`xᶜ`: `x ⊓ xᶜ = ⊥` and `x ⊔ xᶜ = ⊤`. The model to keep in mind is `Set α`, with `∩`, `∪`,
-`univ`, `∅` and set complement. Everything below (involution `xᶜᶜ = x`, De Morgan, …) follows
-from the two complement laws and distributivity.
+`xᶜ`: `x ⊓ xᶜ = ⊥` and `x ⊔ xᶜ = ⊤`. Example: `Set α`, with `∩`, `∪`, `univ`, `∅` and set
+complement.
 
 Mathlib's class also has an implication `x ⇨ y` (from Heyting algebras) and gives `\` and `⇨`
 default definitions; here there is no `⇨`, and `sdiff_eq` is a plain field (not in Mathlib).
-`⊤` and `⊥` come from `OrderTop` and `OrderBot` (`Core/Order/BoundedOrder.lean`), so `le_top`,
-`bot_le` and the rest of that file apply. -/
+`⊤` and `⊥` come from `OrderTop` and `OrderBot`. -/
 
 universe u
 
@@ -53,7 +51,7 @@ theorem compl_bot : (⊥ : α)ᶜ = ⊤ :=
 
 /-! ### Complement is an order-reversing involution -/
 
--- the key: a complement is unique (if `x ⊓ y = ⊥` and `x ⊔ y = ⊤`, then `y = xᶜ`)
+-- a complement is unique (if `x ⊓ y = ⊥` and `x ⊔ y = ⊤`, then `y = xᶜ`)
 theorem compl_compl (x : α) : xᶜᶜ = x :=
   sorry
 

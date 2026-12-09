@@ -2,9 +2,7 @@
 
 Mathlib: `Mathlib/Order/Defs/PartialOrder.lean`.
 
-A preorder is a reflexive, transitive `≤`; a partial order is also antisymmetric. These are
-what `Monotone`, `GaloisConnection` and order isomorphisms are stated for; `Set α` and
-`Subgroup G` are partial orders.
+A preorder is a reflexive, transitive `≤`; a partial order is also antisymmetric.
 
 Unlike Mathlib's `Preorder`, there is no `<` field. -/
 
@@ -26,7 +24,7 @@ variable {α : Type u} [Preorder α] {a b c : α}
 theorem le_refl (a : α) : a ≤ a :=
   Preorder.le_refl a
 
--- `le_refl` with `a` implicit, for when Lean can find it
+-- `le_refl` with `a` implicit
 theorem le_rfl : a ≤ a :=
   le_refl a
 
@@ -37,7 +35,7 @@ theorem le_of_eq (hab : a = b) : a ≤ b := by
   subst hab
   exact le_refl a
 
--- (Mathlib: `Eq.le`, `Eq.ge`, so `h.le` and `h.ge` work on any `h : a = b`)
+-- (Mathlib: `Eq.le`, `Eq.ge`)
 theorem Eq.le (hab : a = b) : a ≤ b :=
   le_of_eq hab
 

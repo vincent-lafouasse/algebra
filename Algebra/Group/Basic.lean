@@ -163,7 +163,6 @@ theorem mul_right_inj (a : G) {b c : G} : a * b = a * c ↔ b = c :=
 theorem mul_left_inj (a : G) {b c : G} : b * a = c * a ↔ b = c :=
   mul_right_cancel_iff
 
--- `(a * ·)` is `λ x => a * x`: left multiplication by `a`
 theorem mul_right_injective (a : G) : Function.Injective (a * ·) := by
   intro x y he
   rw [← mul_right_inj a]
@@ -180,7 +179,7 @@ theorem mul_ne_mul_right (a : G) {b c : G} : a * b ≠ a * c ↔ b ≠ c :=
 theorem mul_ne_mul_left (a : G) {b c : G} : b * a ≠ c * a ↔ b ≠ c :=
   Function.Injective.ne_iff (mul_left_injective a)
 
--- every `x` is `a * _` and `_ * a`: name the `_`
+-- every `x` is `a * _` and `_ * a`
 theorem mul_left_surjective (a : G) : Function.Surjective (a * ·) := by
   intro y
   exists a⁻¹ * y
@@ -322,7 +321,7 @@ theorem mul_eq_one_iff_inv_eq' : a * b = 1 ↔ b⁻¹ = a := by
   rw [mul_eq_one_iff_eq_inv]
   rw [eq_comm]
 
--- the same, read from the other side (handy for `rw` on a goal `a = b⁻¹`)
+-- the same, read from the other side
 theorem eq_inv_iff_mul_eq_one : a = b⁻¹ ↔ a * b = 1 :=
   Iff.symm mul_eq_one_iff_eq_inv
 

@@ -7,8 +7,7 @@ Mathlib: `Mathlib/Order/Bounds/Defs.lean` (the definitions), `Mathlib/Order/Boun
 (`mem_upperBounds`, `bddAbove_def`).
 
 Mathlib writes each definition once and gets the dual from `@[to_dual]`; here both are spelled
-out. Zorn's lemma asks for chains to be `BddAbove`; least upper bounds are what `sSup` is, in a
-complete lattice.
+out.
 
 The `_def` lemmas are the interface (the definitions stay opaque). Some are not in Mathlib,
 where these definitions unfold by `Iff.rfl`: here, `mem_lowerBounds`, `bddBelow_def`. -/

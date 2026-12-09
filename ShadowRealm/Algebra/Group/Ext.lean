@@ -8,11 +8,9 @@ Mathlib: `Mathlib/Algebra/Group/Ext.lean` (from `Monoid` up), `Mathlib/Algebra/G
 are not in Mathlib: names follow the same `X.ext` pattern.
 
 Two instances of one class on the same type are equal as soon as their multiplications are:
-`1`, `⁻¹`, `ldiv`, `rdiv` are determined by `*`, and the other fields are proofs. Equality of
-structures only matters for instance diamonds; isomorphism (`≃*`) is the usual notion.
+`1`, `⁻¹`, `ldiv`, `rdiv` are determined by `*`, and the other fields are proofs.
 
-`(letI := m₁; HMul.hMul : M → M → M)` is "the `*` of the instance `m₁`", spelled as Mathlib does
-so that it is the `HMul.hMul` that `a * b` elaborates to. -/
+`(letI := m₁; HMul.hMul : M → M → M)` is the `*` of the instance `m₁`. -/
 
 universe u
 

@@ -12,10 +12,6 @@ They are `abbrev`s, not `instance`s (Mathlib: "reducible non-instances"), used b
 writing `instance : Group G := Group.ofLeftAxioms h_assoc h_one_mul h_inv_mul`, after
 `Mul G`, `One G` and `Inv G` instances for the operations.
 
-Inside the proofs there is no `Group G` yet, so none of `Algebra/Group/Basic.lean` applies:
-only the three hypotheses (and `rw`, `calc`, …). The helper theorems take them as explicit
-arguments, since their conclusions don't mention them and Lean could not infer them.
-
 Mathlib proves everything inside the two `abbrev`s with local `have`s; the helpers in the
 `Group` namespace here are not in Mathlib. -/
 

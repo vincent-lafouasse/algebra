@@ -33,18 +33,13 @@ their ○ entries below still apply.
 | 13 | Representations (optional): Schur's lemma, Maschke, Burnside's `pᵃqᵇ` | · | after 10 |
 | 14 | Lie algebras (optional): solvable, nilpotent, **Engel**, **Lie's theorem**, Killing form, Cartan's criterion | · | after 10 |
 
-Three branches after 1, independent of each other: **finite groups** 2 → 5 → 6 → 7 → 8 (next,
-once 1 is done), **series** 3 → 4, and **rings** 9 → 10 → 11 → 12. The rings branch needs only 1
+Three branches after 1, independent of each other: **finite groups** 2 → 5 → 6 → 7 → 8, **series** 3 → 4, and **rings** 9 → 10 → 11 → 12. The rings branch needs only 1
 and `to_additive`; it borrows per theorem: the correspondence for ideals (3), `∑` (6), Lagrange
 for Euler (2), the class equation for Wedderburn (7), `Solvable` ○ and `A₅` (8) for Abel–Ruffini.
 
-Rings and modules both start from **abelian groups**. **Euclidean domains** ⇒ PID ⇒ UFD serve ℤ
-and `K[X]` alike. `GroupWithZero` is a bridge between groups, semigroups, and fields. It all leads
-to **Galois** (12), where the branches meet.
-
 ### 0. Foundations — what clears it
 
-Done (🎉 in `check.py`): `Set`, `Logic/Function`, `Logic/Equiv`, `Group/Semigroup`,
+Done: `Set`, `Logic/Function`, `Logic/Equiv`, `Group/Semigroup`,
 `Group/Monoid`, `Group/Basic`, `Group/Commute`, `Group/Hom`, `Group/Equiv`, `MinimalAxioms`,
 `Subgroup/Defs`, `Subgroup/Ker`, `Coset`, `Set/Image`, `Data/Quot`, `Setoid/Basic`,
 `Subgroup/Lattice`, `Subgroup/Map`, `Subgroup/Normal`, `Order/Lattice`, `Order/BoundedOrder`,
@@ -79,8 +74,7 @@ Independent of Noether: only the coset relation `leftRel` and `G ⧸ H` *as a se
 `Coset` (✓), for any subgroup, normal or not.
 
 - ⇒ a cardinality layer ○: `Nat.card` (`Core/SetTheory/Cardinal/Finite`), same name, `0`
-  convention and interface as Mathlib's, but defined from `Fin` instead of `Cardinal` (too heavy:
-  ordinals, Zorn, universe lifts). `card_eq_of_equiv_fin`, `card_congr`, `card_prod`, …
+  convention and interface as Mathlib's, but defined from `Fin` instead of `Cardinal`. `card_eq_of_equiv_fin`, `card_congr`, `card_prod`, …
   - ⇒ pigeonhole `Fin.equiv_iff_eq` (`Core/Data/Fin/Embedding`) ○
   - ⇒ `Finite`, `Infinite` (`Core/Basic/Finite/Defs`) ○
 - ⇒ `groupEquivQuotientProdSubgroup : G ≃ (G ⧸ H) × H` (·)

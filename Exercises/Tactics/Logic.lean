@@ -1,9 +1,7 @@
 /-! # Logic: the core tactics
 
 `intro`, `exact`, `apply`, `constructor`, `obtain` / `rcases`, `left` / `right`, `exfalso`,
-`specialize`, `by_cases`, `Classical.byContradiction`.
-
-Reminder: `¬p` is `p → False`, so you can `intro` a negation. -/
+`specialize`, `by_cases`, `Classical.byContradiction`. -/
 
 namespace Exercises.Logic
 

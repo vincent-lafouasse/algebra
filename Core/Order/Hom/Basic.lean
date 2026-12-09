@@ -15,8 +15,7 @@ structure, extending `α ≃ β` (not in Mathlib), with Mathlib's field name `ma
 A subtype `{x // p x}` gets the order of `α`, so a set of elements `↥(Set.Ici a)` (everything
 above `a`) is ordered too.
 
-An order hom `α →o β` is a monotone map, bundled with its proof (Mathlib's `OrderHom`). The
-fixed-point theorems and closure operators take one. -/
+An order hom `α →o β` is a monotone map, bundled with its proof (Mathlib's `OrderHom`). -/
 
 universe u v
 

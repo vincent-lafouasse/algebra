@@ -15,8 +15,8 @@ exactly one of them (`IsPartition`). The two directions:
   member", `mkClasses c H` (`x ~ y` when every member containing `x` contains `y`).
 
 The two constructions undo each other (`mkClasses_classes`, `classes_mkClasses`): equivalence
-relations on `α` and partitions of `α` are the same thing. This is the proposition textbooks
-state and omit (Dummit & Foote, §0.1, Proposition 2). -/
+relations on `α` and partitions of `α` are the same thing (Dummit & Foote, §0.1,
+Proposition 2). -/
 
 universe u
 

@@ -139,7 +139,7 @@ def mk' (f : G → H) (map_mul : ∀ a b : G, f (a * b) = f a * f b) : G →* H 
     rw [← map_mul, mul_one]
   map_mul' := map_mul
 
--- an equation of functions, not of values (Mathlib's form); `congrFun` it to get `mk' f _ x = f x`
+-- an equation of functions (Mathlib's form)
 theorem mk'_apply (f : G → H) (map_mul : ∀ a b : G, f (a * b) = f a * f b) :
     (mk' f map_mul : G → H) = f :=
   rfl

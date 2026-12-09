@@ -2,7 +2,7 @@
 
 Leaf modules: nothing imports `Applications`. Each application is a leaf, or a leaf subtree (the
 chemistry files may import each other). The role of Mathlib's `Archive/`: what is out of the
-library's scope, not what happens to be a leaf. Pure algebra stays at its Mathlib path in
+library's scope. Pure algebra stays at its Mathlib path in
 `Algebra/` even when nothing builds on it yet (Jordan–Hölder, Burnside's `pᵃqᵇ`, Wedderburn); a
 showcase of it here imports it. Puzzles, chemistry, physics and solved problems built on
 the library. Same scope rule as `Algebra`: no limits, no ε, no analytic derivatives.
@@ -72,8 +72,7 @@ Nothing here yet; this is the roadmap. Legend as in `ROADMAP.md`: ⇒ hard prere
 - **Chemical thermodynamics, algebraic part**: no calculus, only linear algebra over ℚ.
   - *Reactions*: the element-by-species matrix `A`; balanced reactions are `ker A`. Over ℤ a
     lattice (molecules), over ℚ a vector space (moles). `dim ker A = #species − #elements`.
-  - *Formation reactions are a ℚ-basis*: one per compound (`H₂ + ½ O₂ → H₂O`), independent
-    (identity on the compound coordinates), spanning by dimension. A reaction's coordinates are
+  - *Formation reactions are a ℚ-basis*: one per compound (`H₂ + ½ O₂ → H₂O`). A reaction's coordinates are
     its own compound coefficients. Over ℤ they span only after clearing denominators, and
     are not a ℤ-basis in general: ℚ is forced by "one mole".
   - *Hess's law*: a state function is a linear form on `ker A`, so

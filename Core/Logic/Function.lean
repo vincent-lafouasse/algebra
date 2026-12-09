@@ -3,13 +3,8 @@
 Mathlib: `Mathlib/Logic/Function/Defs.lean`, `Mathlib/Logic/Function/Basic.lean`.
 
 Core Lean already has `Function.Injective`, `Function.Surjective`, `Function.LeftInverse`,
-`Function.RightInverse`, `Function.HasLeftInverse`, `Function.HasRightInverse`. Careful with
-the naming: `Function.RightInverse g f` means `∀ y, f (g y) = y`, i.e. g is a right inverse
-*of f*.
-
-Everything here lives in `My.Function`, like Mathlib's `Function` namespace. Inside
-`namespace My`, `Function.Bijective` means `My.Function.Bijective`, and `Function.Injective`
-still means core's (there is no `My.Function.Injective`). -/
+`Function.RightInverse`, `Function.HasLeftInverse`, `Function.HasRightInverse`.
+`Function.RightInverse g f` means `∀ y, f (g y) = y`: `g` is a right inverse *of `f`*. -/
 
 universe u v w
 
@@ -32,12 +27,7 @@ theorem Bijective.surjective {f : α → β} (hf : Bijective f) : Function.Surje
 theorem bijective_iff (f : α → β) : Bijective f ↔ Function.Injective f ∧ Function.Surjective f :=
   Iff.rfl
 
-/-! ### Composition and identity
-
-Core already has `Function.Injective.comp` and `Function.Surjective.comp`: the ones below are
-`My.Function.Injective.comp` etc., the same statements proved again. Inside `namespace My`,
-`Function.Injective.comp` names yours, but dot notation `hg.comp hf` on
-`hg : Function.Injective g` finds core's (the type is core's `Function.Injective`). -/
+/-! ### Composition and identity -/
 
 theorem Injective.comp {g : β → γ} {f : α → β} (hg : Function.Injective g)
     (hf : Function.Injective f) : Function.Injective (g ∘ f) := λ _ _ hgf => hf (hg hgf)
@@ -136,9 +126,7 @@ theorem injective_iff_ne (f : α → β) : Function.Injective f ↔ ∀ a b : α
   intro hne
   exact (h a b hne) hfeq
 
-/-! ### Inverses by choice
-
-`Classical.choose` has no computational content, hence `noncomputable`. -/
+/-! ### Inverses by choice -/
 
 -- a right inverse of a surjective function, picked by choice
 noncomputable def surjInv {f : α → β} (h : Function.Surjective f) (b : β) : α :=
@@ -157,8 +145,7 @@ theorem leftInverse_surjInv {f : α → β} (hf : Bijective f) :
   have hfeq : f b = f a := surjInv_eq hf.surjective (f a)
   exact hf.injective hfeq
 
--- an inverse of *any* f: a preimage of y if there is one, an arbitrary element if not.
--- The `if` on a Prop uses `open Classical`; the arbitrary element uses `[Nonempty α]`.
+-- an inverse of *any* f: a preimage of y if there is one, an arbitrary element if not
 open Classical in
 noncomputable def invFun [Nonempty α] (f : α → β) : β → α := λ b =>
   if has_preimage : ∃ a, f a = b then Classical.choose has_preimage
@@ -189,7 +176,6 @@ theorem injective_iff_hasLeftInverse [Nonempty α] {f : α → β} :
   rintro ⟨f_inv, hf_inv⟩
   exact LeftInverse.injective hf_inv
 
--- no `Nonempty α` here, so `invFun` is not available: the → witness is `surjInv`
 theorem surjective_iff_hasRightInverse {f : α → β} :
     Function.Surjective f ↔ Function.HasRightInverse f := by
   have mp : Function.Surjective f → Function.HasRightInverse f := λ h_surj =>

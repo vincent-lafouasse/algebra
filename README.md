@@ -90,8 +90,7 @@ which mirrors the tree and is not built.
 lake build
 ```
 
-Requires the toolchain in `lean-toolchain`. The library itself imports
-nothing but core Lean; [Batteries](https://github.com/leanprover-community/batteries)
+The library imports nothing but core Lean; [Batteries](https://github.com/leanprover-community/batteries)
 is a development dependency, used only for linting.
 
 ## Import graph
@@ -111,19 +110,13 @@ scripts/lint.sh
 
 runs the default Batteries environment linters on `Core` and `Algebra` (unused arguments,
 unused `have`s, `simp` lemmas in bad form, tautological statements, ill-typed instances, …) and
-ignores missing docstrings. It builds first (the linters read the compiled files), and caches
-the report in `.lake/lint-cache` under a hash of the sources, so a run on an unchanged tree is
-instant. To configure:
-
-- skip one declaration: `@[nolint unusedArguments]` (any linter name);
-- inside a file (after `import Batteries.Tactic.Lint`): `#lint`, `#lint only unusedArguments`,
-  `#list_linters`.
+ignores missing docstrings. It builds first and caches the report in `.lake/lint-cache` under a
+hash of the sources.
 
 ## Status
 
-Unproved declarations are `sorry` stubs. Each `sorry` is an axiom, and anything that uses a
-`sorry`'d lemma inherits it, while a build warning only marks the declaration where the `sorry`
-is written. `check.py` reports which declarations rest on stubs:
+Unproved declarations are `sorry` stubs. `check.py` reports progress and which declarations rest
+on stubs:
 
 ```
 uv run scripts/check.py                 # per-file progress; exits 1 and lists anything conditional
@@ -134,16 +127,10 @@ uv run scripts/check.py --compact       # no blank lines or rules between direct
 uv run scripts/check.py --why NAME      # the postulates one declaration rests on, and how
 ```
 
-It also counts the axioms proved declarations rest on: Lean's three (`propext`, `Quot.sound`,
-`Classical.choice`) are legitimate, and anything else is reported in red as non-standard.
-
-It prints, per file, proved / total for theorems and for definitions (postulated and
-conditional ones count in the total), with a ✓ on finished files. A declaration is *postulated*
-if its own source has a `sorry` (asserted without proof), and *conditional* if it has no `sorry`
-of its own but rests on a postulate: a proof that looks finished but holds only modulo them.
-
-The result is cached in `.lake/check-cache.tsv` under a hash of the sources, the toolchain
-and the lakefile, so a run on an unchanged tree is instant.
+Per file: proved / total for theorems and for definitions, with a ✓ on finished files. A
+declaration is *postulated* if its own source has a `sorry`, *conditional* if it rests on a
+postulate without one. Axioms other than `propext`, `Quot.sound` and `Classical.choice` are
+reported as non-standard. The result is cached in `.lake/check-cache.tsv`.
 
 ## API overview
 
