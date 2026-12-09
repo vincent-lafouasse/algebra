@@ -10,8 +10,7 @@ Mathlib: `Mathlib/Order/FixedPoints.lean`, `Mathlib/Logic/Function/Defs.lean` (`
 In a complete lattice, a monotone `f` has a least fixed point
 `lfp f = sInf {a | f a ≤ a}` and a greatest one, `gfp f = sSup {a | a ≤ f a}`.
 
-Mathlib's `Schröder–Bernstein` is a fixed point of a monotone map on `Set α` (`F.lfp` there).
-Your `Core/Logic/SchroederBernstein.lean` goes through `Nat` recursion; this is the other road.
+Mathlib proves Schröder–Bernstein with a fixed point of a monotone map on `Set α` (`F.lfp`).
 
 Mathlib bundles `lfp` itself as a monotone map, `(α →o α) →o α`; here it is a plain function on
 `α →o α`. -/
@@ -42,7 +41,6 @@ namespace OrderHom
 
 variable {α : Type u} [CompleteLattice α]
 
--- explicit `f`: with a `sorry` body, a `variable` would be dropped from the signature
 def lfp (f : α →o α) : α :=
   sorry
 

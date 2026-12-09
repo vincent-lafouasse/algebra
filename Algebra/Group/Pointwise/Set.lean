@@ -5,10 +5,7 @@ import Core.Data.Set
 Mathlib: `Mathlib/Algebra/Group/Pointwise/Set/Basic.lean` (`Set.mul`, `Set.mem_mul`).
 
 `s * t = {x * y | x ∈ s, y ∈ t}`. Mathlib only turns it on after `open Pointwise` (it is a
-`scoped` instance there); here it is global, like `a • s` in `Coset.lean`.
-
-`H * N` for subgroups (`Subgroup/Pointwise.lean`) and double cosets `H * {a} * K`
-(`DoubleCoset.lean`) are written with it. -/
+`scoped` instance there); here it is global, like `a • s` in `Coset.lean`. -/
 
 universe u
 

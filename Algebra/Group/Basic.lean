@@ -238,8 +238,7 @@ theorem mul_eq_of_eq_mul_inv (h : a = c * b⁻¹) : a * b = c :=
 
 /-! ### A product equal to one of its factors
 
-The other factor is `1`. Mathlib also states each one flipped (`left_eq_mul`) and negated
-(`mul_ne_left`): same content, but `rw` needs the goal's exact shape. -/
+The other factor is `1`. -/
 
 theorem mul_eq_left : a * b = a ↔ b = 1 := by
   rw [← eq_inv_mul_iff_mul_eq]
@@ -405,11 +404,7 @@ theorem conj_eq_one_iff : a * b * a⁻¹ = 1 ↔ b = 1 := by
 /-! ### Conjugation `x ↦ b * x * b⁻¹`, elementwise
 
 Mathlib: `Mathlib/Algebra/Group/Conj.lean`. These say that conjugation by `b` is a hom and is
-injective. `MulAut.conj b` packages the same map as an automorphism, but it lives in
-`Algebra/Group/End.lean`, which imports `Commute.lean`: so `Commute` lemmas about conjugates
-use these instead. For the same reason they are here and not in `Algebra/Group/Conj.lean`
-(which, like Mathlib's, imports `End.lean`), where the rest of conjugacy is: `IsConj`,
-`ConjClasses`, `conj_pow`. -/
+injective. `MulAut.conj b` packages the same map as an automorphism. -/
 
 -- the inverse of a conjugate is the conjugate of the inverse (`map_inv` for conjugation by `b`)
 theorem conj_inv {a b : G} : (b * a * b⁻¹)⁻¹ = b * a⁻¹ * b⁻¹ := by

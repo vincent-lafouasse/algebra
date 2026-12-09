@@ -21,7 +21,6 @@ namespace FreeGroup
 
 variable {α : Type u} [DecidableEq α] {L L₁ L₂ : List (α × Bool)}
 
--- explicit `[DecidableEq α]`: with a `sorry` body, the `variable` would be dropped
 def reduce {α : Type u} [DecidableEq α] (L : List (α × Bool)) : List (α × Bool) :=
   sorry
 

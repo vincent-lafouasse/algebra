@@ -6,7 +6,7 @@ Mathlib: `Mathlib/Basic/Finite/Defs.lean`.
 
 `Finite α` says `α` is in bijection with some `Fin n`. It is a `Prop`: it says *that* `α` has
 finitely many elements, not *which* bijection (Mathlib's `Fintype` is the data version, with an
-explicit list of elements; it needs `Finset`, milestone 6). Mathlib's advice applies here too:
+explicit list of elements). Mathlib's advice applies here too:
 state theorems with `Finite`.
 
 `Infinite α` is `¬Finite α`, as a class so that instance search can use it (e.g. for

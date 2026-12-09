@@ -7,8 +7,8 @@ Mathlib: `Mathlib/GroupTheory/Subgroup/Simple.lean`.
 
 A group is simple when its only normal subgroups are `⊥` and `⊤`, and it is not trivial. Simple
 groups are to groups what primes are to integers: they have no proper quotients, and every
-finite group is built from them (Jordan–Hölder). Examples come later: `ℤ/p` for `p` prime, and
-`Aₙ` for `n ≥ 5`, which is what makes the quintic unsolvable. -/
+finite group is built from them (Jordan–Hölder). Examples: `ℤ/p` for `p` prime, and `Aₙ` for
+`n ≥ 5`, which is what makes the quintic unsolvable. -/
 
 universe u v
 

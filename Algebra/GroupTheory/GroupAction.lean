@@ -17,8 +17,7 @@ group, so every `g • ·` is a bijection (`inv_smul_smul`).
 - `stabilizer G a` is what fixes `a`: a subgroup of `G`.
 - `orbitRel G α` is "same orbit", an equivalence relation: the orbits partition `α`.
 
-Orbit–stabilizer, as a bijection: `orbit G a ≃ G ⧸ stabilizer G a`. No finiteness is needed;
-counting (`|orbit| * |stabilizer| = |G|`) comes later, with finite sets.
+Orbit–stabilizer, as a bijection: `orbit G a ≃ G ⧸ stabilizer G a`. No finiteness is needed.
 
 Hints for orbit–stabilizer (a thinking exercise):
 - Which map `G ⧸ stabilizer G a → orbit G a` is the obvious candidate? Define it on
@@ -28,7 +27,7 @@ Hints for orbit–stabilizer (a thinking exercise):
 
 Conjugation (`g • x = g * x * g⁻¹`, orbits are conjugacy classes, stabilizers are
 centralizers) is also an action of `G` on `G`, which clashes with left multiplication below.
-Mathlib separates them with a type synonym, `ConjAct G`: for later. -/
+Mathlib separates them with a type synonym, `ConjAct G`. -/
 
 universe u v
 
@@ -124,9 +123,7 @@ theorem mem_stabilizer_iff {a : α} {g : G} : g ∈ stabilizer G a ↔ g • a =
   sorry
 
 /-- The points that every element fixes (Mathlib: `MulAction.fixedPoints`). For conjugation
-these are the central elements (`ConjAct.fixedPoints_eq_center`). The binders are written out
-(not taken from `variable`): with a `sorry` body, a `variable` that only the body mentions
-would be dropped, and `fixedPoints G α` would not typecheck. -/
+these are the central elements (`ConjAct.fixedPoints_eq_center`). -/
 def fixedPoints (G : Type u) (α : Type v) [Group G] [MulAction G α] : Set α :=
   sorry
 

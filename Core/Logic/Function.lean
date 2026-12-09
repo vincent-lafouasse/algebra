@@ -5,7 +5,7 @@ Mathlib: `Mathlib/Logic/Function/Defs.lean`, `Mathlib/Logic/Function/Basic.lean`
 Core Lean already has `Function.Injective`, `Function.Surjective`, `Function.LeftInverse`,
 `Function.RightInverse`, `Function.HasLeftInverse`, `Function.HasRightInverse`. Careful with
 the naming: `Function.RightInverse g f` means `∀ y, f (g y) = y`, i.e. g is a right inverse
-*of f*. `#print` them before starting.
+*of f*.
 
 Everything here lives in `My.Function`, like Mathlib's `Function` namespace. Inside
 `namespace My`, `Function.Bijective` means `My.Function.Bijective`, and `Function.Injective`

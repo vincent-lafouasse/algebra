@@ -1,8 +1,7 @@
 # Applications
 
-Leaf modules at the root, beside `Algebra/`, so that `Algebra/` keeps Mathlib's scope and the
-layout shows the dependency: nothing imports `Applications`. Each application is a leaf, or a leaf subtree
-(the chemistry files may import each other). The role of Mathlib's `Archive/`: what is out of the
+Leaf modules: nothing imports `Applications`. Each application is a leaf, or a leaf subtree (the
+chemistry files may import each other). The role of Mathlib's `Archive/`: what is out of the
 library's scope, not what happens to be a leaf. Pure algebra stays at its Mathlib path in
 `Algebra/` even when nothing builds on it yet (Jordan–Hölder, Burnside's `pᵃqᵇ`, Wedderburn); a
 showcase of it here imports it. Puzzles, chemistry, physics and solved problems built on
@@ -15,7 +14,7 @@ The aims of this directory:
    table, the Cayley table of `D₄`, the conjugacy classes of `S₄`). ⇒ computable definitions
    (`DecidablePred`, `Finset`, no `Classical.choice`); decide at the first one.
 3. **Serviceability**: use the library on concrete things to prove it works, and to find missing
-   lemmas, awkward statements and instances that don't fire. "Numbers in arrays" fits here.
+   lemmas, awkward statements and instances that don't fire.
 
 Nothing here yet; this is the roadmap. Legend as in `ROADMAP.md`: ⇒ hard prerequisite,
 → soft.
@@ -96,7 +95,6 @@ Nothing here yet; this is the roadmap. Legend as in `ROADMAP.md`: ⇒ hard prere
   any method finds `P`, `D`, Lean checks `A · P = P · D` and `P` invertible. ⇒ computable
   matrices (`Fin n → Fin n → K`, decidable equality, no `Classical.choice`), eigenvalues,
   polynomials over ℚ. → its own repo once it has a real interface or the library is extracted.
-
 - **Oral problems (`XENS/`)**: solved exercises from Francinou–Gianella–Nicolas, *Oraux X-ENS*
   (`FrancinouOrauxXENS`), as self-contained nuggets, like the competition problems in Mathlib's
   `Archive/`. Practice happens in `Exercises/`; a finished, showcase-worthy solution lives here.

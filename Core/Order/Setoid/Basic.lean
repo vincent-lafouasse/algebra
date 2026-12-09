@@ -132,8 +132,7 @@ theorem ker_rangeFactorization (f : α → β) (a b : α) :
 
 /-- The quotient by the kernel of `f` is in bijection with the range of `f`. Here: the
 surjective case applied to `Set.rangeFactorization f`, whose kernel is `ker f`
-(`ker_rangeFactorization`, carried across by `Quotient.congrRight`). Mathlib goes the other way,
-directly, through `Equiv.ofInjective (kerLift f)` and `range_kerLift_eq_range`. -/
+(`ker_rangeFactorization`, carried across by `Quotient.congrRight`). -/
 noncomputable def quotientKerEquivRange (f : α → β) : Quotient (Setoid.ker f) ≃ Set.range f := by
   let e :=
     quotientKerEquivOfSurjective (Set.rangeFactorization f) (Set.rangeFactorization_surjective f)

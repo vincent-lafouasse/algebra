@@ -5,12 +5,9 @@ import Core.Order.Defs.PartialOrder
 Mathlib: `Mathlib/Data/Set/Defs.lean`, `Mathlib/Data/Set/Basic.lean`.
 
 A set of elements of `α` is a predicate on `α`, wrapped in a structure: `Set.ofPred p` builds
-one, and the field `s.Mem` gets the predicate back. Being a structure (not `def Set := α → Prop`,
-Mathlib's shape before 2026), `Set α` does not unfold to a function: go through `a ∈ s` and
-`{x | p x}` (which is `ofPred`), and use the `mem_` lemmas.
-
-Images and preimages are in `Core/Data/Set/Image.lean`, functions between sets (`MapsTo`,
-`InjOn`, `BijOn`, …) in `Core/Data/Set/Function.lean`. -/
+one, and the field `s.Mem` gets the predicate back. Being a structure (not `def Set := α → Prop`),
+`Set α` does not unfold to a function: go through `a ∈ s` and
+`{x | p x}` (which is `ofPred`), and use the `mem_` lemmas. -/
 
 universe u
 
@@ -164,7 +161,6 @@ theorem mem_inter {x : α} {a b : Set α} (ha : x ∈ a) (hb : x ∈ b) : x ∈ 
 theorem mem_union (x : α) (s t : Set α) : x ∈ s ∪ t ↔ x ∈ s ∨ x ∈ t :=
   Iff.rfl
 
--- (`mem_diff` until 2026)
 theorem mem_sdiff {s t : Set α} (x : α) : x ∈ s \ t ↔ x ∈ s ∧ x ∉ t :=
   Iff.rfl
 
@@ -198,15 +194,13 @@ theorem union_comm (s t : Set α) : s ∪ t = t ∪ s := by
   rw [mem_union]
   rw [Or.comm]
 
--- (`diff_subset` until 2026)
 theorem sdiff_subset {s t : Set α} : s \ t ⊆ s := λ x h =>
   h |> (x |> mem_sdiff |> Iff.mp) |> And.left
 
 /-! ### Nonempty sets, pairwise relations
 
 Mathlib: `Mathlib/Data/Set/Defs.lean` (`Set.Nonempty`), `Mathlib/Logic/Pairwise.lean`
-(`Set.Pairwise`). Needed by bounds (`BddAbove`) and chains (`IsChain`, for Zorn).
-`pairwise_def` is not in Mathlib, where `Set.Pairwise` unfolds by `Iff.rfl`. -/
+(`Set.Pairwise`). -/
 
 -- `s` has an element (Mathlib prefers it to `s ≠ ∅`: it is positive, and gives a witness)
 protected def Nonempty (s : Set α) : Prop :=

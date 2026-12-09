@@ -96,9 +96,6 @@ theorem fixedPoints_eq_center : fixedPoints (ConjAct G) G = (center G : Set G) :
 theorem mem_orbit_conjAct {g h : G} : g ∈ orbit (ConjAct G) h ↔ IsConj g h :=
   sorry
 
--- Mathlib also has `orbitRel_conjAct : ⇑(orbitRel (ConjAct G) G) = IsConj` ("same orbit" is
--- "conjugate"). It is left out until `orbitRel`'s relation is filled in: with `r a b := sorry`
--- its statement doesn't mention `G`, so `orbitRel G α` doesn't typecheck yet.
 
 theorem orbit_eq_carrier_conjClasses (g : G) : orbit (ConjAct G) g = (ConjClasses.mk g).carrier :=
   sorry

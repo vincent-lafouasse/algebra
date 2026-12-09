@@ -13,15 +13,11 @@ class: `ldiv a b` (the `x`, "a under b", `a \ b` on paper) and `rdiv b a` (the `
 That is the *equational* definition, the same choice as `⁻¹` being a field of `Group` rather
 than an `∃`: a subquasigroup is then a subset closed under `*`, `ldiv` and `rdiv` (closure
 under `*` alone is not enough: `ℕ` in `(ℤ, +)`), and a map preserving `*` preserves both
-divisions. No notation yet: `/` waits for `to_additive` (division is deferred) and `\` is
-core's set difference.
+divisions.
 
 A *loop* is a quasigroup with a `1`. Groups are exactly the associative loops: every group is a
 loop (`Group.toLoop`), and an associative loop is a group (`Group.ofLoop`). In a loop that is
-not associative, an element can have a left inverse and a different right inverse.
-
-This file is a leaf: nothing in the library imports it, so `Group.toLoop` is only in scope where
-asked for. -/
+not associative, an element can have a left inverse and a different right inverse. -/
 
 universe u
 

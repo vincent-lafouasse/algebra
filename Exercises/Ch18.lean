@@ -43,7 +43,7 @@ theorem ex_18_3 {G : Type u} [Group G] (H : Set G) :
 On munit ℝ₊* × ℝ de sa structure naturelle de groupe pour la loi produit.
 Montrer que φ : ℝ₊* × ℝ → ℂ*, (r, θ) ↦ r e^{iθ} est un morphisme de groupes.
 
-Needs ℝ, ℂ and the exponential: postponed until Mathlib and the bridge are set up. -/
+Needs ℝ, ℂ and the exponential. -/
 
 /-! ## 18.5
 Soit G un groupe. Montrer que G est commutatif si, et seulement si, φ : G → G, x ↦ x²

@@ -13,9 +13,8 @@ comment says "(not in Mathlib)".
 
 What each file needs and where it leads: [ROADMAP.md](ROADMAP.md).
 
-Two libraries. `Core` holds the foundations that are not algebra (functions, bijections,
-sets, order) and imports nothing but core; `Algebra` is built on it. `Core` has its own
-module prefix so that it can later move to its own repository without changing any import.
+`Core` holds the foundations that are not algebra (functions, bijections, sets, order) and
+imports nothing but core; `Algebra` is built on it.
 
 Files that are all stubs and that nothing imports wait in [`ShadowRealm/`](ShadowRealm/README.md),
 which mirrors the tree and is not built.
@@ -82,12 +81,12 @@ which mirrors the tree and is not built.
 | `Exercises/` | exercise sheets, stated with the library above | |
 | `Applications/README.md` | leaf applications (Rubik's cube, chemistry, finite-dimensional QM, …), outside `Algebra`'s Mathlib scope; roadmap only, no Lean yet | `Archive/` (the role, not the content) |
 
-Tooling, outside the two libraries: `Tools/` is a third `lean_lib`, for meta-Lean that reads the
+Tooling: `Tools/` is a `lean_lib` for meta-Lean that reads the
 compiled libraries (nothing in `Core` or `Algebra` imports it; not built by default).
 
 | File | Contents |
 |---|---|
-| `Tools/Detective.lean` | Detective: the import graph (later, theorem dependencies): `lake exe detective` |
+| `Tools/Detective.lean` | Detective: the import graph: `lake exe detective` |
 
 ## Building
 
@@ -95,7 +94,7 @@ compiled libraries (nothing in `Core` or `Algebra` imports it; not built by defa
 lake build
 ```
 
-Requires the toolchain in `lean-toolchain` (Lean 4.35.0). The library itself imports
+Requires the toolchain in `lean-toolchain`. The library itself imports
 nothing but core Lean; [Batteries](https://github.com/leanprover-community/batteries)
 is a development dependency, used only for linting.
 
@@ -126,8 +125,7 @@ instant. To configure:
 
 ## Status
 
-Restarted on 2026-11-21 with the Mathlib-shaped design: every proof is a `sorry` stub to
-fill in. `lake build` lists them as warnings. The goal is
+Every proof starts as a `sorry` stub to fill in. `lake build` lists them as warnings. The goal is
 `QuotientGroup.quotientKerEquivRange`, the first isomorphism theorem.
 
 Each `sorry` is an axiom, and anything that uses a `sorry`'d lemma inherits it,
@@ -154,8 +152,6 @@ of its own but rests on a postulate: a proof that looks finished but holds only 
 The result is cached in `.lake/check-cache.tsv` under a hash of the sources, the toolchain
 and the lakefile, so a run on an unchanged tree is instant.
 
-For a single declaration, `--why NAME` names the postulates it rests on (`#print axioms` only says `sorryAx`).
-
 ## API overview
 
 ```
@@ -164,8 +160,7 @@ uv run scripts/api.py && open api/index.html
 
 writes `api/data.js` (git-ignored) for the viewer in `api/`: every declaration in `Core` and `Algebra` with its signature
 and comment, per file, with a search box (`/`) and filters by kind and by status (proved,
-postulated, conditional, from `check.py`'s cache when it is up to date). A stopgap until
-doc-gen4.
+postulated, conditional, from `check.py`'s cache when it is up to date).
 
 ## References
 

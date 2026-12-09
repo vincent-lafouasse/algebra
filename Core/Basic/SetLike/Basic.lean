@@ -3,7 +3,7 @@ import Core.Order.Basic
 
 /-! # Set-like structures
 
-Mathlib: `Mathlib/Basic/SetLike/Basic.lean` (until 2026-09: `Mathlib/Data/SetLike/Basic.lean`).
+Mathlib: `Mathlib/Basic/SetLike/Basic.lean`.
 
 A `SetLike A B` instance says: an `A` is a set of `B`s with extra structure, and the extra
 structure is a property, not data. Two `A`s with the same carrier are equal
@@ -16,10 +16,7 @@ are (`ext'`), so an equation of subgroups can be proved as an equation of sets.
 
 The order (below): `≤` is inclusion. `IsMemLE A B` records `p ≤ q ↔ ∀ x, x ∈ p → x ∈ q`, and
 `coe_subset_coe` is proved once for any such `A`. `PartialOrder.ofSetLike` builds the order; a
-structure opts in with `instance : PartialOrder A := PartialOrder.ofSetLike A`.
-
-`Subgroup G` is an instance (`Algebra/Group/Subgroup/Defs.lean`), and gets its `∈`, `↑` and `↥`
-from here. -/
+structure opts in with `instance : PartialOrder A := PartialOrder.ofSetLike A`. -/
 
 universe u v
 

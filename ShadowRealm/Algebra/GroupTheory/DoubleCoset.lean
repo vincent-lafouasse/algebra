@@ -10,11 +10,11 @@ Mathlib: `Mathlib/GroupTheory/DoubleCoset.lean`.
 
 The double coset of `a` is `H a K = {h * a * k | h ∈ H, k ∈ K}`. Like left cosets they
 partition `G`: two double cosets are equal or disjoint. Mathlib's setoid is
-`Setoid.ker (λ x => doubleCoset x H K)`, your `Core/Order/Setoid/Basic.lean` kernel: `x` and `y`
-are related when they have the same double coset.
+`Setoid.ker (λ x => doubleCoset x H K)`: `x` and `y` are related when they have the same double
+coset.
 
 With `H = ⊥` they are the left cosets `a K`, and with `K = ⊥` the right cosets `H a`
-(`bot_rel_eq_leftRel`, `rel_bot_eq_right_group_rel`). They are a counting tool for later:
+(`bot_rel_eq_leftRel`, `rel_bot_eq_right_group_rel`). They are a counting tool:
 Sylow's theorems and Mackey's formula split `G` into double cosets. -/
 
 universe u

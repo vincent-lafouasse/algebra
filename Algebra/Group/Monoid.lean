@@ -6,8 +6,8 @@ Mathlib: `Mathlib/Algebra/Group/Monoid.lean`.
 
 - `MulOneClass`: a *unital magma*, a `1` on both sides and no associativity. Mathlib puts a
   bare `MulOne` (the two operations, no laws) in between: not here.
-- `Monoid`: a semigroup that is a unital magma. Mathlib's also carries `npow` (see "`npow`,
-  `zpow`, `div` as fields" in `ROADMAP.md`): not here, `^` is `npowRec` (`Group/Pow.lean`).
+- `Monoid`: a semigroup that is a unital magma. Mathlib's also carries `npow`: not here, `^` is
+  `npowRec` (`Group/Pow.lean`).
 - `CommMonoid`, and the cancellative monoids `LeftCancelMonoid`, `RightCancelMonoid`,
   `CancelMonoid`, `CancelCommMonoid`.
 
@@ -17,7 +17,7 @@ associativity (`left_inv_eq_right_inv`, below), and they fail to be in a
 `Loop` (`Algebra/Group/Quasigroup.lean`).
 
 A finite cancellative monoid is a group (`RightCancelMonoid.groupOfFinite`, in
-`Algebra/Group/Defs.lean` since it needs `Group`). -/
+`Algebra/Group/Defs.lean`). -/
 
 universe u
 

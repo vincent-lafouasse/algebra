@@ -22,7 +22,6 @@ namespace My
 
 namespace Subgroup
 
--- explicit binders: with a `sorry` body, a `variable` would be dropped from the signature
 def derivedSeries (G : Type u) [Group G] : Nat → Subgroup G :=
   sorry
 
@@ -42,7 +41,7 @@ theorem derivedSeries_normal (n : Nat) : (derivedSeries G n).Normal :=
 theorem derivedSeries_one : derivedSeries G 1 = My.commutator G :=
   sorry
 
--- (Mathlib: `Antitone (derivedSeries G)`; `Nat` has no `My.Preorder` instance yet)
+-- (Mathlib: `Antitone (derivedSeries G)`; `Nat` has no `My.Preorder` instance)
 theorem derivedSeries_antitone {m n : Nat} (h : m ≤ n) : derivedSeries G n ≤ derivedSeries G m :=
   sorry
 

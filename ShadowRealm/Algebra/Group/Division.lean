@@ -9,13 +9,13 @@ Mathlib: `Mathlib/Algebra/Group/DivInvMonoid.lean` (`InvolutiveInv`, `DivInvMono
 
 - `InvolutiveInv`: a `⁻¹` with `a⁻¹⁻¹ = a`, nothing else.
 - `DivInvMonoid`: a monoid with `⁻¹` and `/` such that `a / b = a * b⁻¹`. No group law:
-  `⁻¹` is any function. In Mathlib it also carries `zpow`, and `Group` extends it.
+  `⁻¹` is any function.
 - `DivisionMonoid`: `⁻¹` is involutive, reverses products, and is the inverse wherever one exists.
   Groups are division monoids, and so are groups with zero (`0⁻¹ = 0`).
 - `DivisionCommMonoid`: commutative.
 
-Left out until the decisions in `ROADMAP.md` are taken: the `zpow` field, and `Group` extending
-`DivInvMonoid` ("`npow`, `zpow`, `div` as fields"; division waits for `to_additive`). -/
+Mathlib's `DivInvMonoid` also carries `zpow`, and its `Group` extends `DivInvMonoid`; neither
+here. -/
 
 universe u
 

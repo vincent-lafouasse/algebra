@@ -42,8 +42,7 @@ instance : (Inn G).Normal :=
 
 variable (G)
 
-/-- The outer automorphism group `Aut(G) / Inn(G)` (not in Mathlib). A `def`, like `MulAut`,
-so its group structure is registered under this name only. -/
+/-- The outer automorphism group `Aut(G) / Inn(G)` (not in Mathlib). -/
 def Out : Type u :=
   MulAut G ⧸ Inn G
 

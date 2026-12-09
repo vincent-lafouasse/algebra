@@ -12,8 +12,7 @@ Two instances of one class on the same type are equal as soon as their multiplic
 structures only matters for instance diamonds; isomorphism (`≃*`) is the usual notion.
 
 `(letI := m₁; HMul.hMul : M → M → M)` is "the `*` of the instance `m₁`", spelled as Mathlib does
-so that it is the `HMul.hMul` that `a * b` elaborates to. Mathlib's `DivInvMonoid.ext` is in
-`ShadowRealm/Algebra/Group/Division.lean`. -/
+so that it is the `HMul.hMul` that `a * b` elaborates to. -/
 
 universe u
 

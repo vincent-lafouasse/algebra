@@ -9,7 +9,7 @@ Quotienting by the commutator subgroup forces everything to commute, and nothing
 hom from `G` to a commutative group factors through `Gᵃᵇ`, uniquely (`lift`). It is the
 "best commutative approximation" of `G`.
 
-This is the first payoff of Noether 1's toolkit: `lift` is `QuotientGroup.lift` with the
+`lift` is `QuotientGroup.lift` with the
 hypothesis `commutator G ≤ f.ker` (`commutator_le_ker`), which holds because `f ⁅a, b⁆ =
 ⁅f a, f b⁆ = 1` in a commutative target.
 
@@ -21,7 +21,6 @@ namespace My
 
 namespace Group
 
--- explicit binders: with a `sorry` body, a `variable` would be dropped from the signature
 def Abelianization (G : Type u) [Group G] : Type u :=
   sorry
 

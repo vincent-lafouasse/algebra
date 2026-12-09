@@ -117,9 +117,6 @@ subgroup instance is a TODO.
 
 ### 5–14. Later
 
-Includes classic agrégation developments (`agreg-maths.fr/developpements`, *131 développements
-pour l'oral*).
-
 - 5: Burnside's lemma, Poincaré.
 - 6: `List`, `Multiset`, `Finset`, `∑`/`∏`.
 - 7: the N/C theorem, the class equation, Cauchy (McKay's proof: `ℤ/p` rotating tuples), **Sylow
@@ -144,8 +141,8 @@ pour l'oral*).
   (⇒ `|G|` invertible in `k`, division), **Burnside's `pᵃqᵇ`**. Characters: `χ(g) = tr ρ(g)`,
   class functions, **orthonormality** (`char_orthonormal`; ⇒ `k` algebraically closed, char 0),
   #irreducibles = #conjugacy classes, `Σ (dim)² = |G|` (⇒ 6); the character table of `S₄`;
-  Molien's theorem; Burnside: finite exponent in `GLₙ(ℂ)` ⇒ finite. Side quest: point groups and
-  molecule symmetry (below). Compact groups (`SO(3)`, `SU(2)`): `Σ` becomes the Haar integral
+  Molien's theorem; Burnside: finite exponent in `GLₙ(ℂ)` ⇒ finite. → point groups, molecule
+  symmetry (`Applications`). Compact groups (`SO(3)`, `SU(2)`): `Σ` becomes the Haar integral
   (Peter–Weyl) ⇒ measure theory, the analysis repo; their finite-dimensional representations
   stay reachable through `sl₂` (14).
 - 12 →: profinite groups, infinite Galois theory (the Krull topology, open subgroups of finite
@@ -197,7 +194,7 @@ branch.
 7. **Polynomials, eigenvalues**: an endomorphism over an algebraically closed field has an
    eigenvalue (minimal polynomial). ⇒ 3, 5. Shared with Galois (12).
 8. **Representations, characters** (13): Schur, Maschke, orthonormality. ⇒ 6, 7, division.
-   → point groups and molecule symmetry (side quest).
+   → point groups, molecule symmetry (`Applications`).
 
 ---
 
@@ -215,10 +212,9 @@ Setoid.ker ── DoubleCoset.setoid ○
 Setoid ── classes ⇄ partitions (Core/Order/Setoid/Partition) ○ ⇐ ∃! (Core/Basic/ExistsUnique) ✓
 ```
 
-- `Core/Logic/Relation`: ⇒ `Quot.lean` ✓. The proof of `Quot.eqvGen_exact` lifts into a second
-  quotient. A good next step after `Quot.lean`.
-- `FreeGroup/Basic`: ⇒ `Relation` (`ReflTransGen`, `Join`). `of_injective` ⇒ `church_rosser`, the
-  hardest lemma in the file. `FreeGroup/Reduce` is the other route (unique reduced words).
+- `Core/Logic/Relation`: ⇒ `Quot.lean` ✓.
+- `FreeGroup/Basic`: ⇒ `Relation` (`ReflTransGen`, `Join`). `of_injective` ⇒ `church_rosser`.
+  → `FreeGroup/Reduce` (unique reduced words).
 - `PresentedGroup`: ⇒ `FreeGroup`, `normalClosure` (`Subgroup/Basic`), `QuotientGroup.lift`.
 - `Setoid/Partition`: ⇒ `∃!` ✓, `Set.Nonempty` ✓. → the textbook Lagrange ("the cosets partition
   `G`"); the repo's route is the bijection `G ≃ (G ⧸ H) × H`.
@@ -250,8 +246,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
   - Boolean rings ⇄ Boolean algebras · (⇒ 9)
   - atoms; finite Boolean algebras are power sets of their atoms · (⇒ cardinality layer)
   - Stone's representation theorem · (⇒ ultrafilters, Zorn)
-- `Nat` and `Int` as `My.Preorder`s (·): without them there's no `Monotone`/`Antitone` over `ℕ`
-  (`derivedSeries_antitone` is stated by hand for now).
+- `Nat` and `Int` as `My.Preorder`s (·): ⇒ `Monotone`/`Antitone` over `ℕ` (`derivedSeries_antitone`).
 
 ### Constructions of groups
 
@@ -302,9 +297,8 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 
 ## Side quests
 
-Applications (puzzles, chemistry, physics) have their own roadmap:
-[`Applications/README.md`](Applications/README.md). The Rubik's cube and point
-groups below are listed there too.
+Applications (puzzles, chemistry, physics, the Rubik's cube, point groups) have their own
+roadmap: [`Applications/README.md`](Applications/README.md).
 
 ### ℤ → ℚ → ℝ (hefty)
 
@@ -334,20 +328,6 @@ Mirroring Bourbaki (Algèbre I, ch. 1) as much as Mathlib. Done ✓: `Regular/De
 (the group cancellation lemmas in `Group/Basic` first). Not yet: **general associativity**,
 `FreeMagma`, the **Grothendieck group** (→ ℤ → ℚ → ℝ), `GroupWithZero`.
 
-### The Rubik's cube
-
-The cube group as an index-12 subgroup of `(ℤ₃⁷ ⋊ S₈) × (ℤ₂¹¹ ⋊ S₁₂)`: the three invariants
-(twist, flip, parity) and that they are the only ones. Commutators and conjugates as moves.
-- ⇒ `Prod`, `SemidirectProduct`, `Perm.sign` (8), `Commutator`, `ℤ ⧸ nℤ`, `closure`.
-
-### Point groups and molecule symmetry
-
-Character tables in Lean: point groups as abstract finite groups (`C₂ᵥ ≅ ℤ/2 × ℤ/2`,
-`C₃ᵥ ≅ S₃`, `T_d ≅ S₄`) with their irreducible representations and characters; the reduction
-formula `⟨χ, χᵢ⟩` (vibrational modes, orbital symmetry). Last: point groups as finite subgroups of
-`O(3)` acting on a molecule.
-- ⇒ 13 (characters, orthonormality), `Prod`, `Perm`, ℂ (or `ℚ(√3)`); `O(3)` ⇒ ℝ³.
-
 ### Anticommutation (low priority)
 
 Groups: `ab = z·ba` for a central `z` of order 2; `QuaternionGroup` ·, Pauli group ·,
@@ -376,22 +356,20 @@ avoids it with algebraic lattices (`Applications`).
 ### `to_additive` and `to_dual`
 
 - **`to_additive`** (·): halves every additive copy. Needed in practice before rings. `/` and
-  `div` lemmas wait for it. Lives in a new `Base` library under `Core` (an attribute is only
-  usable in modules that import it). Scope, in order: translate a theorem's `Expr`s through a
+  `div` lemmas wait for it. Lives in `Base`. Scope, in order: translate a theorem's `Expr`s through a
   constant dictionary and `addDecl` it; generate names (`mul_one` → `add_zero`, plus overrides);
   the attribute and a persistent environment extension; argument reorders (`x ^ n` ↔ `n • x`);
   classes and structures (`AddMonoid` from `Monoid`); constants left untranslated.
 - **`to_dual`** (·): Mathlib's order-duality twin of `to_additive` (same machinery): `sup` ↔ `inf`,
   `⊤` ↔ `⊥`, `≤` flipped (a reorder on `LE.le`). Names mostly given explicitly
   (`le_sup_left` ↔ `inf_le_left`), plus self-dual and existing pairs. Alternative without
-  metaprogramming: `OrderDual`. For now the `inf`/`bot` halves are proved by hand.
+  metaprogramming: `OrderDual`. The `inf`/`bot` halves are proved by hand.
 
 ### Normalisation tactics
 
 In `Base`, alongside `to_additive`. Mathlib's names:
 - `group`: equalities in groups, exponents included (⇒ `zpow` ✓; Mathlib normalises the
-  exponents with `ring`). Next up: a `macro` over a `register_simp_attr` set, as the
-  attribute/`initialize` warm-up for `to_additive`
+  exponents with `ring`). Next: a `macro` over a `register_simp_attr` set
 - `abel`: commutative additive monoids and groups (⇒ `to_additive`, `nsmul`/`zsmul`)
 - `ring` (⇒ milestone 9), `noncomm_ring`; later `field_simp`
 - `push_neg`: negations through quantifiers (→ Order, the Tao repo)
@@ -418,7 +396,7 @@ Reference: the toolchain's Lean source (`Environment.lean`: `readModuleData`, `i
 
 ### Documentation
 
-Leaning doc-gen4 (a dependency: ask first). Until then, `scripts/api.py` feeds an ad hoc viewer
+doc-gen4 (·, a dependency). Until then, `scripts/api.py` feeds an ad hoc viewer
 in `api/`.
 
 ---

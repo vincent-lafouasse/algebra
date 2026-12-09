@@ -12,13 +12,7 @@ The bottom of the hierarchy. A *magma* is a type with a multiplication and nothi
   over a bare `[Mul G]`), and `LeftCancelSemigroup`, `RightCancelSemigroup`.
 
 Identities come one floor up (`MulOneClass`, `Monoid`: `Algebra/Group/Monoid.lean`), and
-divisions on a separate branch (`Quasigroup`, `Loop`: `Algebra/Group/Quasigroup.lean`).
-
-Not here yet, though Mathlib has them in this file: the general cancellation lemmas
-(`mul_left_cancel`, `mul_right_inj`, `mul_right_injective`, … over `[IsLeftCancelMul G]`). Their
-group versions are in `Algebra/Group/Basic.lean` under the same names; lowering them here means
-moving each one down and proving it from the mixin, with groups getting it through
-`Group.toCancelMonoid` (`Algebra/Group/Defs.lean`). -/
+divisions on a separate branch (`Quasigroup`, `Loop`: `Algebra/Group/Quasigroup.lean`). -/
 
 universe u
 

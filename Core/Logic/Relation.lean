@@ -3,10 +3,9 @@ import Core.Data.Quot
 /-! # Closures of relations
 
 Mathlib: `Mathlib/Logic/Relation.lean` (`ReflTransGen`, `EqvGen`, `Join`), `Mathlib/Data/Quot.lean`
-(`Quot.eq`). Core v4.35 has none of these.
+(`Quot.eq`).
 
-`EqvGen r` is the smallest equivalence relation containing `r`. It answers the question your
-`Quot.lean` left open: `Quot r` works for *any* relation `r`, not just an equivalence, and
+`EqvGen r` is the smallest equivalence relation containing `r`. `Quot r` works for *any* relation `r`, not just an equivalence, and
 `Quot.mk r a = Quot.mk r b` holds exactly when `EqvGen r a b` (`Quot.eq`). The hard direction,
 `eqvGen_exact`, lifts `Quot r` into a second quotient, by `EqvGen.setoid r`.
 
@@ -15,7 +14,7 @@ by a chain of cancellations.
 
 Mathlib defines `ReflTransGen` and `EqvGen` as `inductive` types, whose constructors are the
 lemmas stubbed below (`ReflTransGen.refl`/`tail`, `EqvGen.rel`/`refl`/`symm`/`trans`). Here they
-are opaque `def`s; if you make them inductive, the constructor stubs go away.
+are opaque `def`s.
 
 The `_def` lemmas are the interface (the definitions stay opaque). Some are not in Mathlib,
 where these definitions unfold by `Iff.rfl`: here, `join_def`. -/

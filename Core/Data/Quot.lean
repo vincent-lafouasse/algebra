@@ -12,7 +12,7 @@ A `Setoid α` is a relation `r` on `α` with a proof `iseqv` that it is an equiv
 `a : α`, and `⟦a⟧ = ⟦b⟧` exactly when `a ≈ b`. Both `G ⧸ H` and `ConjClasses G` are built this
 way.
 
-Core already has the primitives; `#print` them before starting:
+Core already has the primitives:
 - `Quotient.mk s a`, the class of `a`;
 - `Quotient.sound : a ≈ b → ⟦a⟧ = ⟦b⟧` and `Quotient.exact : ⟦a⟧ = ⟦b⟧ → a ≈ b`;
 - `Quotient.lift f h`: a function on classes, from `f` on representatives and a proof `h`
@@ -22,8 +22,7 @@ Core already has the primitives; `#print` them before starting:
 - `Quotient.exists_rep : ∃ a, ⟦a⟧ = q`.
 
 Naming, in this library: `a b : α` are elements (representatives), `q q₁ q₂` classes, and
-`qa` the class of a given `a` (`hqa : ⟦a⟧ = qa`). Mathlib is less consistent (`x`, `y`, `a` for
-classes too), so named arguments can differ from Mathlib's.
+`qa` the class of a given `a` (`hqa : ⟦a⟧ = qa`).
 
 The lemmas here are `My.Quotient.eq` etc. Inside `namespace My`, `Quotient.eq` names this one,
 but dot notation on `q : Quotient s` looks in core's namespace: write `Quotient.out q`, not
@@ -42,7 +41,7 @@ variable {α : Sort u} {β : Sort v}
 -- is instance-implicit, and a plain `attribute [coe]` takes the first explicit argument (`x`)
 -- as the one coerced, printing `↑x y`. Here it is argument 1 (`numArgs := 2`: `α` and `s`).
 -- Mathlib registers it as `.coeFun`, which prints `s x y` with no arrow (not in Mathlib: `.coe`,
--- for the arrow). This is the only reason the file imports Lean's metaprogramming library.
+-- for the arrow).
 run_cmd
   Lean.Elab.Command.liftTermElabM do
       Lean.Meta.registerCoercion ``Setoid.r (some { numArgs := 2, coercee := 1, type := .coe })
@@ -171,7 +170,7 @@ end Quotient
 /-! ### Equivalences of quotients
 
 Mathlib: `Quot.map` in `Mathlib/Data/Quot.lean`; `congr`, `congrRight`, `congrLeft` in
-`Mathlib/Logic/Equiv/Defs.lean` (here, because `Logic/Equiv` doesn't import `Quot`).
+`Mathlib/Logic/Equiv/Defs.lean`.
 
 `Quot.congr` is the general one: an equivalence `e : α ≃ β` that turns `ra` into `rb` passes to
 the quotients. `congrRight` is the case `e = Equiv.refl`: one type, two relations relating the

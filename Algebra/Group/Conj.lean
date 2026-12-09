@@ -14,8 +14,7 @@ classes are the conjugacy classes `ConjClasses G`, a quotient type, like `G ⧸ 
 - in a commutative group every class is a single element (`isConj_iff_eq`, `mkEquiv`).
 
 The elementwise lemmas (`conj_mul`, `conj_inv`, `conj_injective`) are in
-`Algebra/Group/Basic.lean`: this file imports `End.lean`, as Mathlib's does, and `Commute.lean`
-needs them earlier. -/
+`Algebra/Group/Basic.lean`. -/
 
 universe u v
 

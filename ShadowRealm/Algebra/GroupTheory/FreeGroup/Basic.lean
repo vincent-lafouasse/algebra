@@ -63,7 +63,6 @@ theorem church_rosser : Red L₁ L₂ → Red L₁ L₃ → Relation.Join Red L�
 
 end FreeGroup
 
--- explicit binders: with a `sorry` body, a `variable` would be dropped from the signature
 def FreeGroup (α : Type u) : Type u :=
   sorry
 

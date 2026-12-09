@@ -12,15 +12,12 @@ Generators `α` and relations `rels : Set (FreeGroup α)`: the group is
 
 The universal property (`toGroup`): a map `f : α → G` whose extension kills every relation
 gives a hom `PresentedGroup rels →* G`. That is how you check a presentation: to show the
-dihedral group is `⟨r, s | rⁿ, s², srsr⟩`, map the generators and check three equations.
-
-This file is where free groups, normal closures and Noether 1 (`QuotientGroup.lift`) meet. -/
+dihedral group is `⟨r, s | rⁿ, s², srsr⟩`, map the generators and check three equations. -/
 
 universe u v
 
 namespace My
 
--- explicit binders: with a `sorry` body, a `variable` would be dropped from the signature
 def PresentedGroup {α : Type u} (rels : Set (FreeGroup α)) : Type u :=
   sorry
 

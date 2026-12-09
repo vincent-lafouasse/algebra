@@ -9,10 +9,6 @@ If every chain has an upper bound, there is a maximal element. It is proved from
 `Classical.choice`, and it is what makes infinite objects exist: a basis of every vector space,
 a maximal ideal in every nonzero ring (Krull), an algebraic closure of every field.
 
-Mathlib proves it through `maxChain` (a maximal chain, built by transfinite iteration of
-"add one more element", from `Classical.choice`), then `exists_maximal_of_chains_bounded`; the
-versions below are corollaries.
-
 `isChain_def` is not in Mathlib, where `IsChain` unfolds by `Iff.rfl`. -/
 
 universe u

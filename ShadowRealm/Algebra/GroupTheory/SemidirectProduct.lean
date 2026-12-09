@@ -12,7 +12,7 @@ Inside `N ⋊[φ] G`, `N` (as `inl`) is normal, `G` (as `inr`) is a complement, 
 `inl n` by `inr g` gives `inl (φ g n)`: the action becomes conjugation (`inl_aut`). Conversely,
 a group with a normal subgroup `N` and a complement `G` is `N ⋊[conj] G`.
 
-Examples, once `ℤ/n` exists: the dihedral group `ℤ/n ⋊ ℤ/2` (`φ` = negation); `ℤ ⋊ ℤ/2`, the
+Examples: the dihedral group `ℤ/n ⋊ ℤ/2` (`φ` = negation); `ℤ ⋊ ℤ/2`, the
 infinite dihedral group. -/
 
 universe u v w
@@ -113,7 +113,6 @@ theorem range_inl_eq_ker_rightHom : (inl : N →* N ⋊[φ] G).range = rightHom.
 /-! ### The universal property -/
 
 -- a hom out of `N ⋊[φ] G` is a hom out of `N` and one out of `G`, compatible with `φ`
--- (explicit binders: with a `sorry` body, `variable`s would be dropped from the signature)
 def lift (fn : N →* H) (fg : G →* H)
     (h : ∀ g, fn ∘* MulEquiv.toMonoidHom (φ g) = MulEquiv.toMonoidHom (MulAut.conj (fg g)) ∘* fn) :
     N ⋊[φ] G →* H :=

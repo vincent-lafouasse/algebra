@@ -16,10 +16,7 @@ exactly one of them (`IsPartition`). The two directions:
 
 The two constructions undo each other (`mkClasses_classes`, `classes_mkClasses`): equivalence
 relations on `α` and partitions of `α` are the same thing. This is the proposition textbooks
-state and omit (Dummit & Foote, §0.1, Proposition 2).
-
-Not here yet: Mathlib's `IsPartition.pairwiseDisjoint` and `IsPartition.sUnion_eq_univ` (the
-"disjoint and covering" reading), which need `Set.PairwiseDisjoint` and `⋃₀`. -/
+state and omit (Dummit & Foote, §0.1, Proposition 2). -/
 
 universe u
 

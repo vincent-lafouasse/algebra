@@ -6,8 +6,7 @@ import Algebra.Group.MinimalAxioms
 
 Mathlib: `Mathlib/Algebra/Group/End.lean`.
 
-`MulAut G` is `G ≃* G`, made a group under composition. It is an `abbrev`, as in Mathlib
-(which made it one in 2026; it used to be a `def`): Lean sees through it, so every `MulEquiv`
+`MulAut G` is `G ≃* G`, made a group under composition. It is an `abbrev`, as in Mathlib: Lean sees through it, so every `MulEquiv`
 lemma (`symm_apply_apply`, …) and the `MulEquiv` coercion to functions apply to `MulAut G`
 directly, and `rw` with them works.
 

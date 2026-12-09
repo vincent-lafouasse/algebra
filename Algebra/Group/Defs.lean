@@ -10,8 +10,7 @@ Mathlib builds `Group` in layers. Here: magmas, semigroups and cancellation
 (`Algebra/Group/Semigroup.lean`), unital magmas and monoids (`Algebra/Group/Monoid.lean`), then
 `Group` on top of `Monoid` (`⁻¹` on both sides). Mathlib's `DivInvMonoid` layer and its power and
 division fields are left out (`npow`, `zpow`, `div`): `^` is a plain definition, `npowRec`, in
-`Pow.lean`. Mathlib has no `mul_inv_cancel` field (there it is a theorem): that field is not in
-Mathlib.
+`Pow.lean`. `mul_inv_cancel` is a field here; in Mathlib it is a theorem.
 
 Rings will need the split: a ring's multiplication is a monoid, not a group. So every lemma
 that holds in any monoid is stated for `[Monoid M]`, and groups get it through

@@ -9,9 +9,8 @@ Mathlib: `Mathlib/Algebra/Group/TypeTags/Basic.lean`.
 copy of `ℤ` whose `*` is `+`, `1` is `0` and `⁻¹` is `-`. `ofAdd` and `toAdd` translate, and
 are the identity underneath: `ofAdd (x + y) = ofAdd x * ofAdd y`.
 
-Mathlib makes `Multiplicative α` a group for any additive group `α`; there is no additive
-group class here yet, so only `Multiplicative ℤ` is a group (not in Mathlib: the instance is
-for `ℤ` only). This is the manual version of what the additive codegen will automate. -/
+Mathlib makes `Multiplicative α` a group for any additive group `α`; here only
+`Multiplicative ℤ` is (not in Mathlib: the instance is for `ℤ` only). -/
 
 universe u
 
