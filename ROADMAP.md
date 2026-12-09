@@ -190,6 +190,10 @@ branch.
 8. **Representations, characters** (13): Schur, Maschke, orthonormality. ⇒ 6, 7, division.
    → point groups, molecule symmetry (`Applications`).
 
+Then, for QM and LCAO: **bilinear and sesquilinear forms** (`LinearMap.BilinForm`,
+`QuadraticForm`, `Matrix.PosDef`, `Matrix.IsHermitian`, orthogonality), over any ordered field,
+no norm. ⇒ 5, 6.
+
 ---
 
 ## Themes
@@ -342,6 +346,10 @@ well-ordering theorem** (⇒ Zorn).
 discrete topology, continuity, compactness (finite subcovers), topological groups. Filters and
 limits: see Decisions pending. "Discrete subgroups of ℝⁿ are lattices" ⇒ ℝ's metric; crystallography
 avoids it with algebraic lattices (`Applications`).
+
+**Metric tower** (in `Core`, ⇒ ℝ): Mathlib builds it bottom-up, `TopologicalSpace` →
+`UniformSpace` → `MetricSpace` → `NormedAddCommGroup` → `NormedSpace` → `InnerProductSpace`
+(over `RCLike`). The norm forces ℝ (`√⟨x, x⟩`); the algebraic forms of the fast track do not.
 
 ---
 
