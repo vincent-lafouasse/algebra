@@ -137,7 +137,7 @@ subgroup instance is a TODO.
   #irreducibles = #conjugacy classes, `Σ (dim)² = |G|` (⇒ 6); the character table of `S₄`;
   Molien's theorem; Burnside: finite exponent in `GLₙ(ℂ)` ⇒ finite. → point groups, molecule
   symmetry (`Applications`). Compact groups (`SO(3)`, `SU(2)`): `Σ` becomes the Haar integral
-  (Peter–Weyl) ⇒ measure theory, the analysis repo; their finite-dimensional representations
+  (Peter–Weyl) ⇒ measure theory, the analysis library; their finite-dimensional representations
   stay reachable through `sl₂` (14).
 - 12 →: profinite groups, infinite Galois theory (the Krull topology, open subgroups of finite
   index) ⇒ topology (Set theory and topology, below).
@@ -343,8 +343,8 @@ fixed-point theorem); countability (`ℕ × ℕ ≃ ℕ`, ℚ countable, **ℝ u
 well-ordering theorem** (⇒ Zorn).
 
 **Topology** (in `Core`; set theory and order, no ε): `TopologicalSpace` as open sets, the
-discrete topology, continuity, compactness (finite subcovers), topological groups. A cap of the
-library: beyond it is the analysis repo. Filters and limits: see Decisions pending. "Discrete subgroups of ℝⁿ are lattices" ⇒ ℝ's metric; crystallography
+discrete topology, continuity, compactness (finite subcovers), topological groups. A cap of
+`Core`: beyond it is the analysis library. Filters and limits: see Decisions pending. "Discrete subgroups of ℝⁿ are lattices" ⇒ ℝ's metric; crystallography
 avoids it with algebraic lattices (`Applications`).
 
 **Metric tower** (in `Core`, ⇒ ℝ): Mathlib builds it bottom-up, `TopologicalSpace` →
