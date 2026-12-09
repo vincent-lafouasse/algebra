@@ -117,24 +117,34 @@ subgroup instance is a TODO.
 
 ### 5–14. Later
 
+Includes classic agrégation developments (`agreg-maths.fr/developpements`, *131 développements
+pour l'oral*).
+
 - 5: Burnside's lemma, Poincaré.
 - 6: `List`, `Multiset`, `Finset`, `∑`/`∏`.
-- 7: the N/C theorem, the class equation, Cauchy, **Sylow I–III**, Frattini, finite nilpotent
-  groups.
-- 8: cycles, `Perm.sign` (⇒ Units `Mˣ`), `A₅` simple.
+- 7: the N/C theorem, the class equation, Cauchy (McKay's proof: `ℤ/p` rotating tuples), **Sylow
+  I–III** (also via `GLₙ(𝔽_p)` and its unitriangular Sylow), Frattini, finite nilpotent groups;
+  groups of order `pq`, `pq²` (⇒ `⋊`).
+- 8: cycles, `Perm.sign` (⇒ Units `Mˣ`), `A₅` simple, `Aₙ` simple for n ≥ 5; **Frobenius–Zolotarev**
+  (`(a/p)` = sign of `x ↦ ax`; ⇒ `ZMod p`); `Aut(Sₙ) = Sₙ` except the outer automorphism of `S₆`;
+  rotations of the cube ≅ `S₄`, of the tetrahedron ≅ `A₄`.
 - 9: `Ring`, `Ideal`, `ZMod`, Euclidean domains, PID, UFD; **Wedderburn's little theorem**, Gauss,
-  Eisenstein, **Hilbert's basis theorem**.
-- 10–11: **Cayley–Hamilton**, Smith normal form.
+  Eisenstein, **Hilbert's basis theorem**; sums of two squares (`ℤ[i]`); cyclotomic polynomials
+  (irreducible over ℚ; weak Dirichlet); Kronecker (roots of modulus 1); Chevalley–Warning.
+- 10–11: **Cayley–Hamilton**, Smith normal form, Dunford decomposition, `|GLₙ(𝔽_q)|`, counting
+  diagonalisable matrices over `𝔽_q`.
 - 10 → 12: the degree of an extension, the **tower law**.
 - 9 → 12: symmetric polynomials and their **fundamental theorem**, Vieta, Newton's identities.
 - 12: the **Galois correspondence**, **finite fields**, the **primitive element theorem**,
-  constructibility, the **fundamental theorem of algebra** (Artin); rational functions `K(X)`
+  constructibility, the **fundamental theorem of algebra** (Artin); counting irreducible
+  polynomials over `𝔽_q` (Möbius), Berlekamp; rational functions `K(X)`
   (the fraction field, one construction with ℚ from ℤ), **partial fractions**, **Lüroth**
   (optional).
 - 13: representation theory: `Representation k G V := G →* (V →ₗ[k] V)`, Schur, **Maschke**
   (⇒ `|G|` invertible in `k`, division), **Burnside's `pᵃqᵇ`**. Characters: `χ(g) = tr ρ(g)`,
   class functions, **orthonormality** (`char_orthonormal`; ⇒ `k` algebraically closed, char 0),
-  #irreducibles = #conjugacy classes, `Σ (dim)² = |G|` (⇒ 6). Side quest: point groups and
+  #irreducibles = #conjugacy classes, `Σ (dim)² = |G|` (⇒ 6); the character table of `S₄`;
+  Molien's theorem; Burnside: finite exponent in `GLₙ(ℂ)` ⇒ finite. Side quest: point groups and
   molecule symmetry (below). Compact groups (`SO(3)`, `SU(2)`): `Σ` becomes the Haar integral
   (Peter–Weyl) ⇒ measure theory, the analysis repo; their finite-dimensional representations
   stay reachable through `sl₂` (14).

@@ -5,8 +5,8 @@ layout shows the dependency: nothing imports `Applications`. Each application is
 (the chemistry files may import each other). The role of Mathlib's `Archive/`: what is out of the
 library's scope, not what happens to be a leaf. Pure algebra stays at its Mathlib path in
 `Algebra/` even when nothing builds on it yet (Jordan–Hölder, Burnside's `pᵃqᵇ`, Wedderburn); a
-showcase of it here imports it. Puzzles, chemistry and physics built on the
-library. Same scope rule as `Algebra`: no limits, no ε, no analytic derivatives.
+showcase of it here imports it. Puzzles, chemistry, physics and solved problems built on
+the library. Same scope rule as `Algebra`: no limits, no ε, no analytic derivatives.
 
 The aims of this directory:
 1. **Algebraic coolness, explained**: an algebraic theorem accounts for a phenomenon (isomer
@@ -97,6 +97,11 @@ Nothing here yet; this is the roadmap. Legend as in `ROADMAP.md`: ⇒ hard prere
   matrices (`Fin n → Fin n → K`, decidable equality, no `Classical.choice`), eigenvalues,
   polynomials over ℚ. → its own repo once it has a real interface or the library is extracted.
 
+- **Oral problems (`XENS/`)**: solved exercises from Francinou–Gianella–Nicolas, *Oraux X-ENS*
+  (`FrancinouOrauxXENS`), as self-contained nuggets, like the competition problems in Mathlib's
+  `Archive/`. Practice happens in `Exercises/`; a finished, showcase-worthy solution lives here.
+  A reusable lemma it needs goes to `Algebra/` at its Mathlib path; only the problem stays here.
+
 ## Suggested
 
 Chemistry:
@@ -128,6 +133,14 @@ Physics:
   symmetric algebra. ⇒ exterior algebra.
 - **Quantum information**: no-cloning, teleportation, CHSH (classical `≤ 2`, quantum `2√2`).
   ⇒ finite-dimensional QM.
+
+Bridges from agrégation developments (the theorems live in `Algebra`, see `ROADMAP.md` 8, 13;
+here only their use):
+- **Rotations of the cube ≅ `S₄`, of the tetrahedron ≅ `A₄`**: the point groups `O` and `T`
+  proved. → point groups.
+- **The character table of `S₄`**: the table of `T_d` (methane). → point groups, selection rules.
+- **Molien's theorem**: invariant polynomials of all degrees at once by a character average.
+  → Neumann's principle, crystal tensors.
 
 Mathematics:
 - **Linear codes**: Hamming codes over `𝔽₂`; → stabilizer codes, the Pauli group.
