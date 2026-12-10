@@ -32,3 +32,4 @@ import Algebra.GroupTheory.Simple
 import Algebra.GroupTheory.Centralizer
 import Algebra.Group.Pointwise.Set
 import Algebra.Group.Subgroup.Basic
+import Algebra.Order.Monoid.Unbundled.Defs
