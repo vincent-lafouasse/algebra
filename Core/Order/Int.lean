@@ -10,7 +10,6 @@ namespace My
 
 instance Int.instLinearOrder : LinearOrder Int :=
   { toLE := Int.instLEInt, toLT := Int.instLTInt, le_refl := sorry, le_trans := sorry,
-    lt_iff_le_not_ge := sorry, le_antisymm := sorry, le_total := sorry,
-    toDecidableLE := Int.decLe }
+    lt_iff_le_not_ge := sorry, le_antisymm := sorry, le_total := sorry, toDecidableLE := Int.decLe }
 
 end My

@@ -19,8 +19,8 @@ class IsOrderedMonoid (α : Type u) [CommMonoid α] [Preorder α] : Prop where
   protected mul_le_mul_left (a b : α) : a ≤ b → ∀ c, a * c ≤ b * c
   protected mul_le_mul_right (a b : α) : a ≤ b → ∀ c, c * a ≤ c * b := sorry
 
-class IsOrderedCancelMonoid (α : Type u) [CommMonoid α] [Preorder α] : Prop
-    extends IsOrderedMonoid α where
+class IsOrderedCancelMonoid (α : Type u) [CommMonoid α] [Preorder α] : Prop extends
+    IsOrderedMonoid α where
   protected le_of_mul_le_mul_left : ∀ a b c : α, a * b ≤ a * c → b ≤ c
   protected le_of_mul_le_mul_right : ∀ a b c : α, b * a ≤ c * a → b ≤ c := sorry
 
@@ -32,8 +32,7 @@ instance IsOrderedMonoid.toMulLeftMono [IsOrderedMonoid α] : MulLeftMono α :=
 instance IsOrderedMonoid.toMulRightMono [IsOrderedMonoid α] : MulRightMono α :=
   sorry
 
-instance IsOrderedCancelMonoid.toMulLeftReflectLE [IsOrderedCancelMonoid α] :
-    MulLeftReflectLE α :=
+instance IsOrderedCancelMonoid.toMulLeftReflectLE [IsOrderedCancelMonoid α] : MulLeftReflectLE α :=
   sorry
 
 instance IsOrderedCancelMonoid.toMulRightReflectLE [IsOrderedCancelMonoid α] :

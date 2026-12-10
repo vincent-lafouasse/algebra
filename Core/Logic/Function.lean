@@ -14,8 +14,7 @@ namespace Function
 
 variable {α : Sort u} {β : Sort v} {γ : Sort w}
 
-abbrev swap {φ : α → β → Sort w} (f : ∀ x y, φ x y) : ∀ y x, φ x y :=
-  λ y x => f x y
+abbrev swap {φ : α → β → Sort w} (f : ∀ x y, φ x y) : ∀ y x, φ x y := λ y x => f x y
 
 def Bijective (f : α → β) : Prop :=
   Function.Injective f ∧ Function.Surjective f

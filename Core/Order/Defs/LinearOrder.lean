@@ -19,13 +19,14 @@ class LinearOrder (α : Type u) extends PartialOrder α, Min α, Max α, Ord α 
   toDecidableLT : DecidableLT α := @decidableLTOfDecidableLE _ _ toDecidableLE
   min := λ a b => if a ≤ b then a else b
   max := λ a b => if a ≤ b then b else a
-  protected min_def : ∀ a b, min a b = if a ≤ b then a else b := by intros; rfl
-  protected max_def : ∀ a b, max a b = if a ≤ b then b else a := by intros; rfl
+  protected min_def : ∀ a b, min a b = if a ≤ b then a else b := by
+    intros; rfl
+  protected max_def : ∀ a b, max a b = if a ≤ b then b else a := by
+    intros; rfl
   compare a b := compareOfLessAndEq a b
   compare_eq_compareOfLessAndEq : ∀ a b, compare a b = compareOfLessAndEq a b := sorry
 
-attribute [instance] LinearOrder.toDecidableLE LinearOrder.toDecidableEq
-  LinearOrder.toDecidableLT
+attribute [instance] LinearOrder.toDecidableLE LinearOrder.toDecidableEq LinearOrder.toDecidableLT
 
 variable {α : Type u} [LinearOrder α] {a b : α}
 

@@ -26,8 +26,8 @@ namespace MulExact
 theorem apply_apply_eq_one [One P] (h : MulExact f g) (x : M) : g (f x) = 1 :=
   sorry
 
-theorem of_comp_of_mem_range [One P] (h1 : ∀ x, g (f x) = 1)
-    (h2 : ∀ x, g x = 1 → x ∈ Set.range f) : MulExact f g :=
+theorem of_comp_of_mem_range [One P] (h1 : ∀ x, g (f x) = 1) (h2 : ∀ x, g x = 1 → x ∈ Set.range f) :
+    MulExact f g :=
   sorry
 
 end MulExact
@@ -37,15 +37,14 @@ end Function
 namespace MonoidHom
 
 open Function
-
-variable {M : Type u} {N : Type v} {P : Type w} [Group M] [Group N] [Group P]
-  {f : M →* N} {g : N →* P}
+variable {M : Type u} {N : Type v} {P : Type w} [Group M] [Group N] [Group P] {f : M →* N}
+  {g : N →* P}
 
 theorem mulExact_iff : MulExact f g ↔ g.ker = f.range :=
   sorry
 
-theorem mulExact_of_comp_of_mem_range (h1 : ∀ x, g (f x) = 1)
-    (h2 : ∀ x, g x = 1 → x ∈ f.range) : MulExact f g :=
+theorem mulExact_of_comp_of_mem_range (h1 : ∀ x, g (f x) = 1) (h2 : ∀ x, g x = 1 → x ∈ f.range) :
+    MulExact f g :=
   sorry
 
 end MonoidHom

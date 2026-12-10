@@ -35,11 +35,9 @@ namespace ExistsUnique
 variable {α : Sort u} {p : α → Prop}
 
 -- a witness, and a proof that every other witness equals it
-theorem intro (w : α) (h₁ : p w) (h₂ : ∀ y, p y → y = w) : ∃! x, p x := by
-  exists w
+theorem intro (w : α) (h₁ : p w) (h₂ : ∀ y, p y → y = w) : ∃! x, p x := by exists w
 
-protected theorem «exists» : (∃! x, p x) → ∃ x, p x :=
-  λ ⟨x, ⟨h, _⟩⟩ => ⟨x, h⟩
+protected theorem «exists» : (∃! x, p x) → ∃ x, p x := λ ⟨x, ⟨h, _⟩⟩ => ⟨x, h⟩
 
 -- any two witnesses are equal
 theorem unique (h : ∃! x, p x) {y₁ y₂ : α} (py₁ : p y₁) (py₂ : p y₂) : y₁ = y₂ := by
