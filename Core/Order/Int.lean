@@ -4,12 +4,15 @@ import Core.Order.Defs.LinearOrder
 
 Mathlib: `Mathlib/Data/Int/Order/Basic.lean` (`Int.instLinearOrder`).
 
-Core Lean's `≤` and `<` on `Int`, with `Int.decLe`, as a `My.LinearOrder`. -/
+Core Lean's `≤` and `<` on `Int`, as a `My.LinearOrder`. -/
 
 namespace My
 
 instance Int.instLinearOrder : LinearOrder Int :=
-  { toLE := Int.instLEInt, toLT := Int.instLTInt, le_refl := sorry, le_trans := sorry,
-    lt_iff_le_not_ge := sorry, le_antisymm := sorry, le_total := sorry, toDecidableLE := Int.decLe }
+  { toLE := sorry, toLT := sorry, le_refl := sorry, le_trans := sorry,
+    lt_iff_le_not_ge := sorry, le_antisymm := sorry, le_total := sorry,
+    min := sorry, max := sorry, compare := sorry, toDecidableLE := sorry,
+    toDecidableEq := sorry, toDecidableLT := sorry, min_def := sorry, max_def := sorry,
+    compare_eq_compareOfLessAndEq := sorry }
 
 end My

@@ -25,7 +25,7 @@ variable {α : Type u}
 -- (Mathlib: `ChainCompletePartialOrder.instOmegaCompletePartialOrder`)
 instance ChainCompletePartialOrder.toOmegaCompletePartialOrder [ChainCompletePartialOrder α] :
     OmegaCompletePartialOrder α :=
-  { toPartialOrder := inferInstance, ωSup := sorry, le_ωSup := sorry, ωSup_le := sorry }
+  { toPartialOrder := sorry, ωSup := sorry, le_ωSup := sorry, ωSup_le := sorry }
 
 namespace fixedPoints
 

@@ -23,11 +23,17 @@ section Variance
 
 variable (M : Type u) (N : Type v) (μ : M → N → N) (r : N → N → Prop)
 
-def Covariant : Prop :=
-  ∀ (m) {n₁ n₂}, r n₁ n₂ → r (μ m n₁) (μ m n₂)
+def Covariant (M : Type u) (N : Type v) (μ : M → N → N) (r : N → N → Prop) : Prop :=
+  sorry
 
-def Contravariant : Prop :=
-  ∀ (m) {n₁ n₂}, r (μ m n₁) (μ m n₂) → r n₁ n₂
+theorem covariant_def : Covariant M N μ r ↔ ∀ (m) {n₁ n₂}, r n₁ n₂ → r (μ m n₁) (μ m n₂) :=
+  sorry
+
+def Contravariant (M : Type u) (N : Type v) (μ : M → N → N) (r : N → N → Prop) : Prop :=
+  sorry
+
+theorem contravariant_def : Contravariant M N μ r ↔ ∀ (m) {n₁ n₂}, r (μ m n₁) (μ m n₂) → r n₁ n₂ :=
+  sorry
 
 class CovariantClass : Prop where
   protected elim : Covariant M N μ r

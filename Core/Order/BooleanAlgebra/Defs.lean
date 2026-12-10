@@ -83,7 +83,7 @@ theorem compl_inf : (x ⊓ y)ᶜ = xᶜ ⊔ yᶜ :=
 -- (Mathlib: in `Order/BooleanAlgebra/Basic.lean`)
 instance (priority := 100) BooleanAlgebra.toGeneralizedBooleanAlgebra :
     GeneralizedBooleanAlgebra α :=
-  { toDistribLattice := inferInstance, toSDiff := inferInstance, toBot := inferInstance,
+  { toDistribLattice := sorry, toSDiff := sorry, toBot := sorry,
     sup_inf_sdiff := sorry, inf_inf_sdiff := sorry }
 
 end My
