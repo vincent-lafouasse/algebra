@@ -249,6 +249,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
   - Stone's representation theorem · (⇒ ultrafilters, Zorn)
 - `LinearOrder` ○; `Nat` (○, as a `My.LinearOrder`) and `Int` (·) as `My.Preorder`s: ⇒ `Monotone`/`Antitone` over `ℕ` (`derivedSeries_antitone`).
 - Unbundled monotonicity (`MulLeftMono`, `MulLeftReflectLE`, …; additive copies; ℕ, ℤ) ○. `IsOrderedMonoid`, `IsOrderedCancelMonoid` (`Algebra/Order/Monoid/Defs`) ·. ℕ and ℤ are ordered *additive* monoids ⇒ `IsOrderedAddMonoid`, `AddCommMonoid` (⇒ `to_additive`), `Int` as a `My.LinearOrder`.
+- With zero, ⇒ `Zero` (with addition): `MulZeroClass` → `SemigroupWithZero`, `MulZeroOneClass` → `MonoidWithZero` → `GroupWithZero` (`Algebra/GroupWithZero/Defs`) ·; sign-guarded monotonicity `PosMulMono` and siblings (`Algebra/Order/GroupWithZero`) ·. `AddMonoidWithOne` (`natCast`) ⇒ `AddMonoid` ·.
 - `<` ○ (a `Preorder` field, `lt_iff_le_not_ge`) ⇒ the covering relation `⋖` (`Order/Cover`, Hasse
   edges) ○, atoms and simple orders (`Order/Atoms`; minimal and maximal subgroups) ○,
   well-foundedness, strict orders.
