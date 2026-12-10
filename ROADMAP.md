@@ -230,7 +230,8 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
      │           ├─ IsModularLattice ○ (diamond isomorphism)
      │           └─ CompleteLattice ─ Knaster–Tarski ○ (lfp, gfp)
      ├─ OrderHom (→o) ○, OrderIso (≃o), Icc, Ici
-     └─ bounds, IsMax, Maximal ○ ─ IsChain ─ Zorn ○
+     └─ bounds, IsMax, Maximal ○ ─┬─ IsChain ─ Zorn ○
+                                  └─ IsAntichain ○
 ```
 
 - Done ✓: `PartialOrder`, `Lattice`, `BoundedOrder` (`OrderTop`, `OrderBot`), `Setoid/Basic`. The rest is ○.
@@ -247,6 +248,17 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
   - atoms; finite Boolean algebras are power sets of their atoms · (⇒ cardinality layer)
   - Stone's representation theorem · (⇒ ultrafilters, Zorn)
 - `Nat` and `Int` as `My.Preorder`s (·): ⇒ `Monotone`/`Antitone` over `ℕ` (`derivedSeries_antitone`).
+- `<` ○ (a `Preorder` field, `lt_iff_le_not_ge`) ⇒ the covering relation `⋖` (`Order/Cover`, Hasse
+  edges) ○, atoms and simple orders (`Order/Atoms`; minimal and maximal subgroups) ○,
+  well-foundedness, strict orders.
+- Further order theory, leaves:
+  - `Antisymmetrization` (preorder → partial order), Szpilrajn (`Order/Extension/Linear`),
+    Dedekind–MacNeille (`Order/Completion`, `Order/Concept`), Birkhoff representation,
+    Bourbaki–Witt, Teichmüller–Tukey, `SuccPred`, graded orders ·
+  - Cantor's back-and-forth (⇒ ℚ, countability), Kőnig's lemma, well-quasi-orders (Higman,
+    Kruskal), height and Krull dimension, order ideals and filters (Rasiowa–Sikorski), circular
+    orders ·
+  - not in Mathlib: interval orders, semiorders (no `2 + 2`, no `3 + 1`), Dilworth, Mirsky ·
 
 ### Constructions of groups
 

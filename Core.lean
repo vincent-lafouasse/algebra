@@ -29,3 +29,6 @@ import Core.Order.Max
 import Core.Order.Bounds.Defs
 import Core.Order.Disjoint
 import Core.SetTheory.Cardinal.Finite
+import Core.Order.Antichain
+import Core.Order.Cover
+import Core.Order.Atoms
