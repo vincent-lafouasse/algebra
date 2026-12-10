@@ -10,6 +10,7 @@ import Core.Data.Set.Function
 import Core.Data.Quot
 import Core.Order.Setoid.Basic
 import Core.Order.Defs.PartialOrder
+import Core.Order.Defs.LinearOrder
 import Core.Order.Basic
 import Core.Order.Monotone.Defs
 import Core.Order.GaloisConnection.Defs

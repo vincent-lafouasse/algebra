@@ -83,6 +83,10 @@ theorem ne_of_lt (h : a < b) : a ≠ b :=
 theorem lt_asymm (h : a < b) : ¬b < a :=
   sorry
 
+-- `<` is decidable if `≤` is.
+def decidableLTOfDecidableLE [DecidableLE α] : DecidableLT α :=
+  sorry
+
 end Preorder
 
 section PartialOrder
@@ -114,6 +118,10 @@ theorem lt_of_le_of_ne : a ≤ b → a ≠ b → a < b :=
   sorry
 
 theorem le_iff_lt_or_eq : a ≤ b ↔ a < b ∨ a = b :=
+  sorry
+
+-- Equality is decidable if `≤` is.
+def decidableEqOfDecidableLE [DecidableLE α] : DecidableEq α :=
   sorry
 
 end PartialOrder

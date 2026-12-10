@@ -247,7 +247,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
   - Boolean rings ⇄ Boolean algebras · (⇒ 9)
   - atoms; finite Boolean algebras are power sets of their atoms · (⇒ cardinality layer)
   - Stone's representation theorem · (⇒ ultrafilters, Zorn)
-- `Nat` (○, as a `My.PartialOrder`) and `Int` (·) as `My.Preorder`s: ⇒ `Monotone`/`Antitone` over `ℕ` (`derivedSeries_antitone`).
+- `LinearOrder` ○; `Nat` (○, as a `My.LinearOrder`) and `Int` (·) as `My.Preorder`s: ⇒ `Monotone`/`Antitone` over `ℕ` (`derivedSeries_antitone`).
 - `<` ○ (a `Preorder` field, `lt_iff_le_not_ge`) ⇒ the covering relation `⋖` (`Order/Cover`, Hasse
   edges) ○, atoms and simple orders (`Order/Atoms`; minimal and maximal subgroups) ○,
   well-foundedness, strict orders.
