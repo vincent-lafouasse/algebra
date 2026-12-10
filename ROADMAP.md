@@ -138,7 +138,9 @@ subgroup instance is a TODO.
   Molien's theorem; Burnside: finite exponent in `GLₙ(ℂ)` ⇒ finite. → point groups, molecule
   symmetry (`Applications`). Compact groups (`SO(3)`, `SU(2)`): `Σ` becomes the Haar integral
   (Peter–Weyl) ⇒ measure theory, the analysis library; their finite-dimensional representations
-  stay reachable through `sl₂` (14).
+  stay reachable through `sl₂` (14). Duality of finite abelian groups: `Ĝ = G →* S¹` (or `μₙ`),
+  `Ĝ ≅ G`, `G ≅ Ĝ̂` canonically. General Pontryagin duality (`PontryaginDual`) ⇒ Haar measure, the
+  analysis library.
 - 12 →: profinite groups, infinite Galois theory (the Krull topology, open subgroups of finite
   index) ⇒ topology (Set theory and topology, below).
 - 14: **Engel**, **Lie**, Cartan's criterion. Out of scope for `Algebra`: limits,
