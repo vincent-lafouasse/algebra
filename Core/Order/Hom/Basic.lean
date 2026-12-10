@@ -49,6 +49,13 @@ theorem Subtype.coe_le_coe {α : Type u} [LE α] {p : α → Prop} {x y : Subtyp
     x.val ≤ y.val ↔ x ≤ y :=
   sorry
 
+instance Subtype.preorder {α : Type u} [Preorder α] (p : α → Prop) : Preorder (Subtype p) :=
+  { toLE := Subtype.le, le_refl := sorry, le_trans := sorry }
+
+instance Subtype.partialOrder {α : Type u} [PartialOrder α] (p : α → Prop) :
+    PartialOrder (Subtype p) :=
+  { toPreorder := Subtype.preorder p, le_antisymm := sorry }
+
 /-! ### Monotone maps, bundled -/
 
 structure OrderHom (α : Type u) (β : Type v) [Preorder α] [Preorder β] where

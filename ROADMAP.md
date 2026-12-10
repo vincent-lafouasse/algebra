@@ -242,7 +242,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
   space has a basis, Krull (maximal ideals exist), existence of algebraic closures.
 - `ModularLattice` ⇒ `Lattice`, `Icc`, `≃o`.
 - Boolean algebras, beyond `BooleanAlgebra/Defs` ○ (complements, De Morgan):
-  - Heyting algebras (`⇨`), `GeneralizedBooleanAlgebra` (`\` without `⊤`) ·
+  - Heyting algebras (`⇨`) ○, `GeneralizedBooleanAlgebra` (`\` without `⊤`) ·
   - symmetric difference `∆`: `(Set α, ∆)` is an abelian group ·
   - Boolean rings ⇄ Boolean algebras · (⇒ 9)
   - atoms; finite Boolean algebras are power sets of their atoms · (⇒ cardinality layer)
@@ -252,9 +252,11 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
   edges) ○, atoms and simple orders (`Order/Atoms`; minimal and maximal subgroups) ○,
   well-foundedness, strict orders.
 - Further order theory, leaves:
-  - `Antisymmetrization` (preorder → partial order), Szpilrajn (`Order/Extension/Linear`),
-    Dedekind–MacNeille (`Order/Completion`, `Order/Concept`), Birkhoff representation,
-    Bourbaki–Witt, Teichmüller–Tukey, `SuccPred`, graded orders ·
+  - `Antisymmetrization` (preorder → partial order) ○, Szpilrajn (`Order/Extension/Linear`) ○
+    (⇒ Zorn, unbundled `IsPartialOrder` ○; the bundled `LinearExtension` ⇒ `LinearOrder`),
+    Dedekind–MacNeille (`Order/Completion`, `Order/Concept`) ○ (universal property ⇒ `↪o`);
+    Birkhoff representation ○ (lower sets, `SupIrred` ○; powerset embedding ⇒ `↪o`, `Finset`),
+    Bourbaki–Witt ○, Teichmüller–Tukey ○, `SuccPred` ○, graded orders ○
   - Cantor's back-and-forth (⇒ ℚ, countability), Kőnig's lemma, well-quasi-orders (Higman,
     Kruskal), height and Krull dimension, order ideals and filters (Rasiowa–Sikorski), circular
     orders ·

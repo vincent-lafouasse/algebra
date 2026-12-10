@@ -1,4 +1,5 @@
 import Core.Data.Fin.Embedding
+import Core.Data.Set
 
 /-! # Finite and infinite types
 
@@ -59,6 +60,14 @@ theorem Equiv.infinite_iff (e : α ≃ β) : Infinite α ↔ Infinite β :=
 
 -- every type is one or the other (classical)
 theorem finite_or_infinite (α : Sort u) : Finite α ∨ Infinite α :=
+  sorry
+
+/-! ### Finite sets -/
+
+protected def Set.Finite {α : Type u} (s : Set α) : Prop :=
+  sorry
+
+theorem Set.finite_coe_iff {α : Type u} {s : Set α} : Finite s ↔ s.Finite :=
   sorry
 
 end My

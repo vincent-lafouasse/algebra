@@ -4,7 +4,8 @@ import Core.Order.Defs.PartialOrder
 
 Mathlib: `Mathlib/Order/Monotone/Defs.lean`.
 
-`Monotone f`: `a ≤ b → f a ≤ f b`. `Antitone f`: the order is reversed, `a ≤ b → f b ≤ f a`. -/
+`Monotone f`: `a ≤ b → f a ≤ f b`. `Antitone f`: the order is reversed, `a ≤ b → f b ≤ f a`.
+`StrictMono f`: `a < b → f a < f b`. -/
 
 universe u v w
 
@@ -17,6 +18,13 @@ def Monotone (f : α → β) : Prop :=
 
 def Antitone (f : α → β) : Prop :=
   ∀ ⦃a b⦄, a ≤ b → f b ≤ f a
+
+def StrictMono (f : α → β) : Prop :=
+  sorry
+
+-- (not in Mathlib, where the definition unfolds)
+theorem strictMono_def {f : α → β} : StrictMono f ↔ ∀ ⦃a b⦄, a < b → f a < f b :=
+  sorry
 
 theorem monotone_id : Monotone (id : α → α) :=
   sorry

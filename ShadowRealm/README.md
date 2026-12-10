@@ -18,6 +18,19 @@ Not here: all-stub files that a live file imports.
 | `Core/Order/FixedPoints.lean` | Knaster–Tarski: `OrderHom.lfp`, `gfp` | `Order/FixedPoints`, `Logic/Function/Defs`, `Dynamics/FixedPoints/Defs` |
 | `Core/Order/Zorn.lean` | `IsChain`, `zorn_le`, `zorn_subset` | `Order/Preorder/Chain`, `Order/Zorn` |
 | `Core/Order/ModularLattice.lean` | `IsModularLattice`, the diamond isomorphism | `Order/ModularLattice` |
+| `Core/Order/Defs/Unbundled.lean` | `IsTrans`, `IsPreorder`, `IsPartialOrder`, `IsLinearOrder` for a relation `r`; `IsLowerSet`, `LowerSet`, upper duals | `Order/Defs/Unbundled` |
+| `Core/Order/Antisymmetrization.lean` | `AntisymmRel`, the quotient of a preorder by `a ≤ b ∧ b ≤ a`, a partial order | `Order/Antisymmetrization` |
+| `Core/Order/Extension/Linear.lean` | Szpilrajn: every partial order extends to a linear order | `Order/Extension/Linear` |
+| `Core/Order/Concept.lean` | polars of a relation, formal concepts, their complete lattice | `Order/Concept` |
+| `Core/Order/Completion.lean` | Dedekind–MacNeille: `DedekindCut α`, `principal`, a complete lattice is its own completion | `Order/Completion` |
+| `Core/Order/BourbakiWitt.lean` | chain-complete partial orders; an inflationary map has a fixed point | `Order/BourbakiWitt` |
+| `Core/Order/TeichmullerTukey.lean` | families of finite character have maximal elements | `Order/TeichmullerTukey` |
+| `Core/Order/Heyting/Basic.lean` | `⇨`, Heyting algebras, Boolean algebras are Heyting | `Order/Notation`, `Order/Heyting/Basic` |
+| `Core/Order/SuccPred/Basic.lean` | `SuccOrder`, `PredOrder`: `succ a` covers `a` | `Order/SuccPred/Basic` |
+| `Core/Order/Grade.lean` | `GradeOrder`: a grade raised by one along each covering | `Order/Grade` |
+| `Core/Order/UpperLower/Basic.lean` | the complete lattice of lower sets, `LowerSet.Iic` | `Order/UpperLower/{CompleteLattice,Principal}` |
+| `Core/Order/Irreducible.lean` | `SupIrred` | `Order/Irreducible` |
+| `Core/Order/Birkhoff.lean` | Birkhoff: finite posets ↔ finite distributive lattices | `Order/Birkhoff` |
 | `Algebra/Group/Prod.lean` | `G × H`, `fst`, `snd`, `inl`, `inr`, `MonoidHom.prod` | `Algebra/Notation/Prod`, `Algebra/Group/Prod` |
 | `Algebra/Group/TypeTags/Basic.lean` | `Multiplicative α`, the group `Multiplicative ℤ` | `Algebra/Group/TypeTags/Basic` |
 | `Algebra/Group/Ext.lean` | `X.ext` for every class from `Semigroup` to `CommGroup`, `Quasigroup`, `Loop` | `Algebra/Group/Ext`, `Algebra/Group/Monoid` |
