@@ -18,6 +18,8 @@ class OrderTop (α : Type u) [LE α] extends Top α where
 class OrderBot (α : Type u) [LE α] extends Bot α where
   protected bot_le : ∀ a : α, ⊥ ≤ a
 
+class BoundedOrder (α : Type u) [LE α] extends OrderTop α, OrderBot α
+
 section OrderTop
 
 variable {α : Type u} [PartialOrder α] [OrderTop α] {a : α}

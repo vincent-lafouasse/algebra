@@ -4,15 +4,17 @@ Mathlib: `Mathlib/Order/Defs/PartialOrder.lean`.
 
 A preorder is a reflexive, transitive `≤`; a partial order is also antisymmetric.
 
-Unlike Mathlib's `Preorder`, there is no `<` field. -/
+`<` is a field with a default, characterised by `lt_iff_le_not_ge`. -/
 
 universe u
 
 namespace My
 
-class Preorder (α : Type u) extends LE α where
+class Preorder (α : Type u) extends LE α, LT α where
   protected le_refl : ∀ a : α, a ≤ a
   protected le_trans : ∀ a b c : α, a ≤ b → b ≤ c → a ≤ c
+  lt := sorry
+  protected lt_iff_le_not_ge : ∀ a b : α, a < b ↔ a ≤ b ∧ ¬b ≤ a := sorry
 
 class PartialOrder (α : Type u) extends Preorder α where
   protected le_antisymm : ∀ a b : α, a ≤ b → b ≤ a → a = b
@@ -46,6 +48,41 @@ theorem Eq.ge (hab : a = b) : b ≤ a :=
 instance : @Trans α α α LE.le LE.le LE.le :=
   Trans.mk le_trans
 
+/-! ### The strict order `<` -/
+
+theorem lt_iff_le_not_ge : a < b ↔ a ≤ b ∧ ¬b ≤ a :=
+  sorry
+
+theorem lt_of_le_not_ge (hab : a ≤ b) (hba : ¬b ≤ a) : a < b :=
+  sorry
+
+theorem le_of_lt (hab : a < b) : a ≤ b :=
+  sorry
+
+theorem not_le_of_gt (hab : a < b) : ¬b ≤ a :=
+  sorry
+
+theorem not_lt_of_ge (hab : a ≤ b) : ¬b < a :=
+  sorry
+
+theorem lt_irrefl (a : α) : ¬a < a :=
+  sorry
+
+theorem lt_of_lt_of_le (hab : a < b) (hbc : b ≤ c) : a < c :=
+  sorry
+
+theorem lt_of_le_of_lt (hab : a ≤ b) (hbc : b < c) : a < c :=
+  sorry
+
+theorem lt_trans : a < b → b < c → a < c :=
+  sorry
+
+theorem ne_of_lt (h : a < b) : a ≠ b :=
+  sorry
+
+theorem lt_asymm (h : a < b) : ¬b < a :=
+  sorry
+
 end Preorder
 
 section PartialOrder
@@ -72,6 +109,12 @@ theorem eq_of_forall_ge_iff (H : ∀ c, a ≤ c ↔ b ≤ c) : a = b :=
   have hab := H b |> Iff.mpr <| le_refl b
   have hba := H a |> Iff.mp <| le_refl a
   le_antisymm hab hba
+
+theorem lt_of_le_of_ne : a ≤ b → a ≠ b → a < b :=
+  sorry
+
+theorem le_iff_lt_or_eq : a ≤ b ↔ a < b ∨ a = b :=
+  sorry
 
 end PartialOrder
 
