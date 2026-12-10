@@ -32,3 +32,4 @@ import Core.SetTheory.Cardinal.Finite
 import Core.Order.Antichain
 import Core.Order.Cover
 import Core.Order.Atoms
+import Core.Order.Nat

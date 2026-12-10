@@ -29,7 +29,7 @@ class ChainCompletePartialOrder (α : Type u) extends PartialOrder α where
 namespace ChainCompletePartialOrder
 
 instance [CompleteLattice α] : ChainCompletePartialOrder α :=
-  sorry
+  { toPartialOrder := inferInstance, cSup := sorry, le_cSup := sorry, cSup_le := sorry }
 
 theorem nonempty_fixedPoints_of_inflationary [ChainCompletePartialOrder α] [Nonempty α]
     {f : α → α} (le_map : ∀ x, x ≤ f x) : (Function.fixedPoints f).Nonempty :=

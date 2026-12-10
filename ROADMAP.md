@@ -247,7 +247,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
   - Boolean rings ⇄ Boolean algebras · (⇒ 9)
   - atoms; finite Boolean algebras are power sets of their atoms · (⇒ cardinality layer)
   - Stone's representation theorem · (⇒ ultrafilters, Zorn)
-- `Nat` and `Int` as `My.Preorder`s (·): ⇒ `Monotone`/`Antitone` over `ℕ` (`derivedSeries_antitone`).
+- `Nat` (○, as a `My.PartialOrder`) and `Int` (·) as `My.Preorder`s: ⇒ `Monotone`/`Antitone` over `ℕ` (`derivedSeries_antitone`).
 - `<` ○ (a `Preorder` field, `lt_iff_le_not_ge`) ⇒ the covering relation `⋖` (`Order/Cover`, Hasse
   edges) ○, atoms and simple orders (`Order/Atoms`; minimal and maximal subgroups) ○,
   well-foundedness, strict orders.
@@ -257,6 +257,9 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
     Dedekind–MacNeille (`Order/Completion`, `Order/Concept`) ○ (universal property ⇒ `↪o`);
     Birkhoff representation ○ (lower sets, `SupIrred` ○; powerset embedding ⇒ `↪o`, `Finset`),
     Bourbaki–Witt ○, Teichmüller–Tukey ○, `SuccPred` ○, graded orders ○
+  - `OmegaCompletePartialOrder` ○, Kleene's fixed-point theorem ○
+    (`fixedPoints.lfp_eq_sSup_iterate`). The Scott topology (`Topology/Order/ScottTopology`) ⇒
+    topology ·
   - Cantor's back-and-forth (⇒ ℚ, countability), Kőnig's lemma, well-quasi-orders (Higman,
     Kruskal), height and Krull dimension, order ideals and filters (Rasiowa–Sikorski), circular
     orders ·
