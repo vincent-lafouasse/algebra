@@ -33,3 +33,6 @@ import Algebra.GroupTheory.Centralizer
 import Algebra.Group.Pointwise.Set
 import Algebra.Group.Subgroup.Basic
 import Algebra.Order.Monoid.Unbundled.Defs
+import Algebra.Order.Monoid.Defs
+import Algebra.Group.Units.Defs
+import Algebra.Exact.Basic

@@ -265,4 +265,24 @@ end Classes
 
 end QuotientGroup
 
+/-! ### Cosets and the subgroup
+
+Mathlib: `Mathlib/GroupTheory/Coset/Basic.lean`. -/
+
+namespace Subgroup
+
+variable {G : Type u} [Group G] {s : Subgroup G}
+
+def leftCosetEquivSubgroup (g : G) : (g • (s : Set G) : Set G) ≃ s :=
+  sorry
+
+def rightCosetEquivSubgroup (g : G) : (op g • (s : Set G) : Set G) ≃ s :=
+  sorry
+
+-- a (non-canonical) bijection, through a choice of representatives
+noncomputable def groupEquivQuotientProdSubgroup : G ≃ (G ⧸ s) × s :=
+  sorry
+
+end Subgroup
+
 end My

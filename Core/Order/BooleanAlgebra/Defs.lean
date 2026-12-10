@@ -18,6 +18,11 @@ universe u
 
 namespace My
 
+-- `\` without `⊤`: the structure of `Set α` minus complements, and of `Finset α`
+class GeneralizedBooleanAlgebra (α : Type u) extends DistribLattice α, SDiff α, Bot α where
+  sup_inf_sdiff : ∀ a b : α, a ⊓ b ⊔ a \ b = a
+  inf_inf_sdiff : ∀ a b : α, a ⊓ b ⊓ a \ b = ⊥
+
 class BooleanAlgebra (α : Type u) extends DistribLattice α, Compl α, SDiff α, OrderTop α,
     OrderBot α where
   protected inf_compl_le_bot : ∀ x : α, x ⊓ xᶜ ≤ ⊥
@@ -74,5 +79,11 @@ theorem compl_sup : (x ⊔ y)ᶜ = xᶜ ⊓ yᶜ :=
 
 theorem compl_inf : (x ⊓ y)ᶜ = xᶜ ⊔ yᶜ :=
   sorry
+
+-- (Mathlib: in `Order/BooleanAlgebra/Basic.lean`)
+instance (priority := 100) BooleanAlgebra.toGeneralizedBooleanAlgebra :
+    GeneralizedBooleanAlgebra α :=
+  { toDistribLattice := inferInstance, toSDiff := inferInstance, toBot := inferInstance,
+    sup_inf_sdiff := sorry, inf_inf_sdiff := sorry }
 
 end My

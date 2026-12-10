@@ -34,3 +34,4 @@ import Core.Order.Antichain
 import Core.Order.Cover
 import Core.Order.Atoms
 import Core.Order.Nat
+import Core.Order.Int

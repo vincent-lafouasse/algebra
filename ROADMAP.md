@@ -77,7 +77,7 @@ Independent of Noether: only the coset relation `leftRel` and `G ⧸ H` *as a se
   convention and interface as Mathlib's, but defined from `Fin` instead of `Cardinal`. `card_eq_of_equiv_fin`, `card_congr`, `card_prod`, …
   - ⇒ pigeonhole `Fin.equiv_iff_eq` (`Core/Data/Fin/Embedding`) ○
   - ⇒ `Finite`, `Infinite` (`Core/Basic/Finite/Defs`) ○
-- ⇒ `groupEquivQuotientProdSubgroup : G ≃ (G ⧸ H) × H` (·)
+- ⇒ `groupEquivQuotientProdSubgroup : G ≃ (G ⧸ H) × H` (○)
   - ⇒ `Quotient.out` ✓, `Equiv.mulLeft` (`Group/Units/Equiv`) ○
 - ⇒ `zpowers`, `mem_zpowers_iff` (`Subgroup/ZPowers`) ○: for `orderOf` and cyclic groups
 - Gives: `Subgroup.card_subgroup_dvd_card`, `index_mul_card`, `orderOf_dvd_card`.
@@ -242,13 +242,13 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
   space has a basis, Krull (maximal ideals exist), existence of algebraic closures.
 - `ModularLattice` ⇒ `Lattice`, `Icc`, `≃o`.
 - Boolean algebras, beyond `BooleanAlgebra/Defs` ○ (complements, De Morgan):
-  - Heyting algebras (`⇨`) ○, `GeneralizedBooleanAlgebra` (`\` without `⊤`) ·
+  - Heyting algebras (`⇨`) ○, `GeneralizedBooleanAlgebra` (`\` without `⊤`) ○
   - symmetric difference `∆`: `(Set α, ∆)` is an abelian group ·
   - Boolean rings ⇄ Boolean algebras · (⇒ 9)
   - atoms; finite Boolean algebras are power sets of their atoms · (⇒ cardinality layer)
   - Stone's representation theorem · (⇒ ultrafilters, Zorn)
-- `LinearOrder` ○; `Nat` (○, as a `My.LinearOrder`) and `Int` (·) as `My.Preorder`s: ⇒ `Monotone`/`Antitone` over `ℕ` (`derivedSeries_antitone`).
-- Unbundled monotonicity (`MulLeftMono`, `MulLeftReflectLE`, …; additive copies; ℕ, ℤ) ○. `IsOrderedMonoid`, `IsOrderedCancelMonoid` (`Algebra/Order/Monoid/Defs`) ·. ℕ and ℤ are ordered *additive* monoids ⇒ `IsOrderedAddMonoid`, `AddCommMonoid` (⇒ `to_additive`), `Int` as a `My.LinearOrder`.
+- `LinearOrder` ○; `Nat` and `Int` as `My.LinearOrder`s ○: ⇒ `Monotone`/`Antitone` over `ℕ` (`derivedSeries_antitone`).
+- Unbundled monotonicity (`MulLeftMono`, `MulLeftReflectLE`, …; additive copies; ℕ, ℤ) ○. `IsOrderedMonoid`, `IsOrderedCancelMonoid` (`Algebra/Order/Monoid/Defs`) ○. ℕ and ℤ are ordered *additive* monoids ⇒ `IsOrderedAddMonoid`, `AddCommMonoid` (⇒ `to_additive`).
 - With zero, ⇒ `Zero` (with addition): `MulZeroClass` → `SemigroupWithZero`, `MulZeroOneClass` → `MonoidWithZero` → `GroupWithZero` (`Algebra/GroupWithZero/Defs`) ·; sign-guarded monotonicity `PosMulMono` and siblings (`Algebra/Order/GroupWithZero`) ·. `AddMonoidWithOne` (`natCast`) ⇒ `AddMonoid` ·.
 - `<` ○ (a `Preorder` field, `lt_iff_le_not_ge`) ⇒ the covering relation `⋖` (`Order/Cover`, Hasse
   edges) ○, atoms and simple orders (`Order/Atoms`; minimal and maximal subgroups) ○,
@@ -267,7 +267,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
   - Cantor's back-and-forth (⇒ ℚ, countability), Kőnig's lemma, well-quasi-orders (Higman,
     Kruskal), height and Krull dimension, order ideals and filters (Rasiowa–Sikorski), circular
     orders ·
-  - not in Mathlib: interval orders, semiorders (no `2 + 2`, no `3 + 1`), Dilworth, Mirsky ·
+  - not in Mathlib: interval orders, semiorders (no `2 + 2`, no `3 + 1`), Fishburn ○; Dilworth, Mirsky ·
 
 ### Constructions of groups
 
@@ -278,7 +278,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 | `Gᵐᵒᵖ` | `Group/Opposite` | ○ | — |
 | `Multiplicative α` | `Group/TypeTags/Basic` | ○ | — |
 | `Perm α`, `MulAut G` | `Group/End` | ◐ | `Equiv`, `MulEquiv` |
-| `Mˣ` | · | · | — (needed by `Perm.sign`, `(ℤ ⧸ nℤ)ˣ`, Euler) |
+| `Mˣ` | `Group/Units/Defs` | ○ | — (needed by `Perm.sign`, `(ℤ ⧸ nℤ)ˣ`, Euler) |
 | `N ⋊[φ] G` | `GroupTheory/SemidirectProduct` | ○ | `MulAut` (`End`), `MulAut.conj` |
 | `G ⧸ N` | `QuotientGroup/` | ◐ | see milestone 1 |
 | `Gᵃᵇ` | `GroupTheory/Abelianization` | ○ | `commutator G`, `QuotientGroup.lift` |
@@ -304,7 +304,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 | solvable groups | `GroupTheory/Solvable` | ○ | `⁅H, K⁆`, `map`, `G ⧸ N` (quotient instance), `Simple` |
 | right cosets `op a • H`; normal iff left and right cosets agree (Galois's *décomposition propre*) | `GroupTheory/Coset` | ○ | `MulOpposite` (`Group/Opposite`), `Normal` |
 | double cosets | `GroupTheory/DoubleCoset` | ○ | see Quotients |
-| exactness, short exact sequences, split ⇔ `⋊` | · | · | `Function.MulExact` (Mathlib: `Algebra/Exact/Basic`), Noether 1, `⋊` |
+| exactness ○, short exact sequences, split ⇔ `⋊` · | `Exact/Basic` | ○ | Noether 1, `⋊` |
 | `Inn G`, `Out G` | `GroupTheory/Out` | ○ | `MulAut.conj`, `center`, Noether 1 |
 
 ### Actions

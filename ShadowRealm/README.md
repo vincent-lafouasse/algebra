@@ -26,6 +26,7 @@ Not here: all-stub files that a live file imports.
 | `Core/Order/BourbakiWitt.lean` | chain-complete partial orders; an inflationary map has a fixed point | `Order/BourbakiWitt` |
 | `Core/Order/OmegaCompletePartialOrder.lean` | chains `Nat →o α`, `OmegaCompletePartialOrder`, `ωScottContinuous` | `Order/OmegaCompletePartialOrder` |
 | `Core/Order/Kleene.lean` | Kleene's fixed-point theorem | `Order/FixedPoints` |
+| `Core/Order/IntervalOrder.lean` | interval orders, semiorders, Fishburn's theorem | not in Mathlib |
 | `Core/Order/TeichmullerTukey.lean` | families of finite character have maximal elements | `Order/TeichmullerTukey` |
 | `Core/Order/Heyting/Basic.lean` | `⇨`, Heyting algebras, Boolean algebras are Heyting | `Order/Notation`, `Order/Heyting/Basic` |
 | `Core/Order/SuccPred/Basic.lean` | `SuccOrder`, `PredOrder`: `succ a` covers `a` | `Order/SuccPred/Basic` |
