@@ -15,7 +15,6 @@ universe u v
 namespace My
 
 open Set
-
 variable {α : Type u} {β : Type v} {r : α → α → Prop} {r' : β → β → Prop} {s t : Set α}
 
 def IsAntichain (r : α → α → Prop) (s : Set α) : Prop :=
@@ -56,12 +55,10 @@ section PartialOrder
 
 variable [PartialOrder α]
 
-theorem setOfPred_maximal_antichain (P : α → Prop) :
-    IsAntichain (· ≤ ·) {x | Maximal P x} :=
+theorem setOfPred_maximal_antichain (P : α → Prop) : IsAntichain (· ≤ ·) {x | Maximal P x} :=
   sorry
 
-theorem setOfPred_minimal_antichain (P : α → Prop) :
-    IsAntichain (· ≤ ·) {x | Minimal P x} :=
+theorem setOfPred_minimal_antichain (P : α → Prop) : IsAntichain (· ≤ ·) {x | Minimal P x} :=
   sorry
 
 end PartialOrder

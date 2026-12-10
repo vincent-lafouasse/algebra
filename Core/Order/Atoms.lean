@@ -79,8 +79,7 @@ end PartialOrder
 class IsSimpleOrder (α : Type u) [LE α] [BoundedOrder α] : Prop extends Nontrivial α where
   eq_bot_or_eq_top : ∀ a : α, a = ⊥ ∨ a = ⊤
 
-theorem IsSimpleOrder.bot_ne_top [LE α] [BoundedOrder α] [IsSimpleOrder α] :
-    (⊥ : α) ≠ (⊤ : α) :=
+theorem IsSimpleOrder.bot_ne_top [LE α] [BoundedOrder α] [IsSimpleOrder α] : (⊥ : α) ≠ (⊤ : α) :=
   sorry
 
 theorem isAtom_top [PartialOrder α] [BoundedOrder α] [IsSimpleOrder α] : IsAtom (⊤ : α) :=
