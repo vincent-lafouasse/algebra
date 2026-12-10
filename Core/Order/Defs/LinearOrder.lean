@@ -22,7 +22,9 @@ class LinearOrder (α : Type u) extends PartialOrder α, Min α, Max α, Ord α 
   compare_eq_compareOfLessAndEq : ∀ a b, compare a b = compareOfLessAndEq a b
 
 attribute [instance_reducible, instance 900] LinearOrder.toDecidableLT
+
 attribute [instance_reducible, instance 900] LinearOrder.toDecidableLE
+
 attribute [instance_reducible, instance 900] LinearOrder.toDecidableEq
 
 variable {α : Type u} [LinearOrder α] {a b : α}
