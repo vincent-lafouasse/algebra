@@ -36,7 +36,7 @@ end Function
 
 namespace MonoidHom
 
-open Function
+open My.Function
 variable {M : Type u} {N : Type v} {P : Type w} [Group M] [Group N] [Group P] {f : M →* N}
   {g : N →* P}
 

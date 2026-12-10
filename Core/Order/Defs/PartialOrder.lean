@@ -84,6 +84,7 @@ theorem lt_asymm (h : a < b) : ¬b < a :=
   sorry
 
 -- `<` is decidable if `≤` is.
+@[instance_reducible]
 def decidableLTOfDecidableLE [DecidableLE α] : DecidableLT α :=
   sorry
 

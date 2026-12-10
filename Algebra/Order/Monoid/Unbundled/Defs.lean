@@ -17,7 +17,7 @@ universe u v
 
 namespace My
 
-open Function
+open My.Function
 
 section Variance
 
