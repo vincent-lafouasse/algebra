@@ -260,6 +260,8 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
   - `OmegaCompletePartialOrder` ○, Kleene's fixed-point theorem ○
     (`fixedPoints.lfp_eq_sSup_iterate`). The Scott topology (`Topology/Order/ScottTopology`) ⇒
     topology ·
+  - Kleene algebras (`Algebra/Order/Kleene`: `IdemSemiring`, `KStar`, `KleeneAlgebra`) ⇒
+    `Semiring` (9), `SemilatticeSup`, `OrderBot` ·. Leads to regular languages and automata.
   - Cantor's back-and-forth (⇒ ℚ, countability), Kőnig's lemma, well-quasi-orders (Higman,
     Kruskal), height and Krull dimension, order ideals and filters (Rasiowa–Sikorski), circular
     orders ·
