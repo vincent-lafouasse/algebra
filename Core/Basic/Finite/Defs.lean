@@ -1,5 +1,6 @@
 import Core.Data.Fin.Embedding
 import Core.Data.Set
+import Core.Data.Nat.Notation
 
 /-! # Finite and infinite types
 
@@ -17,14 +18,14 @@ namespace My
 
 -- (Mathlib: the root `Finite`, a `class inductive` with the one constructor `intro`)
 class inductive Finite (α : Sort u) : Prop
-  | intro {n : Nat} : α ≃ _root_.Fin n → Finite α
+  | intro {n : ℕ} : α ≃ _root_.Fin n → Finite α
 
 variable {α : Sort u} {β : Sort v}
 
 theorem finite_iff_exists_equiv_fin : Finite α ↔ ∃ n, Nonempty (α ≃ _root_.Fin n) :=
   sorry
 
-theorem Finite.exists_equiv_fin (α : Sort u) [Finite α] : ∃ n : Nat, Nonempty (α ≃ _root_.Fin n) :=
+theorem Finite.exists_equiv_fin (α : Sort u) [Finite α] : ∃ n : ℕ, Nonempty (α ≃ _root_.Fin n) :=
   sorry
 
 theorem Finite.of_equiv (α : Sort u) [Finite α] (f : α ≃ β) : Finite β :=
@@ -37,7 +38,7 @@ theorem Finite.ofBijective [Finite α] {f : α → β} (h : Function.Bijective f
   sorry
 
 -- (Mathlib gets it from `Fintype (Fin n)` through `Finite.of_fintype`; named here, not in Mathlib)
-instance Finite.instFin (n : Nat) : Finite (_root_.Fin n) :=
+instance Finite.instFin (n : ℕ) : Finite (_root_.Fin n) :=
   sorry
 
 /-! ### Injective self-maps are surjective -/

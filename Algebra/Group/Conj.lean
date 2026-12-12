@@ -1,5 +1,7 @@
 import Algebra.Group.End
 import Core.Data.Set.Image
+import Core.Data.Int.Notation
+import Core.Data.Nat.Notation
 
 /-! # Conjugacy
 
@@ -92,13 +94,13 @@ theorem isConj_one_right {a : G} : IsConj 1 a ↔ a = 1 :=
 theorem isConj_one_left {a : G} : IsConj a 1 ↔ a = 1 :=
   sorry
 
-theorem IsConj.pow {a b : G} (n : Nat) : IsConj a b → IsConj (a ^ n) (b ^ n) :=
+theorem IsConj.pow {a b : G} (n : ℕ) : IsConj a b → IsConj (a ^ n) (b ^ n) :=
   sorry
 
-theorem conj_pow {i : Nat} {a b : G} : (a * b * a⁻¹) ^ i = a * b ^ i * a⁻¹ :=
+theorem conj_pow {i : ℕ} {a b : G} : (a * b * a⁻¹) ^ i = a * b ^ i * a⁻¹ :=
   sorry
 
-theorem conj_zpow {i : Int} {a b : G} : (a * b * a⁻¹) ^ i = a * b ^ i * a⁻¹ :=
+theorem conj_zpow {i : ℤ} {a b : G} : (a * b * a⁻¹) ^ i = a * b ^ i * a⁻¹ :=
   sorry
 
 -- in a commutative group, conjugate means equal

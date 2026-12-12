@@ -1,4 +1,6 @@
 import Algebra.Group.Pow
+import Core.Data.Int.Notation
+import Core.Data.Nat.Notation
 
 /-! # Homomorphisms `M →* N`
 
@@ -54,7 +56,7 @@ protected theorem map_one (f : M →* N) : f 1 = 1 :=
 protected theorem map_mul (f : M →* N) (a b : M) : f (a * b) = f a * f b :=
   f.map_mul' a b
 
-protected theorem map_pow (f : M →* N) (a : M) (n : Nat) : f (a ^ n) = f a ^ n := by
+protected theorem map_pow (f : M →* N) (a : M) (n : ℕ) : f (a ^ n) = f a ^ n := by
   induction n with
   | zero =>
     rw [pow_zero, pow_zero]; exact MonoidHom.map_one f
@@ -120,7 +122,7 @@ protected theorem map_mul_inv (f : G →* H) (a b : G) : f (a * b⁻¹) = f a * 
   rw [← MonoidHom.map_inv]
   rw [MonoidHom.map_mul]
 
-protected theorem map_zpow (f : G →* H) (a : G) (k : Int) : f (a ^ k) = f a ^ k := by
+protected theorem map_zpow (f : G →* H) (a : G) (k : ℤ) : f (a ^ k) = f a ^ k := by
   induction k with
   | ofNat n =>
     rw [Int.ofNat_eq_natCast]

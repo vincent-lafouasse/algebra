@@ -1,6 +1,7 @@
 import Algebra.GroupTheory.Commutator
 import Algebra.GroupTheory.Simple
 import Algebra.GroupTheory.QuotientGroup.Basic
+import Core.Data.Nat.Notation
 
 /-! # Solvable groups
 
@@ -22,7 +23,7 @@ namespace My
 
 namespace Subgroup
 
-def derivedSeries (G : Type u) [Group G] : Nat → Subgroup G :=
+def derivedSeries (G : Type u) [Group G] : ℕ → Subgroup G :=
   sorry
 
 variable (G : Type u) [Group G]
@@ -30,11 +31,11 @@ variable (G : Type u) [Group G]
 theorem derivedSeries_zero : derivedSeries G 0 = ⊤ :=
   sorry
 
-theorem derivedSeries_succ (n : Nat) :
+theorem derivedSeries_succ (n : ℕ) :
     derivedSeries G (n + 1) = ⁅derivedSeries G n, derivedSeries G n⁆ :=
   sorry
 
-theorem derivedSeries_normal (n : Nat) : (derivedSeries G n).Normal :=
+theorem derivedSeries_normal (n : ℕ) : (derivedSeries G n).Normal :=
   sorry
 
 -- (`My.`: inside `Subgroup`, `commutator` is the bracket instance)
@@ -42,16 +43,16 @@ theorem derivedSeries_one : derivedSeries G 1 = My.commutator G :=
   sorry
 
 -- (Mathlib: `Antitone (derivedSeries G)`; `Nat` has no `My.Preorder` instance)
-theorem derivedSeries_antitone {m n : Nat} (h : m ≤ n) : derivedSeries G n ≤ derivedSeries G m :=
+theorem derivedSeries_antitone {m n : ℕ} (h : m ≤ n) : derivedSeries G n ≤ derivedSeries G m :=
   sorry
 
 variable {G} {G' : Type v} [Group G'] (f : G →* G')
 
-theorem map_derivedSeries_le_derivedSeries (n : Nat) :
+theorem map_derivedSeries_le_derivedSeries (n : ℕ) :
     map f (derivedSeries G n) ≤ derivedSeries G' n :=
   sorry
 
-theorem derivedSeries_le_map_derivedSeries (hf : Function.Surjective f) (n : Nat) :
+theorem derivedSeries_le_map_derivedSeries (hf : Function.Surjective f) (n : ℕ) :
     derivedSeries G' n ≤ map f (derivedSeries G n) :=
   sorry
 
@@ -62,7 +63,7 @@ namespace Group
 variable (G : Type u) [Group G]
 
 class IsSolvable : Prop where
-  solvable : ∃ n : Nat, Subgroup.derivedSeries G n = ⊥
+  solvable : ∃ n : ℕ, Subgroup.derivedSeries G n = ⊥
 
 variable {G}
 

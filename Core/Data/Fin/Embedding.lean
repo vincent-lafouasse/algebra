@@ -1,4 +1,5 @@
 import Core.Logic.Equiv
+import Core.Data.Nat.Notation
 
 /-! # Pigeonhole for `Fin`
 
@@ -13,11 +14,11 @@ namespace My
 namespace Fin
 
 -- pigeonhole: an injection `Fin m → Fin n` needs `m ≤ n`
-theorem le_of_injective {m n : Nat} (f : Fin m → Fin n) (hf : Function.Injective f) : m ≤ n :=
+theorem le_of_injective {m n : ℕ} (f : Fin m → Fin n) (hf : Function.Injective f) : m ≤ n :=
   sorry
 
 -- a bijection `Fin m ≃ Fin n` exists exactly when `m = n`
-theorem equiv_iff_eq {m n : Nat} : Nonempty (Fin m ≃ Fin n) ↔ m = n :=
+theorem equiv_iff_eq {m n : ℕ} : Nonempty (Fin m ≃ Fin n) ↔ m = n :=
   sorry
 
 end Fin

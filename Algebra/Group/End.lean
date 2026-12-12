@@ -1,6 +1,8 @@
 import Algebra.Group.Equiv
 import Algebra.Group.Units.Equiv
 import Algebra.Group.MinimalAxioms
+import Core.Data.Int.Notation
+import Core.Data.Nat.Notation
 
 /-! # Automorphisms and conjugation
 
@@ -109,16 +111,16 @@ theorem inv_mulLeft : (Equiv.mulLeft a)⁻¹ = Equiv.mulLeft a⁻¹ :=
 theorem inv_mulRight : (Equiv.mulRight a)⁻¹ = Equiv.mulRight a⁻¹ :=
   sorry
 
-theorem pow_mulLeft (n : Nat) : Equiv.mulLeft a ^ n = Equiv.mulLeft (a ^ n) :=
+theorem pow_mulLeft (n : ℕ) : Equiv.mulLeft a ^ n = Equiv.mulLeft (a ^ n) :=
   sorry
 
-theorem pow_mulRight (n : Nat) : Equiv.mulRight a ^ n = Equiv.mulRight (a ^ n) :=
+theorem pow_mulRight (n : ℕ) : Equiv.mulRight a ^ n = Equiv.mulRight (a ^ n) :=
   sorry
 
-theorem zpow_mulLeft (n : Int) : Equiv.mulLeft a ^ n = Equiv.mulLeft (a ^ n) :=
+theorem zpow_mulLeft (n : ℤ) : Equiv.mulLeft a ^ n = Equiv.mulLeft (a ^ n) :=
   sorry
 
-theorem zpow_mulRight (n : Int) : Equiv.mulRight a ^ n = Equiv.mulRight (a ^ n) :=
+theorem zpow_mulRight (n : ℤ) : Equiv.mulRight a ^ n = Equiv.mulRight (a ^ n) :=
   sorry
 
 end

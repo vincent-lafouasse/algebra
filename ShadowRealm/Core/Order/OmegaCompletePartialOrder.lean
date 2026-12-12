@@ -1,5 +1,6 @@
 import Core.Order.Nat
 import Core.Order.Hom.Basic
+import Core.Data.Nat.Notation
 
 /-! # ω-complete partial orders
 
@@ -17,13 +18,13 @@ namespace My
 
 namespace OmegaCompletePartialOrder
 
-structure Chain (α : Type u) [Preorder α] extends Nat →o α
+structure Chain (α : Type u) [Preorder α] extends ℕ →o α
 
 namespace Chain
 
 variable {α : Type u} {β : Type v} [Preorder α] [Preorder β]
 
-instance : CoeFun (Chain α) (λ _ => Nat → α) :=
+instance : CoeFun (Chain α) (λ _ => ℕ → α) :=
   sorry
 
 theorem monotone (c : Chain α) : Monotone c :=
@@ -32,7 +33,7 @@ theorem monotone (c : Chain α) : Monotone c :=
 def map (c : Chain α) (f : α →o β) : Chain β :=
   sorry
 
-theorem map_coe (c : Chain α) (f : α →o β) (i : Nat) : c.map f i = f (c i) :=
+theorem map_coe (c : Chain α) (f : α →o β) (i : ℕ) : c.map f i = f (c i) :=
   sorry
 
 end Chain

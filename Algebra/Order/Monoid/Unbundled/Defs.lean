@@ -1,5 +1,7 @@
 import Core.Order.Nat
 import Core.Logic.Function
+import Core.Data.Int.Notation
+import Core.Data.Nat.Notation
 
 /-! # Monotonicity of multiplication and addition, unbundled
 
@@ -161,31 +163,31 @@ Mathlib gets most of these from `IsOrderedCancelAddMonoid ℕ` and `IsOrderedAdd
 they are direct (not in Mathlib in this form, except `Nat.instMulLeftMono` and
 `Int.instAddLeftMono`). -/
 
-instance Nat.instMulLeftMono : MulLeftMono Nat :=
+instance Nat.instMulLeftMono : MulLeftMono ℕ :=
   sorry
 
-instance Nat.instAddLeftMono : AddLeftMono Nat :=
+instance Nat.instAddLeftMono : AddLeftMono ℕ :=
   sorry
 
-instance Nat.instAddRightMono : AddRightMono Nat :=
+instance Nat.instAddRightMono : AddRightMono ℕ :=
   sorry
 
-instance Nat.instAddLeftReflectLE : AddLeftReflectLE Nat :=
+instance Nat.instAddLeftReflectLE : AddLeftReflectLE ℕ :=
   sorry
 
-instance Nat.instAddRightReflectLE : AddRightReflectLE Nat :=
+instance Nat.instAddRightReflectLE : AddRightReflectLE ℕ :=
   sorry
 
-instance Int.instAddLeftMono : AddLeftMono Int :=
+instance Int.instAddLeftMono : AddLeftMono ℤ :=
   sorry
 
-instance Int.instAddRightMono : AddRightMono Int :=
+instance Int.instAddRightMono : AddRightMono ℤ :=
   sorry
 
-instance Int.instAddLeftReflectLE : AddLeftReflectLE Int :=
+instance Int.instAddLeftReflectLE : AddLeftReflectLE ℤ :=
   sorry
 
-instance Int.instAddRightReflectLE : AddRightReflectLE Int :=
+instance Int.instAddRightReflectLE : AddRightReflectLE ℤ :=
   sorry
 
 end My

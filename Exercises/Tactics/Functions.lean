@@ -1,3 +1,5 @@
+import Core.Data.Nat.Notation
+
 /-! # Functions: extensionality, cases, and the diagonal
 
 `funext`, `congrFun`, `obtain ⟨x, rfl⟩` (substitute on the spot), `injection`, `nomatch`,
@@ -8,7 +10,7 @@ namespace Exercises.Functions
 variable {α β γ : Type}
 
 -- `funext n` reduces an equation between functions to one between values
-theorem add_zero_fun : (λ n : Nat => n + 0) = (λ n => n) := by
+theorem add_zero_fun : (λ n : ℕ => n + 0) = (λ n => n) := by
   funext x
   rfl
 

@@ -1,5 +1,6 @@
 import Algebra.Group.MinimalAxioms
 import Core.Logic.Equiv
+import Core.Data.Int.Notation
 
 /-! # `Multiplicative α`: an additive structure, written multiplicatively
 
@@ -65,7 +66,7 @@ theorem toAdd_inv [Neg α] (x : Multiplicative α) : toAdd x⁻¹ = -toAdd x :=
   sorry
 
 -- `(ℤ, +, 0, -)` written as `(*, 1, ⁻¹)`: the group axioms are `Int.add_assoc`, …
-instance : CommGroup (Multiplicative Int) :=
+instance : CommGroup (Multiplicative ℤ) :=
   sorry
 
 end Multiplicative
