@@ -3,6 +3,8 @@ import Core.Logic.Function.Conjugate
 import Core.Logic.Equiv
 import Core.Data.Set
 import Core.Basic.SetLike.Basic
+import Core.Data.Nat.Notation
+import Core.Data.Int.Notation
 import Core.Data.Int
 import Core.Order.Notation
 import Core.Data.Set.Image
