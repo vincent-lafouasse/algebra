@@ -1,12 +1,10 @@
 # algebra
 
-Group theory in Lean 4, built from the axioms up without Mathlib.
+Abstract algebra in Lean 4, built from the axioms up without Mathlib.
 
-The aim is to write the proofs, not to be handed them. Every definition and theorem
-is proved here from Lean's core, starting with functions and sets. The statements
-still follow Mathlib: names, namespaces, argument order and file layout match it, so
-a proof from this library carries over to Mathlib, and Mathlib's documentation works
-as a reference for it. Each file's header names the Mathlib files it mirrors. The few
+Everything is built on Lean's core alone, starting from functions and sets. Names,
+namespaces, statements and file layout follow Mathlib, so Mathlib's documentation
+doubles as a reference. Each file's header names the Mathlib files it mirrors, and
 declarations with no Mathlib counterpart are marked "(not in Mathlib)".
 
 ## What is here
