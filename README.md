@@ -22,10 +22,11 @@ The library has two layers.
 Next to these:
 
 - **`Exercises/`** holds exercise sheets stated with the library.
-- **`Applications/`** plans leaf applications such as the Rubik's cube, chemistry and
-  finite-dimensional quantum mechanics. It is a roadmap so far.
-- **`ShadowRealm/`** holds files that are still all stubs and that nothing imports yet.
-  It mirrors the main tree and is not built.
+- **`Applications/`** shows the library at work on puzzles, chemistry, physics and solved
+  problems, such as the Rubik's cube and finite-dimensional quantum mechanics. So far it is
+  a plan.
+- **`ShadowRealm/`** is a waiting room for modules in foreseeable scope but not yet being
+  worked on. They are stated as stubs, mirror the main tree, and are not built.
 - **`Tools/`** contains meta-Lean programs that read the compiled library, such as the
   import-graph tool Detective. It is not built by default.
 

@@ -444,8 +444,3 @@ in `api/`.
 - **This repo as a monorepo**: one Lake build with parallel libraries (`Core`, `Algebra`,
   `CategoryTheory`, `Topology`, `Analysis`, `Lambda` for λ-calculus and combinatory logic) and
   bridges between siblings. The Tao repo stays separate either way.
-
----
-
-*Maintenance:* every new stub file gets a row here (and in `README.md`'s layout table), with its
-hard prerequisites. Statuses are coarse; `check.py` has the numbers.

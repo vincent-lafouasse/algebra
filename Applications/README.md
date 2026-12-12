@@ -1,23 +1,28 @@
 # Applications
 
-Leaf modules: nothing imports `Applications`. Each application is a leaf, or a leaf subtree (the
-chemistry files may import each other). The role of Mathlib's `Archive/`: what is out of the
-library's scope. Pure algebra stays at its Mathlib path in
-`Algebra/` even when nothing builds on it yet (Jordan–Hölder, Burnside's `pᵃqᵇ`, Wedderburn); a
-showcase of it here imports it. Puzzles, chemistry, physics and solved problems built on
-the library. Same scope rule as `Algebra`: no limits, no ε, no analytic derivatives.
+This folder shows the library being used. It holds puzzles, chemistry, physics and solved
+problems, each worked out with the algebra built in `Core` and `Algebra`. There is no Lean here
+yet, and this file is the plan.
 
-The aims of this directory:
-1. **Algebraic coolness, explained**: an algebraic theorem accounts for a phenomenon (isomer
-   counts, `4n + 2`, no 5-fold crystal axes).
-2. **Algebraic coolness, displayed**: compute and show the library's objects (`#eval` a character
-   table, the Cayley table of `D₄`, the conjugacy classes of `S₄`). ⇒ computable definitions
-   (`DecidablePred`, `Finset`, no `Classical.choice`); decide at the first one.
-3. **Serviceability**: use the library on concrete things to prove it works, and to find missing
-   lemmas, awkward statements and instances that don't fire.
+Theorems of pure algebra are not applications. They belong in `Algebra/` at their Mathlib path,
+even when nothing builds on them yet (for example Jordan–Hölder, Burnside's `pᵃqᵇ` theorem and
+Wedderburn), and an application that showcases one imports it from there. The scope rule is the
+same as for `Algebra`: no limits, no ε, and no derivatives in the analytic sense. Nothing in the
+library imports this folder.
 
-Nothing here yet; this is the roadmap. Legend as in `ROADMAP.md`: ⇒ hard prerequisite,
-→ soft.
+The applications serve three purposes:
+
+1. **Explaining phenomena.** An algebraic theorem accounts for something observed, such as
+   isomer counts, the `4n + 2` rule, or the absence of 5-fold crystal axes.
+2. **Showing objects.** Computing and displaying what the library defines, for example by
+   `#eval`-ing a character table, the Cayley table of `D₄` or the conjugacy classes of `S₄`.
+   This requires computable definitions (`DecidablePred`, `Finset`, no `Classical.choice`). That
+   decision gets made at the first such application.
+3. **Testing the library.** Using it on concrete objects shows whether it works, and shows up
+   missing lemmas, awkward statements and instances that fail to fire.
+
+Prerequisites use the notation of [ROADMAP.md](../ROADMAP.md): ⇒ marks a hard prerequisite,
+→ a soft one.
 
 ## Planned
 
