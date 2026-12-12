@@ -11,10 +11,9 @@ declarations with no Mathlib counterpart are marked "(not in Mathlib)".
 
 The library has two layers.
 
-- **`Core`** covers the mathematics that comes before algebra: functions and
+- **`Core`** holds what the algebra needs that is not algebra itself: functions and
   bijections, sets and images, quotients, and order theory up to complete lattices and
-  Boolean algebras. It imports only Lean's core, and `ℕ` and `ℤ` enter it as linear
-  orders.
+  Boolean algebras. It imports only Lean's core, and `ℕ` and `ℤ` enter it as linear orders.
 - **`Algebra`** builds groups on top of `Core`. It runs from semigroups and monoids
   through subgroups, cosets, quotient groups and the isomorphism theorems, then on to
   group actions, conjugation and ordered monoids.
