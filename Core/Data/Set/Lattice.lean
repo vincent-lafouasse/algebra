@@ -33,10 +33,10 @@ instance : Bot (Set α) where
   bot := ∅
 
 instance : SupSet (Set α) where
-  sSup s := sorry
+  sSup S := {x | ∃ s ∈ S, x ∈ s}
 
 instance : InfSet (Set α) where
-  sInf s := sorry
+  sInf S := {x | ∀ s ∈ S, x ∈ s}
 
 theorem sup_eq_union {s t : Set α} : s ⊔ t = s ∪ t :=
   rfl
@@ -51,10 +51,10 @@ theorem bot_eq_empty : (⊥ : Set α) = ∅ :=
   rfl
 
 theorem mem_sSup {S : Set (Set α)} {x : α} : x ∈ sSup S ↔ ∃ s ∈ S, x ∈ s :=
-  sorry
+  Iff.rfl
 
 theorem mem_sInf {S : Set (Set α)} {x : α} : x ∈ sInf S ↔ ∀ s ∈ S, x ∈ s :=
-  sorry
+  Iff.rfl
 
 /-! ### `⋃₀` and `⋂₀`
 
