@@ -124,7 +124,7 @@ theorem compl_inter_self (s : Set α) : sᶜ ∩ s = ∅ := by
   exact inter_compl_self s
 
 theorem compl_empty : (∅ : Set α)ᶜ = univ :=
-  sorry
+  Subset.antisymm (subset_univ ∅ᶜ) λ x _ h => (mem_empty_iff_false x).mp h
 
 theorem compl_univ : (univ : Set α)ᶜ = ∅ :=
   sorry
