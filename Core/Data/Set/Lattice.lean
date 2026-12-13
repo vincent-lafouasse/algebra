@@ -108,10 +108,10 @@ theorem compl_def (s : Set α) : sᶜ = {x | x ∉ s} :=
 
 -- the interface (Mathlib: `Mathlib/Data/Set/Operations.lean`)
 theorem mem_compl_iff (s : Set α) (x : α) : x ∈ sᶜ ↔ x ∉ s :=
-  sorry
+  Iff.rfl
 
 theorem mem_compl {s : Set α} {x : α} (h : x ∉ s) : x ∈ sᶜ :=
-  sorry
+  (mem_compl_iff s x).mpr h
 
 theorem notMem_compl_iff {s : Set α} {x : α} : x ∉ sᶜ ↔ x ∈ s :=
   sorry
