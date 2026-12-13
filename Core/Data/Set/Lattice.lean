@@ -132,8 +132,10 @@ theorem compl_inter_self (s : Set α) : sᶜ ∩ s = ∅ := by
 theorem compl_empty : (∅ : Set α)ᶜ = univ :=
   Subset.antisymm (subset_univ ∅ᶜ) λ x _ h => (mem_empty_iff_false x).mp h
 
-theorem compl_univ : (univ : Set α)ᶜ = ∅ :=
-  sorry
+theorem compl_univ : (univ : Set α)ᶜ = ∅ := by
+  have h : (∅ : Set α)ᶜᶜ = univᶜ := congrArg compl compl_empty
+  rw [compl_involutive ∅] at h
+  exact Eq.symm h
 
 -- De Morgan, for sets
 theorem compl_union (s t : Set α) : (s ∪ t)ᶜ = sᶜ ∩ tᶜ :=
