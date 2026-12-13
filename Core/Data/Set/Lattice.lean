@@ -119,8 +119,9 @@ theorem notMem_compl_iff {s : Set α} {x : α} : x ∉ sᶜ ↔ x ∈ s :=
 theorem inter_compl_self (s : Set α) : s ∩ sᶜ = ∅ := by
   refine Subset.antisymm (λ _ ⟨h, hc⟩ => hc h) <| empty_subset (s ∩ sᶜ)
 
-theorem compl_inter_self (s : Set α) : sᶜ ∩ s = ∅ :=
-  sorry
+theorem compl_inter_self (s : Set α) : sᶜ ∩ s = ∅ := by
+  rw [inter_comm]
+  exact inter_compl_self s
 
 theorem compl_empty : (∅ : Set α)ᶜ = univ :=
   sorry
