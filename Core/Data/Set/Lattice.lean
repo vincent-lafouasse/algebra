@@ -61,10 +61,10 @@ theorem mem_sInf {S : Set (Set α)} {x : α} : x ∈ sInf S ↔ ∀ s ∈ S, x �
 Mathlib: `Mathlib/Order/SetNotation.lean`. The names under which topology states its axioms. -/
 
 def sUnion (S : Set (Set α)) : Set α :=
-  sorry
+  sSup S
 
 def sInter (S : Set (Set α)) : Set α :=
-  sorry
+  sInf S
 
 /-- `⋃₀ S`: the union of a family of sets -/
 prefix:110 "⋃₀ " => sUnion
@@ -73,16 +73,16 @@ prefix:110 "⋃₀ " => sUnion
 prefix:110 "⋂₀ " => sInter
 
 theorem mem_sUnion {x : α} {S : Set (Set α)} : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t :=
-  sorry
+  Iff.rfl
 
 theorem mem_sInter {x : α} {S : Set (Set α)} : x ∈ ⋂₀ S ↔ ∀ t ∈ S, x ∈ t :=
-  sorry
+  Iff.rfl
 
 theorem sSup_eq_sUnion (S : Set (Set α)) : sSup S = ⋃₀ S :=
-  sorry
+  rfl
 
 theorem sInf_eq_sInter (S : Set (Set α)) : sInf S = ⋂₀ S :=
-  sorry
+  rfl
 
 instance : CompleteLattice (Set α) where
   le_sup_left := sorry
