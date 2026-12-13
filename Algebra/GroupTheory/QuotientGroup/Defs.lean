@@ -1,6 +1,4 @@
 import Algebra.GroupTheory.Coset
-import Algebra.Group.Subgroup.Normal
-import Algebra.Group.MinimalAxioms
 
 /-! # Quotient groups `G ⧸ N`
 

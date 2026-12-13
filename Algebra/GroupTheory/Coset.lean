@@ -1,5 +1,3 @@
-import Algebra.Group.Subgroup.Defs
-import Core.Data.Set.Image
 import Algebra.Quotient
 import Core.Data.Quot
 import Algebra.Group.Opposite

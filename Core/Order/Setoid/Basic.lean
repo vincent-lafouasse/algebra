@@ -1,6 +1,5 @@
 import Core.Data.Quot
 import Core.Data.Set.Image
-import Core.Logic.Equiv
 
 /-! # The kernel of a function, and the first isomorphism theorem for sets
 

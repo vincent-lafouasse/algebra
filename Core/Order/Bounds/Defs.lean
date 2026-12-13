@@ -1,5 +1,4 @@
 import Core.Data.Set
-import Core.Order.Defs.PartialOrder
 
 /-! # Upper and lower bounds
 

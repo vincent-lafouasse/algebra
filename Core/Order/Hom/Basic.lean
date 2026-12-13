@@ -1,4 +1,3 @@
-import Core.Order.Defs.PartialOrder
 import Core.Order.Monotone.Defs
 import Core.Logic.Equiv
 import Core.Data.Set

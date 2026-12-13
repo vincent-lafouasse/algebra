@@ -1,5 +1,4 @@
 import Algebra.Group.Hom
-import Core.Logic.Equiv
 
 /-! # Isomorphisms `G ≃* H`
 

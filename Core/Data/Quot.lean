@@ -1,4 +1,3 @@
-import Core.Logic.Function
 import Core.Logic.Equiv
 import Lean.Meta.CoeAttr
 import Lean.Elab.Command

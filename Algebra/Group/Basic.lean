@@ -1,5 +1,4 @@
 import Algebra.Group.Defs
-import Core.Logic.Function
 
 /-! # Basic group lemmas
 

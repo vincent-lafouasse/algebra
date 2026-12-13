@@ -1,5 +1,4 @@
 import Core.Order.Lattice
-import Core.Order.Notation
 
 /-! # Least and greatest elements
 

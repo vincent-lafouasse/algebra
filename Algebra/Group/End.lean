@@ -1,4 +1,3 @@
-import Algebra.Group.Equiv
 import Algebra.Group.Units.Equiv
 import Algebra.Group.MinimalAxioms
 

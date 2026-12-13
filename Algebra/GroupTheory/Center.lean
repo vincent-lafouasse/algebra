@@ -1,5 +1,4 @@
 import Algebra.Group.Subgroup.Normal
-import Algebra.Group.Commute
 
 /-! # The center
 

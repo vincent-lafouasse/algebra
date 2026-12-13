@@ -1,5 +1,4 @@
 import Core.Data.Set
-import Core.Logic.Function
 import Core.Order.GaloisConnection.Defs
 
 /-! # Images, preimages, ranges

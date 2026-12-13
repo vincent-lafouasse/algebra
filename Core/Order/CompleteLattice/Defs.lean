@@ -1,4 +1,3 @@
-import Core.Order.Lattice
 import Core.Order.BoundedOrder
 import Core.Data.Set
 

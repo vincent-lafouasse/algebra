@@ -1,6 +1,3 @@
-import Algebra.Group.End
-import Algebra.Group.Opposite
-import Algebra.Group.Subgroup.Lattice
 import Algebra.GroupTheory.QuotientGroup.Defs
 
 /-! # Group actions, orbits, stabilizers

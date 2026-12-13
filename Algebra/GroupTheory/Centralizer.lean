@@ -1,5 +1,4 @@
 import Algebra.GroupTheory.Center
-import Algebra.Group.Commute
 
 /-! # Centralizers
 

@@ -1,5 +1,4 @@
 import Algebra.Group.Subgroup.Defs
-import Core.Order.Notation
 import Core.Order.BoundedOrder
 
 /-! # `⊥`, `⊤` and `⊓` for subgroups
