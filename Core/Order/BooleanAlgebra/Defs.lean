@@ -99,7 +99,9 @@ theorem compl_le_compl (h : x ≤ y) : yᶜ ≤ xᶜ :=
 theorem compl_le_compl_iff_le : yᶜ ≤ xᶜ ↔ x ≤ y := by
   refine Iff.intro ?_ compl_le_compl
   intro h
-  sorry
+  replace h := compl_le_compl h
+  rw [compl_compl, compl_compl] at h
+  exact h
 
 theorem compl_le_iff_compl_le : xᶜ ≤ y ↔ yᶜ ≤ x :=
   sorry
