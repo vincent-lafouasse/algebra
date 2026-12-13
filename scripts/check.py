@@ -92,6 +92,11 @@ open Lean Elab Command in
     unless (`My).isPrefixOf n do continue
     let consts := ci.type.getUsedConstants ++
       ((ci.value? (allowOpaque := true)).map (·.getUsedConstants) |>.getD #[])
+    -- an inductive (a class, a structure) has no value: what it rests on is in its constructors'
+    -- types, its fields. `collectAxioms` follows them, so the graph must too
+    let consts := match ci with
+      | .inductInfo v => consts ++ v.ctors.toArray
+      | _ => consts
     let own := if consts.contains ``sorryAx then "1" else "0"
     let deps := consts.filter (fun d => (`My).isPrefixOf d && d != n) |>.toList.eraseDups
     IO.println s!"E\t{n}\t{own}\t{",".intercalate (deps.map toString)}"
