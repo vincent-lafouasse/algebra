@@ -50,8 +50,10 @@ theorem compl_sup_eq_top : xᶜ ⊔ x = ⊤ := by
 theorem sdiff_eq : x \ y = x ⊓ yᶜ :=
   BooleanAlgebra.sdiff_eq x y
 
-theorem compl_top : (⊤ : α)ᶜ = ⊥ :=
-  sorry
+theorem compl_bot : (⊥ : α)ᶜ = ⊤ := by
+  have h : (⊥ : α)ᶜ ⊔ ⊥ = ⊤ := compl_sup_eq_top
+  rw [sup_bot_eq] at h
+  exact h
 
 theorem compl_bot : (⊥ : α)ᶜ = ⊤ :=
   sorry
