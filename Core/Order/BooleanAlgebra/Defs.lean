@@ -59,8 +59,13 @@ theorem le_compl_iff_inf_eq_bot {a b : α} : a ≤ bᶜ ↔ a ⊓ b = ⊥ := by
   apply Iff.intro
   · intro h
     sorry
-  · intro h
-    sorry
+  · intro hs
+    have h : a ⊓ ⊤ = a := inf_top_eq a
+    rw [← sup_compl_eq_top (x := b)] at h
+    rw [inf_sup_left] at h
+    rw [hs] at h
+    rw [bot_sup_eq] at h
+    exact inf_eq_left.mp h
 
 theorem compl_le_iff_sup_eq_top {a b : α} : aᶜ ≤ b ↔ a ⊔ b = ⊤ := by
   apply Iff.intro
@@ -79,13 +84,8 @@ theorem compl_le_iff_sup_eq_top {a b : α} : aᶜ ≤ b ↔ a ⊔ b = ⊤ := by
 theorem compl_unique {a b : α} (h₀ : a ⊓ b = ⊥) (h₁ : a ⊔ b = ⊤) : aᶜ = b := by
   refine le_antisymm ?_ ?_
   · exact compl_le_iff_sup_eq_top.mpr h₁
-  · have h : b ⊓ ⊤ = b := inf_top_eq b
-    rw [← sup_compl_eq_top (x := a)] at h
-    rw [inf_sup_left] at h
-    rw [inf_comm b a] at h
-    rw [h₀] at h
-    rw [bot_sup_eq] at h
-    exact inf_eq_left.mp h
+  · rw [inf_comm] at h₀
+    exact le_compl_iff_inf_eq_bot.mpr h₀
 
 theorem compl_compl (x : α) : xᶜᶜ = x :=
   compl_unique compl_inf_eq_bot compl_sup_eq_top
