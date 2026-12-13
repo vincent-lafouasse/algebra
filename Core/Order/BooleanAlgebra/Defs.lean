@@ -86,7 +86,7 @@ theorem compl_involutive : Function.Involutive (compl : α → α) :=
   sorry
 
 theorem compl_injective : Function.Injective (compl : α → α) :=
-  sorry
+  Function.Involutive.injective compl_involutive
 
 theorem compl_inj_iff : xᶜ = yᶜ ↔ x = y :=
   sorry
