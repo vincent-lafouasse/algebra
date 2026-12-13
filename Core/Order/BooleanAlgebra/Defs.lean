@@ -83,7 +83,7 @@ theorem compl_top : (⊤ : α)ᶜ = ⊥ := by
   exact Eq.symm h
 
 theorem compl_involutive : Function.Involutive (compl : α → α) :=
-  sorry
+  compl_compl
 
 theorem compl_injective : Function.Injective (compl : α → α) :=
   Function.Involutive.injective compl_involutive
