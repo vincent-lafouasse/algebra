@@ -34,7 +34,7 @@ class TopologicalSpace (X : Type u) where
 /-! ### Open sets -/
 
 def IsOpen {X : Type u} [TopologicalSpace X] (s : Set X) : Prop :=
-  sorry
+  TopologicalSpace.IsOpen s
 
 section Defs
 
