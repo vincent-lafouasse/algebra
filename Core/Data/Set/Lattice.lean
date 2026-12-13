@@ -110,15 +110,11 @@ theorem compl_def (s : Set α) : sᶜ = {x | x ∉ s} :=
 theorem mem_compl_iff (s : Set α) (x : α) : x ∈ sᶜ ↔ x ∉ s :=
   Iff.rfl
 
-theorem mem_compl {s : Set α} {x : α} (h : x ∉ s) : x ∈ sᶜ := by
-  show ¬x ∈ s
-  exact h
+theorem mem_compl {s : Set α} {x : α} (h : x ∉ s) : x ∈ sᶜ :=
+  h
 
-theorem notMem_compl_iff {s : Set α} {x : α} : x ∉ sᶜ ↔ x ∈ s := by
-  show ¬¬x ∈ s ↔ x ∈ s
-  apply Iff.intro Classical.byContradiction
-  intro h hc
-  exact hc h
+theorem notMem_compl_iff {s : Set α} {x : α} : x ∉ sᶜ ↔ x ∈ s :=
+  Iff.intro Classical.byContradiction λ h hc => hc h
 
 theorem inter_compl_self (s : Set α) : s ∩ sᶜ = ∅ :=
   sorry
