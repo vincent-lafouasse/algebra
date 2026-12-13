@@ -60,7 +60,7 @@ def IsClopen {X : Type u} [TopologicalSpace X] (s : Set X) : Prop :=
   IsClosed s ∧ IsOpen s
 
 def interior {X : Type u} [TopologicalSpace X] (s : Set X) : Set X :=
-  sorry
+  sUnion {u : Set X | IsOpen u ∧ u ⊆ s}
 
 def closure {X : Type u} [TopologicalSpace X] (s : Set X) : Set X :=
   sorry
