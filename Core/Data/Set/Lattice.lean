@@ -21,10 +21,10 @@ namespace Set
 variable {α : Type u}
 
 instance : Max (Set α) where
-  max s t := s ∪ t
+  max := (· ∪ ·)
 
 instance : Min (Set α) where
-  min s t := s ∩ t
+  min := (· ∩ ·)
 
 instance : Top (Set α) where
   top := Set.univ
