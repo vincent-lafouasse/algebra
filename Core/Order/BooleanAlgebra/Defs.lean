@@ -50,6 +50,17 @@ theorem compl_sup_eq_top : xᶜ ⊔ x = ⊤ := by
 theorem sdiff_eq : x \ y = x ⊓ yᶜ :=
   BooleanAlgebra.sdiff_eq x y
 
+/-! ### Below and above a complement
+
+Not Mathlib names: Mathlib states these through `Disjoint` and `Codisjoint` in
+`Mathlib/Order/Heyting/Basic.lean` -/
+
+theorem le_compl_iff_inf_eq_bot {a b : α} : a ≤ bᶜ ↔ a ⊓ b = ⊥ :=
+  sorry
+
+theorem compl_le_iff_sup_eq_top {a b : α} : aᶜ ≤ b ↔ a ⊔ b = ⊤ :=
+  sorry
+
 -- complements are unique: anything meeting `a` in `⊥` and joining it to `⊤` is `aᶜ`
 -- (Mathlib: `Mathlib/Order/Heyting/Basic.lean`, for Heyting algebras)
 theorem compl_unique {a b : α} (h₀ : a ⊓ b = ⊥) (h₁ : a ⊔ b = ⊤) : aᶜ = b := by
