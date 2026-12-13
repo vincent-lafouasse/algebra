@@ -30,7 +30,8 @@ theorem disjoint_def {a b : α} : Disjoint a b ↔ ∀ ⦃x⦄, x ≤ a → x �
   Iff.rfl
 
 theorem disjoint_comm {a b : α} : Disjoint a b ↔ Disjoint b a :=
-  sorry
+  have h : ∀ (a b : α), Disjoint a b → Disjoint b a := sorry
+  Iff.intro (h a b) (h b a)
 
 theorem Disjoint.symm {a b : α} (h : Disjoint a b) : Disjoint b a :=
   sorry
