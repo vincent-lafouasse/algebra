@@ -109,10 +109,11 @@ Unbuilt all-stub files, at the path they will take when brought back.
 | `Core/Order/UpperLower/Basic.lean` | the complete lattice of lower sets, `LowerSet.Iic` | `Order/UpperLower/{CompleteLattice,Principal}` |
 | `Core/Order/Irreducible.lean` | `SupIrred` | `Order/Irreducible` |
 | `Core/Order/Birkhoff.lean` | Birkhoff: finite posets ↔ finite distributive lattices | `Order/Birkhoff` |
-| `Core/Topology/Defs/Basic.lean` | `TopologicalSpace` by open sets; `IsClosed`, `interior`, `closure`, `frontier`, `Dense`, `Continuous`, open and closed maps | `Topology/Defs/Basic` |
-| `Core/Topology/Basic.lean` | open sets under finite unions, closed sets under finite unions and `⋂₀`; `isOpen_compl_iff` | `Topology/Basic` |
+| `Core/Topology/Defs/Basic.lean` | `TopologicalSpace` by open sets; `IsClosed`, `interior`, `closure`, `frontier`, `Dense`, `Continuous`, open and closed maps; `IsOpen[t]`-style notation | `Topology/Defs/Basic` |
+| `Core/Topology/Basic.lean` | open sets under finite unions, closed sets under finite unions and `⋂₀`; `isOpen_compl_iff`; `TopologicalSpace.ext` | `Topology/Basic` |
 | `Core/Topology/Closure.lean` | `interior`, `closure`: interface, monotonicity, idempotence, complements, `mem_closure_iff` | `Topology/Closure` |
 | `Core/Topology/Continuous.lean` | `continuous_def`, `id`, composition, constants, closed-set form | `Topology/Continuous` |
+| `Core/Topology/Order.lean` | complete lattice of topologies (finer is smaller), `generateFrom`, `DiscreteTopology` (`⊥`), `IndiscreteTopology` (`⊤`) | `Topology/Order` |
 | `Algebra/Group/Prod.lean` | `G × H`, `fst`, `snd`, `inl`, `inr`, `MonoidHom.prod` | `Algebra/Notation/Prod`, `Algebra/Group/Prod` |
 | `Algebra/Group/TypeTags/Basic.lean` | `Multiplicative α`, the group `Multiplicative ℤ` | `Algebra/Group/TypeTags/Basic` |
 | `Algebra/Group/Ext.lean` | `X.ext` for every class from `Semigroup` to `CommGroup`, `Quasigroup`, `Loop` | `Algebra/Group/Ext`, `Algebra/Group/Monoid` |

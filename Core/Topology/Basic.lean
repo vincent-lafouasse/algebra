@@ -7,13 +7,26 @@ Mathlib: [`Mathlib/Topology/Basic.lean`](https://github.com/leanprover-community
 Open sets are closed under finite unions as well as arbitrary ones; closed sets, through
 complements and De Morgan, under finite unions and arbitrary intersections `⋂₀`.
 `isOpen_compl_iff` and `isClosed_compl_iff` pass between the two. Indexed and finite versions
-(`isOpen_iUnion`, `Set.Finite.isOpen_sInter`) wait for indexed `⋃` and `Finset`. -/
+(`isOpen_iUnion`, `Set.Finite.isOpen_sInter`) wait for indexed `⋃` and `Finset`.
+
+A topology is determined by its open sets (`TopologicalSpace.ext`). -/
 
 universe u
 
 namespace My
 
 open Set
+open scoped Topology
+
+/-- Two topologies with the same open sets are equal. -/
+protected theorem TopologicalSpace.ext {X : Type u} :
+    ∀ {f g : TopologicalSpace X}, IsOpen[f] = IsOpen[g] → f = g :=
+  sorry
+
+protected theorem TopologicalSpace.ext_iff {X : Type u} {t t' : TopologicalSpace X} :
+    t = t' ↔ ∀ s, IsOpen[t] s ↔ IsOpen[t'] s :=
+  sorry
+
 variable {X : Type u} [TopologicalSpace X] {s s₁ s₂ t : Set X}
 
 theorem IsOpen.union (h₁ : IsOpen s₁) (h₂ : IsOpen s₂) : IsOpen (s₁ ∪ s₂) :=

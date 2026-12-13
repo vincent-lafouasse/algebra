@@ -41,3 +41,4 @@ import Core.Topology.Defs.Basic
 import Core.Topology.Basic
 import Core.Topology.Closure
 import Core.Topology.Continuous
+import Core.Topology.Order

@@ -88,4 +88,22 @@ def IsClosedMap {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace
     Prop :=
   sorry
 
+/-! ### Notation for a topology other than the instance -/
+
+namespace Topology
+
+/-- `IsOpen[t] s`: `s` is open for the topology `t` -/
+scoped notation (name := IsOpen_of) "IsOpen[" t "]" => @IsOpen _ t
+
+/-- `IsClosed[t] s`: `s` is closed for the topology `t` -/
+scoped notation (name := IsClosed_of) "IsClosed[" t "]" => @IsClosed _ t
+
+/-- `closure[t] s`: the closure of `s` for the topology `t` -/
+scoped notation (name := closure_of) "closure[" t "]" => @closure _ t
+
+/-- `Continuous[t₁, t₂] f`: `f` is continuous from `t₁` to `t₂` -/
+scoped notation (name := Continuous_of) "Continuous[" t₁ ", " t₂ "]" => @Continuous _ _ t₁ t₂
+
+end Topology
+
 end My
