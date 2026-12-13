@@ -100,11 +100,11 @@ instance : CompleteLattice (Set α) where
 
 /-! ### Complements -/
 
-instance : Compl (Set α) :=
-  sorry
+instance : Compl (Set α) where
+  compl s := {x | x ∉ s}
 
 theorem compl_def (s : Set α) : sᶜ = {x | x ∉ s} :=
-  sorry
+  rfl
 
 -- the interface (Mathlib: `Mathlib/Data/Set/Operations.lean`)
 theorem mem_compl_iff (s : Set α) (x : α) : x ∈ sᶜ ↔ x ∉ s :=
