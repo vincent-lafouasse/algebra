@@ -58,6 +58,7 @@ Not Mathlib names: Mathlib states these through `Disjoint` and `Codisjoint` in
 theorem le_compl_iff_inf_eq_bot {a b : α} : a ≤ bᶜ ↔ a ⊓ b = ⊥ := by
   apply Iff.intro
   · intro h
+    apply eq_bot_iff.mpr
     sorry
   · intro hs
     have h : a ⊓ ⊤ = a := inf_top_eq a
@@ -70,6 +71,7 @@ theorem le_compl_iff_inf_eq_bot {a b : α} : a ≤ bᶜ ↔ a ⊓ b = ⊥ := by
 theorem compl_le_iff_sup_eq_top {a b : α} : aᶜ ≤ b ↔ a ⊔ b = ⊤ := by
   apply Iff.intro
   · intro h
+    apply eq_top_iff.mpr
     sorry
   · intro hi
     have h : aᶜ ⊓ ⊤ = aᶜ := inf_top_eq aᶜ
