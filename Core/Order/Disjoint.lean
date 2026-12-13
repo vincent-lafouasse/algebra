@@ -1,16 +1,27 @@
-import Core.Data.Set.Lattice
+import Core.Order.BoundedOrder
 
-/-! # Disjointness
+/-! # Disjointness and codisjointness
 
-Mathlib: `Mathlib/Order/Disjoint.lean`, `Mathlib/Data/Set/Disjoint.lean` (`Set.disjoint_left`).
+Mathlib: [`Mathlib/Order/Disjoint.lean`](https://github.com/leanprover-community/mathlib4/blob/81afe3a0946c01d15986110352287a067ed4f2e4/Mathlib/Order/Disjoint.lean).
 
-`Disjoint a b`: the only thing below both is `⊥`. For sets that is "no common element". -/
+`Disjoint a b`: the only thing below both is `⊥`. `Codisjoint a b`, its dual: the only thing
+above both is `⊤`. Neither mentions `⊓` or `⊔`; in a lattice they are `a ⊓ b = ⊥`
+(`disjoint_iff`) and `a ⊔ b = ⊤` (`codisjoint_iff`).
+
+Mathlib generates the `Codisjoint` half from the `Disjoint` half with `to_dual`; here it is written
+out. Disjoint sets: `Core/Data/Set/Disjoint.lean`. -/
 
 universe u
 
 namespace My
 
-variable {α : Type u} [PartialOrder α] [OrderBot α]
+variable {α : Type u}
+
+/-! ### Disjoint -/
+
+section PartialOrderBot
+
+variable [PartialOrder α] [OrderBot α]
 
 def Disjoint (a b : α) : Prop :=
   sorry
@@ -24,7 +35,50 @@ theorem disjoint_comm {a b : α} : Disjoint a b ↔ Disjoint b a :=
 theorem Disjoint.symm {a b : α} (h : Disjoint a b) : Disjoint b a :=
   sorry
 
-theorem Set.disjoint_left {β : Type u} {s t : Set β} : Disjoint s t ↔ ∀ ⦃a⦄, a ∈ s → a ∉ t :=
+end PartialOrderBot
+
+section SemilatticeInfBot
+
+variable [SemilatticeInf α] [OrderBot α] {a b : α}
+
+theorem disjoint_iff_inf_le : Disjoint a b ↔ a ⊓ b ≤ ⊥ :=
   sorry
+
+theorem disjoint_iff : Disjoint a b ↔ a ⊓ b = ⊥ :=
+  sorry
+
+end SemilatticeInfBot
+
+/-! ### Codisjoint -/
+
+section PartialOrderTop
+
+variable [PartialOrder α] [OrderTop α]
+
+def Codisjoint (a b : α) : Prop :=
+  sorry
+
+theorem codisjoint_def {a b : α} : Codisjoint a b ↔ ∀ ⦃x⦄, a ≤ x → b ≤ x → ⊤ ≤ x :=
+  sorry
+
+theorem codisjoint_comm {a b : α} : Codisjoint a b ↔ Codisjoint b a :=
+  sorry
+
+theorem Codisjoint.symm {a b : α} (h : Codisjoint a b) : Codisjoint b a :=
+  sorry
+
+end PartialOrderTop
+
+section SemilatticeSupTop
+
+variable [SemilatticeSup α] [OrderTop α] {a b : α}
+
+theorem codisjoint_iff_le_sup : Codisjoint a b ↔ ⊤ ≤ a ⊔ b :=
+  sorry
+
+theorem codisjoint_iff : Codisjoint a b ↔ a ⊔ b = ⊤ :=
+  sorry
+
+end SemilatticeSupTop
 
 end My

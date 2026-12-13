@@ -1,5 +1,5 @@
-import Core.Order.BoundedOrder
 import Core.Logic.Function
+import Core.Order.Disjoint
 
 /-! # Boolean algebras
 

@@ -225,7 +225,7 @@ Setoid ── classes ⇄ partitions (Core/Order/Setoid/Partition) ○ ⇐ ∃! 
 ```
 PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Subgroup.gi ○
      │                                       └─ ClosureOperator ○
-     ├─ OrderTop, OrderBot ✓ ─ Disjoint ○
+     ├─ OrderTop, OrderBot ✓ ─ Disjoint, Codisjoint ○ (⇒ BooleanAlgebra)
      ├─ Lattice ─┬─ DistribLattice ─ BooleanAlgebra ─ Set α
      │           ├─ IsModularLattice ○ (diamond isomorphism)
      │           └─ CompleteLattice ─ Knaster–Tarski ○ (lfp, gfp)

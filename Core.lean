@@ -31,6 +31,7 @@ import Core.Logic.Relation
 import Core.Order.Max
 import Core.Order.Bounds.Defs
 import Core.Order.Disjoint
+import Core.Data.Set.Disjoint
 import Core.SetTheory.Cardinal.Finite
 import Core.Order.Antichain
 import Core.Order.Cover
