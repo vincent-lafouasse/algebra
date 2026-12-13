@@ -1,7 +1,5 @@
 import Algebra.Group.End
 import Core.Data.Set.Image
-import Core.Data.Int.Notation
-import Core.Data.Nat.Notation
 
 /-! # Conjugacy
 

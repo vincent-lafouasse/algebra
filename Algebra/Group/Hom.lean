@@ -1,6 +1,4 @@
 import Algebra.Group.Pow
-import Core.Data.Int.Notation
-import Core.Data.Nat.Notation
 
 /-! # Homomorphisms `M →* N`
 

@@ -1,7 +1,5 @@
 import Algebra.Group.Commute
 import Core.Data.Int
-import Core.Data.Int.Notation
-import Core.Data.Nat.Notation
 
 set_option pp.numericTypes true
 

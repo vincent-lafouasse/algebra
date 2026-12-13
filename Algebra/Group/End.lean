@@ -1,8 +1,6 @@
 import Algebra.Group.Equiv
 import Algebra.Group.Units.Equiv
 import Algebra.Group.MinimalAxioms
-import Core.Data.Int.Notation
-import Core.Data.Nat.Notation
 
 /-! # Automorphisms and conjugation
 

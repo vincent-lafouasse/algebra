@@ -1,7 +1,6 @@
 import Core.Order.Nat
 import Core.Logic.Function
 import Core.Data.Int.Notation
-import Core.Data.Nat.Notation
 
 /-! # Monotonicity of multiplication and addition, unbundled
 

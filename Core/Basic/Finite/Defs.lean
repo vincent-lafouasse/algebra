@@ -1,6 +1,5 @@
 import Core.Data.Fin.Embedding
 import Core.Data.Set
-import Core.Data.Nat.Notation
 
 /-! # Finite and infinite types
 
