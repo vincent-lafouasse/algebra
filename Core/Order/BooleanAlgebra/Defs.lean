@@ -1,4 +1,5 @@
 import Core.Order.BoundedOrder
+import Core.Logic.Function
 
 /-! # Boolean algebras
 
@@ -57,6 +58,9 @@ theorem compl_bot : (⊥ : α)ᶜ = ⊤ :=
 
 -- a complement is unique (if `x ⊓ y = ⊥` and `x ⊔ y = ⊤`, then `y = xᶜ`)
 theorem compl_compl (x : α) : xᶜᶜ = x :=
+  sorry
+
+theorem compl_involutive : Function.Involutive (compl : α → α) :=
   sorry
 
 theorem compl_injective : Function.Injective (compl : α → α) :=
