@@ -116,6 +116,12 @@ theorem mem_compl {s : Set α} {x : α} (h : x ∉ s) : x ∈ sᶜ :=
 theorem compl_involutive {s : Set α} : sᶜᶜ = s :=
   Subset.antisymm (λ _ hcc => Classical.byContradiction hcc) (λ _ h hc => hc h)
 
+theorem compl_injective : Function.Injective (compl : Set α → Set α) := by
+  intro s t he
+  replace he := congrArg compl he
+  simp only [compl_involutive] at he
+  exact he
+
 theorem notMem_compl_iff {s : Set α} {x : α} : x ∉ sᶜ ↔ x ∈ s :=
   Iff.intro Classical.byContradiction λ h hc => hc h
 
