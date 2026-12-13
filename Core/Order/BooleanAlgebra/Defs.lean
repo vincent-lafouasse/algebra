@@ -48,7 +48,7 @@ theorem compl_sup_eq_top : xᶜ ⊔ x = ⊤ := by
   exact sup_compl_eq_top
 
 theorem sdiff_eq : x \ y = x ⊓ yᶜ :=
-  sorry
+  BooleanAlgebra.sdiff_eq x y
 
 theorem compl_top : (⊤ : α)ᶜ = ⊥ :=
   sorry
