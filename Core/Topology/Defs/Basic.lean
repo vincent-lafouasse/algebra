@@ -66,7 +66,7 @@ def closure {X : Type u} [TopologicalSpace X] (s : Set X) : Set X :=
   sInter {u : Set X | IsClosed u ∧ s ⊆ u}
 
 def frontier {X : Type u} [TopologicalSpace X] (s : Set X) : Set X :=
-  sorry
+  closure s \ interior s
 
 def Dense {X : Type u} [TopologicalSpace X] (s : Set X) : Prop :=
   ∀ x, x ∈ closure s
