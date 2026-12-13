@@ -63,7 +63,7 @@ def interior {X : Type u} [TopologicalSpace X] (s : Set X) : Set X :=
   sUnion {u : Set X | IsOpen u ∧ u ⊆ s}
 
 def closure {X : Type u} [TopologicalSpace X] (s : Set X) : Set X :=
-  sorry
+  sInter {u : Set X | IsClosed u ∧ s ⊆ u}
 
 def frontier {X : Type u} [TopologicalSpace X] (s : Set X) : Set X :=
   sorry
