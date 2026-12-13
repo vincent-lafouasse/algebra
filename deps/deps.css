@@ -8,6 +8,7 @@
   --subtle: var(--ctp-latte-overlay1); --accent: var(--ctp-latte-blue); --hover: var(--ctp-latte-sky);
   --focus: var(--ctp-latte-lavender); --ok: var(--ctp-latte-green); --bad: var(--ctp-latte-red);
   --warn: var(--ctp-latte-peach); --cursor: var(--ctp-latte-rosewater);
+  --none: var(--ctp-latte-overlay0); --ink: var(--ctp-latte-crust); --edge: var(--ctp-latte-overlay1); --focus-ring: var(--ctp-latte-lavender);
   --l-Base: var(--ctp-latte-yellow); --l-Core: var(--ctp-latte-teal); --l-Algebra: var(--ctp-latte-blue);
   --l-Exercises: var(--ctp-latte-mauve); --l-Applications: var(--ctp-latte-peach);
 }
@@ -18,6 +19,7 @@
     --subtle: var(--ctp-mocha-overlay1); --accent: var(--ctp-mocha-blue); --hover: var(--ctp-mocha-sky);
     --focus: var(--ctp-mocha-lavender); --ok: var(--ctp-mocha-green); --bad: var(--ctp-mocha-red);
     --warn: var(--ctp-mocha-peach); --cursor: var(--ctp-mocha-rosewater);
+    --none: var(--ctp-mocha-overlay0); --ink: var(--ctp-mocha-crust); --edge: var(--ctp-mocha-overlay0); --focus-ring: var(--ctp-mocha-lavender);
     --l-Base: var(--ctp-mocha-yellow); --l-Core: var(--ctp-mocha-teal); --l-Algebra: var(--ctp-mocha-blue);
     --l-Exercises: var(--ctp-mocha-mauve); --l-Applications: var(--ctp-mocha-peach);
   }
@@ -88,3 +90,45 @@ td { padding: 2px 14px 2px 0; vertical-align: baseline; }
 .tool { border: 1px solid var(--line); background: var(--panel); color: var(--fg);
   border-radius: 6px; padding: 3px 10px; font: inherit; font-size: 12px; cursor: pointer; }
 .tool:hover { border-color: var(--accent); color: var(--accent); }
+
+/* header navigation */
+nav { display: flex; gap: 6px; }
+nav a.tool { text-decoration: none; }
+nav a.tool.on { color: var(--accent); border-color: var(--accent); }
+
+/* the whole graph: Graphviz's SVG, restyled. Fills come from check.py's colours (set inline). */
+body[data-view="graph"] main { max-width: none; padding: 0; }
+.gbar { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; padding: 8px 16px;
+  font-size: 12.5px; color: var(--dim); border-bottom: 1px solid var(--line); }
+.legend { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 8px; }
+.legend i.grad { background: linear-gradient(90deg, rgb(230 0 0), rgb(230 207 0)); }
+.legend i.empty-box { border: 1px solid var(--edge); }
+.red { color: var(--bad); }
+.gbar .note { margin: 0; }
+#canvas { position: relative; height: calc(100vh - 100px); overflow: hidden; cursor: grab; touch-action: none; }
+#canvas:active { cursor: grabbing; }
+#canvas svg { width: 100%; height: 100%; display: block; user-select: none; }
+#canvas .graph > polygon { fill: none; }
+#canvas .cluster path, #canvas .cluster polygon { fill: none; stroke: var(--line); }
+#canvas .cluster text { fill: var(--subtle); }
+#canvas .node { cursor: pointer; }
+#canvas .node path, #canvas .node polygon { stroke: var(--edge); stroke-width: 1; }
+#canvas .node.nodecl path, #canvas .node.nodecl polygon { fill: var(--bg); }
+#canvas .node text { fill: var(--fg); }
+#canvas .node.has text { fill: var(--ink); }
+#canvas .node.front path, #canvas .node.front polygon { stroke: var(--focus-ring); stroke-width: 4; }
+#canvas .edge path { stroke: var(--edge); }
+#canvas .edge polygon { fill: var(--edge); stroke: var(--edge); }
+#canvas .edge.stub path { stroke: var(--bad); stroke-width: 1.8; }
+#canvas .edge.stub polygon { fill: var(--bad); stroke: var(--bad); }
+/* focus: everything not connected to the focused node fades */
+#canvas svg.focused .node:not(.on):not(.up):not(.down) { opacity: 0.18; }
+#canvas svg.focused .edge:not(.lit) { opacity: 0.1; }
+#canvas .node.on path, #canvas .node.on polygon { stroke: var(--focus-ring); stroke-width: 4; }
+#canvas .node.ping { animation: ping 1.2s ease-out 2; }
+@keyframes ping { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+#card { position: fixed; z-index: 4; max-width: 460px; padding: 6px 10px; font-size: 12.5px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px; pointer-events: none;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 25%); }
+#card code { font-size: 11.5px; }

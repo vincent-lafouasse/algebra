@@ -74,11 +74,15 @@ its signature, its comment and whether it is proved.
 scripts/deps.sh --open
 ```
 
-This opens a page for exploring the import graph of `Core` and `Algebra`. For each module it
-shows what it imports and what imports it, as expandable trees, along with everything that
-rebuilds when it changes, and the shortest import path to any other module. A health view
-lists redundant imports and imports from a higher layer. `--svg` opens a Graphviz drawing of
-the whole graph instead.
+This opens a page for exploring the import graph of `Base`, `Core` and `Algebra`. The main view
+draws the whole graph, with directories as boxes. Each module is coloured by how much of it is
+proved, on `check.py`'s scale. A red arrow from one module to another means the first uses a
+stub (a `sorry`'d declaration) from the second, and a dashed red arrow means the same through
+indirect imports. The search bar centres a module, and clicking one highlights what it depends
+on and what depends on it. The frontier option marks unfinished modules whose imports are all
+proved. Each module also has a page with its import trees, the modules that rebuild when it
+changes, and the shortest import path to any other module. A health view lists roots missing
+`Base`, redundant imports, and imports from a higher layer.
 
 ## Linting
 
