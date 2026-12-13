@@ -52,8 +52,15 @@ theorem sdiff_eq : x \ y = x ⊓ yᶜ :=
 
 -- complements are unique: anything meeting `a` in `⊥` and joining it to `⊤` is `aᶜ`
 -- (Mathlib: `Mathlib/Order/Heyting/Basic.lean`, for Heyting algebras)
-theorem compl_unique {a b : α} (h₀ : a ⊓ b = ⊥) (h₁ : a ⊔ b = ⊤) : aᶜ = b :=
-  sorry
+theorem compl_unique {a b : α} (h₀ : a ⊓ b = ⊥) (h₁ : a ⊔ b = ⊤) : aᶜ = b := by
+  refine le_antisymm ?_ ?_
+  · have h : aᶜ ⊓ ⊤ = aᶜ := inf_top_eq aᶜ
+    rw [← h₁] at h
+    rw [inf_sup_left] at h
+    rw [compl_inf_eq_bot] at h
+    rw [bot_sup_eq] at h
+    exact inf_eq_left.mp h
+  · sorry
 
 theorem compl_compl (x : α) : xᶜᶜ = x :=
   compl_unique compl_inf_eq_bot compl_sup_eq_top
