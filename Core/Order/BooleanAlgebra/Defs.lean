@@ -34,16 +34,18 @@ variable {α : Type u} [BooleanAlgebra α] {x y : α}
 /-! ### The complement laws -/
 
 theorem inf_compl_eq_bot : x ⊓ xᶜ = ⊥ :=
-  sorry
+  le_antisymm (BooleanAlgebra.inf_compl_le_bot x) bot_le
 
-theorem compl_inf_eq_bot : xᶜ ⊓ x = ⊥ :=
-  sorry
+theorem compl_inf_eq_bot : xᶜ ⊓ x = ⊥ := by
+  rw [@inf_comm]
+  exact inf_compl_eq_bot
 
 theorem sup_compl_eq_top : x ⊔ xᶜ = ⊤ :=
-  sorry
+  le_antisymm le_top (BooleanAlgebra.top_le_sup_compl x)
 
-theorem compl_sup_eq_top : xᶜ ⊔ x = ⊤ :=
-  sorry
+theorem compl_sup_eq_top : xᶜ ⊔ x = ⊤ := by
+  rw [@sup_comm]
+  exact sup_compl_eq_top
 
 theorem sdiff_eq : x \ y = x ⊓ yᶜ :=
   sorry
