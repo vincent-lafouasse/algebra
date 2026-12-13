@@ -17,7 +17,7 @@ The README only describes the libraries at directory level.
 | `Core/Basic/SetLike/Basic.lean` | `SetLike A B`: structures with an injective coercion to `Set B`; `ext'`, `mem_coe`; `≤` as inclusion (`IsMemLE`, `PartialOrder.ofSetLike`) | `Basic/SetLike/Basic` |
 | `Core/Basic/ExistsUnique.lean` | `∃! x, p x` and `∃! x ∈ s, p x` (core has no `∃!`) | `Basic/ExistsUnique` |
 | `Core/Data/Set/Image.lean` | images `f '' s`, preimages `f ⁻¹' t`, `range f`, `Set.image_preimage` | `Data/Set/{Defs,Operations,Image,Lattice/Image}` |
-| `Core/Data/Set/Lattice.lean` | `Set α` as a complete lattice (`⊔ = ∪`, `sSup` = union of a family) and a Boolean algebra (`sᶜ`) | `Order/BooleanAlgebra/Set`, `Data/Set/Lattice` |
+| `Core/Data/Set/Lattice.lean` | `Set α` as a complete lattice (`⊔ = ∪`, `sSup` = union of a family) and a Boolean algebra (`sᶜ`); `⋃₀`, `⋂₀` | `Order/BooleanAlgebra/Set`, `Order/SetNotation`, `Data/Set/Lattice` |
 | `Core/Data/Set/Function.lean` | `MapsTo`, `InjOn`, `SurjOn`, `BijOn`, `EqOn`, `InvOn`, `BijOn.equiv` | `Data/Set/Function` |
 | `Core/Data/Nat/Notation.lean` | the notation `ℕ` for `Nat` | `Data/Nat/Notation` |
 | `Core/Data/Int/Notation.lean` | the notation `ℤ` for `Int` | `Data/Int/Notation` |
@@ -109,6 +109,7 @@ Unbuilt all-stub files, at the path they will take when brought back.
 | `Core/Order/UpperLower/Basic.lean` | the complete lattice of lower sets, `LowerSet.Iic` | `Order/UpperLower/{CompleteLattice,Principal}` |
 | `Core/Order/Irreducible.lean` | `SupIrred` | `Order/Irreducible` |
 | `Core/Order/Birkhoff.lean` | Birkhoff: finite posets ↔ finite distributive lattices | `Order/Birkhoff` |
+| `Core/Topology/Defs/Basic.lean` | `TopologicalSpace` by open sets; `IsClosed`, `interior`, `closure`, `frontier`, `Dense`, `Continuous`, open and closed maps | `Topology/Defs/Basic` |
 | `Algebra/Group/Prod.lean` | `G × H`, `fst`, `snd`, `inl`, `inr`, `MonoidHom.prod` | `Algebra/Notation/Prod`, `Algebra/Group/Prod` |
 | `Algebra/Group/TypeTags/Basic.lean` | `Multiplicative α`, the group `Multiplicative ℤ` | `Algebra/Group/TypeTags/Basic` |
 | `Algebra/Group/Ext.lean` | `X.ext` for every class from `Semigroup` to `CommGroup`, `Quasigroup`, `Loop` | `Algebra/Group/Ext`, `Algebra/Group/Monoid` |

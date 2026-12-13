@@ -365,8 +365,8 @@ Rings: anticommutator `ab + ba`, `CliffordAlgebra` ·, exterior algebra ·, Jord
 fixed-point theorem); countability (`ℕ × ℕ ≃ ℕ`, ℚ countable, **ℝ uncountable**); **Zermelo's
 well-ordering theorem** (⇒ Zorn).
 
-**Topology** (in `Core`; set theory and order, no ε): `TopologicalSpace` as open sets, the
-discrete topology, continuity, compactness (finite subcovers), topological groups. A cap of
+**Topology** (in `Core`; set theory and order, no ε): `TopologicalSpace` as open sets ○
+(`Core/Topology/Defs/Basic` ⇒ `⋃₀` in `Core/Data/Set/Lattice`), the discrete topology, continuity, compactness (finite subcovers), topological groups. A cap of
 `Core`: beyond it is the analysis library. Filters and limits: see Decisions pending. "Discrete subgroups of ℝⁿ are lattices" ⇒ ℝ's metric; crystallography
 avoids it with algebraic lattices (`Applications`).
 

@@ -1,0 +1,91 @@
+import Core.Data.Set.Lattice
+import Core.Data.Set.Image
+
+/-! # Topological spaces
+
+Mathlib: [`Mathlib/Topology/Defs/Basic.lean`](https://github.com/leanprover-community/mathlib4/blob/81afe3a0946c01d15986110352287a067ed4f2e4/Mathlib/Topology/Defs/Basic.lean).
+
+A topology on `X` is a collection of *open* sets containing `univ` and closed under binary
+intersections and arbitrary unions `⋃₀`. No distance and no ℝ: neighbourhoods, continuity and
+closure are all said through open sets.
+
+- `IsClosed s`: the complement is open (a class in Mathlib, so instances can find it);
+- `interior s`: the largest open subset of `s`; `closure s`: the smallest closed superset;
+  `frontier s`: their difference;
+- `Dense s`: every point is in `closure s`;
+- `Continuous f`: preimages of open sets are open (a structure, so it is never unfolded);
+- `IsOpenMap f`, `IsClosedMap f`: images of open (closed) sets are open (closed).
+
+`IsOpen` is the root-namespace name for the class field; `isOpen_univ`, `IsOpen.inter` and
+`isOpen_sUnion` are its interface. -/
+
+universe u v
+
+namespace My
+
+open Set
+
+class TopologicalSpace (X : Type u) where
+  protected IsOpen : Set X → Prop
+  protected isOpen_univ : IsOpen univ
+  protected isOpen_inter : ∀ s t, IsOpen s → IsOpen t → IsOpen (s ∩ t)
+  protected isOpen_sUnion : ∀ s, (∀ t ∈ s, IsOpen t) → IsOpen (⋃₀ s)
+
+/-! ### Open sets -/
+
+def IsOpen {X : Type u} [TopologicalSpace X] (s : Set X) : Prop :=
+  sorry
+
+section Defs
+
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {s t : Set X}
+
+theorem isOpen_univ : IsOpen (univ : Set X) :=
+  sorry
+
+theorem IsOpen.inter (hs : IsOpen s) (ht : IsOpen t) : IsOpen (s ∩ t) :=
+  sorry
+
+theorem isOpen_sUnion {s : Set (Set X)} (h : ∀ t ∈ s, IsOpen t) : IsOpen (⋃₀ s) :=
+  sorry
+
+/-! ### Closed sets, interior, closure -/
+
+class IsClosed (s : Set X) : Prop where
+  isOpen_compl : IsOpen sᶜ
+
+end Defs
+
+def IsClopen {X : Type u} [TopologicalSpace X] (s : Set X) : Prop :=
+  sorry
+
+def interior {X : Type u} [TopologicalSpace X] (s : Set X) : Set X :=
+  sorry
+
+def closure {X : Type u} [TopologicalSpace X] (s : Set X) : Set X :=
+  sorry
+
+def frontier {X : Type u} [TopologicalSpace X] (s : Set X) : Set X :=
+  sorry
+
+def Dense {X : Type u} [TopologicalSpace X] (s : Set X) : Prop :=
+  sorry
+
+def DenseRange {α : Type v} {X : Type u} [TopologicalSpace X] (f : α → X) : Prop :=
+  sorry
+
+/-! ### Maps -/
+
+structure Continuous {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : X → Y) : Prop where
+  isOpen_preimage : ∀ s, IsOpen s → IsOpen (f ⁻¹' s)
+
+def IsOpenMap {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) :
+    Prop :=
+  sorry
+
+def IsClosedMap {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) :
+    Prop :=
+  sorry
+
+end My

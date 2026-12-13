@@ -37,3 +37,4 @@ import Core.Order.Cover
 import Core.Order.Atoms
 import Core.Order.Nat
 import Core.Order.Int
+import Core.Topology.Defs.Basic
