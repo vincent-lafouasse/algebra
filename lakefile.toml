@@ -42,6 +42,10 @@ name = "Tools"
 name = "detective"
 root = "Tools.Detective"
 supportInterpreter = true
+# link against the toolchain's shared Lean (`libleanshared`) instead of a static copy: 80 KB
+# instead of 180 MB. The library is found at run time through `lake exe`, which sets the paths;
+# run directly, the binary does not start
+moreLinkArgs = ["-lInit_shared", "-lleanshared_2", "-lleanshared_1", "-lleanshared"]
 
 # dev tooling only (`scripts/lint.sh`); `Algebra` never imports it
 [[require]]
