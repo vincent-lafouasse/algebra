@@ -1,3 +1,5 @@
+import Base
+
 /-! # Nontrivial types
 
 Mathlib: `Mathlib/Basic/Nontrivial/Defs.lean`.

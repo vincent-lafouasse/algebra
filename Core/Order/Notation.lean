@@ -1,3 +1,5 @@
+import Base
+
 /-! # Order notation
 
 Mathlib: `Mathlib/Order/Notation.lean`.

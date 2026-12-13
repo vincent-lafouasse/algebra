@@ -1,3 +1,5 @@
+import Base
+
 /-! # The quotient notation `A ⧸ b`
 
 Mathlib: `Mathlib/Algebra/Quotient.lean`.

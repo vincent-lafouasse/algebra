@@ -1,3 +1,5 @@
+import Base
+
 /-! # The bracket notation `⁅x, y⁆`
 
 Mathlib: `Mathlib/Algebra/Notation/Bracket.lean`.

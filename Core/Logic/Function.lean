@@ -1,3 +1,5 @@
+import Base
+
 /-! # Functions
 
 Mathlib: `Mathlib/Logic/Function/Defs.lean`, `Mathlib/Logic/Function/Basic.lean`.

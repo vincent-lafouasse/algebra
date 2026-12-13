@@ -1,3 +1,5 @@
+import Base
+
 /-! # Unique existence `∃!`
 
 Mathlib: `Mathlib/Basic/ExistsUnique.lean` (core Lean has no `∃!`).
