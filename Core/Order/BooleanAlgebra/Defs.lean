@@ -88,8 +88,10 @@ theorem compl_involutive : Function.Involutive (compl : α → α) :=
 theorem compl_injective : Function.Injective (compl : α → α) :=
   Function.Involutive.injective compl_involutive
 
-theorem compl_inj_iff : xᶜ = yᶜ ↔ x = y :=
-  sorry
+theorem compl_inj_iff : xᶜ = yᶜ ↔ x = y := by
+  apply Iff.intro
+  exact λ h => compl_injective h
+  exact λ h => congrArg compl h
 
 theorem compl_le_compl_iff_le : yᶜ ≤ xᶜ ↔ x ≤ y :=
   sorry
