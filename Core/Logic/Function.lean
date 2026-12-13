@@ -16,8 +16,7 @@ namespace Function
 
 variable {α : Sort u} {β : Sort v} {γ : Sort w}
 
-def swap {φ : α → β → Sort w} (f : ∀ x y, φ x y) : ∀ y x, φ x y :=
-  λ y x => f x y
+def swap {φ : α → β → Sort w} (f : ∀ x y, φ x y) : ∀ y x, φ x y := λ y x => f x y
 
 theorem swap_def {φ : α → β → Sort w} (f : ∀ x y, φ x y) : swap f = λ y x => f x y :=
   rfl
