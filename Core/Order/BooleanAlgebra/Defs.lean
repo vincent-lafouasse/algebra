@@ -50,19 +50,26 @@ theorem compl_sup_eq_top : xᶜ ⊔ x = ⊤ := by
 theorem sdiff_eq : x \ y = x ⊓ yᶜ :=
   BooleanAlgebra.sdiff_eq x y
 
+-- complements are unique: anything meeting `a` in `⊥` and joining it to `⊤` is `aᶜ`
+-- (Mathlib: `Mathlib/Order/Heyting/Basic.lean`, for Heyting algebras)
+theorem compl_unique {a b : α} (h₀ : a ⊓ b = ⊥) (h₁ : a ⊔ b = ⊤) : aᶜ = b :=
+  sorry
+
+theorem compl_compl (x : α) : xᶜᶜ = x := by
+  refine le_antisymm ?_ ?_
+  sorry
+  sorry
+
 theorem compl_bot : (⊥ : α)ᶜ = ⊤ := by
   have h : (⊥ : α)ᶜ ⊔ ⊥ = ⊤ := compl_sup_eq_top
   rw [sup_bot_eq] at h
   exact h
 
-theorem compl_bot : (⊥ : α)ᶜ = ⊤ :=
-  sorry
-
-/-! ### Complement is an order-reversing involution -/
-
--- a complement is unique (if `x ⊓ y = ⊥` and `x ⊔ y = ⊤`, then `y = xᶜ`)
-theorem compl_compl (x : α) : xᶜᶜ = x :=
-  sorry
+theorem compl_top : (⊤ : α)ᶜ = ⊥ := by
+  have h : (⊥ : α)ᶜ = ⊤ := compl_bot
+  replace h := congrArg compl h
+  rw [compl_compl] at h
+  exact Eq.symm h
 
 theorem compl_involutive : Function.Involutive (compl : α → α) :=
   sorry
