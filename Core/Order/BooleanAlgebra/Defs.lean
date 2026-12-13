@@ -55,10 +55,8 @@ theorem sdiff_eq : x \ y = x ⊓ yᶜ :=
 theorem compl_unique {a b : α} (h₀ : a ⊓ b = ⊥) (h₁ : a ⊔ b = ⊤) : aᶜ = b :=
   sorry
 
-theorem compl_compl (x : α) : xᶜᶜ = x := by
-  refine le_antisymm ?_ ?_
-  sorry
-  sorry
+theorem compl_compl (x : α) : xᶜᶜ = x :=
+  compl_unique compl_inf_eq_bot compl_sup_eq_top
 
 theorem compl_bot : (⊥ : α)ᶜ = ⊤ := by
   have h : (⊥ : α)ᶜ ⊔ ⊥ = ⊤ := compl_sup_eq_top
