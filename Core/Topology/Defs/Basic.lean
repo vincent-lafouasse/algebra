@@ -41,13 +41,13 @@ section Defs
 variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {s t : Set X}
 
 theorem isOpen_univ : IsOpen (univ : Set X) :=
-  sorry
+  TopologicalSpace.isOpen_univ
 
 theorem IsOpen.inter (hs : IsOpen s) (ht : IsOpen t) : IsOpen (s ∩ t) :=
-  sorry
+  TopologicalSpace.isOpen_inter s t hs ht
 
 theorem isOpen_sUnion {s : Set (Set X)} (h : ∀ t ∈ s, IsOpen t) : IsOpen (⋃₀ s) :=
-  sorry
+  TopologicalSpace.isOpen_sUnion s h
 
 /-! ### Closed sets, interior, closure -/
 
