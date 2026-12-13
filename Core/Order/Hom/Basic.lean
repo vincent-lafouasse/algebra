@@ -49,7 +49,7 @@ theorem Subtype.coe_le_coe {α : Type u} [LE α] {p : α → Prop} {x y : Subtyp
   sorry
 
 instance Subtype.preorder {α : Type u} [Preorder α] (p : α → Prop) : Preorder (Subtype p) :=
-  { toLE := Subtype.le, le_refl := sorry, le_trans := sorry }
+  { toLE := Subtype.le, le_refl := sorry, le_trans := sorry, lt_iff_le_not_ge := sorry }
 
 instance Subtype.partialOrder {α : Type u} [PartialOrder α] (p : α → Prop) :
     PartialOrder (Subtype p) :=

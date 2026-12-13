@@ -40,6 +40,7 @@ instance : CompleteLattice (TopologicalSpace α) where
   le := sorry
   le_refl := sorry
   le_trans := sorry
+  lt_iff_le_not_ge := sorry
   le_antisymm := sorry
   max := sorry
   le_sup_left := sorry
