@@ -55,11 +55,19 @@ theorem sdiff_eq : x \ y = x ⊓ yᶜ :=
 Not Mathlib names: Mathlib states these through `Disjoint` and `Codisjoint` in
 `Mathlib/Order/Heyting/Basic.lean` -/
 
-theorem le_compl_iff_inf_eq_bot {a b : α} : a ≤ bᶜ ↔ a ⊓ b = ⊥ :=
-  sorry
+theorem le_compl_iff_inf_eq_bot {a b : α} : a ≤ bᶜ ↔ a ⊓ b = ⊥ := by
+  apply Iff.intro
+  · intro h
+    sorry
+  · intro h
+    sorry
 
-theorem compl_le_iff_sup_eq_top {a b : α} : aᶜ ≤ b ↔ a ⊔ b = ⊤ :=
-  sorry
+theorem compl_le_iff_sup_eq_top {a b : α} : aᶜ ≤ b ↔ a ⊔ b = ⊤ := by
+  apply Iff.intro
+  · intro h
+    sorry
+  · intro h
+    sorry
 
 -- complements are unique: anything meeting `a` in `⊥` and joining it to `⊤` is `aᶜ`
 -- (Mathlib: `Mathlib/Order/Heyting/Basic.lean`, for Heyting algebras)
