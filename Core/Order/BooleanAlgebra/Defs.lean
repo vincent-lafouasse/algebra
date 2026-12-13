@@ -52,7 +52,6 @@ theorem sdiff_eq : x \ y = x ⊓ yᶜ :=
 
 /-! ### Below and above a complement
 
-Not Mathlib names: Mathlib states these through `Disjoint` and `Codisjoint` in
 `Mathlib/Order/Heyting/Basic.lean` -/
 
 theorem le_compl_iff_inf_eq_bot {a b : α} : a ≤ bᶜ ↔ a ⊓ b = ⊥ := by
