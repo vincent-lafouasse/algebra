@@ -113,14 +113,14 @@ theorem mem_compl_iff (s : Set α) (x : α) : x ∈ sᶜ ↔ x ∉ s :=
 theorem mem_compl {s : Set α} {x : α} (h : x ∉ s) : x ∈ sᶜ :=
   h
 
-theorem compl_involutive : Function.Involutive (compl : Set α → Set α) := λ _s =>
-  Subset.antisymm (λ _ hcc => Classical.byContradiction hcc) (λ _ h hc => hc h)
+theorem notMem_compl_iff {s : Set α} {x : α} : x ∉ sᶜ ↔ x ∈ s :=
+  Iff.intro Classical.byContradiction λ h hc => hc h
+
+theorem compl_involutive : Function.Involutive (compl : Set α → Set α) :=
+  λ _s => Set.ext λ _x => notMem_compl_iff
 
 theorem compl_injective : Function.Injective (compl : Set α → Set α) :=
   Function.Involutive.injective compl_involutive
-
-theorem notMem_compl_iff {s : Set α} {x : α} : x ∉ sᶜ ↔ x ∈ s :=
-  Iff.intro Classical.byContradiction λ h hc => hc h
 
 theorem inter_compl_self (s : Set α) : s ∩ sᶜ = ∅ :=
   Subset.antisymm (λ _ ⟨h, hc⟩ => hc h) <| empty_subset (s ∩ sᶜ)
