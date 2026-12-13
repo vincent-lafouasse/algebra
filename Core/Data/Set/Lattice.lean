@@ -116,8 +116,8 @@ theorem mem_compl {s : Set α} {x : α} (h : x ∉ s) : x ∈ sᶜ :=
 theorem notMem_compl_iff {s : Set α} {x : α} : x ∉ sᶜ ↔ x ∈ s :=
   Iff.intro Classical.byContradiction λ h hc => hc h
 
-theorem inter_compl_self (s : Set α) : s ∩ sᶜ = ∅ := by
-  refine Subset.antisymm (λ _ ⟨h, hc⟩ => hc h) <| empty_subset (s ∩ sᶜ)
+theorem inter_compl_self (s : Set α) : s ∩ sᶜ = ∅ :=
+  Subset.antisymm (λ _ ⟨h, hc⟩ => hc h) <| empty_subset (s ∩ sᶜ)
 
 theorem compl_inter_self (s : Set α) : sᶜ ∩ s = ∅ := by
   rw [inter_comm]
