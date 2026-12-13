@@ -74,7 +74,11 @@ its signature, its comment and whether it is proved.
 scripts/deps.sh --open
 ```
 
-This draws the import graph of `Core` and `Algebra` with Graphviz.
+This opens a page for exploring the import graph of `Core` and `Algebra`. For each module it
+shows what it imports and what imports it, as expandable trees, along with everything that
+rebuilds when it changes, and the shortest import path to any other module. A health view
+lists redundant imports and imports from a higher layer. `--svg` opens a Graphviz drawing of
+the whole graph instead.
 
 ## Linting
 

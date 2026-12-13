@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- The import-graph viewer. Its data, data.js, is generated (git-ignored): scripts/deps.sh -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imports</title>
+<link rel="stylesheet" href="../api/catppuccin/palette.css">
+<link rel="stylesheet" href="deps.css">
+</head>
+<body>
+<header>
+  <h1 title="Imports">🕵️</h1>
+  <div class="pick">
+    <input id="q" type="search" placeholder="go to a module  ( / )" autocomplete="off" spellcheck="false">
+    <ul id="hits" class="hits" hidden></ul>
+  </div>
+  <button id="health" class="tool">health</button>
+  <span id="count"></span>
+</header>
+<main id="main"></main>
+<script src="data.js"></script>
+<script src="deps.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+/* Catppuccin (`../api/catppuccin/palette.css`, loaded first), as in the API viewer: Latte when
+   the system is light, Mocha when it is dark. Layers get one colour each, used for module links
+   and group labels: Base yellow, Core teal, Algebra blue, Exercises mauve, Applications peach. */
+:root { color-scheme: light dark; }
+:root {
+  --bg: var(--ctp-latte-base); --pane: var(--ctp-latte-mantle); --panel: var(--ctp-latte-surface0);
+  --line: var(--ctp-latte-surface1); --fg: var(--ctp-latte-text); --dim: var(--ctp-latte-subtext0);
+  --subtle: var(--ctp-latte-overlay1); --accent: var(--ctp-latte-blue); --hover: var(--ctp-latte-sky);
+  --focus: var(--ctp-latte-lavender); --ok: var(--ctp-latte-green); --bad: var(--ctp-latte-red);
+  --warn: var(--ctp-latte-peach); --cursor: var(--ctp-latte-rosewater);
+  --l-Base: var(--ctp-latte-yellow); --l-Core: var(--ctp-latte-teal); --l-Algebra: var(--ctp-latte-blue);
+  --l-Exercises: var(--ctp-latte-mauve); --l-Applications: var(--ctp-latte-peach);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--ctp-mocha-base); --pane: var(--ctp-mocha-mantle); --panel: var(--ctp-mocha-surface0);
+    --line: var(--ctp-mocha-surface1); --fg: var(--ctp-mocha-text); --dim: var(--ctp-mocha-subtext0);
+    --subtle: var(--ctp-mocha-overlay1); --accent: var(--ctp-mocha-blue); --hover: var(--ctp-mocha-sky);
+    --focus: var(--ctp-mocha-lavender); --ok: var(--ctp-mocha-green); --bad: var(--ctp-mocha-red);
+    --warn: var(--ctp-mocha-peach); --cursor: var(--ctp-mocha-rosewater);
+    --l-Base: var(--ctp-mocha-yellow); --l-Core: var(--ctp-mocha-teal); --l-Algebra: var(--ctp-mocha-blue);
+    --l-Exercises: var(--ctp-mocha-mauve); --l-Applications: var(--ctp-mocha-peach);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+code, a.mod, .hits, input { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; }
+header { position: sticky; top: 0; z-index: 2; background: var(--pane); border-bottom: 1px solid var(--line);
+  padding: 10px 16px; display: flex; gap: 16px; align-items: center; }
+header h1 { font-size: 16px; margin: 0; }
+header .pick { flex: 1 1 320px; max-width: 560px; }
+#count { color: var(--subtle); font-size: 12px; }
+main { padding: 8px 16px 40px; max-width: 1200px; }
+h2 { font-size: 18px; margin: 14px 0 2px; }
+h2 a.mod { font-size: 18px; }
+h3 { font-size: 14px; margin: 18px 0 6px; display: inline-flex; gap: 8px; align-items: baseline; }
+.stats { color: var(--dim); margin: 0 0 6px; }
+.stats b { color: var(--fg); font-variant-numeric: tabular-nums; }
+
+/* search boxes and their suggestion lists */
+.pick { position: relative; }
+.pick input { width: 100%; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--panel); color: var(--fg); caret-color: var(--cursor); }
+.pick input:focus { outline: none; border-color: var(--focus); }
+section .pick { max-width: 480px; }
+.hits { position: absolute; left: 0; right: 0; top: 100%; margin: 2px 0 0; padding: 4px 0; list-style: none;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px; z-index: 3;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 20%); }
+.hits li { padding: 3px 10px; cursor: pointer; }
+.hits li.sel, .hits li:hover { background: var(--line); }
+
+a.mod { text-decoration: none; color: var(--l, var(--accent)); white-space: nowrap; }
+a.mod:hover { text-decoration: underline; }
+.l-Base { --l: var(--l-Base); } .l-Core { --l: var(--l-Core); } .l-Algebra { --l: var(--l-Algebra); }
+.l-Exercises { --l: var(--l-Exercises); } .l-Applications { --l: var(--l-Applications); }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+ul.tree { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 1px solid var(--line); }
+.cols > section > ul.tree { border-left: none; padding-left: 0; }
+ul.tree li { padding: 1px 0; }
+ul.tree summary { cursor: pointer; list-style: none; }
+ul.tree summary::before { content: "▸ "; color: var(--subtle); }
+ul.tree details[open] > summary::before { content: "▾ "; }
+ul.tree .leaf::before { content: "· "; color: var(--subtle); padding-left: 2px; }
+.n { color: var(--subtle); font-size: 11.5px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.n.ok { color: var(--ok); } .n.bad { color: var(--bad); }
+
+details.flat { border-top: 1px solid var(--line); margin-top: 12px; }
+details.flat > summary { cursor: pointer; list-style: none; }
+details.flat > summary::before { content: "▸ "; color: var(--subtle); }
+details.flat[open] > summary::before { content: "▾ "; }
+.group { margin: 4px 0; line-height: 1.9; }
+.group a.mod { margin-right: 10px; }
+.glabel { display: inline-block; min-width: 92px; font-size: 11.5px; font-weight: 700; color: var(--l); }
+
+.chain { line-height: 2; }
+.arrow { color: var(--subtle); font-size: 11.5px; margin: 0 4px; }
+.toggle { display: block; margin-top: 14px; color: var(--dim); font-size: 13px; }
+.hint { color: var(--subtle); font-size: 12px; }
+.empty { color: var(--subtle); font-style: italic; margin: 4px 0; }
+.warn { color: var(--warn); font-size: 12.5px; }
+.note { padding: 6px 10px; border-left: 3px solid var(--warn); background: var(--panel); color: var(--dim); font-size: 12.5px; }
+table { border-collapse: collapse; }
+td { padding: 2px 14px 2px 0; vertical-align: baseline; }
+
+.tool { border: 1px solid var(--line); background: var(--panel); color: var(--fg);
+  border-radius: 6px; padding: 3px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+.tool:hover { border-color: var(--accent); color: var(--accent); }
