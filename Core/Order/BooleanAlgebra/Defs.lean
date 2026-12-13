@@ -79,13 +79,21 @@ theorem compl_le_iff_sup_eq_top {a b : α} : aᶜ ≤ b ↔ a ⊔ b = ⊤ := by
     rw [bot_sup_eq] at h
     exact inf_eq_left.mp h
 
+-- (Mathlib: `le_compl_iff_disjoint_left` against `le_compl_iff_disjoint_right`)
+theorem le_compl_iff_inf_eq_bot_left {a b : α} : a ≤ bᶜ ↔ b ⊓ a = ⊥ := by
+  rw [@inf_comm]
+  exact le_compl_iff_inf_eq_bot
+
+theorem compl_le_iff_sup_eq_top_left {a b : α} : aᶜ ≤ b ↔ b ⊔ a = ⊤ := by
+  rw [@sup_comm]
+  exact compl_le_iff_sup_eq_top
+
 -- complements are unique: anything meeting `a` in `⊥` and joining it to `⊤` is `aᶜ`
 -- (Mathlib: `Mathlib/Order/Heyting/Basic.lean`, for Heyting algebras)
 theorem compl_unique {a b : α} (h₀ : a ⊓ b = ⊥) (h₁ : a ⊔ b = ⊤) : aᶜ = b := by
   refine le_antisymm ?_ ?_
   · exact compl_le_iff_sup_eq_top.mpr h₁
-  · rw [inf_comm] at h₀
-    exact le_compl_iff_inf_eq_bot.mpr h₀
+  · exact le_compl_iff_inf_eq_bot_left.mpr h₀
 
 theorem compl_compl (x : α) : xᶜᶜ = x :=
   compl_unique compl_inf_eq_bot compl_sup_eq_top
