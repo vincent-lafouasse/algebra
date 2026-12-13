@@ -60,7 +60,13 @@ theorem compl_unique {a b : α} (h₀ : a ⊓ b = ⊥) (h₁ : a ⊔ b = ⊤) : 
     rw [compl_inf_eq_bot] at h
     rw [bot_sup_eq] at h
     exact inf_eq_left.mp h
-  · sorry
+  · have h : b ⊓ ⊤ = b := inf_top_eq b
+    rw [← sup_compl_eq_top (x := a)] at h
+    rw [inf_sup_left] at h
+    rw [inf_comm b a] at h
+    rw [h₀] at h
+    rw [bot_sup_eq] at h
+    exact inf_eq_left.mp h
 
 theorem compl_compl (x : α) : xᶜᶜ = x :=
   compl_unique compl_inf_eq_bot compl_sup_eq_top
