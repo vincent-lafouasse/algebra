@@ -3,7 +3,7 @@ import Core.Order.Lattice
 /-! # Least and greatest elements
 
 Mathlib: `Mathlib/Order/BoundedOrder/Basic.lean` (`OrderTop`, `OrderBot`, `le_top`, `bot_le`,
-`top_le_iff`, …), `Mathlib/Order/BoundedOrder/Lattice.lean` (`inf_top_eq`, `inf_bot_eq`, …).
+`top_le_iff`, …), `Mathlib/Order/BoundedOrder/Lattice.lean` (`inf_top_eq`, `sup_bot_eq`, …).
 
 `OrderTop α`: `⊤` is above everything; `OrderBot α`: `⊥` is below everything. -/
 
@@ -75,5 +75,27 @@ theorem bot_inf_eq [OrderBot α] (a : α) : ⊥ ⊓ a = ⊥ := by
   exact inf_bot_eq a
 
 end SemilatticeInf
+
+/-! ### With `⊔` -/
+
+section SemilatticeSup
+
+variable {α : Type u} [SemilatticeSup α]
+
+theorem sup_bot_eq [OrderBot α] (a : α) : a ⊔ ⊥ = a :=
+  le_antisymm (sup_le (Preorder.le_refl a) (OrderBot.bot_le a)) le_sup_left
+
+theorem bot_sup_eq [OrderBot α] (a : α) : ⊥ ⊔ a = a := by
+  rw [@sup_comm]
+  exact sup_bot_eq a
+
+theorem sup_top_eq [OrderTop α] (a : α) : a ⊔ ⊤ = ⊤ :=
+  le_antisymm le_top (SemilatticeSup.le_sup_right a ⊤)
+
+theorem top_sup_eq [OrderTop α] (a : α) : ⊤ ⊔ a = ⊤ := by
+  rw [@sup_comm]
+  exact sup_top_eq a
+
+end SemilatticeSup
 
 end My
