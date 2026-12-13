@@ -20,35 +20,35 @@ namespace Set
 
 variable {α : Type u}
 
-instance : Max (Set α) :=
-  sorry
+instance : Max (Set α) where
+  max s t := s ∪ t
 
-instance : Min (Set α) :=
-  sorry
+instance : Min (Set α) where
+  min s t := s ∩ t
 
-instance : Top (Set α) :=
-  sorry
+instance : Top (Set α) where
+  top := Set.univ
 
-instance : Bot (Set α) :=
-  sorry
+instance : Bot (Set α) where
+  bot := ∅
 
-instance : SupSet (Set α) :=
-  sorry
+instance : SupSet (Set α) where
+  sSup s := sorry
 
-instance : InfSet (Set α) :=
-  sorry
+instance : InfSet (Set α) where
+  sInf s := sorry
 
 theorem sup_eq_union {s t : Set α} : s ⊔ t = s ∪ t :=
-  sorry
+  rfl
 
 theorem inf_eq_inter {s t : Set α} : s ⊓ t = s ∩ t :=
-  sorry
+  rfl
 
 theorem top_eq_univ : (⊤ : Set α) = univ :=
-  sorry
+  rfl
 
 theorem bot_eq_empty : (⊥ : Set α) = ∅ :=
-  sorry
+  rfl
 
 theorem mem_sSup {S : Set (Set α)} {x : α} : x ∈ sSup S ↔ ∃ s ∈ S, x ∈ s :=
   sorry
