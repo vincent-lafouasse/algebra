@@ -24,10 +24,10 @@ section PartialOrderBot
 variable [PartialOrder α] [OrderBot α]
 
 def Disjoint (a b : α) : Prop :=
-  sorry
+  ∀ ⦃x⦄, x ≤ a → x ≤ b → x ≤ ⊥
 
 theorem disjoint_def {a b : α} : Disjoint a b ↔ ∀ ⦃x⦄, x ≤ a → x ≤ b → x ≤ ⊥ :=
-  sorry
+  Iff.rfl
 
 theorem disjoint_comm {a b : α} : Disjoint a b ↔ Disjoint b a :=
   sorry
@@ -56,7 +56,7 @@ section PartialOrderTop
 variable [PartialOrder α] [OrderTop α]
 
 def Codisjoint (a b : α) : Prop :=
-  sorry
+  ∀ ⦃x⦄, a ≤ x → b ≤ x → ⊤ ≤ x
 
 theorem codisjoint_def {a b : α} : Codisjoint a b ↔ ∀ ⦃x⦄, a ≤ x → b ≤ x → ⊤ ≤ x :=
   sorry

@@ -57,7 +57,7 @@ class IsClosed (s : Set X) : Prop where
 end Defs
 
 def IsClopen {X : Type u} [TopologicalSpace X] (s : Set X) : Prop :=
-  sorry
+  IsClosed s ∧ IsOpen s
 
 def interior {X : Type u} [TopologicalSpace X] (s : Set X) : Set X :=
   sorry
@@ -69,10 +69,10 @@ def frontier {X : Type u} [TopologicalSpace X] (s : Set X) : Set X :=
   sorry
 
 def Dense {X : Type u} [TopologicalSpace X] (s : Set X) : Prop :=
-  sorry
+  ∀ x, x ∈ closure s
 
 def DenseRange {α : Type v} {X : Type u} [TopologicalSpace X] (f : α → X) : Prop :=
-  sorry
+  Dense (range f)
 
 /-! ### Maps -/
 
@@ -82,11 +82,11 @@ structure Continuous {X : Type u} {Y : Type v} [TopologicalSpace X] [Topological
 
 def IsOpenMap {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) :
     Prop :=
-  sorry
+  ∀ U : Set X, IsOpen U → IsOpen (f '' U)
 
 def IsClosedMap {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) :
     Prop :=
-  sorry
+  ∀ U : Set X, IsClosed U → IsClosed (f '' U)
 
 /-! ### Notation for a topology other than the instance -/
 
