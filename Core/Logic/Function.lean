@@ -8,7 +8,7 @@ Core Lean already has `Function.Injective`, `Function.Surjective`, `Function.Lef
 `Function.RightInverse`, `Function.HasLeftInverse`, `Function.HasRightInverse`.
 `Function.RightInverse g f` means `∀ y, f (g y) = y`: `g` is a right inverse *of `f`*. -/
 
-universe u v w
+universe u v w x
 
 namespace My
 
@@ -35,6 +35,10 @@ theorem bijective_iff (f : α → β) : Bijective f ↔ Function.Injective f ∧
   Iff.rfl
 
 /-! ### Composition and identity -/
+
+-- (Mathlib: `Mathlib/Logic/Function/Defs.lean`)
+theorem comp_assoc {δ : Sort x} (f : γ → δ) (g : β → γ) (h : α → β) : (f ∘ g) ∘ h = f ∘ g ∘ h :=
+  rfl
 
 theorem Injective.comp {g : β → γ} {f : α → β} (hg : Function.Injective g)
     (hf : Function.Injective f) : Function.Injective (g ∘ f) := λ _ _ hgf => hf (hg hgf)
