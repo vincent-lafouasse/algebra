@@ -85,12 +85,15 @@ theorem sInf_eq_sInter (S : Set (Set α)) : sInf S = ⋂₀ S :=
   rfl
 
 instance : Lattice (Set α) where
-  le_sup_left := sorry
-  le_sup_right := sorry
-  sup_le := sorry
-  inf_le_left := sorry
-  inf_le_right := sorry
-  le_inf := sorry
+  le_sup_left _ _ _ hs := Or.inl hs
+  le_sup_right _ _ _ ht := Or.inr ht
+  inf_le_left _ _ _ hx := hx.left
+  inf_le_right _ _ _ hx := hx.right
+  sup_le _ _ _ hsu htu _ h_union :=
+    match h_union with
+    | .inr ht => htu ht
+    | .inl hs => hsu hs
+  le_inf _ _ _ hst hsu _ hs := And.intro (hst hs) (hsu hs)
 
 instance : OrderTop (Set α) where
   le_top := sorry
