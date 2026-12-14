@@ -36,7 +36,7 @@ theorem mulLeft_symm (a : G) : (Equiv.mulLeft a).symm = Equiv.mulLeft a⁻¹ :=
 protected def mulRight (a : G) : Perm G where
   toFun := (· * a)
   invFun := (· * a⁻¹)
-  left_inv _x := Eq.symm <| eq_mul_inv_of_mul_eq rfl
+  left_inv x := mul_inv_cancel_right x a
   right_inv x := inv_mul_cancel_right x a
 
 theorem coe_mulRight (a : G) : ((Equiv.mulRight a : Perm G) : G → G) = (· * a) :=
