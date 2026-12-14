@@ -491,6 +491,8 @@ def main() -> None:
                 RED,
             )
         )
+        if verbose:
+            print(paint(f"cache: {CACHE}", DIM))
         sys.exit(1)
     print(
         paint(
@@ -498,6 +500,8 @@ def main() -> None:
             GREEN,
         )
     )
+    if verbose:
+        print(paint(f"cache: {CACHE}", DIM))
 
 
 if __name__ == "__main__":
