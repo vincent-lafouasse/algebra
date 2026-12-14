@@ -138,8 +138,7 @@ theorem compl_unique {a b : α} (h₀ : a ⊓ b = ⊥) (h₁ : a ⊔ b = ⊤) : 
     exact disjoint_iff.mpr h₀
 
 -- complements are unique: anything disjoint and codisjoint with `a` is `aᶜ`
--- (Mathlib: `Mathlib/Order/Heyting/Basic.lean`, for Heyting algebras; `compl_unique` below is
--- the same statement through `IsCompl.of_eq`)
+-- (Mathlib: `Mathlib/Order/Heyting/Basic.lean`, for Heyting algebras)
 theorem IsCompl.compl_eq {a b : α} (h : IsCompl a b) : aᶜ = b := by
   obtain ⟨h₀, h₁⟩ := h
   exact compl_unique (disjoint_iff.mp h₀) (codisjoint_iff.mp h₁)
