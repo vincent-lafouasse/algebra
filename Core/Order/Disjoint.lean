@@ -73,8 +73,10 @@ section SemilatticeSupTop
 
 variable [SemilatticeSup α] [OrderTop α] {a b : α}
 
-theorem codisjoint_iff_le_sup : Codisjoint a b ↔ ⊤ ≤ a ⊔ b :=
-  sorry
+theorem codisjoint_iff_le_sup : Codisjoint a b ↔ ⊤ ≤ a ⊔ b := by
+  apply Iff.intro
+  · exact λ h => h le_sup_left le_sup_right
+  · exact λ h _ ha hb => le_trans h (sup_le ha hb)
 
 theorem codisjoint_iff : Codisjoint a b ↔ a ⊔ b = ⊤ :=
   Iff.trans codisjoint_iff_le_sup top_le_iff
