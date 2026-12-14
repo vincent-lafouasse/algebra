@@ -29,8 +29,8 @@ def Disjoint (a b : α) : Prop :=
 theorem disjoint_def {a b : α} : Disjoint a b ↔ ∀ ⦃x⦄, x ≤ a → x ≤ b → x ≤ ⊥ :=
   Iff.rfl
 
-theorem Disjoint.symm {a b : α} (h : Disjoint a b) : Disjoint b a :=
-  λ _ hb ha => h ha hb
+theorem Disjoint.symm ⦃a b : α⦄ : Disjoint a b → Disjoint b a :=
+  λ h _ hb ha => h ha hb
 
 theorem disjoint_comm {a b : α} : Disjoint a b ↔ Disjoint b a :=
   Iff.intro (Disjoint.symm (a := a) (b := b)) (Disjoint.symm (a := b) (b := a))
@@ -64,7 +64,7 @@ theorem codisjoint_def {a b : α} : Codisjoint a b ↔ ∀ ⦃x⦄, a ≤ x → 
 theorem codisjoint_comm {a b : α} : Codisjoint a b ↔ Codisjoint b a :=
   sorry
 
-theorem Codisjoint.symm {a b : α} (h : Codisjoint a b) : Codisjoint b a :=
+theorem Codisjoint.symm ⦃a b : α⦄ : Codisjoint a b → Codisjoint b a :=
   sorry
 
 end PartialOrderTop
