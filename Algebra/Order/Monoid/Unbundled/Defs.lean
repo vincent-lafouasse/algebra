@@ -105,11 +105,9 @@ section Variants
 
 -- Mathlib: `Algebra/Order/Monoid/Unbundled/Defs.lean`, after the classes
 variable {M : Type u} {N : Type v} (μ : M → N → N) (r : N → N → Prop)
-
 variable (M N)
 
 variable {M N μ r} in
-
 theorem rel_iff_cov' (hcov : Covariant M N μ r) (hcontra : Contravariant M N μ r) {m : M}
     {a b : N} : r (μ m a) (μ m b) ↔ r a b :=
   sorry
@@ -119,6 +117,7 @@ theorem rel_iff_cov [CovariantClass M N μ r] [ContravariantClass M N μ r] (m :
   sorry
 
 section flip
+
 variable {M N μ r}
 
 theorem Covariant.flip (h : Covariant M N μ r) : Covariant M N μ (flip r) :=
@@ -130,6 +129,7 @@ theorem Contravariant.flip (h : Contravariant M N μ r) : Contravariant M N μ (
 end flip
 
 section Covariant
+
 variable {M N μ r} [CovariantClass M N μ r]
 
 theorem act_rel_act_of_rel (m : M) {a b : N} (ab : r a b) : r (μ m a) (μ m b) :=
@@ -147,8 +147,8 @@ instance Group.mulLeftReflectLE_of_mulLeftMono [Group N] [LE N] [MulLeftMono N] 
     MulLeftReflectLE N :=
   sorry
 
-theorem Group.mulLeftReflectLT_of_mulLeftStrictMono [Group N] [LT N]
-    [MulLeftStrictMono N] : MulLeftReflectLT N :=
+theorem Group.mulLeftReflectLT_of_mulLeftStrictMono [Group N] [LT N] [MulLeftStrictMono N] :
+    MulLeftReflectLT N :=
   sorry
 
 theorem Group.covariant_swap_iff_contravariant_swap [Group N] :
@@ -170,6 +170,7 @@ theorem Group.mulRightReflectLT_of_mulRightStrictMono [Group N] [LT N] [MulRight
 end Covariant
 
 section Contravariant
+
 variable {M N μ r} [ContravariantClass M N μ r]
 
 theorem rel_of_act_rel_act (m : M) {a b : N} (ab : r (μ m a) (μ m b)) : r a b :=
@@ -178,8 +179,8 @@ theorem rel_of_act_rel_act (m : M) {a b : N} (ab : r (μ m a) (μ m b)) : r a b 
 end Contravariant
 
 section Monotone
-variable {α : Type u} {M N μ} [Preorder α] [Preorder N]
 
+variable {α : Type u} {M N μ} [Preorder α] [Preorder N]
 variable {f : N → α}
 
 theorem Covariant.monotone_of_const [CovariantClass M N μ (· ≤ ·)] (m : M) : Monotone (μ m) :=
@@ -202,6 +203,7 @@ theorem Antitone.covariant_of_const' {μ : N → N → N} [CovariantClass N N (s
   sorry
 
 end Monotone
+
 theorem covariant_le_of_covariant_lt [PartialOrder N] :
     Covariant M N μ (· < ·) → Covariant M N μ (· ≤ ·) :=
   sorry
@@ -244,8 +246,8 @@ theorem contravariant_flip_iff [h : Std.Commutative mu] :
     Contravariant N N (flip mu) r ↔ Contravariant N N mu r :=
   sorry
 
-instance contravariant_lt_of_covariant_le [LinearOrder N]
-    [CovariantClass N N mu (· ≤ ·)] : ContravariantClass N N mu (· < ·) :=
+instance contravariant_lt_of_covariant_le [LinearOrder N] [CovariantClass N N mu (· ≤ ·)] :
+    ContravariantClass N N mu (· < ·) :=
   sorry
 
 theorem mulLeftReflectLT_of_mulLeftMono [Mul N] [LinearOrder N] [MulLeftMono N] :
@@ -256,8 +258,8 @@ theorem mulRightReflectLT_of_mulRightMono [Mul N] [LinearOrder N] [MulRightMono 
     MulRightReflectLT N :=
   sorry
 
-instance covariant_lt_of_contravariant_le [LinearOrder N]
-    [ContravariantClass N N mu (· ≤ ·)] : CovariantClass N N mu (· < ·) :=
+instance covariant_lt_of_contravariant_le [LinearOrder N] [ContravariantClass N N mu (· ≤ ·)] :
+    CovariantClass N N mu (· < ·) :=
   sorry
 
 instance mulLeftStrictMono_of_mulLeftReflectLE [Mul N] [LinearOrder N] [MulLeftReflectLE N] :
@@ -272,8 +274,7 @@ instance (priority := 10) covariant_swap_mul_of_covariant_mul [CommSemigroup N]
     [CovariantClass N N (· * ·) r] : CovariantClass N N (swap (· * ·)) r :=
   sorry
 
-theorem mulRightMono_of_mulLeftMono [CommSemigroup N] [LE N] [MulLeftMono N] :
-    MulRightMono N :=
+theorem mulRightMono_of_mulLeftMono [CommSemigroup N] [LE N] [MulLeftMono N] : MulRightMono N :=
   sorry
 
 theorem mulRightStrictMono_of_mulLeftStrictMono [CommSemigroup N] [LT N] [MulLeftStrictMono N] :
@@ -302,23 +303,19 @@ theorem contravariant_le_of_contravariant_eq_and_lt [PartialOrder N]
   sorry
 
 instance IsLeftCancelMul.mulLeftStrictMono_of_mulLeftMono [Mul N] [IsLeftCancelMul N]
-    [PartialOrder N] [MulLeftMono N] :
-    MulLeftStrictMono N :=
+    [PartialOrder N] [MulLeftMono N] : MulLeftStrictMono N :=
   sorry
 
-instance IsRightCancelMul.mulRightStrictMono_of_mulRightMono
-    [Mul N] [IsRightCancelMul N] [PartialOrder N] [MulRightMono N] :
-    MulRightStrictMono N :=
+instance IsRightCancelMul.mulRightStrictMono_of_mulRightMono [Mul N] [IsRightCancelMul N]
+    [PartialOrder N] [MulRightMono N] : MulRightStrictMono N :=
   sorry
 
 instance IsLeftCancelMul.mulLeftReflectLE_of_mulLeftReflectLT [Mul N] [IsLeftCancelMul N]
-    [PartialOrder N] [MulLeftReflectLT N] :
-    MulLeftReflectLE N :=
+    [PartialOrder N] [MulLeftReflectLT N] : MulLeftReflectLE N :=
   sorry
 
-instance IsRightCancelMul.mulRightReflectLE_of_mulRightReflectLT
-    [Mul N] [IsRightCancelMul N] [PartialOrder N] [MulRightReflectLT N] :
-    MulRightReflectLE N :=
+instance IsRightCancelMul.mulRightReflectLE_of_mulRightReflectLT [Mul N] [IsRightCancelMul N]
+    [PartialOrder N] [MulRightReflectLT N] : MulRightReflectLE N :=
   sorry
 
 end Variants
