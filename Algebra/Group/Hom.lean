@@ -10,7 +10,10 @@ to `0`, into `{0, 1}` under `*`, respects `*` but sends `1` to `0`). For groups 
 `MonoidHom.mk'` builds a hom from `map_mul` alone. `map_inv` and `map_zpow` need groups too.
 
 Mathlib states `map_one`, `map_mul`, `map_inv`, … once for every kind of hom (through the
-class `MonoidHomClass`); here they are `MonoidHom.map_one` etc., and `MulEquiv` has its own. -/
+class `MonoidHomClass`); here they are `MonoidHom.map_one` etc., and `MulEquiv` has its own.
+
+Not here: `iterate_map_mul` and the other `iterate_map_` lemmas (⇒ `Nat.iterate`,
+`Logic/Function/Iterate`). -/
 
 universe u v w x
 
@@ -63,6 +66,34 @@ protected theorem map_pow (f : M →* N) (a : M) (n : ℕ) : f (a ^ n) = f a ^ n
     rw [MonoidHom.map_mul]
     rw [ih]
 
+theorem toFun_eq_coe (f : M →* N) : f.toFun = f :=
+  sorry
+
+-- (Mathlib: root-namespace `map_mul_eq_one`, … for every `MonoidHomClass`)
+protected theorem map_mul_eq_one (f : M →* N) {a b : M} (h : a * b = 1) : f a * f b = 1 :=
+  sorry
+
+-- a hom keeps one-sided inverses
+protected theorem map_exists_right_inv (f : M →* N) {x : M} (hx : ∃ y, x * y = 1) :
+    ∃ y, f x * y = 1 :=
+  sorry
+
+protected theorem map_exists_left_inv (f : M →* N) {x : M} (hx : ∃ y, y * x = 1) :
+    ∃ y, y * f x = 1 :=
+  sorry
+
+-- an injective hom sends only `1` to `1`
+protected theorem map_eq_one_iff (f : M →* N) (hf : Function.Injective f) {x : M} :
+    f x = 1 ↔ x = 1 :=
+  sorry
+
+protected theorem map_ne_one_iff (f : M →* N) (hf : Function.Injective f) {x : M} :
+    f x ≠ 1 ↔ x ≠ 1 :=
+  sorry
+
+protected theorem ne_one_of_map {f : M →* N} {x : M} (hx : f x ≠ 1) : x ≠ 1 :=
+  sorry
+
 /-! ### Building homs -/
 
 protected def id (M : Type u) [Monoid M] : M →* M where
@@ -101,6 +132,49 @@ theorem comp_id (f : M →* N) : f ∘* MonoidHom.id M = f :=
 theorem comp_assoc {L : Type x} [Monoid L] (f : M →* N) (g : N →* P) (h : P →* L) :
     (h ∘* g) ∘* f = h ∘* (g ∘* f) :=
   rfl
+
+-- precomposing with a surjection, postcomposing with an injection: both cancel
+theorem cancel_right {g₁ g₂ : N →* P} {f : M →* N} (hf : Function.Surjective f) :
+    g₁.comp f = g₂.comp f ↔ g₁ = g₂ :=
+  sorry
+
+theorem cancel_left {g : N →* P} {f₁ f₂ : M →* N} (hg : Function.Injective g) :
+    g.comp f₁ = g.comp f₂ ↔ f₁ = f₂ :=
+  sorry
+
+-- `f` with its function replaced by an equal one (to control definitional unfolding)
+protected def copy (f : M →* N) (f' : M → N) (h : f' = f) : M →* N :=
+  sorry
+
+theorem coe_copy (f : M →* N) (f' : M → N) (h : f' = f) : (f.copy f' h : M → N) = f' :=
+  sorry
+
+theorem copy_eq (f : M →* N) (f' : M → N) (h : f' = f) : f.copy f' h = f :=
+  sorry
+
+-- a two-sided inverse of a hom is a hom
+def inverse (f : M →* N) (g : N → M) (h₁ : Function.LeftInverse g f)
+    (h₂ : Function.RightInverse g f) : N →* M :=
+  sorry
+
+theorem inverse_apply (f : M →* N) (g : N → M) (h₁ : Function.LeftInverse g f)
+    (h₂ : Function.RightInverse g f) (y : N) : f.inverse g h₁ h₂ y = g y :=
+  sorry
+
+/-! ### The trivial hom -/
+
+-- everything to `1` (`one_apply` is the interface)
+instance : One (M →* N) :=
+  sorry
+
+theorem one_apply (x : M) : (1 : M →* N) x = 1 :=
+  sorry
+
+theorem one_comp (f : M →* N) : (1 : N →* P).comp f = 1 :=
+  sorry
+
+theorem comp_one (f : N →* P) : f.comp (1 : M →* N) = 1 :=
+  sorry
 
 end Monoid
 
@@ -147,5 +221,10 @@ theorem mk'_apply (f : G → H) (map_mul : ∀ a b : G, f (a * b) = f a * f b) :
 end Group
 
 end MonoidHom
+
+-- a surjective hom carries commutativity forward (Mathlib: for any `MulHomClass`)
+theorem Function.Surjective.isMulCommutative {M : Type u} {N : Type v} [Monoid M] [Monoid N]
+    {f : M →* N} (is_surj : Function.Surjective f) [IsMulCommutative M] : IsMulCommutative N :=
+  sorry
 
 end My

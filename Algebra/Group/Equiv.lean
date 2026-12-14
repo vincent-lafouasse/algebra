@@ -9,7 +9,7 @@ Mathlib writes `structure MulEquiv extends G ≃ H, MulHom G H`; here it extends
 (Extending our `MonoidHom` would add a `map_one'` field, which follows from `map_mul'`: that
 is why Mathlib extends `MulHom`, the hom without it, which is not defined here.) -/
 
-universe u v w
+universe u v w x
 
 namespace My
 
@@ -45,6 +45,18 @@ theorem ext_iff {e e' : G ≃* H} : e = e' ↔ ∀ x, e x = e' x := by
 theorem coe_toEquiv (e : G ≃* H) : (e.toEquiv : G → H) = e :=
   rfl
 
+theorem toEquiv_injective : Function.Injective (toEquiv : (G ≃* H) → (G ≃ H)) :=
+  sorry
+
+theorem toFun_eq_coe (f : G ≃* H) : f.toFun = f :=
+  sorry
+
+protected theorem congr_arg {f : G ≃* H} {x x' : G} : x = x' → f x = f x' :=
+  sorry
+
+protected theorem congr_fun {f g : G ≃* H} (h : f = g) (x : G) : f x = g x :=
+  sorry
+
 def toMonoidHom (e : G ≃* H) : G →* H :=
   MonoidHom.mk' e.toFun e.map_mul'
 
@@ -56,6 +68,13 @@ protected theorem map_one (e : G ≃* H) : e 1 = 1 :=
 
 protected theorem map_inv (e : G ≃* H) (x : G) : e x⁻¹ = (e x)⁻¹ :=
   e.toMonoidHom.map_inv x
+
+-- an isomorphism sends only `1` to `1`
+protected theorem map_eq_one_iff (h : G ≃* H) {x : G} : h x = 1 ↔ x = 1 :=
+  sorry
+
+theorem map_ne_one_iff (h : G ≃* H) {x : G} : h x ≠ 1 ↔ x ≠ 1 :=
+  sorry
 
 theorem coe_toMonoidHom (e : G ≃* H) : (e.toMonoidHom : G → H) = e :=
   rfl
@@ -133,6 +152,58 @@ theorem symm_trans_self (e : G ≃* H) : e.symm.trans e = MulEquiv.refl H := by
   rw [apply_symm_apply]
   rfl
 
+theorem coe_refl : (MulEquiv.refl G : G → G) = id :=
+  sorry
+
+theorem invFun_eq_symm {f : G ≃* H} : f.invFun = f.symm :=
+  sorry
+
+theorem toEquiv_symm (f : G ≃* H) : f.symm.toEquiv = f.toEquiv.symm :=
+  sorry
+
+theorem symm_bijective : Function.Bijective (MulEquiv.symm : (G ≃* H) → H ≃* G) :=
+  sorry
+
+theorem refl_symm : (MulEquiv.refl G).symm = MulEquiv.refl G :=
+  sorry
+
+theorem coe_trans (e₁ : G ≃* H) (e₂ : H ≃* K) : (e₁.trans e₂ : G → K) = e₂ ∘ e₁ :=
+  sorry
+
+theorem symm_trans_apply (e₁ : G ≃* H) (e₂ : H ≃* K) (p : K) :
+    (e₁.trans e₂).symm p = e₁.symm (e₂.symm p) :=
+  sorry
+
+/-! ### Moving `e` and `e.symm` across an equation -/
+
+theorem symm_comp_self (e : G ≃* H) : e.symm ∘ e = id :=
+  sorry
+
+theorem self_comp_symm (e : G ≃* H) : e ∘ e.symm = id :=
+  sorry
+
+theorem symm_apply_eq (e : G ≃* H) {x : H} {y : G} : e.symm x = y ↔ x = e y :=
+  sorry
+
+theorem eq_symm_apply (e : G ≃* H) {x : H} {y : G} : y = e.symm x ↔ e y = x :=
+  sorry
+
+theorem eq_comp_symm {α : Type x} (e : G ≃* H) (f : H → α) (g : G → α) :
+    f = g ∘ e.symm ↔ f ∘ e = g :=
+  sorry
+
+theorem comp_symm_eq {α : Type x} (e : G ≃* H) (f : H → α) (g : G → α) :
+    g ∘ e.symm = f ↔ g = f ∘ e :=
+  sorry
+
+theorem eq_symm_comp {α : Type x} (e : G ≃* H) (f : α → G) (g : α → H) :
+    f = e.symm ∘ g ↔ e ∘ f = g :=
+  sorry
+
+theorem symm_comp_eq {α : Type x} (e : G ≃* H) (f : α → G) (g : α → H) :
+    e.symm ∘ g = f ↔ g = e ∘ f :=
+  sorry
+
 theorem toMonoidHom_refl : (MulEquiv.refl G).toMonoidHom = MonoidHom.id G := by
   apply MonoidHom.ext
   intro x
@@ -143,6 +214,27 @@ theorem toMonoidHom_trans (e : G ≃* H) (e' : H ≃* K) :
   apply MonoidHom.ext
   intro (x : G)
   rfl
+
+theorem toMonoidHom_comp_toMonoidHom_symm (e : G ≃* H) :
+    e.toMonoidHom.comp e.symm.toMonoidHom = MonoidHom.id _ :=
+  sorry
+
+theorem toMonoidHom_symm_comp_toMonoidHom (e : G ≃* H) :
+    e.symm.toMonoidHom.comp e.toMonoidHom = MonoidHom.id _ :=
+  sorry
+
+-- composing with an isomorphism loses nothing
+theorem comp_left_injective (e : G ≃* H) :
+    Function.Injective λ f : H →* K => f.comp e.toMonoidHom :=
+  sorry
+
+theorem comp_right_injective (e : G ≃* H) :
+    Function.Injective λ f : K →* G => e.toMonoidHom.comp f :=
+  sorry
+
+-- isomorphic groups are both commutative or both not
+theorem isMulCommutative (e : G ≃* H) : IsMulCommutative G ↔ IsMulCommutative H :=
+  sorry
 
 protected theorem injective (e : G ≃* H) : Function.Injective e :=
   e.toEquiv.injective
@@ -172,6 +264,27 @@ theorem ofBijective_apply (f : G →* H) (hf : Function.Bijective f) (x : G) :
     ofBijective f hf x = f x :=
   rfl
 
+theorem ofBijective_apply_symm_apply {n : H} (f : G →* H) (hf : Function.Bijective f) :
+    f ((ofBijective f hf).symm n) = n :=
+  sorry
+
 end MulEquiv
+
+/-! ### An isomorphism from two homs inverse to each other -/
+
+-- (`toMulEquiv_apply`, `toMulEquiv_symm_apply` are the interface)
+def MonoidHom.toMulEquiv {G : Type u} {H : Type v} [Group G] [Group H] (f : G →* H) (g : H →* G)
+    (h₁ : g.comp f = MonoidHom.id _) (h₂ : f.comp g = MonoidHom.id _) : G ≃* H :=
+  sorry
+
+theorem MonoidHom.toMulEquiv_apply {G : Type u} {H : Type v} [Group G] [Group H] (f : G →* H)
+    (g : H →* G) (h₁ : g.comp f = MonoidHom.id _) (h₂ : f.comp g = MonoidHom.id _) :
+    (f.toMulEquiv g h₁ h₂ : G → H) = f :=
+  sorry
+
+theorem MonoidHom.toMulEquiv_symm_apply {G : Type u} {H : Type v} [Group G] [Group H] (f : G →* H)
+    (g : H →* G) (h₁ : g.comp f = MonoidHom.id _) (h₂ : f.comp g = MonoidHom.id _) :
+    ((f.toMulEquiv g h₁ h₂).symm : H → G) = g :=
+  sorry
 
 end My

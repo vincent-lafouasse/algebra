@@ -63,8 +63,8 @@ The README only describes the libraries at directory level.
 | `Algebra/Group/Basic.lean` | monoid rearrangements, then cancellation, inverses | `Algebra/Group/{Defs,Basic}` |
 | `Algebra/Group/Commute.lean` | `Commute a b` | `Algebra/Group/Commute/{Defs,Basic}` |
 | `Algebra/Group/Pow.lean` | `g ^ n` (Nat and Int); split pending | none; spread over `Group/Monoid`, `…/DivInvMonoid`, `…/Basic`, `…/Commute/Defs`, `…/Commute/Basic` |
-| `Algebra/Group/Hom.lean` | monoid homomorphisms `M →* N` (`map_inv`, `mk'` for groups) | `Algebra/Group/Hom/Defs` |
-| `Algebra/Group/Equiv.lean` | isomorphisms `G ≃* H` | `Algebra/Group/Equiv/Defs` |
+| `Algebra/Group/Hom.lean` | monoid homomorphisms `M →* N` (`map_inv`, `mk'` for groups), `copy`, `inverse`, the trivial hom `1`, cancelling surjections and injections | `Algebra/Group/Hom/Defs` |
+| `Algebra/Group/Equiv.lean` | isomorphisms `G ≃* H`; moving `e`, `e.symm` across equations; `MonoidHom.toMulEquiv` from two inverse homs | `Algebra/Group/Equiv/Defs` |
 | `Algebra/Opposites.lean` | the type `αᵐᵒᵖ`, `op`, `unop` | `Algebra/Opposites` |
 | `Algebra/Group/Opposite.lean` | the opposite group `Gᵐᵒᵖ` | `Algebra/Group/Opposite`, `Algebra/Opposites` (the instances, deferred) |
 | `Algebra/Notation/Bracket.lean` | the notation `⁅x, y⁆` | `Algebra/Notation/Bracket` |
