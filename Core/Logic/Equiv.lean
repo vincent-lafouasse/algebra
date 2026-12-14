@@ -39,12 +39,7 @@ theorem ext {e e' : α ≃ β} (h : ∀ x, e x = e' x) : e = e' := by
   obtain ⟨f', g', _, hr'⟩ := e'
   have hfe : f = f' := funext h
   subst hfe
-  have hge : g = g' := by
-    funext y
-    calc
-      g y
-      _ = g (f (g' y)) := by rw [hr']
-      _ = g' y := by rw [hl]
+  have hge : g = g' := Function.LeftInverse.eq_rightInverse hl hr'
   subst hge
   rfl
 
