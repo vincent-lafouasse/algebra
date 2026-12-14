@@ -96,10 +96,10 @@ instance : Lattice (Set α) where
   le_inf _ _ _ hst hsu _ hs := And.intro (hst hs) (hsu hs)
 
 instance : OrderTop (Set α) where
-  le_top := sorry
+  le_top _ _ _ := trivial
 
 instance : OrderBot (Set α) where
-  bot_le := sorry
+  bot_le _ _ hs := False.elim hs
 
 instance : CompleteLattice (Set α) where
   le_sSup := sorry
