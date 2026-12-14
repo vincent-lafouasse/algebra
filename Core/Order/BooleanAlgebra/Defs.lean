@@ -62,7 +62,9 @@ theorem le_compl_iff_disjoint_right {a b : α} : a ≤ bᶜ ↔ Disjoint a b := 
     have hx : x ≤ a ⊓ b := le_inf ha hb
     exact le_trans hx hab
   · intro h
-    sorry
+    have h' : a ⊓ bᶜ = a := by
+      sorry
+    exact inf_eq_left.mp h'
 
 theorem le_compl_iff_disjoint_left {a b : α} : a ≤ bᶜ ↔ Disjoint b a := by
   rw [disjoint_comm]
