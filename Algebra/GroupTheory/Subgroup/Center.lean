@@ -1,4 +1,4 @@
-import Algebra.Group.Subgroup.Normal
+import Algebra.Group.Subgroup.Basic
 
 /-! # The center
 

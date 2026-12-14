@@ -1,53 +1,25 @@
 import Algebra.Group.End
+import Algebra.Opposites
 
 /-! # The opposite group `Gᵐᵒᵖ`
 
-Mathlib: `Mathlib/Algebra/Opposites.lean` (the type, `op`, `unop`),
-`Mathlib/Algebra/Group/Opposite.lean` (the group).
+Mathlib: `Mathlib/Algebra/Group/Opposite.lean`. The type, `op` and `unop` are in
+`Algebra/Opposites`. Mathlib puts the `Mul`, `One`, `Inv` instances and `op_mul`, `op_one`,
+`op_inv` there too, under `[Mul α]`, `[One α]`, `[Inv α]`; here they need `[Group α]`.
 
 `Gᵐᵒᵖ` is a copy of `G` with the multiplication reversed: `op a * op b = op (b * a)`. It
 explains the reversed order in `Equiv.mulRight_mul`: right translation is a hom *out of
 `Gᵐᵒᵖ`*, and a right action of `G` is a left action of `Gᵐᵒᵖ`
 (`Algebra/GroupTheory/GroupAction.lean`).
-
-Mathlib defines `MulOpposite α` as a `def` over a one-field structure, with `op` and `unop`
-as `def`s; here it is the structure itself, with constructor `op` and field `unop` (not in
-Mathlib). -/
+ -/
 
 universe u
 
 namespace My
 
-structure MulOpposite (α : Type u) where op ::
-  unop : α
-
-postfix:max "ᵐᵒᵖ" => MulOpposite
-
 namespace MulOpposite
 
 variable {α : Type u}
-
-theorem unop_op (x : α) : unop (op x) = x :=
-  sorry
-
-theorem op_unop (x : αᵐᵒᵖ) : op (unop x) = x :=
-  sorry
-
-theorem op_injective : Function.Injective (op : α → αᵐᵒᵖ) :=
-  sorry
-
-theorem unop_injective : Function.Injective (unop : αᵐᵒᵖ → α) :=
-  sorry
-
-theorem op_inj {x y : α} : op x = op y ↔ x = y :=
-  sorry
-
-theorem unop_inj {x y : αᵐᵒᵖ} : unop x = unop y ↔ x = y :=
-  sorry
-
-/-- `op`, as a bijection. -/
-def opEquiv : α ≃ αᵐᵒᵖ :=
-  sorry
 
 /-! ### The group structure: multiplication reversed -/
 

@@ -1,10 +1,10 @@
 import Core.Order.BoundedOrder
+import Core.Order.Bounds.Defs
 import Core.Data.Set
 
 /-! # Complete lattices
 
-Mathlib: `Mathlib/Order/SetNotation.lean` (`SupSet`, `InfSet`),
-`Mathlib/Order/CompleteLattice/Defs.lean`.
+Mathlib: `Mathlib/Order/CompleteLattice/Defs.lean`. `SupSet` and `InfSet` are in `Order/Bounds/Defs`.
 
 A complete lattice has a least upper bound `sSup s` and a greatest lower bound `sInf s` for
 every *set* `s` of elements, not just for pairs, and so a top `⊤` and a bottom `⊥`. Examples:
@@ -18,15 +18,6 @@ inequalities directly (not in Mathlib), and `⊤`, `⊥` come from `OrderTop`, `
 universe u
 
 namespace My
-
-class SupSet (α : Type u) where
-  sSup : Set α → α
-
-class InfSet (α : Type u) where
-  sInf : Set α → α
-
-export SupSet (sSup)
-export InfSet (sInf)
 
 class CompleteLattice (α : Type u) extends Lattice α, SupSet α, InfSet α, OrderTop α,
     OrderBot α where

@@ -1,5 +1,5 @@
 import Algebra.GroupTheory.GroupAction
-import Algebra.GroupTheory.Centralizer
+import Algebra.GroupTheory.Subgroup.Centralizer
 import Algebra.Group.Conj
 
 /-! # Conjugation as an action

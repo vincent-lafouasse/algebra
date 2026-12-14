@@ -1,3 +1,4 @@
+import Core.Logic.Pairwise
 import Core.Data.Set.Image
 import Core.Order.Max
 

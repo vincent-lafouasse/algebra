@@ -1,4 +1,4 @@
-import Algebra.GroupTheory.Center
+import Algebra.GroupTheory.Subgroup.Center
 
 /-! # Centralizers
 

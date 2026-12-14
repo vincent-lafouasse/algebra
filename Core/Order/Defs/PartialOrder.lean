@@ -98,6 +98,33 @@ def decidableLTOfDecidableLE [DecidableLE α] : DecidableLT α :=
 
 end Preorder
 
+/-! ### The covering relation
+
+Mathlib: `WCovBy`, `CovBy` (the lemmas are in `Order/Cover`). `wcovBy_def` and `covBy_def` are
+the interface (not in Mathlib, where the definitions unfold). -/
+
+section Cover
+
+variable {α : Type u}
+
+def WCovBy [Preorder α] (a b : α) : Prop :=
+  sorry
+
+infixl:50 " ⩿ " => WCovBy
+
+def CovBy [LT α] (a b : α) : Prop :=
+  sorry
+
+infixl:50 " ⋖ " => CovBy
+
+theorem covBy_def [LT α] {a b : α} : a ⋖ b ↔ a < b ∧ ∀ ⦃c⦄, a < c → ¬c < b :=
+  sorry
+
+theorem wcovBy_def [Preorder α] {a b : α} : a ⩿ b ↔ a ≤ b ∧ ∀ ⦃c⦄, a < c → ¬c < b :=
+  sorry
+
+end Cover
+
 section PartialOrder
 
 variable {α : Type u} [PartialOrder α] {a b : α}

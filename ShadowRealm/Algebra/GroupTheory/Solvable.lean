@@ -1,5 +1,5 @@
 import Algebra.GroupTheory.Commutator
-import Algebra.GroupTheory.Simple
+import Algebra.GroupTheory.Subgroup.Simple
 import Algebra.GroupTheory.QuotientGroup.Basic
 import Core.Data.Nat.Notation
 

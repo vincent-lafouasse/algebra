@@ -182,6 +182,47 @@ theorem subtype_injective : Function.Injective H.subtype := by
 
 end AsGroup
 
+protected theorem pow_mem (H : Subgroup G) {x : G} (hx : x ∈ H) (n : ℕ) : x ^ n ∈ H :=
+  sorry
+
+protected theorem zpow_mem (H : Subgroup G) {x : G} (hx : x ∈ H) (k : ℤ) : x ^ k ∈ H :=
+  sorry
+
+/-! ### Normal subgroups
+
+`Normal` is a class, so that a quotient `G ⧸ N` can find the proof by itself. Lemmas that
+*use* normality take it as an explicit argument `(nH : H.Normal)` (Mathlib's convention), as in
+`nH.mem_comm h`. -/
+
+class Normal (H : Subgroup G) : Prop where
+  conj_mem : ∀ n, n ∈ H → ∀ g : G, g * n * g⁻¹ ∈ H
+
+-- conjugating the other way round also stays in H
+theorem Normal.conj_mem' {H : Subgroup G} (nH : H.Normal) (n : G) (hn : n ∈ H) (g : G) :
+    g⁻¹ * n * g ∈ H := by
+  have h : g⁻¹ * n * g⁻¹⁻¹ ∈ H := nH.conj_mem n hn g⁻¹
+  rw [inv_inv] at h
+  exact h
+
+theorem Normal.mem_comm {H : Subgroup G} (nH : H.Normal) {a b : G} (h : a * b ∈ H) : b * a ∈ H := by
+  replace h := nH.conj_mem (a * b) h a⁻¹
+  rw [inv_inv] at h
+  rw [← mul_assoc a⁻¹ a b] at h
+  rw [inv_mul_cancel] at h
+  rw [one_mul] at h
+  exact h
+
+theorem Normal.mem_comm_iff {H : Subgroup G} (nH : H.Normal) {a b : G} : a * b ∈ H ↔ b * a ∈ H :=
+  Iff.intro (Normal.mem_comm nH) (Normal.mem_comm nH)
+
+-- in a commutative group every subgroup is normal (Mathlib: for `[IsMulCommutative G]`)
+theorem normal_of_isMulCommutative {G : Type u} [CommGroup G] (H : Subgroup G) : H.Normal :=
+  {
+    conj_mem n hn g := by
+      rw [mul_comm]
+      rw [inv_mul_cancel_left]
+      exact hn }
+
 end Subgroup
 
 end My

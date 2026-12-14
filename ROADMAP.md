@@ -42,24 +42,26 @@ for Euler (2), the class equation for Wedderburn (7), `Solvable` ○ and `A₅` 
 Done: `Set`, `Logic/Function`, `Logic/Equiv`, `Group/Semigroup`,
 `Group/Monoid`, `Group/Basic`, `Group/Commute`, `Group/Hom`, `Group/Equiv`, `MinimalAxioms`,
 `Subgroup/Defs`, `Subgroup/Ker`, `Coset`, `Set/Image`, `Data/Quot`, `Setoid/Basic`,
-`Subgroup/Lattice`, `Subgroup/Map`, `Subgroup/Normal`, `Order/Lattice`, `Order/BoundedOrder`,
+`Subgroup/Map`, `Order/Lattice`, `Order/BoundedOrder`, `Algebra/Opposites`,
 `Order/Basic`, `SetLike/Basic`, `Group/Pow`, `Center`, `ExistsUnique`, `Logic/Equiv/Set`,
 `Group/Units/Equiv`.
 
 Live files in the same areas that belong elsewhere, so they don't hold 0 open:
-- milestone 2: `Subgroup/ZPowers`, `Cardinal/Finite`
-- milestone 3: `Subgroup/Closure` (`⊔`, the `CompleteLattice`; then derive `OrderTop`, `OrderBot`,
-  `SemilatticeInf` from it)
-- presentations (`FreeGroup`, `PresentedGroup`): `Subgroup/Basic` (`normalClosure`),
+- milestone 2: `Subgroup/ZPowers`, `Cardinal/Finite`, `Fin/Pigeonhole`
+- milestone 3: `Subgroup/Lattice` (`closure`, `⊔`, the `CompleteLattice`; then derive `OrderTop`,
+  `OrderBot`, `SemilatticeInf` from it)
+- presentations (`FreeGroup`, `PresentedGroup`): `Subgroup/Basic` (`normalClosure`; its normal
+  subgroups are done),
   `Logic/Relation` (`EqvGen`)
-- the Order theme: `Set/Lattice`, `Order/Max`, `Order/Bounds/Defs`, `Order/Disjoint`
+- the Order theme: `Set/Lattice`, `Order/SetNotation`, `BooleanAlgebra/Set`, `Order/Max`,
+  `Order/Bounds/Defs`, `Order/Disjoint`, `Interval/Set/Defs`, `Logic/Pairwise`
 - double cosets: `Group/Pointwise/Set`
 - no consumer yet: `Set/Function` (`MapsTo`, `InjOn`, `BijOn`), `Logic/Function/Conjugate`,
   `Setoid/Partition`
 
 ### 1. Noether 1 — hard prerequisites
 
-- ⇒ `Subgroup.Normal`: `Normal.conj_mem'`, `MonoidHom.normal_ker` (`Subgroup/Normal`) ✓
+- ⇒ `Subgroup.Normal`: `Normal.conj_mem'`, `MonoidHom.normal_ker` (`Subgroup/Defs`, `Subgroup/Basic`) ✓
 - ⇒ `G ⧸ N` as a group: the instance, `mk'`, `ker_mk'` (`QuotientGroup/Defs`) ✓
   - ⇒ `G ⧸ H` as a set: `QuotientGroup.mk`, `eq`, `induction_on` (`Coset`) ✓
   - ⇒ `leftRel`, `leftRel_apply` (`Coset`) ✓
@@ -91,11 +93,11 @@ Independent of Noether: only the coset relation `leftRel` and `G ⧸ H` *as a se
 ### 3. Noether 2, 3, correspondence — hard prerequisites
 
 - ⇒ everything in 1
-- ⇒ Noether 2: `subgroupOf` (`Subgroup/Map`) ✓, `normal_subgroupOf` (`Subgroup/Normal`) ✓,
+- ⇒ Noether 2: `subgroupOf` (`Subgroup/Map`) ✓, `normal_subgroupOf` (`Subgroup/Basic`) ✓,
   `mem_sup_of_normal_right` (`Subgroup/Pointwise`) ○
-  - ⇒ `closure_induction` (`Subgroup/Closure`) ○
+  - ⇒ `closure_induction` (`Subgroup/Lattice`) ○
 - ⇒ Noether 3: `QuotientGroup.map`, `Normal.map` for surjective homs, `map`/`comap` (`Subgroup/Map`) ◐
-- ⇒ correspondence: `comap`, `≃o`, `Set.Ici` (`Core/Order/Hom/Basic`) ○
+- ⇒ correspondence: `comap`, `≃o` (`Core/Order/Hom/Basic`), `Set.Ici` (`Core/Order/Interval/Set/Defs`) ○
 - → the diamond isomorphism (`Core/Order/ModularLattice`) ○: Noether 2 read in the lattice of subgroups
 - → `Subgroup.gc_map_comap` (`Subgroup/Map`) ✓
 
@@ -212,12 +214,12 @@ Quot (core) ─┬─ Core/Data/Quot ✓ ── Setoid.ker ✓ ── leftRel �
              │                                                      ├── Abelianization ○
              │                                                      ├── PresentedGroup ○
              │                                                      └── Solvable (quotients) ○
-             └─ Core/Logic/Relation ○ (EqvGen, Quot.eq) ── FreeGroup ○ ── PresentedGroup ○
+             └─ Core/Logic/Relation ○ (EqvGen) ── FreeGroup ○ ── PresentedGroup ○
 Setoid.ker ── DoubleCoset.setoid ○
 Setoid ── classes ⇄ partitions (Core/Order/Setoid/Partition) ○ ⇐ ∃! (Core/Basic/ExistsUnique) ✓
 ```
 
-- `Core/Logic/Relation`: ⇒ `Quot.lean` ✓.
+- `Core/Data/Quot` ⇒ `Core/Logic/Relation` (`Quot.eq` is stated with `EqvGen`).
 - `FreeGroup/Basic`: ⇒ `Relation` (`ReflTransGen`, `Join`). `of_injective` ⇒ `church_rosser`.
   → `FreeGroup/Reduce` (unique reduced words).
 - `PresentedGroup`: ⇒ `FreeGroup`, `normalClosure` (`Subgroup/Basic`), `QuotientGroup.lift`.
@@ -280,7 +282,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 |---|---|---|---|
 | `G × H` | `Group/Prod` | ○ | — |
 | `∀ i, f i` | `Group/Pi` | ○ | — |
-| `Gᵐᵒᵖ` | `Group/Opposite` | ○ | — |
+| `Gᵐᵒᵖ` | `Group/Opposite` | ○ | `Algebra/Opposites` (the type) |
 | `Multiplicative α` | `Group/TypeTags/Basic` | ○ | — |
 | `Perm α`, `MulAut G` | `Group/End` | ◐ | `Equiv`, `MulEquiv` |
 | `Mˣ` | `Group/Units/Defs` | ○ | — (needed by `Perm.sign`, `(ℤ ⧸ nℤ)ˣ`, Euler) |
@@ -296,16 +298,16 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 | Topic | File | Status | Hard prerequisites |
 |---|---|---|---|
 | one-step subgroup test `ofDiv` | `Subgroup/Defs` | ✓ | `Set.Nonempty`; → shortens `⊥`, `⊤`, `⊓` (`Subgroup/Lattice`) |
-| `sInf`, `closure`, `⊔`, complete lattice | `Subgroup/Closure` | ○ | `sInf` ⇒ `closure` ⇒ `⊔`; soft for the Galois track (→ derived series, "generated by") |
-| `Subgroup.gi` | `Subgroup/Closure` | ○ | `GaloisInsertion`, `closure_le`, `closure_eq` |
-| `Normal` | `Subgroup/Normal` | ◐ | `normal_iff_map_conj_eq` ⇒ `normal_iff_map_conj_le` ○, `mem_map_equiv` ○ (`Subgroup/Map`), `MulAut.conj_symm_apply` ✓ |
+| `sInf`, `closure`, `⊔`, complete lattice | `Subgroup/Lattice` | ○ | `sInf` ⇒ `closure` ⇒ `⊔`; soft for the Galois track (→ derived series, "generated by") |
+| `Subgroup.gi` | `Subgroup/Lattice` | ○ | `GaloisInsertion`, `closure_le`, `closure_eq` |
+| `Normal` | `Subgroup/Defs`, `Subgroup/Basic` | ◐ | `normal_iff_map_conj_eq` ⇒ `normal_iff_map_conj_le` ○, `mem_map_equiv` ○ (`Subgroup/Map`), `MulAut.conj_symm_apply` ✓ |
 | `normalClosure` | `Subgroup/Basic` | ○ | `closure`, `Normal` |
 | `H * N`, `H ⊔ N` with `N` normal | `Subgroup/Pointwise` | ○ | `s * t`, `closure_induction`, `Normal` |
-| center | `GroupTheory/Center` | ✓ | `Commute`, `MulAut.conj` |
-| centralizer | `GroupTheory/Centralizer` | ○ | — |
+| center | `GroupTheory/Subgroup/Center` | ✓ | `Commute`, `MulAut.conj` |
+| centralizer | `GroupTheory/Subgroup/Centralizer` | ○ | — |
 | conjugacy classes | `Group/Conj` | ◐ | `MulAut.conj` |
 | `⁅g, h⁆`, `⁅H, K⁆`, `G'` | `GroupTheory/Commutator` | ○ | `closure`, `Normal`, `map`, `centralizer`, `center` |
-| simple groups | `GroupTheory/Simple` | ✓ | `Normal`, `Nontrivial` |
+| simple groups | `GroupTheory/Subgroup/Simple` | ✓ | `Normal`, `Nontrivial` |
 | solvable groups | `GroupTheory/Solvable` | ○ | `⁅H, K⁆`, `map`, `G ⧸ N` (quotient instance), `Simple` |
 | right cosets `op a • H`; normal iff left and right cosets agree (Galois's *décomposition propre*) | `GroupTheory/Coset` | ○ | `MulOpposite` (`Group/Opposite`), `Normal` |
 | double cosets | `GroupTheory/DoubleCoset` | ○ | see Quotients |
@@ -314,7 +316,8 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 
 ### Actions
 
-- `GroupAction` (○): `MulAction`, orbits, stabilizers, `orbitRel`, `toPerm`, Cayley.
+- `Group/Action` (○): `MulAction`, `toPerm`, `toPermHom`. `GroupTheory/GroupAction` (○): orbits,
+  stabilizers, `orbitRel`. `Subgroup/Actions` (○), `Perm/Subgroup` (○): Cayley.
   - ⇒ `Perm α` group (`End`), `Setoid` ✓. Orbit–stabilizer as a bijection ⇒ `G ⧸ stabilizer` (milestone 1).
   - Counting versions ⇒ the cardinality layer (milestone 2), and the class equation ⇒ `∑` (milestone 6).
 - `ConjAct` (○): conjugation as an action. ⇒ `GroupAction`, `centralizer`.
@@ -371,7 +374,7 @@ fixed-point theorem); countability (`ℕ × ℕ ≃ ℕ`, ℚ countable, **ℝ u
 well-ordering theorem** (⇒ Zorn).
 
 **Topology** (in `Core`; set theory and order, no ε): `TopologicalSpace` as open sets ○
-(`Core/Topology/Defs/Basic` ⇒ `⋃₀` in `Core/Data/Set/Lattice`), interior and closure ○
+(`Core/Topology/Defs/Basic` ⇒ `⋃₀` in `Core/Order/SetNotation`), interior and closure ○
 (`Core/Topology/Closure`), continuity ○ (`Core/Topology/Continuous`), the
 lattice of topologies and the discrete topology ○ (`Core/Topology/Order`), compactness (finite subcovers), topological groups. A cap of
 `Core`: beyond it is the analysis library. Filters and limits: see Decisions pending. "Discrete subgroups of ℝⁿ are lattices" ⇒ ℝ's metric; crystallography
@@ -456,6 +459,17 @@ path Mathlib does not give it is not. These wait until the target module is in s
   (`Order/BooleanAlgebra/Set`), which sets need long before their Boolean algebra.
 - `Algebra/Group/Basic`: `conj_mul`, `conj_inv`, `conj_injective` → `Group/Conj`. Import cycle:
   `Group/End` (`MulAut.conj`) uses them and `Group/Conj` imports `Group/End`.
+- `Order/Max`: `Maximal`, `Minimal`, `maximal_def` → `Order/Defs/Unbundled` (the lemmas:
+  `Order/Minimal`) ⇒ bringing `Order/Defs/Unbundled` back from `ShadowRealm/`.
+- `Data/Set/Lattice`: the layered order instances on sets (`Lattice`, `OrderTop`, `OrderBot`,
+  `CompleteLattice`, `DistribLattice`) and `sup_eq_union`, …; Mathlib has one `BooleanAlgebra`
+  (`Order/BooleanAlgebra/Set`), one `CompleteAtomicBooleanAlgebra` (`Data/Set/BooleanAlgebra`),
+  and the `_eq_` lemmas in `Data/Set/Basic`, which here comes first.
+- `Algebra/Group/Opposite`: the `Mul`, `One`, `Inv` instances and `op_mul`, `op_one`, `op_inv` →
+  `Algebra/Opposites`, where Mathlib states them under `[Mul α]`, `[One α]`, `[Inv α]`; here
+  they need `[Group α]`.
+- `Subgroup/Basic`: `MonoidHom.normal_ker` → `Subgroup/Ker`. Its proof goes through
+  `normal_comap` (`Subgroup/Basic`); Mathlib's is direct.
 
 ## Decisions pending
 

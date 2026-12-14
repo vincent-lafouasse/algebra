@@ -1,3 +1,4 @@
+import Core.Logic.Equiv
 import Core.Data.Quot
 import Core.Data.Set.Image
 

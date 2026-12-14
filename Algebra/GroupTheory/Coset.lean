@@ -1,7 +1,7 @@
 import Algebra.Quotient
 import Core.Data.Quot
 import Algebra.Group.Opposite
-import Algebra.Group.Subgroup.Normal
+import Algebra.Group.Subgroup.Basic
 import Core.Logic.Equiv.Set
 
 /-! # Cosets

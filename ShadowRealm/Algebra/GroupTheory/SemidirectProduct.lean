@@ -1,5 +1,5 @@
 import Algebra.Group.End
-import Algebra.Group.Subgroup.Normal
+import Algebra.Group.Subgroup.Basic
 
 /-! # Semidirect products `N ⋊[φ] G`
 

@@ -1,4 +1,5 @@
 import Core.Order.Defs.PartialOrder
+import Core.Order.Notation
 
 /-! # Sets
 
@@ -8,7 +9,7 @@ A set of elements of `α` is a predicate on `α`, wrapped in a structure: `Set.o
 one, and the field `s.Mem` gets the predicate back. Being a structure (not `def Set := α → Prop`),
 `Set α` does not unfold to a function. -/
 
-universe u
+universe u v
 
 namespace My
 
@@ -195,25 +196,74 @@ theorem union_comm (s t : Set α) : s ∪ t = t ∪ s := by
 theorem sdiff_subset {s t : Set α} : s \ t ⊆ s := λ x h =>
   h |> (x |> mem_sdiff |> Iff.mp) |> And.left
 
-/-! ### Nonempty sets, pairwise relations
+/-! ### Nonempty sets
 
-Mathlib: `Mathlib/Data/Set/Defs.lean` (`Set.Nonempty`), `Mathlib/Logic/Pairwise.lean`
-(`Set.Pairwise`). -/
+Mathlib: `Mathlib/Data/Set/Defs.lean` (`Set.Nonempty`). -/
 
 -- `s` has an element
 protected def Nonempty (s : Set α) : Prop :=
   ∃ x : α, x ∈ s
 
--- `r` holds between any two *distinct* elements of `s`
-protected def Pairwise (s : Set α) (r : α → α → Prop) : Prop :=
-  ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → x ≠ y → r x y
-
 theorem nonempty_def {s : Set α} : s.Nonempty ↔ ∃ x, x ∈ s :=
   Iff.rfl
 
--- (not in Mathlib, where `Set.Pairwise` unfolds by `Iff.rfl`)
-theorem pairwise_def {s : Set α} {r : α → α → Prop} :
-    s.Pairwise r ↔ ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → x ≠ y → r x y :=
+/-! ### Images, preimages, ranges
+
+Mathlib: `Mathlib/Data/Set/Operations.lean`. The lemmas are in `Data/Set/Image`. -/
+
+section Image
+
+variable {β : Type v} {f : α → β}
+
+def image (f : α → β) (s : Set α) : Set β :=
+  {b | ∃ a, a ∈ s ∧ f a = b}
+
+def preimage (f : α → β) (t : Set β) : Set α :=
+  {a | f a ∈ t}
+
+def range (f : α → β) : Set β :=
+  {b | ∃ a, f a = b}
+
+/-- `f '' s`: the image of `s` under `f` -/
+infixl:80 " '' " => image
+
+/-- `f ⁻¹' t`: the preimage of `t` under `f` -/
+infixl:80 " ⁻¹' " => preimage
+
+/-! ### Membership: the interface -/
+
+-- `∃ x ∈ s, P` is `∃ x, x ∈ s ∧ P`
+theorem mem_image (f : α → β) (s : Set α) (y : β) : y ∈ f '' s ↔ ∃ x ∈ s, f x = y :=
+  Iff.rfl
+
+theorem mem_image_of_mem (f : α → β) {x : α} {s : Set α} (h : x ∈ s) : f x ∈ f '' s :=
+  ⟨x, ⟨h, rfl⟩⟩
+
+theorem mem_preimage {t : Set β} {a : α} : a ∈ f ⁻¹' t ↔ f a ∈ t :=
+  Iff.rfl
+
+theorem mem_range {y : β} : y ∈ range f ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+theorem mem_range_self (x : α) : f x ∈ range f :=
+  ⟨x, rfl⟩
+
+/-! ### Corestriction to the range -/
+
+def rangeFactorization (f : α → β) : α → range f := λ x => ⟨f x, ⟨x, rfl⟩⟩
+
+theorem rangeFactorization_surjective (f : α → β) : Function.Surjective (rangeFactorization f) :=
+  λ ⟨_, ⟨x, hx⟩⟩ => Exists.intro x <| Subtype.ext hx
+
+end Image
+
+/-! ### Complements -/
+
+instance : Compl (Set α) where
+  compl s := {x | x ∉ s}
+
+-- the interface (Mathlib: `Mathlib/Data/Set/Operations.lean`)
+theorem mem_compl_iff (s : Set α) (x : α) : x ∈ sᶜ ↔ x ∉ s :=
   Iff.rfl
 
 end Set

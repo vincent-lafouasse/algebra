@@ -1,4 +1,4 @@
-import Core.Order.Nat
+import Core.Data.Nat.Basic
 import Core.Logic.Function
 import Core.Data.Int.Notation
 

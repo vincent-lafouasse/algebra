@@ -15,6 +15,16 @@ universe u
 
 namespace My
 
+-- the operations of a complete lattice (Mathlib: here too)
+class SupSet (α : Type u) where
+  sSup : Set α → α
+
+class InfSet (α : Type u) where
+  sInf : Set α → α
+
+export SupSet (sSup)
+export InfSet (sInf)
+
 variable {α : Type u} [Preorder α] {s : Set α} {a : α}
 
 def upperBounds (s : Set α) : Set α :=

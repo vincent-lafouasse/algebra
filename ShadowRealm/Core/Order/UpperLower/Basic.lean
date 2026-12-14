@@ -1,4 +1,5 @@
 import Core.Order.CompleteLattice.Defs
+import Core.Order.Interval.Set.Defs
 import Core.Order.Defs.Unbundled
 
 /-! # The lattice of lower sets

@@ -1,9 +1,6 @@
-import Core.Data.Quot
-
 /-! # Closures of relations
 
-Mathlib: `Mathlib/Logic/Relation.lean` (`ReflTransGen`, `EqvGen`, `Join`), `Mathlib/Data/Quot.lean`
-(`Quot.eq`).
+Mathlib: `Mathlib/Logic/Relation.lean` (`ReflTransGen`, `EqvGen`, `Join`).
 
 `EqvGen r` is the smallest equivalence relation containing `r`. `Quot r` works for *any* relation `r`, not just an equivalence, and
 `Quot.mk r a = Quot.mk r b` holds exactly when `EqvGen r a b` (`Quot.eq`).
@@ -99,21 +96,5 @@ theorem join_def : Join r a b ↔ ∃ c, r a c ∧ r b c :=
   sorry
 
 end Relation
-
-/-! ### Quotients by an arbitrary relation -/
-
-open My.Relation
-
-theorem Quot.eqvGen_exact {α : Type u} {r : α → α → Prop} {a b : α}
-    (H : Quot.mk r a = Quot.mk r b) : EqvGen r a b :=
-  sorry
-
-theorem Quot.eqvGen_sound {α : Type u} {r : α → α → Prop} {a b : α} (H : EqvGen r a b) :
-    Quot.mk r a = Quot.mk r b :=
-  sorry
-
-theorem Quot.eq {α : Type u} {r : α → α → Prop} {x y : α} :
-    Quot.mk r x = Quot.mk r y ↔ EqvGen r x y :=
-  sorry
 
 end My

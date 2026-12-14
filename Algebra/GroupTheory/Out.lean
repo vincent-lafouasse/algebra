@@ -1,4 +1,4 @@
-import Algebra.GroupTheory.Center
+import Algebra.GroupTheory.Subgroup.Center
 import Algebra.GroupTheory.QuotientGroup.Basic
 
 /-! # Inner and outer automorphisms

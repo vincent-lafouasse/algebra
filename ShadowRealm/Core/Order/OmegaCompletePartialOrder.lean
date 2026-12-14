@@ -1,4 +1,4 @@
-import Core.Order.Nat
+import Core.Data.Nat.Basic
 import Core.Order.Hom.Basic
 import Core.Data.Nat.Notation
 

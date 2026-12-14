@@ -1,16 +1,16 @@
 import Core.Order.CompleteLattice.Defs
+import Core.Order.SetNotation
 import Core.Order.BooleanAlgebra.Defs
 
-/-! # Sets form a complete lattice and a Boolean algebra
+/-! # Sets form a complete lattice
 
-Mathlib: `Mathlib/Order/BooleanAlgebra/Set.lean` (`⊔` is `∪`, `⊓` is `∩`, complements),
-`Mathlib/Order/SetNotation.lean` (`⋃₀`, `⋂₀`), `Mathlib/Data/Set/Lattice/` (unions and
-intersections of families).
+Mathlib: `Mathlib/Data/Set/Basic.lean` (`sup_eq_union`, …), `Mathlib/Data/Set/BooleanAlgebra.lean`
+(the complete lattice). Mathlib gets every order instance on sets from one `BooleanAlgebra`
+(`Order/BooleanAlgebra/Set`) and one `CompleteAtomicBooleanAlgebra`; here they come in layers,
+and the Boolean algebra is in `Order/BooleanAlgebra/Set`. `⋃₀`, `⋂₀`, `sSup`, `sInf` on sets are in
+`Order/SetNotation`.
 
-`⊔`, `⊓`, `⊤`, `⊥` on sets are `∪`, `∩`, `univ`, `∅`: the `_eq_` lemmas below translate. A
-family of sets `S : Set (Set α)` has a union `⋃₀ S` (`sUnion`, equal to `sSup S`) and an
-intersection `⋂₀ S` (`sInter`, equal to `sInf S`). With complements `sᶜ` it is also a Boolean algebra
-(Mathlib: a complete Boolean algebra, both at once). -/
+`⊔`, `⊓`, `⊤`, `⊥` on sets are `∪`, `∩`, `univ`, `∅`: the `_eq_` lemmas below translate. -/
 
 universe u
 
@@ -32,12 +32,6 @@ instance : Top (Set α) where
 instance : Bot (Set α) where
   bot := ∅
 
-instance : SupSet (Set α) where
-  sSup S := {x | ∃ s ∈ S, x ∈ s}
-
-instance : InfSet (Set α) where
-  sInf S := {x | ∀ s ∈ S, x ∈ s}
-
 theorem sup_eq_union {s t : Set α} : s ⊔ t = s ∪ t :=
   rfl
 
@@ -48,40 +42,6 @@ theorem top_eq_univ : (⊤ : Set α) = univ :=
   rfl
 
 theorem bot_eq_empty : (⊥ : Set α) = ∅ :=
-  rfl
-
-theorem mem_sSup {S : Set (Set α)} {x : α} : x ∈ sSup S ↔ ∃ s ∈ S, x ∈ s :=
-  Iff.rfl
-
-theorem mem_sInf {S : Set (Set α)} {x : α} : x ∈ sInf S ↔ ∀ s ∈ S, x ∈ s :=
-  Iff.rfl
-
-/-! ### `⋃₀` and `⋂₀`
-
-Mathlib: `Mathlib/Order/SetNotation.lean`. The names under which topology states its axioms. -/
-
-def sUnion (S : Set (Set α)) : Set α :=
-  sSup S
-
-def sInter (S : Set (Set α)) : Set α :=
-  sInf S
-
-/-- `⋃₀ S`: the union of a family of sets -/
-prefix:110 "⋃₀ " => sUnion
-
-/-- `⋂₀ S`: the intersection of a family of sets -/
-prefix:110 "⋂₀ " => sInter
-
-theorem mem_sUnion {x : α} {S : Set (Set α)} : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t :=
-  Iff.rfl
-
-theorem mem_sInter {x : α} {S : Set (Set α)} : x ∈ ⋂₀ S ↔ ∀ t ∈ S, x ∈ t :=
-  Iff.rfl
-
-theorem sSup_eq_sUnion (S : Set (Set α)) : sSup S = ⋃₀ S :=
-  rfl
-
-theorem sInf_eq_sInter (S : Set (Set α)) : sInf S = ⋂₀ S :=
   rfl
 
 instance : Lattice (Set α) where
@@ -116,48 +76,6 @@ instance : DistribLattice (Set α) where
     | .inl hs, _ => Or.inl hs
     | _, .inl hs => Or.inl hs
     | .inr ht, .inr hu => Or.inr ⟨ht, hu⟩
-
-/-! ### Complements -/
-
-instance : Compl (Set α) where
-  compl s := {x | x ∉ s}
-
-instance : BooleanAlgebra (Set α) where
-  inf_compl_le_bot _ _ := λ ⟨h, hc⟩ => hc h
-  top_le_sup_compl s x _ := Classical.em (x ∈ s)
-  sdiff_eq _ _ := rfl
-
-theorem compl_def (s : Set α) : sᶜ = {x | x ∉ s} :=
-  rfl
-
--- the interface (Mathlib: `Mathlib/Data/Set/Operations.lean`)
-theorem mem_compl_iff (s : Set α) (x : α) : x ∈ sᶜ ↔ x ∉ s :=
-  Iff.rfl
-
-theorem mem_compl {s : Set α} {x : α} (h : x ∉ s) : x ∈ sᶜ :=
-  h
-
-theorem notMem_compl_iff {s : Set α} {x : α} : x ∉ sᶜ ↔ x ∈ s :=
-  Iff.intro Classical.byContradiction λ h hc => hc h
-
-theorem inter_compl_self (s : Set α) : s ∩ sᶜ = ∅ :=
-  inf_compl_eq_bot
-
-theorem compl_inter_self (s : Set α) : sᶜ ∩ s = ∅ :=
-  compl_inf_eq_bot
-
-theorem compl_empty : (∅ : Set α)ᶜ = univ :=
-  compl_bot
-
-theorem compl_univ : (univ : Set α)ᶜ = ∅ :=
-  compl_top
-
--- De Morgan, for sets
-theorem compl_union (s t : Set α) : (s ∪ t)ᶜ = sᶜ ∩ tᶜ :=
-  compl_sup
-
-theorem compl_inter (s t : Set α) : (s ∩ t)ᶜ = sᶜ ∪ tᶜ :=
-  compl_inf
 
 end Set
 

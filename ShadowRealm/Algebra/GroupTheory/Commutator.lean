@@ -1,7 +1,7 @@
 import Algebra.Notation.Bracket
 import Algebra.Group.Subgroup.Basic
-import Algebra.GroupTheory.Centralizer
-import Algebra.GroupTheory.Center
+import Algebra.GroupTheory.Subgroup.Centralizer
+import Algebra.GroupTheory.Subgroup.Center
 
 /-! # Commutators
 

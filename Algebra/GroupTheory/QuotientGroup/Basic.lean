@@ -1,6 +1,7 @@
 import Algebra.GroupTheory.QuotientGroup.Defs
-import Algebra.Group.Subgroup.Closure
+import Algebra.Group.Subgroup.ZPowers
 import Core.Order.Hom.Basic
+import Core.Order.Interval.Set.Defs
 
 /-! # The first isomorphism theorem
 

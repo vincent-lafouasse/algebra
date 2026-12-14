@@ -1,5 +1,6 @@
 import Core.Order.Lattice
 import Core.Order.Hom.Basic
+import Core.Order.Interval.Set.Defs
 
 /-! # Modular lattices and the diamond isomorphism
 

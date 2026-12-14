@@ -1,4 +1,5 @@
-import Core.Logic.Equiv
+import Core.Logic.Function
+import Core.Logic.Relation
 import Lean.Meta.CoeAttr
 import Lean.Elab.Command
 
@@ -148,14 +149,7 @@ theorem out_inj {s : Setoid α} {q₁ q₂ : Quotient s} : Quotient.out q₁ = Q
 
 end Quotient
 
-/-! ### Equivalences of quotients
-
-Mathlib: `Quot.map` in `Mathlib/Data/Quot.lean`; `congr`, `congrRight`, `congrLeft` in
-`Mathlib/Logic/Equiv/Defs.lean`.
-
-`Quot.congr` is the general one: an equivalence `e : α ≃ β` that turns `ra` into `rb` passes to
-the quotients. `congrRight` is the case `e = Equiv.refl`: one type, two relations relating the
-same pairs. The `Quotient` versions are the `Quot` ones for setoids. -/
+/-! ### Maps between quotients -/
 
 namespace Quot
 
@@ -172,66 +166,22 @@ theorem lift_mk {r : α → α → Prop} (f : α → β) (h : ∀ a₁ a₂, r a
     Quot.lift f h (Quot.mk r a) = f a :=
   rfl
 
-/-- An equivalence `e : α ≃ β` with `ra a₁ a₂ ↔ rb (e a₁) (e a₂)` passes to the quotients. -/
-protected def congr {ra : α → α → Prop} {rb : β → β → Prop} (e : α ≃ β)
-    (eq : ∀ a₁ a₂, ra a₁ a₂ ↔ rb (e a₁) (e a₂)) : Quot ra ≃ Quot rb := by
-  let toFun := Quot.map e.toFun <| λ a b => (eq a b).mp
-  have eq' : ∀ ⦃a b : β⦄, rb a b → ra (e.invFun a) (e.invFun b) := by
-    intro a b hr
-    let x := e.invFun a
-    let y := e.invFun b
-    rw [eq x y]
-    rw [e.right_inv, e.right_inv]
-    exact hr
-  let invFun := Quot.map e.invFun eq'
-  have left : Function.LeftInverse invFun toFun := by
-    intro qα
-    let ⟨x, hx⟩ := Quot.exists_rep qα
-    subst hx
-    show Quot.mk ra (e.invFun (e x)) = Quot.mk ra x
-    rw [e.left_inv]
-  have right : Function.LeftInverse toFun invFun := by
-    intro qβ
-    let ⟨y, hy⟩ := Quot.exists_rep qβ
-    subst hy
-    show Quot.mk rb (e.toFun (e.invFun y)) = Quot.mk rb y
-    rw [e.right_inv]
-  apply Equiv.mk toFun invFun left right
-
-theorem congr_mk {ra : α → α → Prop} {rb : β → β → Prop} (e : α ≃ β)
-    (eq : ∀ a₁ a₂ : α, ra a₁ a₂ ↔ rb (e a₁) (e a₂)) (a : α) :
-    Quot.congr e eq (Quot.mk ra a) = Quot.mk rb (e a) :=
-  rfl
-
-/-- Two relations on `α` relating the same pairs have the same quotient. -/
-protected def congrRight {r r' : α → α → Prop} (eq : ∀ a₁ a₂, r a₁ a₂ ↔ r' a₁ a₂) :
-    Quot r ≃ Quot r' :=
-  Quot.congr (Equiv.refl α) eq
-
-/-- `e : α ≃ β` carries `r` over to `β`, and the quotients are equivalent. -/
-protected def congrLeft {r : α → α → Prop} (e : α ≃ β) :
-    Quot r ≃ Quot (λ b b' => r (e.symm b) (e.symm b')) := by
-  apply Quot.congr e
-  intro a b
-  repeat rw [Equiv.symm_apply_apply]
-
 end Quot
 
-namespace Quotient
+/-! ### Quotients by an arbitrary relation -/
 
-protected def congr {ra : Setoid α} {rb : Setoid β} (e : α ≃ β)
-    (eq : ∀ a₁ a₂, ra a₁ a₂ ↔ rb (e a₁) (e a₂)) : Quotient ra ≃ Quotient rb :=
-  Quot.congr e eq
+open My.Relation
 
-theorem congr_mk {ra : Setoid α} {rb : Setoid β} (e : α ≃ β)
-    (eq : ∀ a₁ a₂ : α, ra a₁ a₂ ↔ rb (e a₁) (e a₂)) (a : α) :
-    Quotient.congr e eq (Quotient.mk ra a) = Quotient.mk rb (e a) :=
-  rfl
+theorem Quot.eqvGen_exact {α : Type u} {r : α → α → Prop} {a b : α}
+    (H : Quot.mk r a = Quot.mk r b) : EqvGen r a b :=
+  sorry
 
-protected def congrRight {r r' : Setoid α} (eq : ∀ a₁ a₂, r a₁ a₂ ↔ r' a₁ a₂) :
-    Quotient r ≃ Quotient r' :=
-  Quot.congrRight eq
+theorem Quot.eqvGen_sound {α : Type u} {r : α → α → Prop} {a b : α} (H : EqvGen r a b) :
+    Quot.mk r a = Quot.mk r b :=
+  sorry
 
-end Quotient
+theorem Quot.eq {α : Type u} {r : α → α → Prop} {x y : α} :
+    Quot.mk r x = Quot.mk r y ↔ EqvGen r x y :=
+  sorry
 
 end My

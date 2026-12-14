@@ -1,4 +1,5 @@
 import Core.Logic.Function
+import Core.Data.Quot
 
 /-! # Bijections `α ≃ β`
 
@@ -146,5 +147,77 @@ theorem ofBijective_apply (f : α → β) (hf : Function.Bijective f) (x : α) :
   rfl
 
 end Equiv
+
+/-! ### Equivalences of quotients
+
+`Quot.congr` is the general one: an equivalence `e : α ≃ β` that turns `ra` into `rb` passes to
+the quotients. `congrRight` is the case `e = Equiv.refl`: one type, two relations relating the
+same pairs. The `Quotient` versions are the `Quot` ones for setoids. -/
+
+variable {α : Sort u} {β : Sort v}
+
+namespace Quot
+
+/-- An equivalence `e : α ≃ β` with `ra a₁ a₂ ↔ rb (e a₁) (e a₂)` passes to the quotients. -/
+protected def congr {ra : α → α → Prop} {rb : β → β → Prop} (e : α ≃ β)
+    (eq : ∀ a₁ a₂, ra a₁ a₂ ↔ rb (e a₁) (e a₂)) : Quot ra ≃ Quot rb := by
+  let toFun := Quot.map e.toFun <| λ a b => (eq a b).mp
+  have eq' : ∀ ⦃a b : β⦄, rb a b → ra (e.invFun a) (e.invFun b) := by
+    intro a b hr
+    let x := e.invFun a
+    let y := e.invFun b
+    rw [eq x y]
+    rw [e.right_inv, e.right_inv]
+    exact hr
+  let invFun := Quot.map e.invFun eq'
+  have left : Function.LeftInverse invFun toFun := by
+    intro qα
+    let ⟨x, hx⟩ := Quot.exists_rep qα
+    subst hx
+    show Quot.mk ra (e.invFun (e x)) = Quot.mk ra x
+    rw [e.left_inv]
+  have right : Function.LeftInverse toFun invFun := by
+    intro qβ
+    let ⟨y, hy⟩ := Quot.exists_rep qβ
+    subst hy
+    show Quot.mk rb (e.toFun (e.invFun y)) = Quot.mk rb y
+    rw [e.right_inv]
+  apply Equiv.mk toFun invFun left right
+
+theorem congr_mk {ra : α → α → Prop} {rb : β → β → Prop} (e : α ≃ β)
+    (eq : ∀ a₁ a₂ : α, ra a₁ a₂ ↔ rb (e a₁) (e a₂)) (a : α) :
+    Quot.congr e eq (Quot.mk ra a) = Quot.mk rb (e a) :=
+  rfl
+
+/-- Two relations on `α` relating the same pairs have the same quotient. -/
+protected def congrRight {r r' : α → α → Prop} (eq : ∀ a₁ a₂, r a₁ a₂ ↔ r' a₁ a₂) :
+    Quot r ≃ Quot r' :=
+  Quot.congr (Equiv.refl α) eq
+
+/-- `e : α ≃ β` carries `r` over to `β`, and the quotients are equivalent. -/
+protected def congrLeft {r : α → α → Prop} (e : α ≃ β) :
+    Quot r ≃ Quot (λ b b' => r (e.symm b) (e.symm b')) := by
+  apply Quot.congr e
+  intro a b
+  repeat rw [Equiv.symm_apply_apply]
+
+end Quot
+
+namespace Quotient
+
+protected def congr {ra : Setoid α} {rb : Setoid β} (e : α ≃ β)
+    (eq : ∀ a₁ a₂, ra a₁ a₂ ↔ rb (e a₁) (e a₂)) : Quotient ra ≃ Quotient rb :=
+  Quot.congr e eq
+
+theorem congr_mk {ra : Setoid α} {rb : Setoid β} (e : α ≃ β)
+    (eq : ∀ a₁ a₂ : α, ra a₁ a₂ ↔ rb (e a₁) (e a₂)) (a : α) :
+    Quotient.congr e eq (Quotient.mk ra a) = Quotient.mk rb (e a) :=
+  rfl
+
+protected def congrRight {r r' : Setoid α} (eq : ∀ a₁ a₂, r a₁ a₂ ↔ r' a₁ a₂) :
+    Quotient r ≃ Quotient r' :=
+  Quot.congrRight eq
+
+end Quotient
 
 end My

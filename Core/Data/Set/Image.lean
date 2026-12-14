@@ -3,8 +3,8 @@ import Core.Order.GaloisConnection.Defs
 
 /-! # Images, preimages, ranges
 
-Mathlib: `Mathlib/Data/Set/Defs.lean` and `Mathlib/Data/Set/Operations.lean` (the definitions),
-`Mathlib/Data/Set/Image.lean` (the lemmas).
+Mathlib: `Mathlib/Data/Set/Image.lean`. The definitions and their membership lemmas are in
+`Data/Set` (Mathlib: `Data/Set/Defs`, `Data/Set/Operations`).
 
 For `f : α → β`:
 - `f '' s` is the image of `s : Set α`, the set of values `f x` with `x ∈ s`;
@@ -25,51 +25,13 @@ namespace Set
 variable {α : Type u} {β : Type v} {γ : Type w}
 variable {f : α → β} {g : β → γ}
 
-def image (f : α → β) (s : Set α) : Set β :=
-  {b | ∃ a, a ∈ s ∧ f a = b}
-
-def preimage (f : α → β) (t : Set β) : Set α :=
-  {a | f a ∈ t}
-
-def range (f : α → β) : Set β :=
-  {b | ∃ a, f a = b}
-
-/-- `f '' s`: the image of `s` under `f` -/
-infixl:80 " '' " => image
-
-/-- `f ⁻¹' t`: the preimage of `t` under `f` -/
-infixl:80 " ⁻¹' " => preimage
-
-/-! ### Membership: the interface -/
-
--- `∃ x ∈ s, P` is `∃ x, x ∈ s ∧ P`
-theorem mem_image (f : α → β) (s : Set α) (y : β) : y ∈ f '' s ↔ ∃ x ∈ s, f x = y :=
-  Iff.rfl
-
-theorem mem_image_of_mem (f : α → β) {x : α} {s : Set α} (h : x ∈ s) : f x ∈ f '' s :=
-  ⟨x, ⟨h, rfl⟩⟩
-
-theorem mem_preimage {t : Set β} {a : α} : a ∈ f ⁻¹' t ↔ f a ∈ t :=
-  Iff.rfl
-
-theorem mem_range {y : β} : y ∈ range f ↔ ∃ x, f x = y :=
-  Iff.rfl
-
-theorem mem_range_self (x : α) : f x ∈ range f :=
-  ⟨x, rfl⟩
-
 /-! ### Corestriction to the range
 
-Mathlib: `Set.rangeFactorization` (`Data/Set/Operations.lean`), its lemmas in `Data/Set/Image.lean`.
-`f` with its codomain cut down to its image: same values, now landing in `↥(range f)`, and onto. -/
-
-def rangeFactorization (f : α → β) : α → range f := λ x => ⟨f x, ⟨x, rfl⟩⟩
+`Set.rangeFactorization f` (in `Data/Set`): `f` with its codomain cut down to its image, same
+values, now landing in `↥(range f)`. -/
 
 theorem rangeFactorization_coe (f : α → β) (a : α) : (rangeFactorization f a : β) = f a :=
   rfl
-
-theorem rangeFactorization_surjective (f : α → β) : Function.Surjective (rangeFactorization f) :=
-  λ ⟨_, ⟨x, hx⟩⟩ => Exists.intro x <| Subtype.ext hx
 
 /-! ### Monotonicity and the adjunction -/
 
