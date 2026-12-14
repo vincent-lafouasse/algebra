@@ -54,11 +54,21 @@ theorem sdiff_eq : x \ y = x ⊓ yᶜ :=
 
 `Mathlib/Order/Heyting/Basic.lean` -/
 
-theorem le_compl_iff_disjoint_right {a b : α} : a ≤ bᶜ ↔ Disjoint a b :=
-  sorry
+theorem le_compl_iff_disjoint_right {a b : α} : a ≤ bᶜ ↔ Disjoint a b := by
+  apply Iff.intro
+  · intro h x ha hb
+    have hx : x ≤ a ⊓ b := le_inf ha hb
+    have hab : a ⊓ b ≤ ⊥ := sorry
+    exact le_trans hx hab
+  · intro h
+    sorry
 
-theorem le_compl_iff_disjoint_left {a b : α} : a ≤ bᶜ ↔ Disjoint b a :=
-  sorry
+theorem le_compl_iff_disjoint_left {a b : α} : a ≤ bᶜ ↔ Disjoint b a := by
+  apply Iff.intro
+  · intro h
+    sorry
+  · intro h
+    sorry
 
 -- (Mathlib: in `Order/BooleanAlgebra/Basic.lean`)
 theorem codisjoint_iff_compl_le_right : Codisjoint x y ↔ xᶜ ≤ y :=
