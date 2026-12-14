@@ -20,8 +20,8 @@ variable {G : Type u} [Group G]
 protected def mulLeft (a : G) : Perm G where
   toFun := (a * ·)
   invFun := (a⁻¹ * ·)
-  left_inv := inv_mul_cancel_left a
-  right_inv := mul_inv_cancel_left a
+  left_inv x := inv_mul_cancel_left a x
+  right_inv x := mul_inv_cancel_left a x
 
 theorem coe_mulLeft (a : G) : ((Equiv.mulLeft a : Perm G) : G → G) = (a * ·) :=
   rfl
