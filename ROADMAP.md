@@ -423,6 +423,12 @@ linear arithmetic, through `Lean.Grind.CommRing` instances).
 
 Not implementing: `ext`, `linarith` (core's `grind_linarith` and `lia` cover it: `grind` restricted to one solver, no e-matching). Bare `grind` is avoided, like unconstrained `simp`.
 
+### Linters
+
+- **`multiGoal`** (·): Mathlib's `Tactic/Linter/Multigoal.lean` (`linter.style.multiGoal`), flags
+  a tactic run while several goals are open. Imports only Lean, so `Base` for now; meant to be
+  extracted whole into a repository of its own.
+
 ### The dependency graph
 
 Module level: Detective, `lake exe detective` ◐ (`Tools/Detective`, its own traversal of the
