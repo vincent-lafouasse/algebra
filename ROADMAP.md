@@ -440,7 +440,29 @@ in `api/`.
 
 ---
 
+## Layout: deferred translocations
+
+Files mirror Mathlib paths. Flattening (`…/X/*.lean` into `…/X.lean`) is allowed; content at a
+path Mathlib does not give it is not. These wait until the target module is in scope:
+
+- `Algebra/Group/Pow` → `Group/Monoid`, `…/DivInvMonoid`, `…/Basic`, `…/Commute/*` ⇒
+  `DivInvMonoid` (see `to_additive`).
+- `Order/BooleanAlgebra/Defs`: `disjoint_compl_left`/`_right` and the other Heyting lemmas →
+  `Order/Heyting/Basic` ⇒ Heyting algebras.
+- `Basic/Finite/Defs`: `Finite.surjective_of_injective` → `Data/Fintype/Card` ⇒ `Fintype`.
+- `Algebra/Group/Defs`: `RightCancelMonoid.groupOfFinite` → `GroupTheory/OrderOfElement` ⇒
+  `orderOf` (milestone 2).
+- `Data/Set`: `PartialOrder (Set α)`; Mathlib derives it from `Set.instBooleanAlgebra`
+  (`Order/BooleanAlgebra/Set`), which sets need long before their Boolean algebra.
+- `Algebra/Group/Basic`: `conj_mul`, `conj_inv`, `conj_injective` → `Group/Conj`. Import cycle:
+  `Group/End` (`MulAut.conj`) uses them and `Group/Conj` imports `Group/End`.
+
 ## Decisions pending
+
+- **Library boundaries**: `Algebra` is anything algebra (Mathlib's `Algebra`, `GroupTheory`,
+  later `RepresentationTheory`), `Core` is the rest: a definition by complement, and a
+  translocation of whole Mathlib directories. Revisit when another root library (`Analysis`)
+  exists.
 
 - **Filters and limits in `Core`**: limits as filters are order theory, not ε; `Algebra`'s scope
   line excludes limits. Decide with topology.
