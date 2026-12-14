@@ -154,16 +154,10 @@ theorem compl_le_iff_compl_le : xᶜ ≤ y ↔ yᶜ ≤ x := by
 
 theorem compl_sup : (x ⊔ y)ᶜ = xᶜ ⊓ yᶜ := by
   apply compl_unique
-  · apply eq_bot_iff.mpr
-    rw [@inf_sup_right]
-    rw [← inf_assoc]
-    rw [inf_compl_eq_bot]
-    rw [bot_inf_eq]
-    rw [bot_sup_eq]
-    rw [@inf_rotate']
-    rw [@compl_inf_eq_bot]
-    rw [inf_bot_eq]
-    exact bot_le
+  · rw [← disjoint_iff]
+    have hx : Disjoint x (xᶜ ⊓ yᶜ) := le_compl_iff_disjoint_left.mp inf_le_left
+    have hy : Disjoint y (xᶜ ⊓ yᶜ) := le_compl_iff_disjoint_left.mp inf_le_right
+    exact Disjoint.sup_left hx hy
   · rw [sup_inf_left]
     rw [@sup_right_comm]
     rw [sup_compl_eq_top]
