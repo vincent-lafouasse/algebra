@@ -34,7 +34,11 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / ".lake" / "detective" / "imports.dot"
+SRC = (
+    Path(sys.argv[1])
+    if len(sys.argv) > 1
+    else ROOT / ".lake" / "detective" / "imports.dot"
+)
 OUT = ROOT / "deps" / "data.js"
 EXAMPLES = 5  # stub uses kept per pair, for the page's hover card
 
@@ -123,19 +127,24 @@ def layout(names: list[str], edges: dict[str, list[str]], stubs) -> str:
             node = node.setdefault(part, {})
         node.setdefault("", []).append(n)
 
-    out = ['digraph imports {', '  rankdir=TB; newrank=true; nodesep=0.12; ranksep=0.9;',
-           '  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,'
-           ' margin="0.08,0.03", height=0.3];',
-           '  edge [arrowsize=0.6];']
+    out = [
+        "digraph imports {",
+        "  rankdir=TB; newrank=true; nodesep=0.12; ranksep=0.9;",
+        '  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11,'
+        ' margin="0.08,0.03", height=0.3];',
+        "  edge [arrowsize=0.6];",
+    ]
 
     def emit(node: dict, prefix: str, depth: int) -> None:
         for n in node.get("", []):
-            label = n[len(prefix):] if prefix else n
+            label = n[len(prefix) :] if prefix else n
             out.append(f'{"  " * depth}"{n}" [id="n{ix[n]}", label="{label}"];')
         for part, sub in sorted((k, v) for k, v in node.items() if k):
             path = prefix + part + "."
-            out.append(f'{"  " * depth}subgraph "cluster_{path}" {{ id="c_{path}";'
-                       f' label="{path[:-1]}"; fontname="Helvetica"; fontsize=10; style=rounded;')
+            out.append(
+                f'{"  " * depth}subgraph "cluster_{path}" {{ id="c_{path}";'
+                f' label="{path[:-1]}"; fontname="Helvetica"; fontsize=10; style=rounded;'
+            )
             emit(sub, path, depth + 1)
             out.append(f'{"  " * depth}}}')
 
@@ -145,13 +154,17 @@ def layout(names: list[str], edges: dict[str, list[str]], stubs) -> str:
             out.append(f'  "{a}" -> "{b}" [id="e{ix[a]}_{ix[b]}"];')
     for a, b in stubs:
         if a in ix and b in ix and b not in edges.get(a, []):
-            out.append(f'  "{a}" -> "{b}" [id="s{ix[a]}_{ix[b]}", style=dashed, constraint=false];')
+            out.append(
+                f'  "{a}" -> "{b}" [id="s{ix[a]}_{ix[b]}", style=dashed, constraint=false];'
+            )
     out.append("}")
-    res = subprocess.run(["dot", "-Tsvg"], input="\n".join(out), capture_output=True, text=True)
+    res = subprocess.run(
+        ["dot", "-Tsvg"], input="\n".join(out), capture_output=True, text=True
+    )
     if res.returncode != 0:
         sys.exit("deps: dot failed\n" + res.stderr)
     # drop the XML prolog and doctype: the page inlines the `<svg>` element
-    return res.stdout[res.stdout.index("<svg"):]
+    return res.stdout[res.stdout.index("<svg") :]
 
 
 def main() -> None:
@@ -173,9 +186,11 @@ def main() -> None:
     }
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text("window.DEPS = " + json.dumps(data, ensure_ascii=False) + ";\n")
-    print(f"{OUT.relative_to(ROOT)}: {len(graph)} modules, "
-          f"{sum(len(v) for v in graph.values())} imports, {len(stubs)} stub dependencies"
-          + ("" if fresh else " (check.py's cache is stale)"))
+    print(
+        f"{OUT.relative_to(ROOT)}: {len(graph)} modules, "
+        f"{sum(len(v) for v in graph.values())} imports, {len(stubs)} stub dependencies"
+        + ("" if fresh else " (check.py's cache is stale)")
+    )
 
 
 if __name__ == "__main__":
