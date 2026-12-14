@@ -56,49 +56,17 @@ section CommMonoid
 variable {M : Type u} [CommMonoid M]
 
 -- rearranging products (Mathlib: for any commutative semigroup)
-theorem mul_left_comm (a b c : M) : a * (b * c) = b * (a * c) :=
-  calc
-    a * (b * c)
-    _ = (a * b) * c := by simp only [mul_assoc]
-    _ = (b * a) * c := by rw [mul_comm b a]
-    _ = b * (a * c) := by simp only [mul_assoc]
+theorem mul_left_comm (a b c : M) : a * (b * c) = b * (a * c) := by ac_rfl
 
-theorem mul_right_comm (a b c : M) : a * b * c = a * c * b :=
-  calc
-    a * b * c
-    _ = a * (b * c) := by simp only [mul_assoc]
-    _ = a * (c * b) := by rw [mul_comm b c]
-    _ = a * c * b := by simp only [mul_assoc]
+theorem mul_right_comm (a b c : M) : a * b * c = a * c * b := by ac_rfl
 
-theorem mul_mul_mul_comm (a b c d : M) : a * b * (c * d) = a * c * (b * d) :=
-  calc
-    a * b * (c * d)
-    _ = a * (b * c) * d := by simp only [mul_assoc]
-    _ = a * (c * b) * d := by rw [mul_comm b c]
-    _ = a * c * (b * d) := by simp only [mul_assoc]
+theorem mul_mul_mul_comm (a b c d : M) : a * b * (c * d) = a * c * (b * d) := by ac_rfl
 
-theorem mul_mul_mul_comm' (a b c d : M) : a * b * c * d = a * c * b * d :=
-  calc
-    a * b * c * d
-    _ = a * (b * c) * d := by simp only [mul_assoc]
-    _ = a * (c * b) * d := by rw [mul_comm b c]
-    _ = a * c * b * d := by simp only [mul_assoc]
+theorem mul_mul_mul_comm' (a b c d : M) : a * b * c * d = a * c * b * d := by ac_rfl
 
-theorem mul_rotate (a b c : M) : a * b * c = b * c * a :=
-  calc
-    a * b * c
-    _ = b * a * c := by rw [mul_comm a b]
-    _ = b * (a * c) := by simp only [mul_assoc]
-    _ = b * (c * a) := by rw [mul_comm a c]
-    _ = b * c * a := by simp only [mul_assoc]
+theorem mul_rotate (a b c : M) : a * b * c = b * c * a := by ac_rfl
 
-theorem mul_rotate' (a b c : M) : a * (b * c) = b * (c * a) :=
-  calc
-    a * (b * c)
-    _ = (a * b) * c := by simp only [mul_assoc]
-    _ = (b * a) * c := by rw [mul_comm a b]
-    _ = b * (a * c) := by simp only [mul_assoc]
-    _ = b * (c * a) := by rw [mul_comm a c]
+theorem mul_rotate' (a b c : M) : a * (b * c) = b * (c * a) := by ac_rfl
 
 end CommMonoid
 
