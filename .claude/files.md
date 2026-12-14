@@ -32,9 +32,9 @@ The README only describes the libraries at directory level.
 | `Core/Order/Notation.lean` | `⊥`, `⊤`, `⊓`, `⊔`, `ᶜ` | `Order/Notation` |
 | `Core/Order/Defs/PartialOrder.lean` | `Preorder`, `PartialOrder`, `<` (`lt_iff_le_not_ge`), `≤` as `<` or `=`, `WCovBy` `⩿`, `CovBy` `⋖` | `Order/Defs/PartialOrder` |
 | `Core/Order/Defs/LinearOrder.lean` | `LinearOrder`: total, decidable `≤`, `min`/`max`/`compare` | `Order/Defs/LinearOrder` |
-| `Core/Order/Basic.lean` | `Preorder.lift`, `PartialOrder.lift`; the order on subtypes | `Order/Basic` |
+| `Core/Order/Basic.lean` | `Preorder.lift`, `PartialOrder.lift`; the order on subtypes; `≤`/`<`/`=` between two elements; `DenselyOrdered` | `Order/Basic` |
 | `Core/Order/Interval/Set/Defs.lean` | intervals `Set.Ioo`, `Ico`, `Ioc`, `Icc`, `Ioi`, `Ici`, `Iio`, `Iic`; `Set.OrdConnected` | `Order/Interval/Set/Defs` |
-| `Core/Order/Monotone/Defs.lean` | `Monotone`, `Antitone`, `StrictMono` | `Order/Monotone/Defs` |
+| `Core/Order/Monotone/Defs.lean` | `Monotone`, `Antitone`, `StrictMono`, `StrictAnti` and their `…On s` versions | `Order/Monotone/Defs` |
 | `Core/Order/GaloisConnection/Defs.lean` | `GaloisConnection l u`, `GaloisInsertion` | `Order/GaloisConnection/Defs` |
 | `Core/Order/Hom/Basic.lean` | order isomorphisms `α ≃o β`, order homs `α →o β` | `Order/Hom/Basic` |
 | `Core/Order/BoundedOrder.lean` | `OrderTop`, `OrderBot`, `BoundedOrder`, `le_top`, `bot_le`, `inf_top_eq`, `sup_bot_eq`, … | `Order/BoundedOrder/Basic`, `Order/BoundedOrder/Lattice` |
