@@ -5,7 +5,8 @@ import Core.Data.Set.Image
 
 Mathlib: `Mathlib/Algebra/Group/Conj.lean`.
 
-`IsConj a b`: `b` is a conjugate `c * a * c⁻¹` of `a`. It is an equivalence relation, and its
+`IsConj a b`: `b` is a conjugate `c * a * c⁻¹` of `a`, by a unit `c` (Mathlib's definition, which
+makes sense in a monoid). It is an equivalence relation, and its
 classes are the conjugacy classes `ConjClasses G`, a quotient type, like `G ⧸ H`.
 
 - `isConj_iff` is the way in and out of `IsConj`;
@@ -23,16 +24,19 @@ universe u v
 
 namespace My
 
+-- `b` is `a` conjugated by a unit: `c * a = b * c`, so `b = c * a * c⁻¹`; units make it make sense
+-- in a monoid
+def IsConj {α : Type u} [Monoid α] (a b : α) : Prop :=
+  ∃ c : αˣ, SemiconjBy (↑c) a b
+
+-- Mathlib states `IsConj.refl`, `symm`, `trans`, `isConj_comm`, `isConj_one_right`/`_left`,
+-- `IsConj.pow`, `MonoidHom.map_isConj` for a `Monoid` and `isConj_iff_eq` for a `CommMonoid`;
+-- here they are for groups
 variable {G : Type u} {H : Type v} [Group G] [Group H]
 
--- (not in Mathlib: there `∃ c : αˣ, SemiconjBy ↑c a b`, through units, so that it makes sense
--- in a monoid; `isConj_iff` is the same statement for groups)
-def IsConj (a b : G) : Prop :=
-  ∃ c : G, c * a * c⁻¹ = b
-
--- the interface: the only lemma that looks inside `IsConj`
+-- the interface for groups: the only lemma that looks inside `IsConj`
 theorem isConj_iff {a b : G} : IsConj a b ↔ ∃ c : G, c * a * c⁻¹ = b :=
-  Iff.rfl
+  sorry
 
 /-! ### Conjugation as a function (not in Mathlib)
 
@@ -54,37 +58,21 @@ theorem MulAut.conj_apply_eq_conj (c a : G) : MulAut.conj c a = My.conj c a :=
 
 -- (not in Mathlib: `isConj_iff` read through `conj`)
 theorem isConj_iff_conj {a b : G} : IsConj a b ↔ ∃ c : G, conj c a = b :=
-  Iff.rfl
+  sorry
 
 /-! ### An equivalence relation -/
 
-theorem IsConj.refl (a : G) : IsConj a a := by
-  refine ⟨1, ?_⟩
-  rw [inv_one]
-  rw [mul_one, one_mul]
+theorem IsConj.refl (a : G) : IsConj a a :=
+  sorry
 
-theorem IsConj.symm {a b : G} : IsConj a b → IsConj b a := by
-  intro h
-  obtain ⟨x, hx⟩ := isConj_iff_conj.mp h
-  rw [conj_apply] at hx
-  replace hx := eq_mul_inv_of_mul_eq hx
-  replace hx := eq_inv_mul_of_mul_eq hx
-  rw [← mul_assoc] at hx
-  exact ⟨x⁻¹, Eq.symm hx⟩
+theorem IsConj.symm {a b : G} : IsConj a b → IsConj b a :=
+  sorry
 
 theorem isConj_comm {g h : G} : IsConj g h ↔ IsConj h g :=
   Iff.intro IsConj.symm IsConj.symm
 
-theorem IsConj.trans {a b c : G} : IsConj a b → IsConj b c → IsConj a c := by
-  intro ⟨x, hab⟩ ⟨x', hbc⟩
-  subst hab
-  have h :=
-    calc
-      x' * (x * a * x⁻¹) * x'⁻¹
-      _ = (x' * x) * a * (x⁻¹ * x'⁻¹) := by simp only [mul_assoc]
-      _ = (x' * x) * a * (x' * x)⁻¹ := by rw [mul_inv_rev]
-  rw [h] at hbc
-  exact Exists.intro (x' * x) hbc
+theorem IsConj.trans {a b c : G} : IsConj a b → IsConj b c → IsConj a c :=
+  sorry
 
 /-! ### Conjugates of special elements -/
 
