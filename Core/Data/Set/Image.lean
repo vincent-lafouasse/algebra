@@ -87,8 +87,13 @@ theorem image_subset_iff {f : α → β} {s : Set α} {t : Set β} : f '' s ⊆ 
     exact h hxs
 
 theorem preimage_subset_iff {f : α → β} {s : Set α} {t : Set β} :
-    f ⁻¹' t ⊆ s ↔ ∀ (a : α), f a ∈ t → a ∈ s :=
-  sorry
+    f ⁻¹' t ⊆ s ↔ ∀ (a : α), f a ∈ t → a ∈ s := by
+  apply Iff.intro
+  · intro h x hfx
+    sorry
+  · intro h x hx
+    replace h := h x
+    exact h hx
 
 theorem subset_preimage_image (f : α → β) (s : Set α) : s ⊆ f ⁻¹' (f '' s) :=
   image_subset_iff.mp (Subset.refl (f '' s))
