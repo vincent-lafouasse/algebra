@@ -70,6 +70,12 @@ theorem disjoint_compl_left : Disjoint xᶜ x :=
 theorem disjoint_compl_right : Disjoint x xᶜ :=
   disjoint_comm.mp disjoint_compl_left
 
+theorem codisjoint_compl_left : Codisjoint xᶜ x :=
+  codisjoint_iff.mpr compl_sup_eq_top
+
+theorem codisjoint_compl_right : Codisjoint x xᶜ :=
+  codisjoint_comm.mp codisjoint_compl_left
+
 -- (Mathlib: in `Order/BooleanAlgebra/Basic.lean`)
 theorem isCompl_compl : IsCompl x xᶜ :=
   sorry
