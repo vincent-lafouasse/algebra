@@ -216,7 +216,8 @@ theorem lift_comp_mk' (N : Subgroup G) [N.Normal] (φ : G →* H) (HN : N ≤ φ
   sorry
 
 theorem lift_surjective_of_surjective (N : Subgroup G) [N.Normal] (φ : G →* H)
-    (hφ : Function.Surjective φ) (HN : N ≤ φ.ker) : Function.Surjective (QuotientGroup.lift N φ HN) :=
+    (hφ : Function.Surjective φ) (HN : N ≤ φ.ker) :
+    Function.Surjective (QuotientGroup.lift N φ HN) :=
   sorry
 
 -- the kernel of the lift is the image of `ker φ`; the lift is injective iff `N = ker φ`
@@ -279,9 +280,9 @@ theorem map_map {I : Type w} [Group I] (M : Subgroup H) (O : Subgroup I) [M.Norm
     map M O g hg (map N M f hf x) = map N O (g.comp f) hgf x :=
   sorry
 
-theorem map_comp_map {I : Type w} [Group I] (M : Subgroup H) (O : Subgroup I) [M.Normal]
-    [O.Normal] (f : G →* H) (g : H →* I) (hf : N ≤ Subgroup.comap f M)
-    (hg : M ≤ Subgroup.comap g O) (hgf : N ≤ Subgroup.comap (g.comp f) O) :
+theorem map_comp_map {I : Type w} [Group I] (M : Subgroup H) (O : Subgroup I) [M.Normal] [O.Normal]
+    (f : G →* H) (g : H →* I) (hf : N ≤ Subgroup.comap f M) (hg : M ≤ Subgroup.comap g O)
+    (hgf : N ≤ Subgroup.comap (g.comp f) O) :
     (map M O g hg).comp (map N M f hf) = map N O (g.comp f) hgf :=
   sorry
 

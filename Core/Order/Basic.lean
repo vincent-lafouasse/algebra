@@ -50,8 +50,8 @@ theorem Subtype.mk_le_mk {α : Type u} [LE α] {p : α → Prop} {x y : α} {hx 
   sorry
 
 -- (Mathlib: for `[LT α]`, with its own `LT (Subtype p)`; here `<` comes with the preorder)
-theorem Subtype.mk_lt_mk {α : Type u} [Preorder α] {p : α → Prop} {x y : α} {hx : p x}
-    {hy : p y} : (⟨x, hx⟩ : Subtype p) < ⟨y, hy⟩ ↔ x < y :=
+theorem Subtype.mk_lt_mk {α : Type u} [Preorder α] {p : α → Prop} {x y : α} {hx : p x} {hy : p y} :
+    (⟨x, hx⟩ : Subtype p) < ⟨y, hy⟩ ↔ x < y :=
   sorry
 
 theorem Subtype.coe_lt_coe {α : Type u} [Preorder α] {p : α → Prop} {x y : Subtype p} :

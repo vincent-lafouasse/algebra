@@ -121,12 +121,12 @@ theorem antitone_iff_forall_lt {α' : Type u} [PartialOrder α'] {f : α' → β
   sorry
 
 -- strict implies weak, in a partial order
-protected theorem StrictMonoOn.monotoneOn {α' : Type u} [PartialOrder α'] {f : α' → β}
-    {s : Set α'} (hf : StrictMonoOn f s) : MonotoneOn f s :=
+protected theorem StrictMonoOn.monotoneOn {α' : Type u} [PartialOrder α'] {f : α' → β} {s : Set α'}
+    (hf : StrictMonoOn f s) : MonotoneOn f s :=
   sorry
 
-protected theorem StrictAntiOn.antitoneOn {α' : Type u} [PartialOrder α'] {f : α' → β}
-    {s : Set α'} (hf : StrictAntiOn f s) : AntitoneOn f s :=
+protected theorem StrictAntiOn.antitoneOn {α' : Type u} [PartialOrder α'] {f : α' → β} {s : Set α'}
+    (hf : StrictAntiOn f s) : AntitoneOn f s :=
   sorry
 
 protected theorem StrictMono.monotone {α' : Type u} [PartialOrder α'] {f : α' → β}
@@ -147,12 +147,12 @@ theorem Antitone.strictAnti_of_injective {β' : Type v} [PartialOrder β'] {f : 
   sorry
 
 -- a monotone map cannot reverse a strict inequality
-theorem Monotone.reflect_lt {α' : Type u} [LinearOrder α'] {f : α' → β} (hf : Monotone f)
-    {a b : α'} (h : f a < f b) : a < b :=
+theorem Monotone.reflect_lt {α' : Type u} [LinearOrder α'] {f : α' → β} (hf : Monotone f) {a b : α'}
+    (h : f a < f b) : a < b :=
   sorry
 
-theorem Antitone.reflect_lt {α' : Type u} [LinearOrder α'] {f : α' → β} (hf : Antitone f)
-    {a b : α'} (h : f a < f b) : b < a :=
+theorem Antitone.reflect_lt {α' : Type u} [LinearOrder α'] {f : α' → β} (hf : Antitone f) {a b : α'}
+    (h : f a < f b) : b < a :=
   sorry
 
 end Basic
@@ -240,20 +240,20 @@ theorem Antitone.comp_monotone {g : β → γ} {f : α → β} (hg : Antitone g)
     Antitone (g ∘ f) :=
   sorry
 
-protected theorem StrictMono.comp {g : β → γ} {f : α → β} (hg : StrictMono g)
-    (hf : StrictMono f) : StrictMono (g ∘ f) :=
+protected theorem StrictMono.comp {g : β → γ} {f : α → β} (hg : StrictMono g) (hf : StrictMono f) :
+    StrictMono (g ∘ f) :=
   sorry
 
-theorem StrictMono.comp_strictAnti {g : β → γ} {f : α → β} (hg : StrictMono g)
-    (hf : StrictAnti f) : StrictAnti (g ∘ f) :=
+theorem StrictMono.comp_strictAnti {g : β → γ} {f : α → β} (hg : StrictMono g) (hf : StrictAnti f) :
+    StrictAnti (g ∘ f) :=
   sorry
 
-protected theorem StrictAnti.comp {g : β → γ} {f : α → β} (hg : StrictAnti g)
-    (hf : StrictAnti f) : StrictMono (g ∘ f) :=
+protected theorem StrictAnti.comp {g : β → γ} {f : α → β} (hg : StrictAnti g) (hf : StrictAnti f) :
+    StrictMono (g ∘ f) :=
   sorry
 
-theorem StrictAnti.comp_strictMono {g : β → γ} {f : α → β} (hg : StrictAnti g)
-    (hf : StrictMono f) : StrictAnti (g ∘ f) :=
+theorem StrictAnti.comp_strictMono {g : β → γ} {f : α → β} (hg : StrictAnti g) (hf : StrictMono f) :
+    StrictAnti (g ∘ f) :=
   sorry
 
 end My
