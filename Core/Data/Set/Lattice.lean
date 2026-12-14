@@ -162,15 +162,11 @@ theorem compl_univ : (univ : Set α)ᶜ = ∅ := by
   exact Eq.symm h
 
 -- De Morgan, for sets
-theorem compl_union (s t : Set α) : (s ∪ t)ᶜ = sᶜ ∩ tᶜ := by
-  rw [← @inf_eq_inter]
-  rw [← @sup_eq_union]
-  exact compl_sup
+theorem compl_union (s t : Set α) : (s ∪ t)ᶜ = sᶜ ∩ tᶜ :=
+  compl_sup
 
-theorem compl_inter (s t : Set α) : (s ∩ t)ᶜ = sᶜ ∪ tᶜ := by
-  rw [← @inf_eq_inter]
-  rw [← @sup_eq_union]
-  exact compl_inf
+theorem compl_inter (s t : Set α) : (s ∩ t)ᶜ = sᶜ ∪ tᶜ :=
+  compl_inf
 
 end Set
 
