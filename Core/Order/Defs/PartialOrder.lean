@@ -57,13 +57,13 @@ theorem lt_iff_le_not_ge : a < b ↔ a ≤ b ∧ ¬b ≤ a :=
   Preorder.lt_iff_le_not_ge a b
 
 theorem lt_of_le_not_ge (hab : a ≤ b) (hba : ¬b ≤ a) : a < b :=
-  sorry
+  lt_iff_le_not_ge.mpr ⟨hab, hba⟩
 
 theorem le_of_lt (hab : a < b) : a ≤ b :=
-  sorry
+  And.left (lt_iff_le_not_ge.mp hab)
 
 theorem not_le_of_gt (hab : a < b) : ¬b ≤ a :=
-  sorry
+  And.right (lt_iff_le_not_ge.mp hab)
 
 theorem not_lt_of_ge (hab : a ≤ b) : ¬b < a :=
   sorry
