@@ -124,36 +124,6 @@ theorem image_subset_preimage_of_inverse {f : α → β} {g : β → α} (h : Fu
   rw [h]
   exact hs
 
-theorem preimage_subset_image_of_inverse {f : α → β} {g : β → α} (h : Function.LeftInverse g f)
-    (s : Set β) : f ⁻¹' s ⊆ g '' s := by
-  have hg : Function.Surjective g := Function.RightInverse.surjective h
-  let t := g '' s
-  have ht : s = g ⁻¹' t := by sorry
-  rw [ht, image_preimage_eq t hg]
-  intro x hx
-  rw [@mem_preimage, @mem_preimage] at hx
-  rw [h] at hx
-  exact hx
-
--- with a two-sided inverse `g`, taking the image under `f` is taking the preimage under `g`
--- (Mathlib: `Mathlib/Data/Set/Image.lean`)
-theorem image_eq_preimage_of_inverse {f : α → β} {g : β → α} (h₁ : Function.LeftInverse g f)
-    (h₂ : Function.RightInverse g f) : image f = preimage g := by
-  funext s
-  apply Subset.antisymm
-  exact image_subset_preimage_of_inverse h₁ s
-  exact preimage_subset_image_of_inverse h₂ s
-
-/-! ### The adjunction, as a Galois connection
-
-(Mathlib: `Mathlib/Data/Set/Lattice/Image.lean`.) `image_subset_iff` is exactly the
-statement of `GaloisConnection (image f) (preimage f)`, `⊆` being `≤` on sets. Through it,
-`subset_preimage_image` is `le_u_l`, `image_preimage_subset` is `l_u_le`, and `image_mono`,
-`preimage_mono` are `monotone_l`, `monotone_u`. -/
-
-protected theorem image_preimage {f : α → β} : GaloisConnection (image f) (preimage f) := λ _s _t =>
-  image_subset_iff
-
 /-! ### Identity and composition -/
 
 theorem preimage_id {s : Set α} : id ⁻¹' s = s :=
@@ -180,6 +150,33 @@ theorem image_comp (g : β → γ) (f : α → β) (s : Set α) : g ∘ f '' s =
 
 theorem preimage_comp {g : β → γ} {f : α → β} {u : Set γ} : g ∘ f ⁻¹' u = f ⁻¹' (g ⁻¹' u) :=
   Set.Subset.antisymm (λ _ => mem_preimage.mp) (λ _ => mem_preimage.mp)
+
+theorem preimage_subset_image_of_inverse {f : α → β} {g : β → α} (h : Function.LeftInverse g f)
+    (s : Set β) : f ⁻¹' s ⊆ g '' s := by
+  have hcomp : g ∘ f = id := Function.RightInverse.id h
+  replace h : f ⁻¹' s = g '' (f '' (f ⁻¹' s)) := by rw [← @image_comp, hcomp, image_id]
+  have h' : g '' (f '' (f ⁻¹' s)) ⊆ g '' s := sorry
+  rw [← h] at h'
+  exact h'
+
+-- with a two-sided inverse `g`, taking the image under `f` is taking the preimage under `g`
+-- (Mathlib: `Mathlib/Data/Set/Image.lean`)
+theorem image_eq_preimage_of_inverse {f : α → β} {g : β → α} (h₁ : Function.LeftInverse g f)
+    (h₂ : Function.RightInverse g f) : image f = preimage g := by
+  funext s
+  apply Subset.antisymm
+  exact image_subset_preimage_of_inverse h₁ s
+  exact preimage_subset_image_of_inverse h₂ s
+
+/-! ### The adjunction, as a Galois connection
+
+(Mathlib: `Mathlib/Data/Set/Lattice/Image.lean`.) `image_subset_iff` is exactly the
+statement of `GaloisConnection (image f) (preimage f)`, `⊆` being `≤` on sets. Through it,
+`subset_preimage_image` is `le_u_l`, `image_preimage_subset` is `l_u_le`, and `image_mono`,
+`preimage_mono` are `monotone_l`, `monotone_u`. -/
+
+protected theorem image_preimage {f : α → β} : GaloisConnection (image f) (preimage f) := λ _s _t =>
+  image_subset_iff
 
 /-! ### `∩`, `∪`, `∅`, `univ`, `{a}` -/
 
