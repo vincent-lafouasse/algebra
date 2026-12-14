@@ -203,13 +203,13 @@ theorem preimage_inter {s t : Set β} : f ⁻¹' (s ∩ t) = f ⁻¹' s ∩ f �
 theorem preimage_union {s t : Set β} : f ⁻¹' (s ∪ t) = f ⁻¹' s ∪ f ⁻¹' t := by
   apply Set.Subset.antisymm
   · exact λ _ h =>
-    match h with
-    | Or.inl hs => Or.inl hs
-    | Or.inr ht => Or.inr ht
+      match h with
+      | Or.inl hs => Or.inl hs
+      | Or.inr ht => Or.inr ht
   · exact λ _ h =>
-    match h with
-    | Or.inl hs => Or.inl hs
-    | Or.inr ht => Or.inr ht
+      match h with
+      | Or.inl hs => Or.inl hs
+      | Or.inr ht => Or.inr ht
 
 theorem preimage_univ : f ⁻¹' univ = univ :=
   Set.Subset.antisymm (λ _ _ => Set.mem_univ _) (λ _ _ => Set.mem_univ _)
@@ -256,10 +256,8 @@ theorem image_singleton {a : α} : f '' {a} = {f a} := by
 
 theorem image_univ : f '' univ = range f := by
   apply Set.Subset.antisymm
-  · intro y ⟨x, ⟨_, hf⟩⟩
-    exists x
-  · intro y ⟨x, hf⟩
-    exists x
+  · intro y ⟨x, ⟨_, hf⟩⟩; exists x
+  · intro y ⟨x, hf⟩; exists x
 
 theorem range_eq_univ : range f = univ ↔ Function.Surjective f := by
   rw [eq_univ_iff_forall]
