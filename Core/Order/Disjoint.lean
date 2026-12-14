@@ -45,9 +45,7 @@ theorem disjoint_iff_inf_le : Disjoint a b ↔ a ⊓ b ≤ ⊥ := by
   apply Iff.intro
   · intro h
     sorry
-  · intro h x ha hb
-    have h' : x ≤ a ⊓ b := sorry
-    exact le_trans h' h
+  · exact λ h x ha hb => le_trans (le_inf ha hb) h
 
 theorem disjoint_iff : Disjoint a b ↔ a ⊓ b = ⊥ :=
   sorry
