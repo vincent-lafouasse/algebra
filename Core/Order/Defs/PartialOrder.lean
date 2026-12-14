@@ -77,8 +77,11 @@ theorem lt_of_lt_of_le (hab : a < b) (hbc : b ≤ c) : a < c := by
   intro hca
   exact not_hab_le <| Preorder.le_trans b c a hbc hca
 
-theorem lt_of_le_of_lt (hab : a ≤ b) (hbc : b < c) : a < c :=
-  sorry
+theorem lt_of_le_of_lt (hab : a ≤ b) (hbc : b < c) : a < c := by
+  have ⟨hbc_le, not_hbc_le⟩ := lt_iff_le_not_ge.mp hbc
+  apply lt_of_le_not_ge <| le_trans hab hbc_le
+  intro hca
+  exact not_hbc_le <| le_trans hca hab
 
 theorem lt_trans : a < b → b < c → a < c :=
   sorry
