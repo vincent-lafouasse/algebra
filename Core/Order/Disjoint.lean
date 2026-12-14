@@ -112,8 +112,7 @@ theorem codisjoint_comm {a b : α} : Codisjoint a b ↔ Codisjoint b a :=
   Iff.intro (Codisjoint.symm (a := a) (b := b)) (Codisjoint.symm (a := b) (b := a))
 
 -- above something codisjoint is codisjoint
-theorem Codisjoint.mono {a b c d : α} (h₁ : a ≤ b) (h₂ : c ≤ d) :
-    Codisjoint a c → Codisjoint b d :=
+theorem Codisjoint.mono {a b c d : α} (h₁ : a ≤ b) (h₂ : c ≤ d) : Codisjoint a c → Codisjoint b d :=
   sorry
 
 theorem Codisjoint.mono_left {a b c : α} (h : a ≤ b) : Codisjoint a c → Codisjoint b c :=
@@ -149,12 +148,10 @@ theorem codisjoint_inf_left : Codisjoint (a ⊓ b) c ↔ Codisjoint a c ∧ Codi
 theorem codisjoint_inf_right : Codisjoint a (b ⊓ c) ↔ Codisjoint a b ∧ Codisjoint a c :=
   sorry
 
-theorem Codisjoint.inf_left (ha : Codisjoint a c) (hb : Codisjoint b c) :
-    Codisjoint (a ⊓ b) c :=
+theorem Codisjoint.inf_left (ha : Codisjoint a c) (hb : Codisjoint b c) : Codisjoint (a ⊓ b) c :=
   sorry
 
-theorem Codisjoint.inf_right (hb : Codisjoint a b) (hc : Codisjoint a c) :
-    Codisjoint a (b ⊓ c) :=
+theorem Codisjoint.inf_right (hb : Codisjoint a b) (hc : Codisjoint a c) : Codisjoint a (b ⊓ c) :=
   sorry
 
 end DistribLatticeTop
