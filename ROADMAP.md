@@ -123,6 +123,10 @@ subgroup instance is a TODO.
 - 9: `Ring`, `Ideal`, `ZMod`, Euclidean domains, PID, UFD; **Wedderburn's little theorem**, Gauss,
   Eisenstein, **Hilbert's basis theorem**; sums of two squares (`ℤ[i]`); cyclotomic polynomials
   (irreducible over ℚ; weak Dirichlet); Kronecker (roots of modulus 1); Chevalley–Warning.
+  - ⇒ the hom hierarchy (`Algebra/Group/Hom/Defs`) ·: `OneHom`, `MulHom` (non-unital, for
+    `NonUnitalRingHom`), `MonoidHom` built from both; the classes `OneHomClass`, `MulHomClass`,
+    `MonoidHomClass` over `FunLike`, so that `map_mul` is stated once for every kind of hom. After
+    `to_additive` (`ZeroHom`, `AddHom` come with it).
 - 10–11: **Cayley–Hamilton**, Smith normal form, Dunford decomposition, `|GLₙ(𝔽_q)|`, counting
   diagonalisable matrices over `𝔽_q`.
 - 10 → 12: the degree of an extension, the **tower law**.
