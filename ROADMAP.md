@@ -450,6 +450,26 @@ in `api/`.
 
 ---
 
+## Deferred stubs: missing infrastructure
+
+Mathlib statements skipped until what they are about exists here.
+
+- `to_additive` (Infrastructure): additive copies, `/` and `div` lemmas.
+- `Finset`, `Fintype`, `ENat` ⇒ `Data/Fintype/*`, `SetTheory/Cardinal/Finite` (`Nat.card`),
+  `Set.Finite.isOpen_sInter`.
+- `Option` ⇒ `Equiv.optionCongr` and friends.
+- `Nat.iterate` (`f^[n]`) ⇒ `Function.Commute.iterate_*`, `Perm` powers as iterates.
+- `insert`, `{a, b}` on sets ⇒ the `Set.insert` and pair lemmas.
+- Indexed `⋃ i`, `⋂ i` ⇒ `Set.iUnion` lemmas, `isOpen_iUnion` and the like.
+- `Pi` and `Prod` orders ⇒ `r ≤ p` on relations (`Relation`, `Setoid` stubs state it as
+  `∀ x y`), monotone families.
+- `Pi` instances (`1`, `*` on functions) ⇒ `MulExact.comp_eq_one` as `g.comp f = 1` (stated
+  pointwise).
+- `OneHom`, `MulHom`, `MonoidHomClass` ⇒ hom lemmas over `[FunLike F G H]` (stated for `→*`).
+- Filters, `nhds` (see Decisions pending) ⇒ neighbourhood forms of `Topology/*`.
+- `TopologicalSpace.induced`, `coinduced` ⇒ subspace and quotient topologies, `IsInducing`.
+- Modules (linear algebra track) ⇒ the `LinearMap` half of `Algebra/Exact/Basic`.
+
 ## Layout: deferred translocations
 
 Files mirror Mathlib paths. Flattening (`…/X/*.lean` into `…/X.lean`) is allowed; content at a

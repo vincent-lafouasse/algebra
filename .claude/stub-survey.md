@@ -82,6 +82,5 @@ checked and documented before the next.
 - The long tail of `Order/Monoid/Unbundled/Basic` (strict and mixed variants, `min`/`max`,
   `MulLECancellable`, `Monotone.mul'`), `Unbundled/Defs` covariance plumbing, and the
   `LinearMap` half of `Exact/Basic` (no modules yet).
-- Skipped for missing infrastructure: `Cardinal/Finite` (`Fintype`, `ENat`), filters/`nhds`,
-  induced topologies, `Nat.iterate`, `Set` `insert`, `⋃ i`, order on relations (`r ≤ p`
-  stubs use the `∀ x y` form).
+- Skipped for missing infrastructure: recorded in ROADMAP "Deferred stubs: missing
+  infrastructure".
