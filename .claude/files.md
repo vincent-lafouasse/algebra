@@ -58,7 +58,8 @@ The README only describes the libraries at directory level.
 | `Algebra/Regular/Defs.lean` | `IsLeftRegular`, `IsRightRegular`, `IsRegular` | `Algebra/Regular/Defs` |
 | `Algebra/Group/Semigroup.lean` | `Semigroup`, `CommMagma`, `CommSemigroup`, cancellation mixins, `IsMulCommutative`, `SemiconjBy` | `Algebra/Group/Semigroup` |
 | `Algebra/Group/Monoid.lean` | `MulOneClass`, `Monoid`, `CommMonoid`, cancellative monoids | `Algebra/Group/Monoid` |
-| `Algebra/Order/Monoid/Unbundled/Defs.lean` | `CovariantClass`, `MulLeftMono`, `MulLeftReflectLE` and siblings, additive copies; ℕ and ℤ instances; `mul_le_mul'`, products against `1` | `Algebra/Order/Monoid/Unbundled/{Defs,Basic}` |
+| `Algebra/Order/Monoid/Unbundled/Defs.lean` | `CovariantClass`, `MulLeftMono`, `MulLeftReflectLE` and siblings, additive copies; covariance plumbing (`rel_iff_cov`, `Group.covconv`, `covariant_flip_iff`, …) | `Algebra/Order/Monoid/Unbundled/Defs` |
+| `Algebra/Order/Monoid/Unbundled/Basic.lean` | `mul_le_mul_right`, `mul_le_mul_iff_left` (with additive copies), `mul_le_mul'`, strict and mixed forms, products against `1`, `min`/`max`, `Monotone.mul'` and siblings, `MulLECancellable`; ℕ and ℤ instances | `Algebra/Order/Monoid/Unbundled/Basic` |
 | `Algebra/Order/Monoid/Defs.lean` | `IsOrderedMonoid`, `IsOrderedCancelMonoid`; `a * a` against `1` in a linear order | `Algebra/Order/Monoid/Defs` |
 | `Algebra/Group/Defs.lean` | `Group`, `CommGroup`, `Group.toCancelMonoid`, finite cancellative monoids are groups | `Algebra/Group/Defs` |
 | `Algebra/Group/Quasigroup.lean` | `Quasigroup`, `Loop`; groups are the associative loops | not in Mathlib |

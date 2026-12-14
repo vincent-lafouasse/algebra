@@ -79,8 +79,8 @@ checked and documented before the next.
 
 ## Remaining
 
-- The long tail of `Order/Monoid/Unbundled/Basic` (strict and mixed variants, `min`/`max`,
-  `MulLECancellable`, `Monotone.mul'`), `Unbundled/Defs` covariance plumbing, and the
-  `LinearMap` half of `Exact/Basic` (no modules yet).
+- Done after F: `Order/Monoid/Unbundled/Basic` (new file, imported by `Order/Monoid/Defs` as in
+  Mathlib) and the `Unbundled/Defs` covariance plumbing. Nothing left outside ROADMAP
+  "Deferred stubs: missing infrastructure", deprecated names and `to_dual` aliases.
 - Skipped for missing infrastructure: recorded in ROADMAP "Deferred stubs: missing
   infrastructure".

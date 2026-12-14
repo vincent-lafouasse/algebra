@@ -1,4 +1,4 @@
-import Algebra.Order.Monoid.Unbundled.Defs
+import Algebra.Order.Monoid.Unbundled.Basic
 import Algebra.Group.Monoid
 import Core.Order.Defs.LinearOrder
 

@@ -256,7 +256,9 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
   - atoms; finite Boolean algebras are power sets of their atoms · (⇒ cardinality layer)
   - Stone's representation theorem · (⇒ ultrafilters, Zorn)
 - `LinearOrder` ○; `Nat` and `Int` as `My.LinearOrder`s ○: ⇒ `Monotone`/`Antitone` over `ℕ` (`derivedSeries_antitone`).
-- Unbundled monotonicity (`MulLeftMono`, `MulLeftReflectLE`, …; additive copies; ℕ, ℤ) ○. `IsOrderedMonoid`, `IsOrderedCancelMonoid` (`Algebra/Order/Monoid/Defs`) ○. ℕ and ℤ are ordered *additive* monoids ⇒ `IsOrderedAddMonoid`, `AddCommMonoid` (⇒ `to_additive`).
+- Unbundled monotonicity (`MulLeftMono`, `MulLeftReflectLE`, …; additive copies; ℕ, ℤ) ○, its
+  lemmas (`Algebra/Order/Monoid/Unbundled/Basic`: strict and mixed forms, `min`/`max`,
+  `MulLECancellable`) ○. `IsOrderedMonoid`, `IsOrderedCancelMonoid` (`Algebra/Order/Monoid/Defs`) ○. ℕ and ℤ are ordered *additive* monoids ⇒ `IsOrderedAddMonoid`, `AddCommMonoid` (⇒ `to_additive`).
 - With zero, ⇒ `Zero` (with addition): `MulZeroClass` → `SemigroupWithZero`, `MulZeroOneClass` → `MonoidWithZero` → `GroupWithZero` (`Algebra/GroupWithZero/Defs`) ·; sign-guarded monotonicity `PosMulMono` and siblings (`Algebra/Order/GroupWithZero`) ·. `AddMonoidWithOne` (`natCast`) ⇒ `AddMonoid` ·.
 - `<` ○ (a `Preorder` field, `lt_iff_le_not_ge`) ⇒ the covering relation `⋖` (`Order/Cover`, Hasse
   edges) ○, atoms and simple orders (`Order/Atoms`; minimal and maximal subgroups) ○,
@@ -469,6 +471,10 @@ Mathlib statements skipped until what they are about exists here.
 - Filters, `nhds` (see Decisions pending) ⇒ neighbourhood forms of `Topology/*`.
 - `TopologicalSpace.induced`, `coinduced` ⇒ subspace and quotient topologies, `IsInducing`.
 - Modules (linear algebra track) ⇒ the `LinearMap` half of `Algebra/Exact/Basic`.
+- `IsTrans` (`Order/Defs/Unbundled`, in `ShadowRealm/`) ⇒ the `[IsTrans N r]` lemmas of
+  `Monoid/Unbundled/Defs`.
+- `IsBotOneClass` (`Algebra/Order/IsBotOne`) ⇒ `one_lt_mul_of_left` and its siblings.
+- `cmp` on `My.LinearOrder` ⇒ `cmp_mul_left`, `cmp_mul_right`.
 
 ## Layout: deferred translocations
 
