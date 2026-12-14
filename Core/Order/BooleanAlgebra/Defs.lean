@@ -137,12 +137,8 @@ theorem IsCompl.compl_eq {a b : α} (h : IsCompl a b) : aᶜ = b := by
 
 -- complements are unique: anything meeting `a` in `⊥` and joining it to `⊤` is `aᶜ`
 -- (Mathlib: `Mathlib/Order/Heyting/Basic.lean`, for Heyting algebras)
-theorem compl_unique {a b : α} (h₀ : a ⊓ b = ⊥) (h₁ : a ⊔ b = ⊤) : aᶜ = b := by
-  apply le_antisymm
-  · rw [← @codisjoint_iff_compl_le_right]
-    exact codisjoint_iff.mpr h₁
-  · rw [@le_compl_iff_disjoint_left]
-    exact disjoint_iff.mpr h₀
+theorem compl_unique {a b : α} (h₀ : a ⊓ b = ⊥) (h₁ : a ⊔ b = ⊤) : aᶜ = b :=
+  IsCompl.compl_eq <| IsCompl.of_eq h₀ h₁
 
 theorem compl_compl (x : α) : xᶜᶜ = x :=
   compl_unique compl_inf_eq_bot compl_sup_eq_top
