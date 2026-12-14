@@ -29,8 +29,7 @@ def Disjoint (a b : α) : Prop :=
 theorem disjoint_def {a b : α} : Disjoint a b ↔ ∀ ⦃x⦄, x ≤ a → x ≤ b → x ≤ ⊥ :=
   Iff.rfl
 
-theorem Disjoint.symm ⦃a b : α⦄ : Disjoint a b → Disjoint b a :=
-  λ h _ hb ha => h ha hb
+theorem Disjoint.symm ⦃a b : α⦄ : Disjoint a b → Disjoint b a := λ h _ hb ha => h ha hb
 
 theorem disjoint_comm {a b : α} : Disjoint a b ↔ Disjoint b a :=
   Iff.intro (Disjoint.symm (a := a) (b := b)) (Disjoint.symm (a := b) (b := a))
