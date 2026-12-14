@@ -78,6 +78,12 @@ theorem LeftInverse.injective {g : β → α} {f : α → β} (h : Function.Left
 theorem RightInverse.surjective {f : α → β} {g : β → α} (h : Function.RightInverse g f) :
     Function.Surjective f := λ b => ⟨g b, h b⟩
 
+-- a left inverse and a right inverse of the same function are equal
+-- (Mathlib: `Mathlib/Logic/Function/Basic.lean`)
+theorem LeftInverse.eq_rightInverse {f : α → β} {g₁ g₂ : β → α} (h₁ : Function.LeftInverse g₁ f)
+    (h₂ : Function.RightInverse g₂ f) : g₁ = g₂ :=
+  sorry
+
 /-! ### Involutions
 
 `f : α → α` is an involution if doing it twice does nothing: `f (f x) = x`. Example: `x ↦ x⁻¹`

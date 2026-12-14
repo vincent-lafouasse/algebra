@@ -116,6 +116,12 @@ theorem image_preimage_eq {f : α → β} (t : Set β) (hf : Function.Surjective
   subst hx
   exact mem_image_of_mem f h
 
+-- with a two-sided inverse `g`, taking the image under `f` is taking the preimage under `g`
+-- (Mathlib: `Mathlib/Data/Set/Image.lean`)
+theorem image_eq_preimage_of_inverse {f : α → β} {g : β → α} (h₁ : Function.LeftInverse g f)
+    (h₂ : Function.RightInverse g f) : image f = preimage g :=
+  sorry
+
 /-! ### The adjunction, as a Galois connection
 
 (Mathlib: `Mathlib/Data/Set/Lattice/Image.lean`.) `image_subset_iff` is exactly the

@@ -127,6 +127,11 @@ instance : PartialOrder (Set α) := by
 
 theorem subset_univ (s : Set α) : s ⊆ univ := λ x _ => mem_univ x
 
+-- a set is everything exactly when it contains every element
+-- (Mathlib: `Mathlib/Data/Set/Basic.lean`)
+theorem eq_univ_iff_forall {s : Set α} : s = univ ↔ ∀ x, x ∈ s :=
+  sorry
+
 theorem empty_subset (s : Set α) : ∅ ⊆ s :=
   nofun
 
