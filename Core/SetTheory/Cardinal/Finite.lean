@@ -16,20 +16,20 @@ namespace Nat
 
 /-- The number of elements of `α`: the `n` with `α ≃ Fin n` if there is one, `0` if `α` is
 infinite. -/
-protected def card (α : Type u) : _root_.Nat :=
+protected def card (α : Type u) : Nat :=
   sorry
 
 variable {α : Type u} {β : Type v}
 
 -- the interface: the only lemma that looks inside `Nat.card`
-theorem card_eq_of_equiv_fin {n : _root_.Nat} (f : α ≃ _root_.Fin n) : Nat.card α = n :=
+theorem card_eq_of_equiv_fin {n : Nat} (f : α ≃ Fin n) : Nat.card α = n :=
   sorry
 
 -- the `0` convention
 theorem card_eq_zero_of_infinite [Infinite α] : Nat.card α = 0 :=
   sorry
 
-theorem card_fin (n : _root_.Nat) : Nat.card (_root_.Fin n) = n :=
+theorem card_fin (n : Nat) : Nat.card (Fin n) = n :=
   sorry
 
 -- in bijection, same number of elements (finite or not)

@@ -73,9 +73,21 @@ theorem EqvGen.mono {p : α → α → Prop} (hrp : ∀ x y, r x y → p x y) (h
     EqvGen p a b :=
   sorry
 
+end Relation
+
+namespace Equivalence
+
+variable {α : Type u} {r : α → α → Prop} {a b : α}
+
 -- closing an equivalence relation adds nothing; with `mono`: `EqvGen r` is the smallest one
-theorem _root_.My.Equivalence.eqvGen_iff (h : Equivalence r) : EqvGen r a b ↔ r a b :=
+theorem eqvGen_iff (h : Equivalence r) : Relation.EqvGen r a b ↔ r a b :=
   sorry
+
+end Equivalence
+
+namespace Relation
+
+variable {α : Type u} {r : α → α → Prop} {a b c : α}
 
 /-! ### Joinability -/
 
@@ -90,7 +102,7 @@ end Relation
 
 /-! ### Quotients by an arbitrary relation -/
 
-open _root_.My.Relation
+open My.Relation
 
 theorem Quot.eqvGen_exact {α : Type u} {r : α → α → Prop} {a b : α}
     (H : Quot.mk r a = Quot.mk r b) : EqvGen r a b :=

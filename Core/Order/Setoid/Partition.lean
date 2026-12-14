@@ -35,7 +35,7 @@ theorem eq_of_mem_eqv_class {c : Set (Set α)} (H : ∀ a, ∃! b ∈ c, a ∈ b
 
 /-- The relation "every member of `c` containing `x` contains `y`": an equivalence relation when
 every element lies in exactly one member of `c`. -/
-def mkClasses (c : Set (Set α)) (H : ∀ a, ∃! b ∈ c, a ∈ b) : _root_.Setoid α :=
+def mkClasses (c : Set (Set α)) (H : ∀ a, ∃! b ∈ c, a ∈ b) : Setoid α :=
   sorry
 
 -- the interface: the only lemma that looks inside `mkClasses` (not in Mathlib, where it unfolds
@@ -47,26 +47,26 @@ theorem mkClasses_iff {c : Set (Set α)} {H : ∀ a, ∃! b ∈ c, a ∈ b} {x y
 /-! ### From an equivalence relation to a partition -/
 
 /-- The equivalence classes of `r`: the sets `{x | r x y}`, one for each `y`. -/
-def classes (r : _root_.Setoid α) : Set (Set α) :=
+def classes (r : Setoid α) : Set (Set α) :=
   sorry
 
 -- the interface: the only lemma that looks inside `classes` (not in Mathlib, where it unfolds by
 -- `Iff.rfl`)
-theorem mem_classes_iff {r : _root_.Setoid α} {s : Set α} : s ∈ classes r ↔ ∃ y, s = {x | r x y} :=
+theorem mem_classes_iff {r : Setoid α} {s : Set α} : s ∈ classes r ↔ ∃ y, s = {x | r x y} :=
   sorry
 
-theorem mem_classes (r : _root_.Setoid α) (y : α) : {x | r x y} ∈ classes r :=
+theorem mem_classes (r : Setoid α) (y : α) : {x | r x y} ∈ classes r :=
   sorry
 
 -- no class is empty
-theorem empty_notMem_classes {r : _root_.Setoid α} : ∅ ∉ classes r :=
+theorem empty_notMem_classes {r : Setoid α} : ∅ ∉ classes r :=
   sorry
 
 -- every element lies in exactly one class
-theorem classes_eqv_classes {r : _root_.Setoid α} (a : α) : ∃! b ∈ classes r, a ∈ b :=
+theorem classes_eqv_classes {r : Setoid α} (a : α) : ∃! b ∈ classes r, a ∈ b :=
   sorry
 
-theorem eq_of_mem_classes {r : _root_.Setoid α} {x : α} {b : Set α} (hc : b ∈ classes r)
+theorem eq_of_mem_classes {r : Setoid α} {x : α} {b : Set α} (hc : b ∈ classes r)
     (hb : x ∈ b) {b' : Set α} (hc' : b' ∈ classes r) (hb' : x ∈ b') : b = b' :=
   sorry
 
@@ -81,7 +81,7 @@ theorem isPartition_iff {c : Set (Set α)} : IsPartition c ↔ ∅ ∉ c ∧ ∀
   sorry
 
 -- Dummit's (1): the classes of an equivalence relation partition `α`
-theorem isPartition_classes (r : _root_.Setoid α) : IsPartition (classes r) :=
+theorem isPartition_classes (r : Setoid α) : IsPartition (classes r) :=
   sorry
 
 theorem nonempty_of_mem_partition {c : Set (Set α)} (hc : IsPartition c) {s : Set α} (h : s ∈ c) :
@@ -96,7 +96,7 @@ theorem eq_eqv_class_of_mem {c : Set (Set α)} (H : ∀ a, ∃! b ∈ c, a ∈ b
   sorry
 
 -- relation → partition → relation gives back `r`
-theorem mkClasses_classes (r : _root_.Setoid α) : mkClasses (classes r) classes_eqv_classes = r :=
+theorem mkClasses_classes (r : Setoid α) : mkClasses (classes r) classes_eqv_classes = r :=
   sorry
 
 -- Dummit's (2): partition → relation → partition gives back `c`

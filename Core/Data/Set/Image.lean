@@ -149,11 +149,23 @@ theorem image_comp (g : β → γ) (f : α → β) (s : Set α) : g ∘ f '' s =
 theorem preimage_comp {g : β → γ} {f : α → β} {u : Set γ} : g ∘ f ⁻¹' u = f ⁻¹' (g ⁻¹' u) :=
   Set.Subset.antisymm (λ _ => mem_preimage.mp) (λ _ => mem_preimage.mp)
 
+end Set
+
+namespace Function
+
+variable {α : Type u} {β : Type v}
+
 -- a left inverse undoes an image
 -- (Mathlib: `Function.LeftInverse.image_image`, in `Mathlib/Data/Set/Image.lean`)
-theorem _root_.My.Function.LeftInverse.image_image {f : α → β} {g : β → α}
-    (h : Function.LeftInverse g f) (s : Set α) : g '' (f '' s) = s :=
+theorem LeftInverse.image_image {f : α → β} {g : β → α} (h : Function.LeftInverse g f)
+    (s : Set α) : g '' (f '' s) = s :=
   sorry
+
+end Function
+
+namespace Set
+
+variable {α : Type u} {β : Type v} {γ : Type w}
 
 theorem image_subset_preimage_of_inverse {f : α → β} {g : β → α} (h : Function.LeftInverse g f)
     (s : Set α) : f '' s ⊆ g ⁻¹' s := by
