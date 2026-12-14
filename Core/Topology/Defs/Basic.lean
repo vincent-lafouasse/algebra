@@ -77,11 +77,11 @@ def frontier {X : Type u} [TopologicalSpace X] (s : Set X) : Set X :=
 -- everything except the points of `closure s` outside `s`: `s` is closed in it
 -- (`coborder_def` is the interface)
 def coborder {X : Type u} [TopologicalSpace X] (s : Set X) : Set X :=
-  sorry
+  (closure s \ s)ᶜ
 
 theorem coborder_def {X : Type u} [TopologicalSpace X] (s : Set X) :
     coborder s = (closure s \ s)ᶜ :=
-  sorry
+  rfl
 
 def Dense {X : Type u} [TopologicalSpace X] (s : Set X) : Prop :=
   ∀ x, x ∈ closure s
