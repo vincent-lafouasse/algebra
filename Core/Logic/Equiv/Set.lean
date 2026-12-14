@@ -17,7 +17,8 @@ namespace Equiv
 variable {α : Type u} {β : Type v}
 
 theorem image_eq_preimage_symm (e : α ≃ β) (s : Set α) : e '' s = e.symm ⁻¹' s :=
-  sorry
+  have h := Set.image_eq_preimage_of_inverse e.left_inv e.right_inv
+  congrFun h s
 
 end Equiv
 
