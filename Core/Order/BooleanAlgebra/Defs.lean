@@ -156,7 +156,11 @@ theorem compl_sup : (x ⊔ y)ᶜ = xᶜ ⊓ yᶜ :=
   sorry
 
 theorem compl_inf : (x ⊓ y)ᶜ = xᶜ ⊔ yᶜ :=
-  sorry
+  calc
+    (x ⊓ y)ᶜ
+    _ = (xᶜᶜ ⊓ yᶜᶜ)ᶜ := by rw [compl_compl x, compl_compl y]
+    _ = (xᶜ ⊔ yᶜ)ᶜᶜ := by rw [@compl_sup]
+    _ = xᶜ ⊔ yᶜ := by rw [compl_compl]
 
 -- (Mathlib: in `Order/BooleanAlgebra/Basic.lean`)
 instance (priority := 100) BooleanAlgebra.toGeneralizedBooleanAlgebra :
