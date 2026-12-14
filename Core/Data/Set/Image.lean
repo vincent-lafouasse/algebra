@@ -80,8 +80,7 @@ theorem rangeFactorization_surjective (f : α → β) : Function.Surjective (ran
 -- a barely concealed Galois connection
 theorem image_subset_iff {f : α → β} {s : Set α} {t : Set β} : f '' s ⊆ t ↔ s ⊆ f ⁻¹' t := by
   apply Iff.intro
-  · intro h _ h'
-    exact h (mem_image_of_mem f h')
+  · exact λ h _ h' => h (mem_image_of_mem f h')
   · intro h y ⟨x, ⟨hxs, hfx⟩⟩
     subst hfx
     exact h hxs
