@@ -194,14 +194,8 @@ theorem compl_sup : (x ⊔ y)ᶜ = xᶜ ⊓ yᶜ := by
   · have hx : Disjoint x (xᶜ ⊓ yᶜ) := le_compl_iff_disjoint_left.mp inf_le_left
     have hy : Disjoint y (xᶜ ⊓ yᶜ) := le_compl_iff_disjoint_left.mp inf_le_right
     exact Disjoint.sup_left hx hy
-  · have hx : Codisjoint (x ⊔ y) xᶜ := by
-      apply codisjoint_iff_compl_le_left.mpr
-      rw [@compl_compl]
-      exact le_sup_left
-    have hy : Codisjoint (x ⊔ y) yᶜ := by
-      apply codisjoint_iff_compl_le_left.mpr
-      rw [@compl_compl]
-      exact le_sup_right
+  · have hx : Codisjoint (x ⊔ y) xᶜ := Codisjoint.mono_left le_sup_left codisjoint_compl_right
+    have hy : Codisjoint (x ⊔ y) yᶜ := Codisjoint.mono_left le_sup_right codisjoint_compl_right
     exact Codisjoint.inf_right hx hy
 
 theorem compl_inf : (x ⊓ y)ᶜ = xᶜ ⊔ yᶜ :=
