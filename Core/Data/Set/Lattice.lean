@@ -111,7 +111,13 @@ instance : CompleteLattice (Set α) where
     h hs
 
 instance : DistribLattice (Set α) where
-  le_sup_inf := sorry
+  le_sup_inf _ _ _ _ := λ ⟨hst, hsu⟩ =>
+    match hst with
+    | .inl hs => Or.inl hs
+    | .inr ht =>
+      match hsu with
+      | .inl hs => Or.inl hs
+      | .inr hu => Or.inr ⟨ht, hu⟩
 
 /-! ### Complements -/
 
