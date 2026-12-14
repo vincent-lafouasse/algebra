@@ -123,9 +123,9 @@ instance : Compl (Set α) where
   compl s := {x | x ∉ s}
 
 instance : BooleanAlgebra (Set α) where
-  inf_compl_le_bot := sorry
-  top_le_sup_compl := sorry
-  sdiff_eq := sorry
+  inf_compl_le_bot _ _ := λ ⟨h, hc⟩ => hc h
+  top_le_sup_compl s x _ := Classical.em (x ∈ s)
+  sdiff_eq _ _ := rfl
 
 theorem compl_def (s : Set α) : sᶜ = {x | x ∉ s} :=
   rfl
