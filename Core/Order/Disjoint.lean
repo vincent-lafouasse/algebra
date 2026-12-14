@@ -77,7 +77,7 @@ theorem codisjoint_iff_le_sup : Codisjoint a b ↔ ⊤ ≤ a ⊔ b :=
   sorry
 
 theorem codisjoint_iff : Codisjoint a b ↔ a ⊔ b = ⊤ :=
-  sorry
+  Iff.trans codisjoint_iff_le_sup top_le_iff
 
 end SemilatticeSupTop
 
