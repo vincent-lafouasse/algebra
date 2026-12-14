@@ -124,10 +124,10 @@ theorem Codisjoint.mono {a b c d : α} (h₁ : a ≤ b) (h₂ : c ≤ d) : Codis
   exact h (le_trans h₁ hb) (le_trans h₂ hd)
 
 theorem Codisjoint.mono_left {a b c : α} (h : a ≤ b) : Codisjoint a c → Codisjoint b c :=
-  sorry
+  Codisjoint.mono h (le_refl c)
 
 theorem Codisjoint.mono_right {a b c : α} (h : b ≤ c) : Codisjoint a b → Codisjoint a c :=
-  sorry
+  Codisjoint.mono (le_refl a) h
 
 end PartialOrderTop
 
