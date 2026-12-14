@@ -1,4 +1,5 @@
-import Algebra.Group.Subgroup.Ker
+import Algebra.Group.Subgroup.Lattice
+import Core.Data.Set.Image
 import Algebra.Group.Equiv
 
 /-! # Image and preimage of a subgroup
@@ -137,29 +138,6 @@ theorem le_comap_map (f : G →* N) (H : Subgroup G) : H ≤ comap f (map f H) :
 theorem map_comap_le (f : G →* N) (H : Subgroup N) : map f (comap f H) ≤ H :=
   Set.image_preimage_subset f H
 
-theorem map_comap_le_range_inf (f : G →* N) (H : Subgroup N) : map f (comap f H) ≤ f.range ⊓ H := by
-  intro y ⟨x, ⟨hx, hf⟩⟩
-  refine And.intro ⟨x, hf⟩ ?_
-  rw [coe_comap] at hx
-  rw [Set.mem_preimage] at hx
-  rw [hf] at hx
-  exact hx
-
-theorem map_comap_eq (f : G →* N) (H : Subgroup N) : map f (comap f H) = f.range ⊓ H := by
-  refine le_antisymm (map_comap_le_range_inf f H) ?_
-  intro y ⟨hyf, hyH⟩
-  obtain ⟨x, hx⟩ := hyf
-  refine Exists.intro x <| And.intro ?_ hx
-  show f x ∈ H
-  rw [hx]
-  exact hyH
-
-theorem map_comap_eq_self_of_surjective {f : G →* N} (hf : Function.Surjective ⇑f)
-    (H : Subgroup N) : map f (comap f H) = H := by
-  rw [map_comap_eq]
-  rw [MonoidHom.range_eq_top.mpr hf]
-  exact top_inf_eq H
-
 -- the image of the trivial subgroup is trivial
 theorem map_bot (f : G →* N) : map f ⊥ = ⊥ := by
   apply SetLike.ext'
@@ -242,27 +220,6 @@ theorem subgroupOf_eq_bot {H K : Subgroup G} : H.subgroupOf K = ⊥ ↔ Disjoint
 
 theorem subgroupOf_eq_top {H K : Subgroup G} : H.subgroupOf K = ⊤ ↔ K ≤ H :=
   sorry
-
-end Subgroup
-
-namespace MonoidHom
-
-theorem comap_bot (f : G →* N) : Subgroup.comap f ⊥ = f.ker :=
-  rfl
-
-theorem range_eq_map (f : G →* N) : f.range = Subgroup.map f ⊤ := by
-  apply SetLike.ext'
-  show Set.range f = f '' Set.univ
-  rw [Set.image_univ]
-
-end MonoidHom
-
-namespace Subgroup
-
--- a surjective hom maps the whole group onto the whole group
-theorem map_top_of_surjective (f : G →* N) (h : Function.Surjective f) : map f ⊤ = ⊤ := by
-  rw [← MonoidHom.range_eq_map]
-  exact MonoidHom.range_eq_top.mpr h
 
 end Subgroup
 

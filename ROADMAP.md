@@ -470,10 +470,8 @@ path Mathlib does not give it is not. These wait until the target module is in s
   they need `[Group α]`.
 - `Subgroup/Basic`: `MonoidHom.normal_ker` → `Subgroup/Ker`. Its proof goes through
   `normal_comap` (`Subgroup/Basic`); Mathlib's is direct.
-- `Subgroup/Map`: `MonoidHom.comap_bot`, `range_eq_map`, `Subgroup.map_top_of_surjective` →
-  `Subgroup/Ker`. Here `Map` imports `Ker`; in Mathlib `Ker` imports `Map`, and its
-  `map`/`comap` lemmas (`map_eq_bot_iff`, `comap_map_eq`, `map_injective`, …) wait on the flip.
-  Nothing blocks it.
+- `Subgroup/Ker`: `Subgroup.map_top_of_surjective` → `Subgroup/Map`. Its proof goes through
+  `MonoidHom.range_eq_map` (`Subgroup/Ker`); Mathlib's does not.
 
 ## Decisions pending
 

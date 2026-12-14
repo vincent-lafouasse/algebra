@@ -1,4 +1,4 @@
-import Algebra.Group.Subgroup.Lattice
+import Algebra.Group.Subgroup.Map
 import Core.Data.Set.Image
 import Core.Data.Set.Function
 import Algebra.Group.Equiv
@@ -221,5 +221,57 @@ theorem range_subtype (H : Subgroup G) : H.subtype.range = H :=
   sorry
 
 end Subgroup
+
+/-! ### Kernel, range, `map` and `comap` -/
+
+section MapComap
+
+variable {G : Type u} {N : Type v} [Group G] [Group N]
+
+namespace MonoidHom
+
+theorem comap_bot (f : G →* N) : Subgroup.comap f ⊥ = f.ker :=
+  rfl
+
+theorem range_eq_map (f : G →* N) : f.range = Subgroup.map f ⊤ := by
+  apply SetLike.ext'
+  show Set.range f = f '' Set.univ
+  rw [Set.image_univ]
+
+end MonoidHom
+
+namespace Subgroup
+
+theorem map_comap_le_range_inf (f : G →* N) (H : Subgroup N) : map f (comap f H) ≤ f.range ⊓ H := by
+  intro y ⟨x, ⟨hx, hf⟩⟩
+  refine And.intro ⟨x, hf⟩ ?_
+  rw [coe_comap] at hx
+  rw [Set.mem_preimage] at hx
+  rw [hf] at hx
+  exact hx
+
+theorem map_comap_eq (f : G →* N) (H : Subgroup N) : map f (comap f H) = f.range ⊓ H := by
+  refine le_antisymm (map_comap_le_range_inf f H) ?_
+  intro y ⟨hyf, hyH⟩
+  obtain ⟨x, hx⟩ := hyf
+  refine Exists.intro x <| And.intro ?_ hx
+  show f x ∈ H
+  rw [hx]
+  exact hyH
+
+theorem map_comap_eq_self_of_surjective {f : G →* N} (hf : Function.Surjective ⇑f)
+    (H : Subgroup N) : map f (comap f H) = H := by
+  rw [map_comap_eq]
+  rw [MonoidHom.range_eq_top.mpr hf]
+  exact top_inf_eq H
+
+-- a surjective hom maps the whole group onto the whole group
+theorem map_top_of_surjective (f : G →* N) (h : Function.Surjective f) : map f ⊤ = ⊤ := by
+  rw [← MonoidHom.range_eq_map]
+  exact MonoidHom.range_eq_top.mpr h
+
+end Subgroup
+
+end MapComap
 
 end My

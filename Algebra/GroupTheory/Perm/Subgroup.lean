@@ -1,5 +1,5 @@
 import Algebra.Group.Action
-import Algebra.Group.Subgroup.Map
+import Algebra.Group.Subgroup.Ker
 
 /-! # Cayley's theorem
 

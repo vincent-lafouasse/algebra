@@ -17,8 +17,8 @@ import Algebra.Notation.Bracket
 import Algebra.Group.Conj
 import Algebra.Group.Subgroup.Defs
 import Algebra.Group.Subgroup.Lattice
-import Algebra.Group.Subgroup.Ker
 import Algebra.Group.Subgroup.Map
+import Algebra.Group.Subgroup.Ker
 import Algebra.Group.Subgroup.ZPowers
 import Algebra.GroupTheory.Subgroup.Center
 import Algebra.Quotient

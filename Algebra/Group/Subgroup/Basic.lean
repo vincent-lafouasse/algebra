@@ -1,4 +1,4 @@
-import Algebra.Group.Subgroup.Map
+import Algebra.Group.Subgroup.Ker
 import Algebra.Group.End
 import Algebra.Group.Subgroup.ZPowers
 
