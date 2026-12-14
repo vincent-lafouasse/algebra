@@ -167,10 +167,8 @@ variable {α : Type u} {β : Type v} {γ : Type w}
 variable {f : α → β} {g : β → α}
 
 theorem image_subset_preimage_of_inverse (h : Function.LeftInverse g f) (s : Set α) :
-    f '' s ⊆ g ⁻¹' s := by
-  have hcomp : g ∘ f = id := Function.LeftInverse.id h
-  rw [← @image_subset_iff, ← @image_comp, hcomp, image_id]
-  exact le_refl s
+    f '' s ⊆ g ⁻¹' s :=
+  image_subset_iff.mp <| Function.LeftInverse.image_image h s |> le_of_eq
 
 theorem preimage_subset_image_of_inverse (h : Function.LeftInverse g f) (s : Set β) :
     f ⁻¹' s ⊆ g '' s := by
