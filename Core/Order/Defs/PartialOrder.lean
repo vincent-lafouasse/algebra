@@ -89,8 +89,7 @@ theorem ne_of_lt (h : a < b) : a ≠ b :=
   have ⟨_, hba_nle⟩ := lt_iff_le_not_ge.mp h
   λ hab => hba_nle <| le_of_eq hab.symm
 
-theorem lt_asymm (h : a < b) : ¬b < a :=
-  sorry
+theorem lt_asymm (h : a < b) : ¬b < a := λ h' => lt_irrefl a (lt_trans h h')
 
 -- `<` is decidable if `≤` is.
 @[instance_reducible]
