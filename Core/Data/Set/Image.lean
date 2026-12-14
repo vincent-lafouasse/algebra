@@ -238,10 +238,8 @@ theorem image_inter {s t : Set α} (hf : Function.Injective f) : f '' (s ∩ t) 
 
 theorem image_empty (f : α → β) : f '' ∅ = ∅ := by
   apply Set.Subset.antisymm
-  · intro y ⟨x, ⟨x_in_empty, hf⟩⟩
-    exact False.elim x_in_empty
-  · intro y y_in_empty
-    exact False.elim y_in_empty
+  · exact λ y ⟨x, ⟨x_in_empty, hf⟩⟩ => False.elim x_in_empty
+  · exact λ y y_in_empty => False.elim y_in_empty
 
 theorem image_singleton {a : α} : f '' {a} = {f a} := by
   apply Set.Subset.antisymm
