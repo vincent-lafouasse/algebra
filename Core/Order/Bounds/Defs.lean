@@ -24,7 +24,6 @@ class InfSet (α : Type u) where
 
 export SupSet (sSup)
 export InfSet (sInf)
-
 variable {α : Type u} [Preorder α] {s : Set α} {a : α}
 
 def upperBounds (s : Set α) : Set α :=
