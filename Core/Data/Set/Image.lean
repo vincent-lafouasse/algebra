@@ -117,11 +117,15 @@ theorem image_preimage_eq {f : α → β} (t : Set β) (hf : Function.Surjective
   exact mem_image_of_mem f h
 
 theorem image_subset_preimage_of_inverse {f : α → β} {g : β → α} (h : Function.LeftInverse g f)
-    (s : Set α) : f '' s ⊆ g ⁻¹' s :=
-  sorry
+    (s : Set α) : f '' s ⊆ g ⁻¹' s := by
+  apply image_subset_iff.mp
+  intro x ⟨y, ⟨⟨x', ⟨hs', hfx'⟩⟩, hgy⟩⟩
+  rw [← hfx', h] at hgy
+  rw [← hgy]
+  exact hs'
 
 theorem preimage_subset_image_of_inverse {f : α → β} {g : β → α} (h : Function.LeftInverse g f)
-    (s : Set β) : f ⁻¹' s ⊆ g '' s :=
+    (s : Set β) : f ⁻¹' s ⊆ g '' s := by
   sorry
 
 -- with a two-sided inverse `g`, taking the image under `f` is taking the preimage under `g`
