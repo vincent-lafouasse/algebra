@@ -74,7 +74,7 @@ The README only describes the libraries at directory level.
 | `Algebra/Group/Conj.lean` | `IsConj`, `ConjClasses`, `conjugatesOf` | `Algebra/Group/Conj` |
 | `Algebra/Group/Pointwise/Set.lean` | products of sets `s * t` | `Algebra/Group/Pointwise/Set/Basic` |
 | `Algebra/Group/Action.lean` | `MulAction`, `FaithfulSMul`, `toPerm`, `toPermHom`; `G` on itself, `Gᵐᵒᵖ` on `G`, `MulAut G` on `G` | `Algebra/Group/Action/{Defs,Basic,End,Faithful,Opposite}` |
-| `Algebra/Group/Subgroup/` | `Subgroup`, `≤`, `⊥ ⊤ ⊓ ⊔`, `closure`, `Subgroup.gi`, the complete lattice, `ker`, `range`, `map`, `comap`, `subgroupOf`, `zpowers`, `Normal`, `normalClosure`, `H * N`, actions of subgroups | `Algebra/Group/Subgroup/` |
+| `Algebra/Group/Subgroup/` | `Subgroup`, `≤`, `⊥ ⊤ ⊓ ⊔`, `closure`, `Subgroup.gi`, the complete lattice, `ker`, `range`, `map`, `comap`, `subgroupOf`, `inclusion`, `eqLocus`, `ofInjective`, `zpowers`, `Normal`, `normalizer`, `normalClosure`, `H * N`, actions of subgroups | `Algebra/Group/Subgroup/` |
 | `Algebra/GroupTheory/Subgroup/Center.lean` | `center G` | `GroupTheory/Subgroup/Center` |
 | `Algebra/GroupTheory/Subgroup/Centralizer.lean` | `centralizer s` | `GroupTheory/Subgroup/Centralizer` |
 | `Algebra/GroupTheory/Coset.lean` | `a • s` and `op a • s`, translating sets, left and right cosets, normal iff they agree, `leftRel`, `G ⧸ H` as the set of left cosets (`QuotientGroup.mk`, `eq`, `induction_on`), `G ≃ (G ⧸ H) × H` | `GroupTheory/Coset/{Defs,Basic}`, `Algebra/Group/Pointwise/Set/Basic` |

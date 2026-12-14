@@ -153,6 +153,34 @@ theorem normalClosure_eq_self (H : Subgroup G) [H.Normal] : normalClosure (H : S
 theorem le_normalClosure {H : Subgroup G} : H ≤ normalClosure (H : Set G) :=
   sorry
 
+/-! ### Normal subgroups and the normalizer
+
+`H` is normal exactly when its normalizer is everything, and normal in `K` exactly when
+`K ≤ normalizer H`: the normalizer is the largest subgroup in which `H` is normal. -/
+
+section Normalizer
+
+variable {H K : Subgroup G}
+
+theorem normalizer_eq_top_iff : normalizer (H : Set G) = ⊤ ↔ H.Normal :=
+  sorry
+
+theorem normalizer_eq_top [h : H.Normal] : normalizer (H : Set G) = ⊤ :=
+  sorry
+
+theorem normal_subgroupOf_iff_le_normalizer (h : H ≤ K) :
+    (H.subgroupOf K).Normal ↔ K ≤ normalizer H :=
+  sorry
+
+theorem le_normalizer_of_normal_subgroupOf [hK : (H.subgroupOf K).Normal] (HK : H ≤ K) :
+    K ≤ normalizer H :=
+  sorry
+
+theorem le_normalizer_of_normal [H.Normal] : K ≤ normalizer H :=
+  sorry
+
+end Normalizer
+
 end Subgroup
 
 -- (Mathlib: `Algebra/Group/Subgroup/Ker.lean`, with a direct proof; here through `normal_comap`)

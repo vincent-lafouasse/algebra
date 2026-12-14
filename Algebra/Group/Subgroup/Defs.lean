@@ -58,6 +58,16 @@ theorem ext_iff {H K : Subgroup G} : H = K ↔ ∀ x, x ∈ H ↔ x ∈ K := by
   subst he
   rfl
 
+-- `K` with its carrier replaced by an equal set (to control definitional unfolding)
+protected def copy (K : Subgroup G) (s : Set G) (hs : s = K) : Subgroup G :=
+  sorry
+
+theorem coe_copy (K : Subgroup G) (s : Set G) (hs : s = K) : (K.copy s hs : Set G) = s :=
+  sorry
+
+theorem copy_eq (K : Subgroup G) (s : Set G) (hs : s = K) : K.copy s hs = K :=
+  sorry
+
 /-! ### Membership: the unprimed API -/
 
 section Membership
@@ -95,6 +105,11 @@ theorem mul_mem_cancel_right (h : x ∈ H) : y * x ∈ H ↔ y ∈ H := by
   replace h' := H.mul_mem h' h
   rw [mul_inv_cancel_right] at h'
   exact h'
+
+-- a statement about inverses of elements of `H` is one about elements of `H`
+protected theorem exists_inv_mem_iff_exists_mem (K : Subgroup G) {P : G → Prop} :
+    (∃ x : G, x ∈ K ∧ P x⁻¹) ↔ ∃ x ∈ K, P x :=
+  sorry
 
 end Membership
 
@@ -188,6 +203,26 @@ protected theorem pow_mem (H : Subgroup G) {x : G} (hx : x ∈ H) (n : ℕ) : x 
 protected theorem zpow_mem (H : Subgroup G) {x : G} (hx : x ∈ H) (k : ℤ) : x ^ k ∈ H :=
   sorry
 
+/-! ### The inclusion of a smaller subgroup -/
+
+-- `↥H → ↥K` for `H ≤ K`, as a hom (`coe_inclusion` is the interface)
+def inclusion {H K : Subgroup G} (h : H ≤ K) : H →* K :=
+  sorry
+
+theorem coe_inclusion {H K : Subgroup G} (h : H ≤ K) (a : H) : (inclusion h a : G) = a :=
+  sorry
+
+theorem inclusion_injective {H K : Subgroup G} (h : H ≤ K) : Function.Injective (inclusion h) :=
+  sorry
+
+theorem inclusion_inj {H K : Subgroup G} (h : H ≤ K) {x y : H} :
+    inclusion h x = inclusion h y ↔ x = y :=
+  sorry
+
+theorem subtype_comp_inclusion {H K : Subgroup G} (hH : H ≤ K) :
+    K.subtype.comp (inclusion hH) = H.subtype :=
+  sorry
+
 /-! ### Normal subgroups
 
 `Normal` is a class, so that a quotient `G ⧸ N` can find the proof by itself. Lemmas that
@@ -222,6 +257,42 @@ theorem normal_of_isMulCommutative {G : Type u} [CommGroup G] (H : Subgroup G) :
       rw [mul_comm]
       rw [inv_mul_cancel_left]
       exact hn }
+
+/-! ### The normalizer
+
+`normalizer S`: the `g` whose conjugation `n ↦ g * n * g⁻¹` maps `S` onto itself. It is the
+largest subgroup in which `H` is normal (`normal_subgroupOf_iff_le_normalizer`, in
+`Subgroup/Basic`), and it is everything exactly when `H` is normal (`normalizer_eq_top_iff`). -/
+
+def normalizer (S : Set G) : Subgroup G :=
+  sorry
+
+section Normalizer
+
+variable {H : Subgroup G} {S : Set G} {g : G}
+
+theorem mem_set_normalizer_iff : g ∈ normalizer S ↔ ∀ h, h ∈ S ↔ g * h * g⁻¹ ∈ S :=
+  sorry
+
+theorem mem_set_normalizer_iff'' : g ∈ normalizer S ↔ ∀ h, h ∈ S ↔ g⁻¹ * h * g ∈ S :=
+  sorry
+
+theorem mem_set_normalizer_iff' : g ∈ normalizer S ↔ ∀ h, h * g ∈ S ↔ g * h ∈ S :=
+  sorry
+
+theorem mem_normalizer_iff : g ∈ normalizer H ↔ ∀ h, h ∈ H ↔ g * h * g⁻¹ ∈ H :=
+  sorry
+
+theorem mem_normalizer_iff'' : g ∈ normalizer H ↔ ∀ h : G, h ∈ H ↔ g⁻¹ * h * g ∈ H :=
+  sorry
+
+theorem mem_normalizer_iff' : g ∈ normalizer H ↔ ∀ n, n * g ∈ H ↔ g * n ∈ H :=
+  sorry
+
+theorem le_normalizer : H ≤ normalizer H :=
+  sorry
+
+end Normalizer
 
 end Subgroup
 

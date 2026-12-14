@@ -1,5 +1,7 @@
 import Algebra.Group.Subgroup.Lattice
 import Core.Data.Set.Image
+import Core.Data.Set.Function
+import Algebra.Group.Equiv
 
 /-! # Kernel and range
 
@@ -8,7 +10,7 @@ Mathlib: `Mathlib/Algebra/Group/Subgroup/Ker.lean`.
 The carrier of `f.range` is `Set.range f`, so the set lemmas (`Set.mem_range`, …) apply to it
 through `coe_range`. -/
 
-universe u v
+universe u v w
 
 namespace My
 
@@ -101,6 +103,45 @@ theorem range_eq_top {f : G →* H} : f.range = ⊤ ↔ Function.Surjective f :=
     intro y
     exact h_surj y
 
+theorem mem_range' {f : G →* H} {y : H} : y ∈ f.range ↔ y ∈ Set.range f :=
+  sorry
+
+theorem range_eq_top_of_surjective (f : G →* H) (hf : Function.Surjective f) :
+    f.range = (⊤ : Subgroup H) :=
+  sorry
+
+theorem range_one : (1 : G →* H).range = ⊥ :=
+  sorry
+
+/-! ### Kernel and range of particular homs -/
+
+theorem ker_one : (1 : G →* H).ker = ⊤ :=
+  sorry
+
+theorem ker_id : (MonoidHom.id G).ker = ⊥ :=
+  sorry
+
+-- the kernel is everything exactly for the trivial hom, and so is the range `⊥`
+theorem ker_eq_top_iff {f : G →* H} : f.ker = ⊤ ↔ f = 1 :=
+  sorry
+
+theorem range_eq_bot_iff {f : G →* H} : f.range = ⊥ ↔ f = 1 :=
+  sorry
+
+-- `g ∘ f` is trivial exactly when `f` lands in the kernel of `g`
+theorem range_le_ker_iff {P : Type w} [Group P] (f : G →* H) (g : H →* P) :
+    f.range ≤ g.ker ↔ g.comp f = 1 :=
+  sorry
+
+-- an injective hom after `f` does not change the kernel
+theorem ker_comp_of_injective {P : Type w} [Group P] (f : G →* H) (g : H →* P)
+    (hg : Function.Injective g) : (g.comp f).ker = f.ker :=
+  sorry
+
+theorem ker_mulEquiv_comp {P : Type w} [Group P] (f : G →* H) (iso : H ≃* P) :
+    (iso.toMonoidHom.comp f).ker = f.ker :=
+  sorry
+
 /-! ### Restricting the codomain to the range -/
 
 def rangeRestrict (f : G →* H) : G →* f.range where
@@ -129,6 +170,56 @@ theorem ker_rangeRestrict (f : G →* H) : f.rangeRestrict.ker = f.ker := by
     rw [← coe_rangeRestrict] at h
     exact h |> Eq.symm |> Subtype.ext |> Eq.symm
 
+theorem subtype_comp_rangeRestrict (f : G →* H) : f.range.subtype.comp f.rangeRestrict = f :=
+  sorry
+
+theorem rangeRestrict_injective_iff {f : G →* H} :
+    Function.Injective f.rangeRestrict ↔ Function.Injective f :=
+  sorry
+
+/-! ### An injective hom is an isomorphism onto its range -/
+
+noncomputable def ofInjective {f : G →* H} (hf : Function.Injective f) : G ≃* f.range :=
+  sorry
+
+theorem ofInjective_apply {f : G →* H} (hf : Function.Injective f) {x : G} :
+    (ofInjective hf x : H) = f x :=
+  sorry
+
+/-! ### Where two homs agree
+
+`f.eqLocus g`: the subgroup on which `f` and `g` agree. Two homs that agree on `s` agree on
+`closure s` (`eqOn_closure`). -/
+
+def eqLocus (f g : G →* H) : Subgroup G :=
+  sorry
+
+-- (not in Mathlib, where the definition unfolds)
+theorem mem_eqLocus {f g : G →* H} {x : G} : x ∈ f.eqLocus g ↔ f x = g x :=
+  sorry
+
+theorem eqLocus_same (f : G →* H) : f.eqLocus f = ⊤ :=
+  sorry
+
+theorem eqOn_closure {f g : G →* H} {s : Set G} (h : Set.EqOn f g s) :
+    Set.EqOn f g (Subgroup.closure s) :=
+  sorry
+
+theorem eq_of_eqOn_top {f g : G →* H} (h : Set.EqOn f g (⊤ : Subgroup G)) : f = g :=
+  sorry
+
 end MonoidHom
+
+namespace Subgroup
+
+variable {G : Type u} [Group G]
+
+theorem ker_subtype (H : Subgroup G) : H.subtype.ker = ⊥ :=
+  sorry
+
+theorem range_subtype (H : Subgroup G) : H.subtype.range = H :=
+  sorry
+
+end Subgroup
 
 end My
