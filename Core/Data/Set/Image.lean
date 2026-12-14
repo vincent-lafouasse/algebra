@@ -77,6 +77,7 @@ theorem rangeFactorization_surjective (f : α → β) : Function.Surjective (ran
 /-! ### Monotonicity and the adjunction -/
 
 -- the image is the smallest set whose preimage contains `s`
+-- a barely concealed Galois connection
 theorem image_subset_iff {f : α → β} {s : Set α} {t : Set β} : f '' s ⊆ t ↔ s ⊆ f ⁻¹' t := by
   apply Iff.intro
   · intro h _ h'
