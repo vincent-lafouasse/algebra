@@ -9,6 +9,7 @@ The README only describes the libraries at directory level.
 | `Core/Logic/Function.lean` | injective/surjective/bijective, `surjInv`, `invFun`, `swap` | `Logic/Function/{Defs,Basic}` |
 | `Core/Logic/Function/Conjugate.lean` | `Function.Semiconj`, `Function.Commute` | `Logic/Function/Conjugate` |
 | `Core/Logic/Equiv.lean` | bijections `α ≃ β`, permutations `Equiv.Perm α` | `Logic/Equiv/Defs` |
+| `Core/Logic/Equiv/Set.lean` | `Equiv.image_eq_preimage_symm`: image under `e` = preimage under `e.symm` | `Logic/Equiv/Set` |
 | `Core/Logic/Relation.lean` | `ReflTransGen`, `EqvGen`, `Join`; `Quot.eq` for any relation | `Logic/Relation`, `Data/Quot` |
 | `Core/Basic/Nontrivial/Defs.lean` | `Nontrivial α`: two distinct elements | `Basic/Nontrivial/Defs` |
 | `Core/Basic/Finite/Defs.lean` | `Finite α` (in bijection with some `Fin n`), `Infinite α`, `Set.Finite` | `Basic/Finite/Defs` |

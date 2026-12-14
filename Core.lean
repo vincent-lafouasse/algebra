@@ -8,6 +8,7 @@ import Core.Data.Int.Notation
 import Core.Data.Int
 import Core.Order.Notation
 import Core.Data.Set.Image
+import Core.Logic.Equiv.Set
 import Core.Data.Set.Function
 import Core.Data.Quot
 import Core.Order.Setoid.Basic

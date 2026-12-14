@@ -53,6 +53,7 @@ Live files in the same areas that belong elsewhere, so they don't hold 0 open:
   `Logic/Relation` (`EqvGen`)
 - the Order theme: `Set/Lattice`, `Order/Max`, `Order/Bounds/Defs`, `Order/Disjoint`
 - double cosets: `Group/Pointwise/Set`
+- `Coset` through `Equiv.mulLeft`: `Logic/Equiv/Set`
 - no consumer yet: `Set/Function` (`MapsTo`, `InjOn`, `BijOn`), `Logic/Function/Conjugate`,
   `Setoid/Partition`
 
