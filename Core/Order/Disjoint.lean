@@ -41,8 +41,11 @@ theorem Disjoint.mono {a b c d : α} (h₁ : a ≤ b) (h₂ : c ≤ d) : Disjoin
 theorem Disjoint.mono_left {a b c : α} (h : a ≤ b) : Disjoint b c → Disjoint a c :=
   sorry
 
-theorem Disjoint.mono_right {a b c : α} (h : b ≤ c) : Disjoint a c → Disjoint a b :=
-  sorry
+theorem Disjoint.mono_right {a b c : α} (h : b ≤ c) : Disjoint a c → Disjoint a b := by
+  intro hd
+  rw [@disjoint_comm]
+  rw [@disjoint_comm] at hd
+  exact mono_left h hd
 
 end PartialOrderBot
 
