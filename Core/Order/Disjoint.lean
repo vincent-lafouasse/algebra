@@ -65,8 +65,16 @@ section DistribLatticeBot
 variable [DistribLattice α] [OrderBot α] {a b c : α}
 
 -- disjoint from a join is disjoint from each part
-theorem disjoint_sup_left : Disjoint (a ⊔ b) c ↔ Disjoint a c ∧ Disjoint b c :=
-  sorry
+theorem disjoint_sup_left : Disjoint (a ⊔ b) c ↔ Disjoint a c ∧ Disjoint b c := by
+  apply Iff.intro
+  · intro h
+    sorry
+  · intro ⟨ha, hb⟩
+    rw [@disjoint_iff_inf_le]
+    rw [@disjoint_iff_inf_le] at ha
+    rw [@disjoint_iff_inf_le] at hb
+    rw [@inf_sup_right]
+    exact sup_le ha hb
 
 theorem disjoint_sup_right : Disjoint a (b ⊔ c) ↔ Disjoint a b ∧ Disjoint a c := by
   rw [@disjoint_comm (a := a) (b := b ⊔ c)]
