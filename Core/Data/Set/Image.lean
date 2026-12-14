@@ -116,14 +116,6 @@ theorem image_preimage_eq {f : α → β} (t : Set β) (hf : Function.Surjective
   subst hx
   exact mem_image_of_mem f h
 
-theorem image_subset_preimage_of_inverse {f : α → β} {g : β → α} (h : Function.LeftInverse g f)
-    (s : Set α) : f '' s ⊆ g ⁻¹' s := by
-  rw [@image_subset_iff]
-  intro _ hs
-  rw [@mem_preimage, mem_preimage]
-  rw [h]
-  exact hs
-
 /-! ### Identity and composition -/
 
 theorem preimage_id {s : Set α} : id ⁻¹' s = s :=
@@ -150,6 +142,12 @@ theorem image_comp (g : β → γ) (f : α → β) (s : Set α) : g ∘ f '' s =
 
 theorem preimage_comp {g : β → γ} {f : α → β} {u : Set γ} : g ∘ f ⁻¹' u = f ⁻¹' (g ⁻¹' u) :=
   Set.Subset.antisymm (λ _ => mem_preimage.mp) (λ _ => mem_preimage.mp)
+
+theorem image_subset_preimage_of_inverse {f : α → β} {g : β → α} (h : Function.LeftInverse g f)
+    (s : Set α) : f '' s ⊆ g ⁻¹' s := by
+  have hcomp : g ∘ f = id := Function.RightInverse.id h
+  rw [← @image_subset_iff, ← @image_comp, hcomp, image_id]
+  exact le_refl s
 
 theorem preimage_subset_image_of_inverse {f : α → β} {g : β → α} (h : Function.LeftInverse g f)
     (s : Set β) : f ⁻¹' s ⊆ g '' s := by
