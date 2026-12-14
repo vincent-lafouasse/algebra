@@ -32,7 +32,7 @@ class BooleanAlgebra (α : Type u) extends DistribLattice α, Compl α, SDiff α
 -- (Mathlib: `Order/BooleanAlgebra/Defs.lean`)
 instance (priority := 100) BooleanAlgebra.toBoundedOrder {α : Type u} [BooleanAlgebra α] :
     BoundedOrder α :=
-  { toOrderTop := sorry, toOrderBot := sorry }
+  { toOrderTop := OrderTop.mk λ _ => le_top, toOrderBot := OrderBot.mk λ _ => bot_le }
 
 variable {α : Type u} [BooleanAlgebra α] {x y : α}
 
