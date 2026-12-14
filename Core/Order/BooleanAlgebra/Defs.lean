@@ -89,7 +89,10 @@ theorem codisjoint_iff_compl_le_right : Codisjoint x y ↔ xᶜ ≤ y := by
     rw [top_inf_eq] at h
     exact h
   · intro h a hx hy
-    sorry
+    have hxy : x ⊔ xᶜ≤ x ⊔ y := sup_le_sup_left h x
+    rw [sup_compl_eq_top] at hxy
+    have ha : x ⊔ y ≤ a := sup_le hx hy
+    exact le_trans hxy ha
 
 theorem codisjoint_iff_compl_le_left : Codisjoint x y ↔ yᶜ ≤ x := by
   rw [codisjoint_comm]
