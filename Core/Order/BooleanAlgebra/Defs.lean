@@ -86,11 +86,7 @@ theorem isCompl_compl : IsCompl x xᶜ :=
 
 theorem le_compl_iff_disjoint_right {a b : α} : a ≤ bᶜ ↔ Disjoint a b := by
   apply Iff.intro
-  · intro h x ha hb
-    have hab : a ⊓ b ≤ bᶜ ⊓ b := inf_le_inf_right b h
-    rw [@compl_inf_eq_bot] at hab
-    have hx : x ≤ a ⊓ b := le_inf ha hb
-    exact le_trans hx hab
+  · exact λ h => Disjoint.mono_left h disjoint_compl_left
   · intro hd
     rw [disjoint_iff] at hd
     have h : a ⊓ bᶜ = a := by
