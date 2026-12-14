@@ -72,8 +72,9 @@ theorem le_compl_iff_disjoint_left {a b : α} : a ≤ bᶜ ↔ Disjoint b a := b
 theorem codisjoint_iff_compl_le_right : Codisjoint x y ↔ xᶜ ≤ y :=
   sorry
 
-theorem codisjoint_iff_compl_le_left : Codisjoint x y ↔ yᶜ ≤ x :=
-  sorry
+theorem codisjoint_iff_compl_le_left : Codisjoint x y ↔ yᶜ ≤ x := by
+  rw [codisjoint_comm]
+  exact codisjoint_iff_compl_le_right
 
 -- complements are unique: anything meeting `a` in `⊥` and joining it to `⊤` is `aᶜ`
 -- (Mathlib: `Mathlib/Order/Heyting/Basic.lean`, for Heyting algebras)
