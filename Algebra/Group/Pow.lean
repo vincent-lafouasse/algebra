@@ -92,9 +92,7 @@ protected theorem mul_pow (h : Commute a b) (n : ℕ) : (a * b) ^ n = a ^ n * b 
       (a * b) ^ (n + 1)
       _ = (a * b) ^ n * (a * b) := pow_succ (a * b) n
       _ = a ^ n * b ^ n * (a * b) := by rw [ih]
-      _ = a ^ n * (b ^ n * a) * b := by simp only [mul_assoc]
-      _ = a ^ n * (a * b ^ n) * b := by rw [Commute.eq <| pow_right h n]
-      _ = (a ^ n * a) * (b ^ n * b) := by simp only [mul_assoc]
+      _ = (a ^ n * a) * (b ^ n * b) := Commute.mul_mul_mul_comm (pow_right h n).symm (a ^ n) b
       _ = a ^ (n + 1) * b ^ (n + 1) := by rw [← pow_succ, ← pow_succ]
 
 end Commute
@@ -511,11 +509,7 @@ protected theorem mul_zpow (h : Commute a b) (k : ℤ) : (a * b) ^ k = a ^ k * b
     rw [@zpow_add_one]
     rw [ih]
     rw [@zpow_add_one, @zpow_add_one]
-    calc
-      a ^ ↑n * b ^ ↑n * (a * b)
-      _ = a ^ ↑n * (b ^ ↑n * a) * b := by ac_rfl
-      _ = a ^ ↑n * (a * b ^ ↑n) * b := by rw [Commute.eq <| pow_right h n]
-      _ = a ^ ↑n * a * (b ^ ↑n * b) := by ac_rfl
+    exact Commute.mul_mul_mul_comm (zpow_right h n).symm (a ^ (n : ℤ)) b
   | pred n ih =>
     repeat rw [@zpow_sub_one]
     rw [ih]
@@ -523,10 +517,8 @@ protected theorem mul_zpow (h : Commute a b) (k : ℤ) : (a * b) ^ k = a ^ k * b
     calc
       a ^ (-↑n) * b ^ (-↑n) * (b⁻¹ * a⁻¹)
       _ = a ^ (-↑n) * b ^ (-↑n) * (a⁻¹ * b⁻¹) := by rw [Commute.eq <| inv_inv h]
-      _ = a ^ (-↑n) * (b ^ (-↑n) * a⁻¹) * b⁻¹ := by ac_rfl
-      _ = a ^ (-↑n) * (a⁻¹ * b ^ (-↑n)) * b⁻¹ := by
-        rw [Commute.eq <| zpow_right (inv_left h) (-NatCast.natCast n)]
-      _ = a ^ (-↑n) * a⁻¹ * (b ^ (-↑n) * b⁻¹) := by ac_rfl
+      _ = a ^ (-↑n) * a⁻¹ * (b ^ (-↑n) * b⁻¹) :=
+        Commute.mul_mul_mul_comm (zpow_right (inv_left h) (-↑n)).symm (a ^ (-↑n : ℤ)) b⁻¹
 
 end Commute
 
