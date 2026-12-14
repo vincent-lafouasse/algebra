@@ -155,8 +155,9 @@ variable {α : Type u} {β : Type v} {f : α → β} {g : β → α}
 
 -- a left inverse undoes an image
 -- (Mathlib: `Function.LeftInverse.image_image`, in `Mathlib/Data/Set/Image.lean`)
-theorem LeftInverse.image_image (h : Function.LeftInverse g f) (s : Set α) : g '' (f '' s) = s :=
-  sorry
+theorem LeftInverse.image_image (h : Function.LeftInverse g f) (s : Set α) : g '' (f '' s) = s := by
+  have hcomp : g ∘ f = id := Function.LeftInverse.id h
+  rw [← @Set.image_comp, hcomp, Set.image_id]
 
 end Function
 
