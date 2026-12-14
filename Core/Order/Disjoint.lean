@@ -46,9 +46,8 @@ theorem disjoint_iff_inf_le : Disjoint a b ↔ a ⊓ b ≤ ⊥ := by
   · exact λ h => h inf_le_left inf_le_right
   · exact λ h x ha hb => le_trans (le_inf ha hb) h
 
-theorem disjoint_iff : Disjoint a b ↔ a ⊓ b = ⊥ := by
-  rw [eq_bot_iff]
-  exact disjoint_iff_inf_le
+theorem disjoint_iff : Disjoint a b ↔ a ⊓ b = ⊥ :=
+  Iff.trans disjoint_iff_inf_le eq_bot_iff.symm
 
 end SemilatticeInfBot
 
