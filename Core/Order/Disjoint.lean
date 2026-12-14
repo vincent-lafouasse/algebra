@@ -194,12 +194,14 @@ theorem isCompl_iff [PartialOrder α] [BoundedOrder α] {a b : α} :
   · exact λ ⟨hd, hc⟩ => IsCompl.mk hd hc
 
 protected theorem IsCompl.symm [PartialOrder α] [BoundedOrder α] {x y : α} (h : IsCompl x y) :
-    IsCompl y x where
+    IsCompl y x
+    where
   disjoint := disjoint_comm.mp h.disjoint
   codisjoint := codisjoint_comm.mp h.codisjoint
 
 theorem IsCompl.of_eq [Lattice α] [BoundedOrder α] {x y : α} (h₁ : x ⊓ y = ⊥) (h₂ : x ⊔ y = ⊤) :
-    IsCompl x y where
+    IsCompl x y
+    where
   disjoint := disjoint_iff.mpr h₁
   codisjoint := codisjoint_iff.mpr h₂
 
