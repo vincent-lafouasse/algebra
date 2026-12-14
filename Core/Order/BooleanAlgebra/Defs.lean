@@ -152,8 +152,18 @@ theorem compl_le_iff_compl_le : xᶜ ≤ y ↔ yᶜ ≤ x := by
 
 /-! ### De Morgan -/
 
-theorem compl_sup : (x ⊔ y)ᶜ = xᶜ ⊓ yᶜ :=
-  sorry
+theorem compl_sup : (x ⊔ y)ᶜ = xᶜ ⊓ yᶜ := by
+  apply compl_unique
+  · apply eq_bot_iff.mpr
+    rw [@inf_sup_right]
+    sorry
+  · rw [sup_inf_left]
+    rw [@sup_right_comm]
+    rw [sup_compl_eq_top]
+    rw [top_sup_eq, top_inf_eq]
+    rw [@sup_rotate]
+    rw [sup_compl_eq_top]
+    exact top_sup_eq x
 
 theorem compl_inf : (x ⊓ y)ᶜ = xᶜ ⊔ yᶜ :=
   calc
