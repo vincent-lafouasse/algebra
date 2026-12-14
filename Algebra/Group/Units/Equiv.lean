@@ -30,7 +30,7 @@ theorem mulLeft_symm_apply (a : G) : ((Equiv.mulLeft a).symm : G → G) = (a⁻�
   rfl
 
 theorem mulLeft_symm (a : G) : (Equiv.mulLeft a).symm = Equiv.mulLeft a⁻¹ :=
-  sorry
+  Equiv.ext λ _ => rfl
 
 /-- Right multiplication by `a`, as a permutation of `G`. -/
 protected def mulRight (a : G) : Perm G :=
