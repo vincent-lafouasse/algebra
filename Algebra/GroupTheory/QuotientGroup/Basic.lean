@@ -7,9 +7,9 @@ import Core.Order.Interval.Set.Defs
 
 Mathlib: `Mathlib/GroupTheory/QuotientGroup/Basic.lean`.
 
-A hom `φ : G →* H` that kills `N` factors through `G ⧸ N` (`lift`). With `N = ker φ` the
-factored map is injective (`kerLift`), and onto its range (`rangeKerLift`): so
-`G ⧸ ker φ ≃* range φ`. -/
+A hom `φ : G →* H` that kills `N` factors through `G ⧸ N` (`lift`, in `QuotientGroup/Defs`).
+With `N = ker φ` the factored map is injective (`kerLift`), and onto its range
+(`rangeKerLift`): so `G ⧸ ker φ ≃* range φ`. -/
 
 universe u v
 
@@ -18,35 +18,6 @@ namespace My
 namespace QuotientGroup
 
 variable {G : Type u} {H : Type v} [Group G] [Group H]
-
-/-! ### The universal property -/
-
--- `φ` is constant on the cosets of any `N ≤ ker φ`: the condition for `φ` to descend to `G ⧸ N`
--- (not in Mathlib, where `lift` goes through congruence relations, `Con`).
-theorem eq_of_leftRel_of_le_ker {N : Subgroup G} {φ : G →* H} (HN : N ≤ φ.ker) (a b : G)
-    (h : leftRel N a b) : φ a = φ b := by
-  replace h : a⁻¹ * b ∈ φ.ker := HN h
-  rw [← MonoidHom.eq_iff] at h
-  exact h.symm
-
-def lift (N : Subgroup G) [N.Normal] (φ : G →* H) (HN : N ≤ φ.ker) : G ⧸ N →* H := by
-  let f : G ⧸ N → H := Quotient.lift φ.toFun <| eq_of_leftRel_of_le_ker HN
-  apply MonoidHom.mk' f
-  intro qa qb
-  induction qa using QuotientGroup.induction_on with
-  | h a => ?_
-  induction qb using QuotientGroup.induction_on with
-  | h b => ?_
-  rw [← @mk_mul]
-  show
-    Quotient.lift φ _ (Quotient.mk _ (a * b)) =
-      Quotient.lift φ _ (Quotient.mk _ a) * Quotient.lift φ _ (Quotient.mk _ b)
-  repeat rw [Quotient.lift_mk]
-  exact φ.map_mul' a b
-
-theorem lift_mk (N : Subgroup G) [N.Normal] {φ : G →* H} (HN : N ≤ φ.ker) (g : G) :
-    lift N φ HN g = φ g :=
-  rfl
 
 /-! ### Through the kernel -/
 
@@ -132,24 +103,6 @@ theorem quotientKerEquivOfRightInverse_apply (ψ : H → G) (hφ : Function.Righ
 theorem quotientKerEquivOfRightInverse_symm_apply (ψ : H → G) (hφ : Function.RightInverse ψ φ)
     (a : H) : (quotientKerEquivOfRightInverse φ ψ hφ).symm a = (ψ a : G ⧸ φ.ker) :=
   sorry
-
-/-! ### Maps between quotients
-
-(Mathlib: `Mathlib/GroupTheory/QuotientGroup/Defs.lean`.) A hom `f : G →* H` that sends `N`
-into `K` induces `G ⧸ N →* H ⧸ K`: `lift` applied to `G → H → H ⧸ K`. -/
-
-section Map
-
-variable {G : Type u} {H : Type v} [Group G] [Group H] (N : Subgroup G) [N.Normal]
-
-def map (K : Subgroup H) [K.Normal] (f : G →* H) (h : N ≤ K.comap f) : G ⧸ N →* H ⧸ K :=
-  sorry
-
-theorem map_mk (K : Subgroup H) [K.Normal] (f : G →* H) (h : N ≤ K.comap f) (x : G) :
-    map N K f h x = (f x : H ⧸ K) :=
-  sorry
-
-end Map
 
 /-! ### The second isomorphism theorem
 

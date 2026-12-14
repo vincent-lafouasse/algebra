@@ -7,7 +7,11 @@ Mathlib: `Mathlib/GroupTheory/QuotientGroup/Defs.lean`.
 
 `G ⧸ H` itself, for any subgroup, is in `Algebra/GroupTheory/Coset.lean` (as in Mathlib's
 `Coset/Defs`): the set of left cosets, with `QuotientGroup.mk`, `eq` and `induction_on`. This file
-adds the group structure when `N` is normal: `↑a * ↑b := ↑(a * b)` is then well defined. -/
+adds the group structure when `N` is normal: `↑a * ↑b := ↑(a * b)` is then well defined.
+
+Then the homs out of `G ⧸ N`: a hom killing `N` factors through it (`lift`), a hom sending
+`N` into `K` induces `G ⧸ N →* H ⧸ K` (`map`), and an isomorphism carrying `G'` onto `H'`
+induces `G ⧸ G' ≃* H ⧸ H'` (`congr`). -/
 
 universe u v w
 
@@ -169,6 +173,150 @@ theorem ker_mk' : (mk' N).ker = N := by
 theorem ker_le_range_iff {H : Type v} {I : Type w} [Group H] [Group I] (f : G →* H) [f.range.Normal]
     (g : H →* I) : g.ker ≤ f.range ↔ (mk' f.range).comp g.ker.subtype = 1 :=
   sorry
+
+/-! ### Homs out of `G ⧸ N` -/
+
+section Lift
+
+variable {G : Type u} {H : Type v} [Group G] [Group H]
+
+-- `φ` is constant on the cosets of any `N ≤ ker φ`: the condition for `φ` to descend to `G ⧸ N`
+-- (not in Mathlib, where `lift` goes through congruence relations, `Con`).
+theorem eq_of_leftRel_of_le_ker {N : Subgroup G} {φ : G →* H} (HN : N ≤ φ.ker) (a b : G)
+    (h : leftRel N a b) : φ a = φ b := by
+  replace h : a⁻¹ * b ∈ φ.ker := HN h
+  rw [← MonoidHom.eq_iff] at h
+  exact h.symm
+
+def lift (N : Subgroup G) [N.Normal] (φ : G →* H) (HN : N ≤ φ.ker) : G ⧸ N →* H := by
+  let f : G ⧸ N → H := Quotient.lift φ.toFun <| eq_of_leftRel_of_le_ker HN
+  apply MonoidHom.mk' f
+  intro qa qb
+  induction qa using QuotientGroup.induction_on with
+  | h a => ?_
+  induction qb using QuotientGroup.induction_on with
+  | h b => ?_
+  rw [← @mk_mul]
+  show
+    Quotient.lift φ _ (Quotient.mk _ (a * b)) =
+      Quotient.lift φ _ (Quotient.mk _ a) * Quotient.lift φ _ (Quotient.mk _ b)
+  repeat rw [Quotient.lift_mk]
+  exact φ.map_mul' a b
+
+theorem lift_mk (N : Subgroup G) [N.Normal] {φ : G →* H} (HN : N ≤ φ.ker) (g : G) :
+    lift N φ HN g = φ g :=
+  rfl
+
+theorem lift_mk' (N : Subgroup G) [N.Normal] {φ : G →* H} (HN : N ≤ φ.ker) (g : G) :
+    lift N φ HN (mk g : G ⧸ N) = φ g :=
+  sorry
+
+theorem lift_comp_mk' (N : Subgroup G) [N.Normal] (φ : G →* H) (HN : N ≤ φ.ker) :
+    (QuotientGroup.lift N φ HN).comp (QuotientGroup.mk' N) = φ :=
+  sorry
+
+theorem lift_surjective_of_surjective (N : Subgroup G) [N.Normal] (φ : G →* H)
+    (hφ : Function.Surjective φ) (HN : N ≤ φ.ker) : Function.Surjective (QuotientGroup.lift N φ HN) :=
+  sorry
+
+-- the kernel of the lift is the image of `ker φ`; the lift is injective iff `N = ker φ`
+theorem ker_lift (N : Subgroup G) [N.Normal] (φ : G →* H) (HN : N ≤ φ.ker) :
+    (QuotientGroup.lift N φ HN).ker = Subgroup.map (QuotientGroup.mk' N) φ.ker :=
+  sorry
+
+theorem injective_lift_iff (N : Subgroup G) [N.Normal] (φ : G →* H) (HN : N ≤ φ.ker) :
+    Function.Injective (QuotientGroup.lift N φ HN) ↔ N = φ.ker :=
+  sorry
+
+end Lift
+
+/-! ### Maps between quotients
+
+A hom `f : G →* H` that sends `N`
+into `K` induces `G ⧸ N →* H ⧸ K`: `lift` applied to `G → H → H ⧸ K`. -/
+
+section Map
+
+variable {G : Type u} {H : Type v} [Group G] [Group H] (N : Subgroup G) [N.Normal]
+
+def map (K : Subgroup H) [K.Normal] (f : G →* H) (h : N ≤ K.comap f) : G ⧸ N →* H ⧸ K :=
+  sorry
+
+theorem map_mk (K : Subgroup H) [K.Normal] (f : G →* H) (h : N ≤ K.comap f) (x : G) :
+    map N K f h x = (f x : H ⧸ K) :=
+  sorry
+
+theorem map_mk' (M : Subgroup H) [M.Normal] (f : G →* H) (h : N ≤ M.comap f) (x : G) :
+    map N M f h (mk' _ x) = (f x : H ⧸ M) :=
+  sorry
+
+theorem map_surjective_of_surjective (M : Subgroup H) [M.Normal] (f : G →* H)
+    (hf : Function.Surjective (mk ∘ f : G → H ⧸ M)) (h : N ≤ M.comap f) :
+    Function.Surjective (map N M f h) :=
+  sorry
+
+theorem ker_map (M : Subgroup H) [M.Normal] (f : G →* H) (h : N ≤ Subgroup.comap f M) :
+    (map N M f h).ker = Subgroup.map (mk' N) (M.comap f) :=
+  sorry
+
+theorem map_injective_iff (M : Subgroup H) [M.Normal] (f : G →* H) (h : N ≤ M.comap f) :
+    Function.Injective (map N M f h) ↔ M.comap f ≤ N :=
+  sorry
+
+-- (Mathlib: `h` defaults to `(Subgroup.comap_id N).le`; here it is passed)
+theorem map_id_apply (h : N ≤ Subgroup.comap (MonoidHom.id _) N) (x : G ⧸ N) :
+    map N N (MonoidHom.id _) h x = x :=
+  sorry
+
+theorem map_id (h : N ≤ Subgroup.comap (MonoidHom.id _) N) :
+    map N N (MonoidHom.id _) h = MonoidHom.id _ :=
+  sorry
+
+-- (Mathlib: `hgf` defaults to the composite of `hf` and `hg`; here it is passed)
+theorem map_map {I : Type w} [Group I] (M : Subgroup H) (O : Subgroup I) [M.Normal] [O.Normal]
+    (f : G →* H) (g : H →* I) (hf : N ≤ Subgroup.comap f M) (hg : M ≤ Subgroup.comap g O)
+    (hgf : N ≤ Subgroup.comap (g.comp f) O) (x : G ⧸ N) :
+    map M O g hg (map N M f hf x) = map N O (g.comp f) hgf x :=
+  sorry
+
+theorem map_comp_map {I : Type w} [Group I] (M : Subgroup H) (O : Subgroup I) [M.Normal]
+    [O.Normal] (f : G →* H) (g : H →* I) (hf : N ≤ Subgroup.comap f M)
+    (hg : M ≤ Subgroup.comap g O) (hgf : N ≤ Subgroup.comap (g.comp f) O) :
+    (map M O g hg).comp (map N M f hf) = map N O (g.comp f) hgf :=
+  sorry
+
+end Map
+
+/-! ### Isomorphic quotients
+
+An isomorphism `e : G ≃* H` carrying `G'` onto `H'` induces `G ⧸ G' ≃* H ⧸ H'`. -/
+
+section congr
+
+variable {G : Type u} {H : Type v} [Group G] [Group H]
+variable (G' : Subgroup G) (H' : Subgroup H) [Subgroup.Normal G'] [Subgroup.Normal H']
+
+def congr (e : G ≃* H) (he : G'.map e.toMonoidHom = H') : G ⧸ G' ≃* H ⧸ H' :=
+  sorry
+
+theorem congr_mk (e : G ≃* H) (he : G'.map e.toMonoidHom = H') (x : G) :
+    congr G' H' e he (mk x) = (e x : H ⧸ H') :=
+  sorry
+
+theorem congr_mk' (e : G ≃* H) (he : G'.map e.toMonoidHom = H') (x : G) :
+    congr G' H' e he (mk' G' x) = mk' H' (e x) :=
+  sorry
+
+theorem congr_apply (e : G ≃* H) (he : G'.map e.toMonoidHom = H') (x : G) :
+    congr G' H' e he x = mk' H' (e x) :=
+  sorry
+
+-- (Mathlib: `he` defaults to `Subgroup.map_id G'`; here it is passed)
+theorem congr_refl (he : G'.map (MulEquiv.refl G).toMonoidHom = G') :
+    congr G' G' (MulEquiv.refl G) he = MulEquiv.refl (G ⧸ G') :=
+  sorry
+
+end congr
 
 end QuotientGroup
 
