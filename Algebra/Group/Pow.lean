@@ -343,27 +343,12 @@ theorem zpow_add_one (g : G) (k : ℤ) : g ^ (k + 1) = g ^ k * g := by
     rw [@eq_inv_mul_iff_mul_eq, @mul_inv_eq_iff_eq_mul]
 
 -- Mathlib: `Algebra/Group/Basic.lean`
-theorem zpow_sub_one (g : G) (k : ℤ) : g ^ (k - 1) = g ^ k * g⁻¹ := by
-  match k with
-  | .ofNat 0 =>
-    show g ^ (Int.negSucc 0) = g ^ 0 * g⁻¹
-    rw [@zpow_negSucc]
-    show (g ^ 1)⁻¹ = g ^ (0 : ℤ) * g⁻¹
-    rw [@pow_one, @zpow_zero, @one_mul]
-  | .ofNat (n + 1) =>
-    show g ^ (n + (1 : ℕ) - (1 : ℤ)) = g ^ (n + 1 : ℕ) * g⁻¹
-    rw [Int.natCast_one]
-    rw [Int.add_sub_cancel]
-    rw [@pow_succ]
-    exact eq_mul_inv_of_mul_eq rfl
-  | .negSucc n =>
-    show g ^ (Int.negSucc (n + 1 : ℕ)) = g ^ Int.negSucc n * g⁻¹
-    rw [zpow_negSucc, zpow_negSucc]
-    rw [@pow_add, @pow_add, @pow_one, @mul_inv_rev]
-    rw [Commute.eq]
-    rw [@Commute.inv_inv_iff]
-    rw [← @pow_succ]
-    exact Commute.self_pow g (n + (1 : ℕ))
+theorem zpow_sub_one (g : G) (k : ℤ) : g ^ (k - 1) = g ^ k * g⁻¹ :=
+  calc
+    g ^ (k - 1)
+    _ = g ^ (k - 1) * g * g⁻¹ := mul_inv_cancel_right (g ^ (k - 1)) g |> Eq.symm
+    _ = g ^ (k - 1 + 1) * g⁻¹ := by rw [zpow_add_one]
+    _ = g ^ k * g⁻¹ := by rw [Int.sub_add_cancel]
 
 -- Mathlib: `Algebra/Group/Basic.lean`
 theorem zpow_add (g : G) (k l : ℤ) : g ^ (k + l) = g ^ k * g ^ l := by
