@@ -392,6 +392,8 @@ avoids it with algebraic lattices (`Applications`).
   constant dictionary and `addDecl` it; generate names (`mul_one` → `add_zero`, plus overrides);
   the attribute and a persistent environment extension; argument reorders (`x ^ n` ↔ `n • x`);
   classes and structures (`AddMonoid` from `Monoid`); constants left untranslated.
+  - ⇒ `DivInvMonoid` ·, then `Group/Pow` is split into Mathlib's files (`Group/Monoid`,
+    `…/DivInvMonoid`, `…/Basic`, `…/Commute/Defs`, `…/Commute/Basic`), as its comments record.
 - **`to_dual`** (·): Mathlib's order-duality twin of `to_additive` (same machinery): `sup` ↔ `inf`,
   `⊤` ↔ `⊥`, `≤` flipped (a reorder on `LE.le`). Names mostly given explicitly
   (`le_sup_left` ↔ `inf_le_left`), plus self-dual and existing pairs. Alternative without
