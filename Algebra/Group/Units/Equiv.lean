@@ -33,17 +33,20 @@ theorem mulLeft_symm (a : G) : (Equiv.mulLeft a).symm = Equiv.mulLeft a⁻¹ :=
   Equiv.ext λ _ => rfl
 
 /-- Right multiplication by `a`, as a permutation of `G`. -/
-protected def mulRight (a : G) : Perm G :=
-  sorry
+protected def mulRight (a : G) : Perm G where
+  toFun := (· * a)
+  invFun := (· * a⁻¹)
+  left_inv _x := Eq.symm <| eq_mul_inv_of_mul_eq rfl
+  right_inv x := inv_mul_cancel_right x a
 
 theorem coe_mulRight (a : G) : ((Equiv.mulRight a : Perm G) : G → G) = (· * a) :=
-  sorry
+  rfl
 
 theorem mulRight_symm (a : G) : (Equiv.mulRight a).symm = Equiv.mulRight a⁻¹ :=
-  sorry
+  Equiv.ext λ _ => rfl
 
 theorem mulRight_symm_apply (a : G) : ((Equiv.mulRight a).symm : G → G) = (· * a⁻¹) :=
-  sorry
+  rfl
 
 end Equiv
 
