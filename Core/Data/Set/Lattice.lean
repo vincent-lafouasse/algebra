@@ -140,12 +140,6 @@ theorem mem_compl {s : Set α} {x : α} (h : x ∉ s) : x ∈ sᶜ :=
 theorem notMem_compl_iff {s : Set α} {x : α} : x ∉ sᶜ ↔ x ∈ s :=
   Iff.intro Classical.byContradiction λ h hc => hc h
 
-theorem compl_involutive : Function.Involutive (compl : Set α → Set α) := λ _s =>
-  Set.ext λ _x => notMem_compl_iff
-
-theorem compl_injective : Function.Injective (compl : Set α → Set α) :=
-  Function.Involutive.injective compl_involutive
-
 theorem inter_compl_self (s : Set α) : s ∩ sᶜ = ∅ :=
   inf_compl_eq_bot
 
