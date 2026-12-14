@@ -186,8 +186,15 @@ variable [DistribLattice α] [BoundedOrder α] {a b c : α}
 
 -- disjoint from `b`, and `b` codisjoint with `c`: then below `c`
 -- (Mathlib: section `DistribLattice`)
-theorem Disjoint.le_of_codisjoint (hab : Disjoint a b) (hbc : Codisjoint b c) : a ≤ c :=
-  sorry
+theorem Disjoint.le_of_codisjoint (hab : Disjoint a b) (hbc : Codisjoint b c) : a ≤ c := by
+  rw [disjoint_iff] at hab
+  rw [codisjoint_iff] at hbc
+  rw [Eq.symm (inf_top_eq a)]
+  rw [← hbc]
+  rw [@inf_sup_left]
+  rw [hab]
+  rw [bot_sup_eq]
+  exact inf_le_right
 
 end DistribLatticeBounded
 
