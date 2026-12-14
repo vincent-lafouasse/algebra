@@ -147,19 +147,16 @@ theorem compl_injective : Function.Injective (compl : Set α → Set α) :=
   Function.Involutive.injective compl_involutive
 
 theorem inter_compl_self (s : Set α) : s ∩ sᶜ = ∅ :=
-  Subset.antisymm (λ _ ⟨h, hc⟩ => hc h) <| empty_subset (s ∩ sᶜ)
+  inf_compl_eq_bot
 
-theorem compl_inter_self (s : Set α) : sᶜ ∩ s = ∅ := by
-  rw [inter_comm]
-  exact inter_compl_self s
+theorem compl_inter_self (s : Set α) : sᶜ ∩ s = ∅ :=
+  compl_inf_eq_bot
 
 theorem compl_empty : (∅ : Set α)ᶜ = univ :=
-  Subset.antisymm (subset_univ ∅ᶜ) λ x _ h => (mem_empty_iff_false x).mp h
+  compl_bot
 
-theorem compl_univ : (univ : Set α)ᶜ = ∅ := by
-  have h : (∅ : Set α)ᶜᶜ = univᶜ := congrArg compl compl_empty
-  rw [compl_involutive ∅] at h
-  exact Eq.symm h
+theorem compl_univ : (univ : Set α)ᶜ = ∅ :=
+  compl_top
 
 -- De Morgan, for sets
 theorem compl_union (s t : Set α) : (s ∪ t)ᶜ = sᶜ ∩ tᶜ :=
