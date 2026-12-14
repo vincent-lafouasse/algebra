@@ -84,24 +84,38 @@ theorem sSup_eq_sUnion (S : Set (Set α)) : sSup S = ⋃₀ S :=
 theorem sInf_eq_sInter (S : Set (Set α)) : sInf S = ⋂₀ S :=
   rfl
 
-instance : CompleteLattice (Set α) where
+instance : Lattice (Set α) where
   le_sup_left := sorry
   le_sup_right := sorry
   sup_le := sorry
   inf_le_left := sorry
   inf_le_right := sorry
   le_inf := sorry
+
+instance : OrderTop (Set α) where
+  le_top := sorry
+
+instance : OrderBot (Set α) where
+  bot_le := sorry
+
+instance : CompleteLattice (Set α) where
   le_sSup := sorry
   sSup_le := sorry
   sInf_le := sorry
   le_sInf := sorry
-  le_top := sorry
-  bot_le := sorry
+
+instance : DistribLattice (Set α) where
+  le_sup_inf := sorry
 
 /-! ### Complements -/
 
 instance : Compl (Set α) where
   compl s := {x | x ∉ s}
+
+instance : BooleanAlgebra (Set α) where
+  inf_compl_le_bot := sorry
+  top_le_sup_compl := sorry
+  sdiff_eq := sorry
 
 theorem compl_def (s : Set α) : sᶜ = {x | x ∉ s} :=
   rfl
@@ -143,12 +157,6 @@ theorem compl_union (s t : Set α) : (s ∪ t)ᶜ = sᶜ ∩ tᶜ :=
 
 theorem compl_inter (s t : Set α) : (s ∩ t)ᶜ = sᶜ ∪ tᶜ :=
   sorry
-
-instance : BooleanAlgebra (Set α) where
-  le_sup_inf := sorry
-  inf_compl_le_bot := sorry
-  top_le_sup_compl := sorry
-  sdiff_eq := sorry
 
 end Set
 
