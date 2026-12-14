@@ -66,8 +66,8 @@ theorem empty_notMem_classes {r : Setoid α} : ∅ ∉ classes r :=
 theorem classes_eqv_classes {r : Setoid α} (a : α) : ∃! b ∈ classes r, a ∈ b :=
   sorry
 
-theorem eq_of_mem_classes {r : Setoid α} {x : α} {b : Set α} (hc : b ∈ classes r)
-    (hb : x ∈ b) {b' : Set α} (hc' : b' ∈ classes r) (hb' : x ∈ b') : b = b' :=
+theorem eq_of_mem_classes {r : Setoid α} {x : α} {b : Set α} (hc : b ∈ classes r) (hb : x ∈ b)
+    {b' : Set α} (hc' : b' ∈ classes r) (hb' : x ∈ b') : b = b' :=
   sorry
 
 /-! ### Partitions -/

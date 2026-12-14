@@ -23,7 +23,6 @@ namespace My
 namespace Set
 
 variable {α : Type u} {β : Type v} {γ : Type w}
-
 variable {f : α → β} {g : β → γ}
 
 def image (f : α → β) (s : Set α) : Set β :=
@@ -87,8 +86,7 @@ theorem image_subset_iff {s : Set α} {t : Set β} : f '' s ⊆ t ↔ s ⊆ f �
     subst hfx
     exact h hxs
 
-theorem preimage_subset_iff {s : Set α} {t : Set β} :
-    f ⁻¹' t ⊆ s ↔ ∀ (a : α), f a ∈ t → a ∈ s := by
+theorem preimage_subset_iff {s : Set α} {t : Set β} : f ⁻¹' t ⊆ s ↔ ∀ (a : α), f a ∈ t → a ∈ s := by
   apply Iff.intro
   · exact λ h x hfx => h <| mem_preimage.mpr hfx
   · exact λ h x hx => h x hx
@@ -108,16 +106,14 @@ theorem preimage_mono {s t : Set β} (h : s ⊆ t) : f ⁻¹' s ⊆ f ⁻¹' t :
   exact Subset.trans (image_preimage_subset f s) h
 
 -- the two inclusions above become equalities under the right hypothesis on `f`.
-theorem preimage_image_eq (s : Set α) (hf : Function.Injective f) :
-    f ⁻¹' (f '' s) = s := by
+theorem preimage_image_eq (s : Set α) (hf : Function.Injective f) : f ⁻¹' (f '' s) = s := by
   refine Subset.antisymm ?_ (subset_preimage_image f s)
   intro x ⟨x', ⟨h, he⟩⟩
   replace he := hf he
   subst he
   exact h
 
-theorem image_preimage_eq (t : Set β) (hf : Function.Surjective f) :
-    f '' (f ⁻¹' t) = t := by
+theorem image_preimage_eq (t : Set β) (hf : Function.Surjective f) : f '' (f ⁻¹' t) = t := by
   refine Subset.antisymm (image_preimage_subset f t) ?_
   intro y h
   obtain ⟨x, hx⟩ := hf y
@@ -167,17 +163,16 @@ end Function
 namespace Set
 
 variable {α : Type u} {β : Type v} {γ : Type w}
-
 variable {f : α → β} {g : β → α}
 
-theorem image_subset_preimage_of_inverse (h : Function.LeftInverse g f)
-    (s : Set α) : f '' s ⊆ g ⁻¹' s := by
+theorem image_subset_preimage_of_inverse (h : Function.LeftInverse g f) (s : Set α) :
+    f '' s ⊆ g ⁻¹' s := by
   have hcomp : g ∘ f = id := Function.LeftInverse.id h
   rw [← @image_subset_iff, ← @image_comp, hcomp, image_id]
   exact le_refl s
 
-theorem preimage_subset_image_of_inverse (h : Function.LeftInverse g f)
-    (s : Set β) : f ⁻¹' s ⊆ g '' s := by
+theorem preimage_subset_image_of_inverse (h : Function.LeftInverse g f) (s : Set β) :
+    f ⁻¹' s ⊆ g '' s := by
   have hcomp : g ∘ f = id := Function.RightInverse.id h
   replace h : f ⁻¹' s = g '' (f '' (f ⁻¹' s)) := by rw [← @image_comp, hcomp, image_id]
   have h' : g '' (f '' (f ⁻¹' s)) ⊆ g '' s := image_mono (f := g) <| image_preimage_subset f s
@@ -242,8 +237,7 @@ theorem image_union (f : α → β) (s t : Set α) : f '' (s ∪ t) = f '' s ∪
 theorem image_inter_subset (f : α → β) (s t : Set α) : f '' (s ∩ t) ⊆ f '' s ∩ f '' t :=
   λ _ ⟨x, ⟨⟨hs, ht⟩, hf⟩⟩ => ⟨⟨x, ⟨hs, hf⟩⟩, ⟨x, ⟨ht, hf⟩⟩⟩
 
-theorem image_inter {s t : Set α} (hf : Function.Injective f) :
-    f '' (s ∩ t) = f '' s ∩ f '' t := by
+theorem image_inter {s t : Set α} (hf : Function.Injective f) : f '' (s ∩ t) = f '' s ∩ f '' t := by
   refine Set.Subset.antisymm (image_inter_subset f s t) ?_
   intro y ⟨⟨x, ⟨hs, hfx⟩⟩, ⟨x', ⟨ht, hfx'⟩⟩⟩
   have he := hf (Eq.trans hfx hfx'.symm)
