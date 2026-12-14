@@ -33,7 +33,7 @@ The README only describes the libraries at directory level.
 | `Core/Order/Hom/Basic.lean` | order isomorphisms `α ≃o β`, order homs `α →o β`, the order on subtypes, `Set.Ici`, `Set.Icc` | `Order/Hom/Basic`, `Order/Basic`, `Order/Interval/Set/Defs` |
 | `Core/Order/BoundedOrder.lean` | `OrderTop`, `OrderBot`, `BoundedOrder`, `le_top`, `bot_le`, `inf_top_eq`, `sup_bot_eq`, … | `Order/BoundedOrder/Basic`, `Order/BoundedOrder/Lattice` |
 | `Core/Order/Lattice.lean` | `SemilatticeSup`, `SemilatticeInf`, `Lattice`, `DistribLattice` | `Order/Defs/Lattice` |
-| `Core/Order/BooleanAlgebra/Defs.lean` | `GeneralizedBooleanAlgebra`, `BooleanAlgebra`: complements `xᶜ`, De Morgan | `Order/BooleanAlgebra/{Defs,Basic}`, `Order/Heyting/Basic` |
+| `Core/Order/BooleanAlgebra/Defs.lean` | `GeneralizedBooleanAlgebra`, `BooleanAlgebra`: complements `xᶜ`, `isCompl_compl`, De Morgan | `Order/BooleanAlgebra/{Defs,Basic}`, `Order/Heyting/Basic` |
 | `Core/Order/CompleteLattice/Defs.lean` | `sSup`, `sInf`, `CompleteLattice` | `Order/SetNotation`, `Order/CompleteLattice/Defs` |
 | `Core/Order/Max.lean` | `IsMax`, `IsTop`, `Maximal` | `Order/Max`, `Order/Minimal` |
 | `Core/Order/Antichain.lean` | `IsAntichain r s`: pairwise unrelated; maximal elements form an antichain | `Order/Antichain` |
@@ -42,7 +42,7 @@ The README only describes the libraries at directory level.
 | `Core/Order/Nat.lean` | `Nat` as a `LinearOrder` | `Data/Nat/Basic` |
 | `Core/Order/Int.lean` | `Int` as a `LinearOrder` | `Data/Int/Order/Basic` |
 | `Core/Order/Bounds/Defs.lean` | `upperBounds`, `BddAbove`, `IsLeast`, `IsLUB` and duals | `Order/Bounds/{Defs,Basic}` |
-| `Core/Order/Disjoint.lean` | `Disjoint a b`, `Codisjoint a b`, `disjoint_iff`, `codisjoint_iff`, `Disjoint.mono`, `disjoint_sup_left` and duals | `Order/Disjoint` |
+| `Core/Order/Disjoint.lean` | `Disjoint a b`, `Codisjoint a b`, `disjoint_iff`, `codisjoint_iff`, `Disjoint.mono`, `disjoint_sup_left` and duals, `IsCompl` | `Order/Disjoint` |
 | `Core/Order/Setoid/Basic.lean` | `Setoid.ker f`, the first isomorphism theorem for sets | `Order/Setoid/Basic` |
 | `Core/Order/Setoid/Partition.lean` | equivalence relations are partitions: `classes`, `mkClasses`, `IsPartition` | `Order/Setoid/Partition` |
 | `Core/SetTheory/Cardinal/Finite.lean` | `Nat.card α`: the number of elements, `0` if infinite; without `Cardinal` | `SetTheory/Cardinal/Finite` |

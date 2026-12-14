@@ -29,6 +29,10 @@ class BooleanAlgebra (α : Type u) extends DistribLattice α, Compl α, SDiff α
   protected top_le_sup_compl : ∀ x : α, ⊤ ≤ x ⊔ xᶜ
   protected sdiff_eq : ∀ x y : α, x \ y = x ⊓ yᶜ
 
+-- (Mathlib: `Order/BooleanAlgebra/Defs.lean`)
+instance (priority := 100) BooleanAlgebra.toBoundedOrder {α : Type u} [BooleanAlgebra α] : BoundedOrder α :=
+  { toOrderTop := sorry, toOrderBot := sorry }
+
 variable {α : Type u} [BooleanAlgebra α] {x y : α}
 
 /-! ### The complement laws -/
@@ -49,6 +53,25 @@ theorem compl_sup_eq_top : xᶜ ⊔ x = ⊤ := by
 
 theorem sdiff_eq : x \ y = x ⊓ yᶜ :=
   BooleanAlgebra.sdiff_eq x y
+
+/-! ### `x` and `xᶜ` are complements
+
+Proved here straight from the two axioms: `Disjoint x xᶜ` is `inf_compl_le_bot`
+(non-contradiction), `Codisjoint x xᶜ` is `top_le_sup_compl` (excluded middle). In Mathlib
+`disjoint_compl_left`/`_right` hold in any Heyting algebra (`Mathlib/Order/Heyting/Basic.lean`),
+and the codisjoint half is the co-Heyting `codisjoint_hnot_left`/`_right`, with `￢x = xᶜ` in a
+Boolean algebra. Once Heyting and co-Heyting algebras are in, these become instances of those
+lemmas. -/
+
+theorem disjoint_compl_left : Disjoint xᶜ x :=
+  sorry
+
+theorem disjoint_compl_right : Disjoint x xᶜ :=
+  sorry
+
+-- (Mathlib: in `Order/BooleanAlgebra/Basic.lean`)
+theorem isCompl_compl : IsCompl x xᶜ :=
+  sorry
 
 /-! ### Below and above a complement
 

@@ -180,4 +180,15 @@ theorem Codisjoint.inf_right (hb : Codisjoint a b) (hc : Codisjoint a c) : Codis
 
 end DistribLatticeTop
 
+/-! ### Complements -/
+
+-- `x` and `y` are complements: disjoint and codisjoint
+structure IsCompl [PartialOrder α] [BoundedOrder α] (x y : α) : Prop where
+  protected disjoint : Disjoint x y
+  protected codisjoint : Codisjoint x y
+
+theorem isCompl_iff [PartialOrder α] [BoundedOrder α] {a b : α} :
+    IsCompl a b ↔ Disjoint a b ∧ Codisjoint a b :=
+  sorry
+
 end My
