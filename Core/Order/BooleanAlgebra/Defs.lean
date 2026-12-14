@@ -132,8 +132,11 @@ theorem compl_inj_iff : xᶜ = yᶜ ↔ x = y := by
   exact λ h => compl_injective h
   exact λ h => congrArg compl h
 
-theorem compl_le_compl (h : x ≤ y) : yᶜ ≤ xᶜ :=
-  sorry
+theorem compl_le_compl (h : x ≤ y) : yᶜ ≤ xᶜ := by
+  rw [@le_compl_iff_disjoint_left]
+  rw [← @le_compl_iff_disjoint_right]
+  rw [@compl_compl]
+  exact h
 
 theorem compl_le_compl_iff_le : yᶜ ≤ xᶜ ↔ x ≤ y := by
   refine Iff.intro ?_ compl_le_compl
