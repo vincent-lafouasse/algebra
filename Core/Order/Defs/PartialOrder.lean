@@ -65,11 +65,15 @@ theorem le_of_lt (hab : a < b) : a ≤ b :=
 theorem not_le_of_gt (hab : a < b) : ¬b ≤ a :=
   And.right (lt_iff_le_not_ge.mp hab)
 
-theorem not_lt_of_ge (hab : a ≤ b) : ¬b < a :=
-  sorry
+theorem not_lt_of_ge (hab : a ≤ b) : ¬b < a := by
+  intro hba
+  obtain ⟨_, h⟩ := lt_iff_le_not_ge.mp hba
+  exact h hab
 
-theorem lt_irrefl (a : α) : ¬a < a :=
-  sorry
+theorem lt_irrefl (a : α) : ¬a < a := by
+  intro h
+  obtain ⟨h, not_h⟩ := lt_iff_le_not_ge.mp h
+  exact not_h h
 
 theorem lt_of_lt_of_le (hab : a < b) (hbc : b ≤ c) : a < c :=
   sorry
