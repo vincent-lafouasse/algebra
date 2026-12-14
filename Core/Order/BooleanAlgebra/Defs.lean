@@ -189,12 +189,9 @@ instance (priority := 100) BooleanAlgebra.toGeneralizedBooleanAlgebra : Generali
     rw [@sup_compl_eq_top]
     rw [inf_top_eq]
   inf_inf_sdiff a b := by
-    rw [@sdiff_eq]
-    rw [@inf_inf_distrib_left]
-    rw [@inf_inf_inf_comm]
-    rw [@inf_idem]
-    rw [@inf_inf_inf_comm]
-    rw [@inf_compl_eq_bot]
-    rw [@inf_bot_eq]
+    rw [sdiff_eq]
+    have h : Disjoint (a ⊓ b) (a ⊓ bᶜ) :=
+      Disjoint.mono inf_le_right inf_le_right disjoint_compl_right
+    exact disjoint_iff.mp h
 
 end My
