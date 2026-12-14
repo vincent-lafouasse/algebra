@@ -54,51 +54,23 @@ theorem sdiff_eq : x \ y = x ⊓ yᶜ :=
 
 `Mathlib/Order/Heyting/Basic.lean` -/
 
-theorem le_compl_iff_inf_eq_bot {a b : α} : a ≤ bᶜ ↔ a ⊓ b = ⊥ := by
-  apply Iff.intro
-  · intro h
-    apply eq_bot_iff.mpr
-    have h : a ⊓ b ≤ bᶜ ⊓ b := inf_le_inf_right b h
-    rw [compl_inf_eq_bot] at h
-    exact h
-  · intro hs
-    have h : a ⊓ ⊤ = a := inf_top_eq a
-    rw [← sup_compl_eq_top (x := b)] at h
-    rw [inf_sup_left] at h
-    rw [hs] at h
-    rw [bot_sup_eq] at h
-    exact inf_eq_left.mp h
+theorem le_compl_iff_disjoint_right {a b : α} : a ≤ bᶜ ↔ Disjoint a b :=
+  sorry
 
-theorem compl_le_iff_sup_eq_top {a b : α} : aᶜ ≤ b ↔ a ⊔ b = ⊤ := by
-  apply Iff.intro
-  · intro h
-    apply eq_top_iff.mpr
-    have h : a ⊔ aᶜ ≤ a ⊔ b := sup_le_sup_left h a
-    rw [sup_compl_eq_top] at h
-    exact h
-  · intro hi
-    have h : aᶜ ⊓ ⊤ = aᶜ := inf_top_eq aᶜ
-    rw [← hi] at h
-    rw [inf_sup_left] at h
-    rw [compl_inf_eq_bot] at h
-    rw [bot_sup_eq] at h
-    exact inf_eq_left.mp h
+theorem le_compl_iff_disjoint_left {a b : α} : a ≤ bᶜ ↔ Disjoint b a :=
+  sorry
 
--- (Mathlib: `le_compl_iff_disjoint_left` against `le_compl_iff_disjoint_right`)
-theorem le_compl_iff_inf_eq_bot_left {a b : α} : a ≤ bᶜ ↔ b ⊓ a = ⊥ := by
-  rw [@inf_comm]
-  exact le_compl_iff_inf_eq_bot
+-- (Mathlib: in `Order/BooleanAlgebra/Basic.lean`)
+theorem codisjoint_iff_compl_le_right : Codisjoint x y ↔ xᶜ ≤ y :=
+  sorry
 
-theorem compl_le_iff_sup_eq_top_left {a b : α} : aᶜ ≤ b ↔ b ⊔ a = ⊤ := by
-  rw [@sup_comm]
-  exact compl_le_iff_sup_eq_top
+theorem codisjoint_iff_compl_le_left : Codisjoint x y ↔ yᶜ ≤ x :=
+  sorry
 
 -- complements are unique: anything meeting `a` in `⊥` and joining it to `⊤` is `aᶜ`
 -- (Mathlib: `Mathlib/Order/Heyting/Basic.lean`, for Heyting algebras)
-theorem compl_unique {a b : α} (h₀ : a ⊓ b = ⊥) (h₁ : a ⊔ b = ⊤) : aᶜ = b := by
-  refine le_antisymm ?_ ?_
-  · exact compl_le_iff_sup_eq_top.mpr h₁
-  · exact le_compl_iff_inf_eq_bot_left.mpr h₀
+theorem compl_unique {a b : α} (h₀ : a ⊓ b = ⊥) (h₁ : a ⊔ b = ⊤) : aᶜ = b :=
+  sorry
 
 theorem compl_compl (x : α) : xᶜᶜ = x :=
   compl_unique compl_inf_eq_bot compl_sup_eq_top
@@ -125,12 +97,8 @@ theorem compl_inj_iff : xᶜ = yᶜ ↔ x = y := by
   exact λ h => compl_injective h
   exact λ h => congrArg compl h
 
-theorem compl_le_compl (h : x ≤ y) : yᶜ ≤ xᶜ := by
-  rw [@le_compl_iff_inf_eq_bot]
-  rw [@eq_bot_iff]
-  have h : yᶜ ⊓ x ≤ yᶜ ⊓ y := inf_le_inf_left yᶜ h
-  rw [compl_inf_eq_bot] at h
-  exact h
+theorem compl_le_compl (h : x ≤ y) : yᶜ ≤ xᶜ :=
+  sorry
 
 theorem compl_le_compl_iff_le : yᶜ ≤ xᶜ ↔ x ≤ y := by
   refine Iff.intro ?_ compl_le_compl
