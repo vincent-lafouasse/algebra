@@ -47,4 +47,44 @@ theorem sSup_le_iff : sSup s ≤ a ↔ ∀ b ∈ s, b ≤ a :=
 theorem le_sInf_iff : a ≤ sInf s ↔ ∀ b ∈ s, a ≤ b :=
   flip Iff.intro le_sInf λ h _b hb => le_trans h (sInf_le hb)
 
+/-! ### Through `IsLUB` and bounds
+
+Mathlib states these for `CompleteSemilatticeSup`/`CompleteSemilatticeInf` (not here). -/
+
+theorem isLUB_sSup (s : Set α) : IsLUB s (sSup s) :=
+  sorry
+
+theorem isGLB_sInf (s : Set α) : IsGLB s (sInf s) :=
+  sorry
+
+theorem isLUB_iff_sSup_eq : IsLUB s a ↔ sSup s = a :=
+  sorry
+
+theorem isGLB_iff_sInf_eq : IsGLB s a ↔ sInf s = a :=
+  sorry
+
+theorem sSup_mem_upperBounds : sSup s ∈ upperBounds s :=
+  sorry
+
+theorem sInf_mem_lowerBounds : sInf s ∈ lowerBounds s :=
+  sorry
+
+theorem le_sSup_of_le {b : α} (hb : b ∈ s) (h : a ≤ b) : a ≤ sSup s :=
+  sorry
+
+theorem sInf_le_of_le {b : α} (hb : b ∈ s) (h : b ≤ a) : sInf s ≤ a :=
+  sorry
+
+theorem sSup_le_sSup {t : Set α} (h : s ⊆ t) : sSup s ≤ sSup t :=
+  sorry
+
+theorem sInf_le_sInf {t : Set α} (h : s ⊆ t) : sInf t ≤ sInf s :=
+  sorry
+
+theorem le_sSup_iff : a ≤ sSup s ↔ ∀ b ∈ upperBounds s, a ≤ b :=
+  sorry
+
+theorem sInf_le_iff : sInf s ≤ a ↔ ∀ b ∈ lowerBounds s, b ≤ a :=
+  sorry
+
 end My

@@ -135,6 +135,161 @@ noncomputable def BijOn.equiv (f : α → β) {s : Set α} {t : Set β} (h : Bij
 theorem EqOn.image_eq {f₁ f₂ : α → β} {s : Set α} (heq : EqOn f₁ f₂ s) : f₁ '' s = f₂ '' s :=
   sorry
 
+/-! ### More on the predicates -/
+
+section More
+
+variable {f f₁ f₂ f₃ : α → β} {g : β → γ} {f' : β → α} {s s₁ s₂ : Set α} {t t₁ t₂ : Set β}
+
+theorem EqOn.symm (h : EqOn f₁ f₂ s) : EqOn f₂ f₁ s :=
+  sorry
+
+theorem eqOn_comm : EqOn f₁ f₂ s ↔ EqOn f₂ f₁ s :=
+  sorry
+
+theorem eqOn_refl (f : α → β) (s : Set α) : EqOn f f s :=
+  sorry
+
+theorem EqOn.trans (h₁ : EqOn f₁ f₂ s) (h₂ : EqOn f₂ f₃ s) : EqOn f₁ f₃ s :=
+  sorry
+
+theorem EqOn.mono (hs : s₁ ⊆ s₂) (hf : EqOn f₁ f₂ s₂) : EqOn f₁ f₂ s₁ :=
+  sorry
+
+theorem eqOn_univ (f₁ f₂ : α → β) : EqOn f₁ f₂ univ ↔ f₁ = f₂ :=
+  sorry
+
+theorem EqOn.comp_left (h : EqOn f₁ f₂ s) : EqOn (g ∘ f₁) (g ∘ f₂) s :=
+  sorry
+
+theorem EqOn.mapsTo_iff (H : EqOn f₁ f₂ s) : MapsTo f₁ s t ↔ MapsTo f₂ s t :=
+  sorry
+
+theorem EqOn.injOn_iff (H : EqOn f₁ f₂ s) : InjOn f₁ s ↔ InjOn f₂ s :=
+  sorry
+
+theorem EqOn.surjOn_iff (h : EqOn f₁ f₂ s) : SurjOn f₁ s t ↔ SurjOn f₂ s t :=
+  sorry
+
+theorem EqOn.bijOn_iff (H : EqOn f₁ f₂ s) : BijOn f₁ s t ↔ BijOn f₂ s t :=
+  sorry
+
+theorem MapsTo.mono (hf : MapsTo f s₁ t₁) (hs : s₂ ⊆ s₁) (ht : t₁ ⊆ t₂) : MapsTo f s₂ t₂ :=
+  sorry
+
+theorem MapsTo.mono_left (hf : MapsTo f s₁ t) (hs : s₂ ⊆ s₁) : MapsTo f s₂ t :=
+  sorry
+
+theorem MapsTo.mono_right (hf : MapsTo f s t₁) (ht : t₁ ⊆ t₂) : MapsTo f s t₂ :=
+  sorry
+
+theorem mapsTo_id (s : Set α) : MapsTo id s s :=
+  sorry
+
+theorem mapsTo_univ (f : α → β) (s : Set α) : MapsTo f s univ :=
+  sorry
+
+theorem mapsTo_empty (f : α → β) (t : Set β) : MapsTo f ∅ t :=
+  sorry
+
+theorem MapsTo.image_subset (h : MapsTo f s t) : f '' s ⊆ t :=
+  sorry
+
+theorem mapsTo_iff_image_subset : MapsTo f s t ↔ f '' s ⊆ t :=
+  sorry
+
+theorem MapsTo.union (h₁ : MapsTo f s₁ t) (h₂ : MapsTo f s₂ t) : MapsTo f (s₁ ∪ s₂) t :=
+  sorry
+
+theorem MapsTo.inter (h₁ : MapsTo f s t₁) (h₂ : MapsTo f s t₂) : MapsTo f s (t₁ ∩ t₂) :=
+  sorry
+
+theorem mapsTo_range (f : α → β) (s : Set α) : MapsTo f s (range f) :=
+  sorry
+
+theorem InjOn.eq_iff {x y : α} (h : InjOn f s) (hx : x ∈ s) (hy : y ∈ s) : f x = f y ↔ x = y :=
+  sorry
+
+theorem InjOn.ne_iff {x y : α} (h : InjOn f s) (hx : x ∈ s) (hy : y ∈ s) : f x ≠ f y ↔ x ≠ y :=
+  sorry
+
+theorem injOn_empty (f : α → β) : InjOn f ∅ :=
+  sorry
+
+theorem injOn_singleton (f : α → β) (a : α) : InjOn f {a} :=
+  sorry
+
+theorem injOn_id (s : Set α) : InjOn id s :=
+  sorry
+
+theorem InjOn.image_inter {s t u : Set α} (hf : InjOn f u) (hs : s ⊆ u) (ht : t ⊆ u) :
+    f '' (s ∩ t) = f '' s ∩ f '' t :=
+  sorry
+
+theorem InjOn.image_of_comp (h : InjOn (g ∘ f) s) : InjOn g (f '' s) :=
+  sorry
+
+theorem SurjOn.mono (hs : s₁ ⊆ s₂) (ht : t₁ ⊆ t₂) (hf : SurjOn f s₁ t₂) : SurjOn f s₂ t₁ :=
+  sorry
+
+theorem SurjOn.subset_range (h : SurjOn f s t) : t ⊆ range f :=
+  sorry
+
+theorem surjOn_image (f : α → β) (s : Set α) : SurjOn f s (f '' s) :=
+  sorry
+
+theorem surjOn_empty (f : α → β) (s : Set α) : SurjOn f s ∅ :=
+  sorry
+
+theorem surjOn_id (s : Set α) : SurjOn id s s :=
+  sorry
+
+theorem SurjOn.image_eq_of_mapsTo (h₁ : SurjOn f s t) (h₂ : MapsTo f s t) : f '' s = t :=
+  sorry
+
+theorem BijOn.mapsTo (h : BijOn f s t) : MapsTo f s t :=
+  sorry
+
+theorem BijOn.injOn (h : BijOn f s t) : InjOn f s :=
+  sorry
+
+theorem BijOn.surjOn (h : BijOn f s t) : SurjOn f s t :=
+  sorry
+
+theorem bijOn_empty (f : α → β) : BijOn f ∅ ∅ :=
+  sorry
+
+theorem bijOn_id (s : Set α) : BijOn id s s :=
+  sorry
+
+theorem BijOn.bijective (h : BijOn f s t) : Function.Bijective (MapsTo.restrict f s t h.mapsTo) :=
+  sorry
+
+theorem InjOn.bijOn_image (h : InjOn f s) : BijOn f s (f '' s) :=
+  sorry
+
+theorem LeftInvOn.eq (h : LeftInvOn f' f s) {x : α} (hx : x ∈ s) : f' (f x) = x :=
+  sorry
+
+theorem LeftInvOn.mono (hf : LeftInvOn f' f s) (ht : s₁ ⊆ s) : LeftInvOn f' f s₁ :=
+  sorry
+
+theorem InvOn.symm (h : InvOn f' f s t) : InvOn f f' t s :=
+  sorry
+
+theorem InvOn.mono (h : InvOn f' f s t) (hs : s₁ ⊆ s) (ht : t₁ ⊆ t) : InvOn f' f s₁ t₁ :=
+  sorry
+
+end More
+
 end Set
+
+namespace Function
+
+theorem Injective.injOn {α : Type u} {β : Type v} {f : α → β} (h : Function.Injective f)
+    {s : Set α} : Set.InjOn f s :=
+  sorry
+
+end Function
 
 end My

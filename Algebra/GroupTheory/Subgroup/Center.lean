@@ -6,7 +6,7 @@ Mathlib: `Mathlib/GroupTheory/Subgroup/Center.lean`.
 
 `center G` is the set of elements that commute with everything. -/
 
-universe u
+universe u v
 
 namespace My
 
@@ -44,6 +44,27 @@ instance : (center G).Normal :=
     rw [mul_inv_cancel_right]
     exact hn
   Normal.mk h
+
+theorem normal_of_le_center {H : Subgroup G} (hH : H ≤ Subgroup.center G) : H.Normal :=
+  sorry
+
+theorem center_le_normalizer (s : Set G) : center G ≤ normalizer s :=
+  sorry
+
+section Hom
+
+variable {H : Type v} [Group H]
+
+-- Mathlib: `{F} [FunLike F G H] [MonoidHomClass F G H] {f : F}`, as the next one
+theorem map_center_le_center {f : G →* H} (hf : Function.Surjective f) :
+    map f (center G) ≤ center H :=
+  sorry
+
+theorem comap_center_le_center {f : G →* H} (hf : Function.Injective f) :
+    comap f (center H) ≤ center G :=
+  sorry
+
+end Hom
 
 end Subgroup
 

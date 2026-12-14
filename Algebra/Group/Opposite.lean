@@ -55,6 +55,63 @@ theorem op_inv (x : α) : op x⁻¹ = (op x)⁻¹ :=
 theorem unop_inv (x : αᵐᵒᵖ) : unop x⁻¹ = (unop x)⁻¹ :=
   sorry
 
+theorem op_eq_one_iff (a : α) : op a = 1 ↔ a = 1 :=
+  sorry
+
+theorem unop_eq_one_iff (a : αᵐᵒᵖ) : unop a = 1 ↔ a = 1 :=
+  sorry
+
+theorem op_pow (x : α) (n : ℕ) : op (x ^ n) = op x ^ n :=
+  sorry
+
+theorem unop_pow (x : αᵐᵒᵖ) (n : ℕ) : unop (x ^ n) = unop x ^ n :=
+  sorry
+
+theorem op_zpow (x : α) (z : ℤ) : op (x ^ z) = op x ^ z :=
+  sorry
+
+theorem unop_zpow (x : αᵐᵒᵖ) (z : ℤ) : unop (x ^ z) = unop x ^ z :=
+  sorry
+
+-- Mathlib: `[Mul α]` for these four and the four below; `*` on `αᵐᵒᵖ` exists here only for a
+-- group
+theorem semiconjBy_op {a x y : α} : SemiconjBy (op a) (op y) (op x) ↔ SemiconjBy a x y :=
+  sorry
+
+theorem semiconjBy_unop {a x y : αᵐᵒᵖ} :
+    SemiconjBy (unop a) (unop y) (unop x) ↔ SemiconjBy a x y :=
+  sorry
+
+theorem commute_op {x y : α} : Commute (op x) (op y) ↔ Commute x y :=
+  sorry
+
+theorem commute_unop {x y : αᵐᵒᵖ} : Commute (unop x) (unop y) ↔ Commute x y :=
+  sorry
+
 end MulOpposite
+
+instance MulOpposite.instCommGroup {α : Type u} [CommGroup α] : CommGroup αᵐᵒᵖ :=
+  sorry
+
+section
+
+open MulOpposite
+
+variable {α : Type u} [Group α]
+
+theorem SemiconjBy.op {a x y : α} (h : SemiconjBy a x y) : SemiconjBy (op a) (op y) (op x) :=
+  sorry
+
+theorem SemiconjBy.unop {a x y : αᵐᵒᵖ} (h : SemiconjBy a x y) :
+    SemiconjBy (unop a) (unop y) (unop x) :=
+  sorry
+
+theorem Commute.op {x y : α} (h : Commute x y) : Commute (op x) (op y) :=
+  sorry
+
+theorem Commute.unop {x y : αᵐᵒᵖ} (h : Commute x y) : Commute (unop x) (unop y) :=
+  sorry
+
+end
 
 end My

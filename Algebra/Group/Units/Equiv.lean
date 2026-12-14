@@ -1,4 +1,5 @@
 import Algebra.Group.Equiv
+import Algebra.Group.Units.Defs
 
 /-! # Translations
 
@@ -56,5 +57,52 @@ theorem Group.mulLeft_bijective {G : Type u} [Group G] (a : G) : Function.Biject
 
 theorem Group.mulRight_bijective {G : Type u} [Group G] (a : G) : Function.Bijective (· * a) :=
   Equiv.bijective <| Equiv.mulRight a
+
+/-! ### Units -/
+
+-- every element of a group is a unit
+def toUnits {G : Type u} [Group G] : G ≃* Gˣ :=
+  sorry
+
+-- (Mathlib generates this with `simps`)
+theorem val_toUnits_apply {G : Type u} [Group G] (x : G) : ((toUnits x : Gˣ) : G) = x :=
+  sorry
+
+theorem toUnits_val_apply {G : Type u} [Group G] (x : Gˣ) : toUnits (x : G) = x :=
+  sorry
+
+namespace Units
+
+variable {M : Type u} [Monoid M]
+
+-- left multiplication by a unit, as a permutation of `M`
+def mulLeft (u : Mˣ) : Equiv.Perm M :=
+  sorry
+
+-- (Mathlib generates this with `simps`)
+theorem mulLeft_apply (u : Mˣ) (x : M) : u.mulLeft x = u * x :=
+  sorry
+
+theorem mulLeft_symm (u : Mˣ) : u.mulLeft.symm = u⁻¹.mulLeft :=
+  sorry
+
+theorem mulLeft_bijective (a : Mˣ) : Function.Bijective ((a * ·) : M → M) :=
+  sorry
+
+-- right multiplication by a unit, as a permutation of `M`
+def mulRight (u : Mˣ) : Equiv.Perm M :=
+  sorry
+
+-- (Mathlib generates this with `simps`)
+theorem mulRight_apply (u : Mˣ) (x : M) : u.mulRight x = x * u :=
+  sorry
+
+theorem mulRight_symm (u : Mˣ) : u.mulRight.symm = u⁻¹.mulRight :=
+  sorry
+
+theorem mulRight_bijective (a : Mˣ) : Function.Bijective ((· * a) : M → M) :=
+  sorry
+
+end Units
 
 end My

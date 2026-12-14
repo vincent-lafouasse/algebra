@@ -146,6 +146,208 @@ theorem ofBijective_apply (f : α → β) (hf : Function.Bijective f) (x : α) :
     ofBijective f hf x = f x :=
   rfl
 
+theorem ofBijective_apply_symm_apply (f : α → β) (hf : Function.Bijective f) (x : β) :
+    f ((ofBijective f hf).symm x) = x :=
+  sorry
+
+theorem ofBijective_symm_apply_apply (f : α → β) (hf : Function.Bijective f) (x : α) :
+    (ofBijective f hf).symm (f x) = x :=
+  sorry
+
+/-! ### Coercion -/
+
+theorem coe_fn_mk (f : α → β) (g : β → α) (l : Function.LeftInverse g f)
+    (r : Function.RightInverse g f) : (Equiv.mk f g l r : α → β) = f :=
+  sorry
+
+theorem coe_fn_injective : @Function.Injective (α ≃ β) (α → β) (λ e => e) :=
+  sorry
+
+protected theorem coe_inj {e₁ e₂ : α ≃ β} : (e₁ : α → β) = e₂ ↔ e₁ = e₂ :=
+  sorry
+
+protected theorem congr_arg {f : Equiv α β} {x x' : α} : x = x' → f x = f x' :=
+  sorry
+
+protected theorem congr_fun {f g : Equiv α β} (h : f = g) (x : α) : f x = g x :=
+  sorry
+
+theorem toFun_as_coe (e : α ≃ β) : e.toFun = e :=
+  sorry
+
+theorem coe_refl : (Equiv.refl α : α → α) = id :=
+  sorry
+
+theorem coe_trans (f : α ≃ β) (g : β ≃ γ) : (f.trans g : α → γ) = g ∘ f :=
+  sorry
+
+/-! ### Inverse -/
+
+theorem left_inv' (e : α ≃ β) : Function.LeftInverse e.symm e :=
+  sorry
+
+theorem right_inv' (e : α ≃ β) : Function.RightInverse e.symm e :=
+  sorry
+
+theorem symm_mk (f : α → β) (g : β → α) (hl : Function.LeftInverse g f)
+    (hr : Function.RightInverse g f) : (Equiv.mk f g hl hr).symm = Equiv.mk g f hr hl :=
+  sorry
+
+theorem symm_symm_apply (f : α ≃ β) (b : α) : f.symm.symm b = f b :=
+  sorry
+
+theorem refl_symm : (Equiv.refl α).symm = Equiv.refl α :=
+  sorry
+
+theorem symm_bijective : Function.Bijective (Equiv.symm : (α ≃ β) → β ≃ α) :=
+  sorry
+
+theorem leftInverse_symm (f : α ≃ β) : Function.LeftInverse f.symm f :=
+  sorry
+
+theorem rightInverse_symm (f : α ≃ β) : Function.RightInverse f.symm f :=
+  sorry
+
+theorem symm_comp_self (e : α ≃ β) : e.symm ∘ e = id :=
+  sorry
+
+theorem self_comp_symm (e : α ≃ β) : e ∘ e.symm = id :=
+  sorry
+
+theorem apply_eq_iff_eq (f : α ≃ β) {x y : α} : f x = f y ↔ x = y :=
+  sorry
+
+theorem symm_apply_eq (e : α ≃ β) {x : β} {y : α} : e.symm x = y ↔ x = e y :=
+  sorry
+
+theorem eq_symm_apply (e : α ≃ β) {x : β} {y : α} : y = e.symm x ↔ e y = x :=
+  sorry
+
+theorem apply_eq_iff_eq_symm_apply {x : α} {y : β} (f : α ≃ β) : f x = y ↔ x = f.symm y :=
+  sorry
+
+theorem symm_trans_apply (f : α ≃ β) (g : β ≃ γ) (a : γ) :
+    (f.trans g).symm a = f.symm (g.symm a) :=
+  sorry
+
+theorem symm_trans (f : α ≃ β) (g : β ≃ γ) : (f.trans g).symm = g.symm.trans f.symm :=
+  sorry
+
+theorem trans_cancel_left (e : α ≃ β) (f : β ≃ γ) (g : α ≃ γ) :
+    e.trans f = g ↔ f = e.symm.trans g :=
+  sorry
+
+theorem trans_cancel_right (e : α ≃ β) (f : β ≃ γ) (g : α ≃ γ) :
+    e.trans f = g ↔ e = g.trans f.symm :=
+  sorry
+
+theorem trans_eq_refl_iff_eq_symm {f : α ≃ β} {g : β ≃ α} : f.trans g = Equiv.refl α ↔ f = g.symm :=
+  sorry
+
+theorem trans_eq_refl_iff_symm_eq {f : α ≃ β} {g : β ≃ α} : f.trans g = Equiv.refl α ↔ f.symm = g :=
+  sorry
+
+/-! ### Composing functions with an equivalence -/
+
+theorem injective_comp (e : α ≃ β) (f : β → γ) :
+    Function.Injective (f ∘ e) ↔ Function.Injective f :=
+  sorry
+
+theorem comp_injective (f : α → β) (e : β ≃ γ) :
+    Function.Injective (e ∘ f) ↔ Function.Injective f :=
+  sorry
+
+theorem surjective_comp (e : α ≃ β) (f : β → γ) :
+    Function.Surjective (f ∘ e) ↔ Function.Surjective f :=
+  sorry
+
+theorem comp_surjective (f : α → β) (e : β ≃ γ) :
+    Function.Surjective (e ∘ f) ↔ Function.Surjective f :=
+  sorry
+
+theorem bijective_comp (e : α ≃ β) (f : β → γ) :
+    Function.Bijective (f ∘ e) ↔ Function.Bijective f :=
+  sorry
+
+theorem comp_bijective (f : α → β) (e : β ≃ γ) :
+    Function.Bijective (e ∘ f) ↔ Function.Bijective f :=
+  sorry
+
+theorem eq_comp_symm (e : α ≃ β) (f : β → γ) (g : α → γ) : f = g ∘ e.symm ↔ f ∘ e = g :=
+  sorry
+
+theorem comp_symm_eq (e : α ≃ β) (f : β → γ) (g : α → γ) : g ∘ e.symm = f ↔ g = f ∘ e :=
+  sorry
+
+theorem eq_symm_comp (e : α ≃ β) (f : γ → α) (g : γ → β) : f = e.symm ∘ g ↔ e ∘ f = g :=
+  sorry
+
+theorem symm_comp_eq (e : α ≃ β) (f : γ → α) (g : γ → β) : e.symm ∘ g = f ↔ g = e ∘ f :=
+  sorry
+
+/-! ### Transporting quantifiers and properties -/
+
+section Congr
+
+variable (e : α ≃ β) {p : α → Prop} {q : β → Prop}
+
+protected theorem forall_congr_right : (∀ a, q (e a)) ↔ ∀ b, q b :=
+  sorry
+
+protected theorem forall_congr_left : (∀ a, p a) ↔ ∀ b, p (e.symm b) :=
+  sorry
+
+protected theorem exists_congr_right : (∃ a, q (e a)) ↔ ∃ b, q b :=
+  sorry
+
+protected theorem exists_congr_left : (∃ a, p a) ↔ ∃ b, p (e.symm b) :=
+  sorry
+
+end Congr
+
+protected theorem subsingleton (e : α ≃ β) [Subsingleton β] : Subsingleton α :=
+  sorry
+
+theorem nonempty_congr (e : α ≃ β) : Nonempty α ↔ Nonempty β :=
+  sorry
+
+def ofIff {P Q : Prop} (h : P ↔ Q) : P ≃ Q :=
+  sorry
+
+/-! ### Equivalences between function spaces and equivalences -/
+
+def arrowCongr {α₁ : Sort u} {β₁ : Sort v} {α₂ : Sort w} {β₂ : Sort x} (e₁ : α₁ ≃ α₂)
+    (e₂ : β₁ ≃ β₂) : (α₁ → β₁) ≃ (α₂ → β₂) :=
+  sorry
+
+-- (Mathlib generates this with `simps`)
+theorem arrowCongr_apply {α₁ : Sort u} {β₁ : Sort v} {α₂ : Sort w} {β₂ : Sort x} (e₁ : α₁ ≃ α₂)
+    (e₂ : β₁ ≃ β₂) (f : α₁ → β₁) : arrowCongr e₁ e₂ f = e₂ ∘ f ∘ e₁.symm :=
+  sorry
+
+-- conjugation by `e`: `f ↦ e ∘ f ∘ e.symm`
+def conj (e : α ≃ β) : (α → α) ≃ (β → β) :=
+  sorry
+
+-- (Mathlib generates this with `simps!`)
+theorem conj_apply (e : α ≃ β) (f : α → α) : e.conj f = e ∘ f ∘ e.symm :=
+  sorry
+
+def equivCongr {δ : Sort x} (ab : α ≃ β) (cd : γ ≃ δ) : (α ≃ γ) ≃ (β ≃ δ) :=
+  sorry
+
+theorem equivCongr_apply_apply {δ : Sort x} (ab : α ≃ β) (cd : γ ≃ δ) (e : α ≃ γ) (x : β) :
+    ab.equivCongr cd e x = cd (e (ab.symm x)) :=
+  sorry
+
+-- Mathlib: for `Type*`
+def permCongr (e : α ≃ β) : Perm α ≃ Perm β :=
+  sorry
+
+theorem permCongr_apply (e : α ≃ β) (p : Perm α) (x : β) :
+    e.permCongr p x = e (p (e.symm x)) :=
+  sorry
+
 end Equiv
 
 /-! ### Equivalences of quotients

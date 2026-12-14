@@ -1,6 +1,8 @@
 import Core.Basic.ExistsUnique
 import Core.Data.Quot
 import Core.Data.Set
+import Core.Order.SetNotation
+import Core.Order.Setoid.Basic
 
 /-! # Equivalence relations are partitions
 
@@ -102,6 +104,39 @@ theorem mkClasses_classes (r : Setoid α) : mkClasses (classes r) classes_eqv_cl
 -- Dummit's (2): partition → relation → partition gives back `c`
 theorem classes_mkClasses (c : Set (Set α)) (hc : IsPartition c) :
     classes (mkClasses c (isPartition_iff.mp hc).2) = c :=
+  sorry
+
+/-! ### More on classes -/
+
+theorem eq_iff_classes_eq {r₁ r₂ : Setoid α} :
+    r₁ = r₂ ↔ ∀ x, {y | r₁ x y} = {y | r₂ x y} :=
+  sorry
+
+-- (Mathlib: `r.classes`; dot notation would look in the root `Setoid` namespace)
+theorem rel_iff_exists_classes (r : Setoid α) {x y : α} :
+    r x y ↔ ∃ c ∈ classes r, x ∈ c ∧ y ∈ c :=
+  sorry
+
+theorem classes_inj {r₁ r₂ : Setoid α} : r₁ = r₂ ↔ classes r₁ = classes r₂ :=
+  sorry
+
+theorem eqv_class_mem {c : Set (Set α)} (H : ∀ a, ∃! b ∈ c, a ∈ b) {y : α} :
+    {x | mkClasses c H x y} ∈ c :=
+  sorry
+
+theorem eqv_class_mem' {c : Set (Set α)} (H : ∀ a, ∃! b ∈ c, a ∈ b) {x : α} :
+    {y : α | mkClasses c H x y} ∈ c :=
+  sorry
+
+theorem sUnion_classes (r : Setoid α) : ⋃₀ classes r = Set.univ :=
+  sorry
+
+theorem IsPartition.sUnion_eq_univ {c : Set (Set α)} (hc : IsPartition c) : ⋃₀ c = Set.univ :=
+  sorry
+
+-- (Mathlib: `hc.2`, where `IsPartition` unfolds)
+theorem exists_of_mem_partition {c : Set (Set α)} (hc : IsPartition c) {s : Set α} (hs : s ∈ c) :
+    ∃ y, s = {x | mkClasses c (isPartition_iff.mp hc).2 x y} :=
   sorry
 
 end Setoid

@@ -15,7 +15,7 @@ Conjugation (`g • x = g * x * g⁻¹`, orbits are conjugacy classes, stabilize
 centralizers) is also an action of `G` on `G`, which clashes with left multiplication below.
 Mathlib separates them with a type synonym, `ConjAct G`. -/
 
-universe u v
+universe u v w
 
 namespace My
 
@@ -53,7 +53,41 @@ theorem smul_left_cancel_iff (g : G) {a b : α} : g • a = g • b ↔ a = b :=
 theorem inv_smul_eq_iff {g : G} {a b : α} : g⁻¹ • a = b ↔ a = g • b :=
   sorry
 
+theorem eq_inv_smul_iff {g : G} {a b : α} : a = g⁻¹ • b ↔ g • a = b :=
+  sorry
+
+variable (α) in
+theorem one_smul_eq_id : (((1 : G) • ·) : α → α) = id :=
+  sorry
+
+variable (α) in
+theorem comp_smul_left (a₁ a₂ : G) : (a₁ • ·) ∘ (a₂ • ·) = (((a₁ * a₂) • ·) : α → α) :=
+  sorry
+
 end
+
+/-! ### Commuting actions and towers
+
+Mathlib: same file. -/
+
+-- the actions of `M` and `N` on `α` commute
+class SMulCommClass (M : Type u) (N : Type v) (α : Type w) [SMul M α] [SMul N α] : Prop where
+  smul_comm : ∀ (m : M) (n : N) (a : α), m • n • a = n • m • a
+
+export SMulCommClass (smul_comm)
+
+theorem SMulCommClass.symm (M : Type u) (N : Type v) (α : Type w) [SMul M α] [SMul N α]
+    [SMulCommClass M N α] : SMulCommClass N M α :=
+  sorry
+
+-- acting by `x • y` is acting by `y`, then by `x`
+class IsScalarTower (M : Type u) (N : Type v) (α : Type w) [SMul M N] [SMul N α] [SMul M α] :
+    Prop where
+  smul_assoc : ∀ (x : M) (y : N) (z : α), (x • y) • z = x • y • z
+
+theorem smul_assoc {M : Type u} {N : Type v} {α : Type w} [SMul M N] [SMul N α] [SMul M α]
+    [IsScalarTower M N α] (x : M) (y : N) (z : α) : (x • y) • z = x • y • z :=
+  sorry
 
 /-! ### Each `g` as a permutation; Cayley's theorem
 

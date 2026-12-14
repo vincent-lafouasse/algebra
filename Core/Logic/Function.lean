@@ -1,4 +1,5 @@
 import Base
+import Core.Basic.ExistsUnique
 
 /-! # Functions
 
@@ -6,7 +7,10 @@ Mathlib: `Mathlib/Logic/Function/Defs.lean`, `Mathlib/Logic/Function/Basic.lean`
 
 Core Lean already has `Function.Injective`, `Function.Surjective`, `Function.LeftInverse`,
 `Function.RightInverse`, `Function.HasLeftInverse`, `Function.HasRightInverse`.
-`Function.RightInverse g f` means `∀ y, f (g y) = y`: `g` is a right inverse *of `f`*. -/
+`Function.RightInverse g f` means `∀ y, f (g y) = y`: `g` is a right inverse *of `f`*.
+
+Not here: `Function.update`, `Function.extend`, `Injective2`, `IsPartialInv`, the `Pi`/`Prod`
+maps, Cantor's theorem (⇒ `Set`), and the lemmas that need `Nontrivial`. -/
 
 universe u v w x
 
@@ -221,6 +225,252 @@ theorem bijective_iff_has_inverse {f : α → β} :
     have h_inj := LeftInverse.injective h_left
     have h_surj := RightInverse.surjective h_right
     exact ⟨h_inj, h_surj⟩
+
+/-! ### Inverses -/
+
+section Inverses
+
+variable {f : α → β} {g : β → α}
+
+theorem LeftInverse.eq (h : Function.LeftInverse g f) (x : α) : g (f x) = x :=
+  sorry
+
+theorem RightInverse.eq (h : Function.RightInverse g f) (x : β) : f (g x) = x :=
+  sorry
+
+theorem LeftInverse.comp_eq_id {f : α → β} {g : β → α} (h : Function.LeftInverse f g) :
+    f ∘ g = id :=
+  sorry
+
+theorem leftInverse_iff_comp {f : α → β} {g : β → α} : Function.LeftInverse f g ↔ f ∘ g = id :=
+  sorry
+
+theorem RightInverse.comp_eq_id {f : α → β} {g : β → α} (h : Function.RightInverse f g) :
+    g ∘ f = id :=
+  sorry
+
+theorem rightInverse_iff_comp {f : α → β} {g : β → α} :
+    Function.RightInverse f g ↔ g ∘ f = id :=
+  sorry
+
+theorem LeftInverse.comp {f : α → β} {g : β → α} {h : β → γ} {i : γ → β}
+    (hf : Function.LeftInverse f g) (hh : Function.LeftInverse h i) :
+    Function.LeftInverse (h ∘ f) (g ∘ i) :=
+  sorry
+
+theorem RightInverse.comp {f : α → β} {g : β → α} {h : β → γ} {i : γ → β}
+    (hf : Function.RightInverse f g) (hh : Function.RightInverse h i) :
+    Function.RightInverse (h ∘ f) (g ∘ i) :=
+  sorry
+
+theorem LeftInverse.rightInverse (h : Function.LeftInverse g f) : Function.RightInverse f g :=
+  sorry
+
+theorem RightInverse.leftInverse (h : Function.RightInverse g f) : Function.LeftInverse f g :=
+  sorry
+
+theorem LeftInverse.surjective {f : α → β} {g : β → α} (h : Function.LeftInverse f g) :
+    Function.Surjective f :=
+  sorry
+
+theorem RightInverse.injective {f : α → β} {g : β → α} (h : Function.RightInverse f g) :
+    Function.Injective f :=
+  sorry
+
+theorem LeftInverse.rightInverse_of_injective {f : α → β} {g : β → α}
+    (h : Function.LeftInverse f g) (hf : Function.Injective f) : Function.RightInverse f g :=
+  sorry
+
+theorem LeftInverse.rightInverse_of_surjective {f : α → β} {g : β → α}
+    (h : Function.LeftInverse f g) (hg : Function.Surjective g) : Function.RightInverse f g :=
+  sorry
+
+theorem RightInverse.leftInverse_of_surjective {f : α → β} {g : β → α} :
+    Function.RightInverse f g → Function.Surjective f → Function.LeftInverse f g :=
+  sorry
+
+theorem RightInverse.leftInverse_of_injective {f : α → β} {g : β → α} :
+    Function.RightInverse f g → Function.Injective g → Function.LeftInverse f g :=
+  sorry
+
+end Inverses
+
+/-! ### Composition -/
+
+section Comp
+
+variable {f : α → β}
+
+theorem Injective.of_comp_iff (hf : Function.Injective f) (g : γ → α) :
+    Function.Injective (f ∘ g) ↔ Function.Injective g :=
+  sorry
+
+theorem Injective.of_comp_iff' (f : α → β) {g : γ → α} (hg : Bijective g) :
+    Function.Injective (f ∘ g) ↔ Function.Injective f :=
+  sorry
+
+theorem Injective.of_comp_right {g : γ → α} (I : Function.Injective (f ∘ g))
+    (hg : Function.Surjective g) : Function.Injective f :=
+  sorry
+
+theorem Surjective.of_comp_iff (f : α → β) {g : γ → α} (hg : Function.Surjective g) :
+    Function.Surjective (f ∘ g) ↔ Function.Surjective f :=
+  sorry
+
+theorem Surjective.of_comp_iff' (hf : Bijective f) (g : γ → α) :
+    Function.Surjective (f ∘ g) ↔ Function.Surjective g :=
+  sorry
+
+theorem Surjective.of_comp_left {g : γ → α} (S : Function.Surjective (f ∘ g))
+    (hf : Function.Injective f) : Function.Surjective g :=
+  sorry
+
+theorem Bijective.of_comp_iff (f : α → β) {g : γ → α} (hg : Bijective g) :
+    Bijective (f ∘ g) ↔ Bijective f :=
+  sorry
+
+theorem Bijective.of_comp_iff' {f : α → β} (hf : Bijective f) (g : γ → α) :
+    Bijective (f ∘ g) ↔ Bijective g :=
+  sorry
+
+theorem Bijective.of_comp_left {f : α → β} {g : γ → α} (hfg : Bijective (f ∘ g))
+    (hf : Function.Injective f) : Bijective g :=
+  sorry
+
+protected theorem Surjective.forall (hf : Function.Surjective f) {p : β → Prop} :
+    (∀ y, p y) ↔ ∀ x, p (f x) :=
+  sorry
+
+protected theorem Surjective.forall₂ (hf : Function.Surjective f) {p : β → β → Prop} :
+    (∀ y₁ y₂, p y₁ y₂) ↔ ∀ x₁ x₂, p (f x₁) (f x₂) :=
+  sorry
+
+protected theorem Surjective.exists (hf : Function.Surjective f) {p : β → Prop} :
+    (∃ y, p y) ↔ ∃ x, p (f x) :=
+  sorry
+
+protected theorem Surjective.exists₂ (hf : Function.Surjective f) {p : β → β → Prop} :
+    (∃ y₁ y₂, p y₁ y₂) ↔ ∃ x₁ x₂, p (f x₁) (f x₂) :=
+  sorry
+
+theorem Surjective.injective_comp_right (hf : Function.Surjective f) :
+    Function.Injective λ g : β → γ => g ∘ f :=
+  sorry
+
+protected theorem Surjective.right_cancellable (hf : Function.Surjective f) {g₁ g₂ : β → γ} :
+    g₁ ∘ f = g₂ ∘ f ↔ g₁ = g₂ :=
+  sorry
+
+theorem Injective.surjective_comp_right [Nonempty γ] (hf : Function.Injective f) :
+    Function.Surjective λ g : β → γ => g ∘ f :=
+  sorry
+
+theorem Injective.comp_left {g : β → γ} (hg : Function.Injective g) :
+    Function.Injective (g ∘ · : (α → β) → α → γ) :=
+  sorry
+
+theorem injective_comp_left_iff [Nonempty α] {g : β → γ} :
+    Function.Injective (g ∘ · : (α → β) → α → γ) ↔ Function.Injective g :=
+  sorry
+
+theorem Surjective.comp_left {g : β → γ} (hg : Function.Surjective g) :
+    Function.Surjective (g ∘ · : (α → β) → α → γ) :=
+  sorry
+
+theorem surjective_comp_left_iff [Nonempty α] {g : β → γ} :
+    Function.Surjective (g ∘ · : (α → β) → α → γ) ↔ Function.Surjective g :=
+  sorry
+
+theorem Bijective.comp_left {g : β → γ} (hg : Bijective g) :
+    Bijective (g ∘ · : (α → β) → α → γ) :=
+  sorry
+
+theorem Bijective.comp_right (hf : Bijective f) : Bijective λ g : β → γ => g ∘ f :=
+  sorry
+
+end Comp
+
+/-! ### Particular functions -/
+
+section Particular
+
+variable {f : α → β}
+
+theorem injective_of_subsingleton [Subsingleton α] (f : α → β) : Function.Injective f :=
+  sorry
+
+theorem bijective_of_subsingleton [Subsingleton α] (f : α → α) : Bijective f :=
+  sorry
+
+theorem surjective_to_subsingleton [Nonempty α] [Subsingleton β] (f : α → β) :
+    Function.Surjective f :=
+  sorry
+
+theorem not_injective_iff : ¬Function.Injective f ↔ ∃ a b, f a = f b ∧ a ≠ b :=
+  sorry
+
+theorem ne_iff {β : α → Sort v} {f₁ f₂ : ∀ a, β a} : f₁ ≠ f₂ ↔ ∃ a, f₁ a ≠ f₂ a :=
+  sorry
+
+theorem const_injective [Nonempty α] : Function.Injective (Function.const α : β → α → β) :=
+  sorry
+
+theorem const_inj [Nonempty α] {y₁ y₂ : β} :
+    Function.const α y₁ = Function.const α y₂ ↔ y₁ = y₂ :=
+  sorry
+
+theorem Injective.existsUnique_iff_exists (hf : Function.Injective f) {b : β} :
+    (∃! a, f a = b) ↔ ∃ a, f a = b :=
+  sorry
+
+theorem bijective_iff_existsUnique (f : α → β) : Bijective f ↔ ∀ b : β, ∃! a : α, f a = b :=
+  sorry
+
+protected theorem Bijective.existsUnique {f : α → β} (hf : Bijective f) (b : β) :
+    ∃! a : α, f a = b :=
+  sorry
+
+theorem Bijective.existsUnique_iff {f : α → β} (hf : Bijective f) {p : β → Prop} :
+    (∃! y, p y) ↔ ∃! x, p (f x) :=
+  sorry
+
+theorem Involutive.leftInverse_iff {f : α → α} (hf : Involutive f) {g : α → α} :
+    Function.LeftInverse g f ↔ g = f :=
+  sorry
+
+end Particular
+
+/-! ### More on `surjInv` and `invFun` -/
+
+section More
+
+variable {f : α → β}
+
+theorem comp_surjInv (hf : Function.Surjective f) : f ∘ surjInv hf = id :=
+  sorry
+
+theorem injective_surjInv (h : Function.Surjective f) : Function.Injective (surjInv h) :=
+  sorry
+
+theorem invFun_comp [Nonempty α] (hf : Function.Injective f) : invFun f ∘ f = id :=
+  sorry
+
+theorem invFun_surjective [Nonempty α] (hf : Function.Injective f) :
+    Function.Surjective (invFun f) :=
+  sorry
+
+theorem invFun_eq_of_injective_of_rightInverse [Nonempty α] {g : β → α}
+    (hf : Function.Injective f) (hg : Function.RightInverse g f) : invFun f = g :=
+  sorry
+
+theorem Injective.hasLeftInverse [Nonempty α] (hf : Function.Injective f) :
+    Function.HasLeftInverse f :=
+  sorry
+
+theorem Surjective.hasRightInverse (hf : Function.Surjective f) : Function.HasRightInverse f :=
+  sorry
+
+end More
 
 end Function
 

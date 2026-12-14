@@ -9,8 +9,10 @@ Mathlib writes each definition once and gets the dual from `@[to_dual]`; here bo
 out.
 
 The `_def` lemmas are the interface (the definitions stay opaque). Some are not in Mathlib,
-where these definitions unfold by `Iff.rfl`: here, `mem_lowerBounds`, `bddBelow_def`, and the
-`isCofinal`/`isCoinitial` ones. Not here: `OrderSupSet`, `OrderInfSet`. -/
+where these definitions unfold by `Iff.rfl`: here, `mem_lowerBounds`, `bddBelow_def`,
+`isLeast_def`, `isGreatest_def`, `isLUB_def`, `isGLB_def`, and the `isCofinal`/`isCoinitial`
+ones. The lemmas are in `Core/Order/Bounds/Basic.lean`. Not here: `OrderSupSet`,
+`OrderInfSet`. -/
 
 universe u
 
@@ -63,6 +65,22 @@ def IsLUB (s : Set α) : α → Prop :=
   sorry
 
 def IsGLB (s : Set α) : α → Prop :=
+  sorry
+
+-- (not in Mathlib, where the definition unfolds)
+theorem isLeast_def : IsLeast s a ↔ a ∈ s ∧ a ∈ lowerBounds s :=
+  sorry
+
+-- (not in Mathlib, where the definition unfolds)
+theorem isGreatest_def : IsGreatest s a ↔ a ∈ s ∧ a ∈ upperBounds s :=
+  sorry
+
+-- (not in Mathlib, where the definition unfolds)
+theorem isLUB_def : IsLUB s a ↔ IsLeast (upperBounds s) a :=
+  sorry
+
+-- (not in Mathlib, where the definition unfolds)
+theorem isGLB_def : IsGLB s a ↔ IsGreatest (lowerBounds s) a :=
   sorry
 
 /-! ### Cofinal and coinitial sets -/

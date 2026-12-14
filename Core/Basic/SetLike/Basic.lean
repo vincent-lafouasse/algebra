@@ -1,5 +1,6 @@
 import Core.Data.Set
 import Core.Order.Basic
+import Core.Order.Monotone.Defs
 
 /-! # Set-like structures
 
@@ -70,6 +71,12 @@ theorem coe_mem (x : p) : (x : B) ∈ p :=
 theorem coe_eq_coe {x y : p} : (x : B) = y ↔ x = y :=
   Iff.symm Subtype.ext_iff
 
+theorem coe_ne_coe : (p : Set B) ≠ q ↔ p ≠ q :=
+  sorry
+
+theorem mem_of_subsingleton [Subsingleton B] (S : A) [h : Nonempty S] {b : B} : b ∈ S :=
+  sorry
+
 end SetLike
 
 /-! ### The order: inclusion
@@ -114,12 +121,48 @@ def PartialOrder.ofSetLike [SetLike A B] : PartialOrder A where
 
 end default
 
+section Membership
+
+variable {A : Type u} {B : Type v} [Membership B A]
+
+theorem not_le_iff_exists_mem_notMem [LE A] [IsMemLE A B] {p q : A} :
+    ¬p ≤ q ↔ ∃ x ∈ p, x ∉ q :=
+  sorry
+
+theorem lt_iff_le_and_exists_mem_notMem [Preorder A] [IsMemLE A B] {p q : A} :
+    p < q ↔ p ≤ q ∧ ∃ x ∈ q, x ∉ p :=
+  sorry
+
+theorem exists_mem_notMem_of_lt [Preorder A] [IsMemLE A B] {p q : A} (h : p < q) :
+    ∃ x ∈ q, x ∉ p :=
+  sorry
+
+end Membership
+
 namespace SetLike
 
 variable {A : Type u} {B : Type v} [SetLike A B] [LE A] [IsMemLE A B] {p q : A}
 
 theorem coe_subset_coe : (p : Set B) ⊆ q ↔ p ≤ q :=
   Iff.symm IsMemLE.le_iff_mem_imp_mem
+
+section Preorder
+
+variable {A' : Type u} [SetLike A' B] [Preorder A'] [IsMemLE A' B]
+
+theorem coe_mono : Monotone (SetLike.coe : A' → Set B) :=
+  sorry
+
+end Preorder
+
+section PartialOrder
+
+variable {A' : Type u} [SetLike A' B] [PartialOrder A'] [IsMemLE A' B]
+
+theorem coe_strictMono : StrictMono (SetLike.coe : A' → Set B) :=
+  sorry
+
+end PartialOrder
 
 end SetLike
 

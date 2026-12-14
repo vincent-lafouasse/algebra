@@ -65,6 +65,26 @@ theorem le_generateFrom_iff_subset_isOpen {g : Set (Set α)} {t : TopologicalSpa
     t ≤ generateFrom g ↔ g ⊆ {s | IsOpen[t] s} :=
   sorry
 
+theorem generateFrom_anti {g₁ g₂ : Set (Set α)} (h : g₁ ⊆ g₂) :
+    generateFrom g₂ ≤ generateFrom g₁ :=
+  sorry
+
+theorem generateFrom_setOfPred_isOpen (t : TopologicalSpace α) :
+    generateFrom {s | IsOpen[t] s} = t :=
+  sorry
+
+theorem leftInverse_generateFrom :
+    Function.LeftInverse generateFrom λ t : TopologicalSpace α => {s | IsOpen[t] s} :=
+  sorry
+
+theorem generateFrom_surjective :
+    Function.Surjective (generateFrom : Set (Set α) → TopologicalSpace α) :=
+  sorry
+
+theorem setOfPred_isOpen_injective :
+    Function.Injective λ t : TopologicalSpace α => {s | IsOpen[t] s} :=
+  sorry
+
 end TopologicalSpace
 
 /-! ### Comparing topologies -/
@@ -102,6 +122,14 @@ theorem IndiscreteTopology.isClosed_iff [TopologicalSpace α] [IndiscreteTopolog
     IsClosed C ↔ C = ∅ ∨ C = univ :=
   sorry
 
+theorem dense_indiscrete [TopologicalSpace α] [IndiscreteTopology α] {s : Set α}
+    (h : s.Nonempty) : Dense s :=
+  sorry
+
+theorem closure_indiscrete [TopologicalSpace α] [IndiscreteTopology α] {s : Set α}
+    (h : s.Nonempty) : closure s = Set.univ :=
+  sorry
+
 theorem continuous_of_indiscreteTopology [TopologicalSpace α] {β : Type v} [TopologicalSpace β]
     [IndiscreteTopology β] {f : α → β} : Continuous f :=
   sorry
@@ -131,6 +159,12 @@ theorem continuous_of_discreteTopology {β : Type v} [TopologicalSpace β] {f : 
     Continuous f :=
   sorry
 
+theorem dense_discrete {s : Set α} : Dense s ↔ s = univ :=
+  sorry
+
+theorem denseRange_discrete {ι : Type v} {f : ι → α} : DenseRange f ↔ Function.Surjective f :=
+  sorry
+
 end DiscreteTopology
 
 theorem eq_bot_of_singletons_open {t : TopologicalSpace α} (h : ∀ x, IsOpen[t] {x}) : t = ⊥ :=
@@ -146,6 +180,14 @@ theorem discreteTopology_iff_forall_isClosed [TopologicalSpace α] :
 
 theorem discreteTopology_iff_isOpen_singleton [TopologicalSpace α] :
     DiscreteTopology α ↔ ∀ a : α, IsOpen ({a} : Set α) :=
+  sorry
+
+theorem le_generateFrom {t : TopologicalSpace α} {g : Set (Set α)} (h : ∀ s ∈ g, IsOpen s) :
+    t ≤ TopologicalSpace.generateFrom g :=
+  sorry
+
+theorem continuous_discrete_rng {β : Type v} [TopologicalSpace α] [TopologicalSpace β]
+    [DiscreteTopology β] {f : α → β} : Continuous f ↔ ∀ b : β, IsOpen (f ⁻¹' {b}) :=
   sorry
 
 end Lattice

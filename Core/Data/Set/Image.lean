@@ -221,6 +221,272 @@ theorem range_eq_univ : range f = univ ↔ Function.Surjective f := by
   rw [eq_univ_iff_forall]
   exact forall_congr' λ _ => mem_range
 
+/-! ### Preimage -/
+
+section More
+
+variable {s t : Set α}
+
+theorem preimage_empty : f ⁻¹' ∅ = ∅ :=
+  sorry
+
+theorem preimage_congr {f g : α → β} {s : Set β} (h : ∀ x : α, f x = g x) : f ⁻¹' s = g ⁻¹' s :=
+  sorry
+
+theorem preimage_compl {s : Set β} : f ⁻¹' sᶜ = (f ⁻¹' s)ᶜ :=
+  sorry
+
+theorem preimage_sdiff (f : α → β) (s t : Set β) : f ⁻¹' (s \ t) = f ⁻¹' s \ f ⁻¹' t :=
+  sorry
+
+theorem preimage_ofPred_eq {p : α → Prop} {f : β → α} : f ⁻¹' {a | p a} = {a | p (f a)} :=
+  sorry
+
+theorem preimage_preimage {g : β → γ} {f : α → β} {s : Set γ} :
+    f ⁻¹' (g ⁻¹' s) = (λ x => g (f x)) ⁻¹' s :=
+  sorry
+
+theorem nonempty_of_nonempty_preimage {s : Set β} {f : α → β} (hf : (f ⁻¹' s).Nonempty) :
+    s.Nonempty :=
+  sorry
+
+theorem preimage_const_of_mem {b : β} {s : Set β} (h : b ∈ s) : (λ _ : α => b) ⁻¹' s = univ :=
+  sorry
+
+theorem preimage_const_of_notMem {b : β} {s : Set β} (h : b ∉ s) : (λ _ : α => b) ⁻¹' s = ∅ :=
+  sorry
+
+/-! ### Image -/
+
+theorem forall_mem_image {f : α → β} {s : Set α} {p : β → Prop} :
+    (∀ y ∈ f '' s, p y) ↔ ∀ ⦃x⦄, x ∈ s → p (f x) :=
+  sorry
+
+theorem exists_mem_image {f : α → β} {s : Set α} {p : β → Prop} :
+    (∃ y ∈ f '' s, p y) ↔ ∃ x ∈ s, p (f x) :=
+  sorry
+
+theorem image_congr {f g : α → β} {s : Set α} (h : ∀ a ∈ s, f a = g a) : f '' s = g '' s :=
+  sorry
+
+theorem monotone_image : Monotone (image f) :=
+  sorry
+
+theorem image_comp_image {g : β → γ} : image g ∘ image f = image (g ∘ f) :=
+  sorry
+
+theorem image_image (g : β → γ) (f : α → β) (s : Set α) :
+    g '' (f '' s) = (λ x => g (f x)) '' s :=
+  sorry
+
+theorem image_comm {β' : Type v} {f : β → γ} {g : α → β} {f' : α → β'} {g' : β' → γ}
+    (h_comm : ∀ a, f (g a) = g' (f' a)) : (s.image g).image f = (s.image f').image g' :=
+  sorry
+
+theorem image_sdiff_subset (f : α → β) (s t : Set α) : f '' (s \ t) ⊆ f '' s ∩ f '' tᶜ :=
+  sorry
+
+theorem image_univ_of_surjective {ι : Type w} {f : ι → β} (H : Function.Surjective f) :
+    f '' univ = univ :=
+  sorry
+
+theorem image_eq_empty {f : α → β} {s : Set α} : f '' s = ∅ ↔ s = ∅ :=
+  sorry
+
+theorem image_compl_subset {f : α → β} {s : Set α} (H : Function.Injective f) :
+    f '' sᶜ ⊆ (f '' s)ᶜ :=
+  sorry
+
+theorem subset_image_compl {f : α → β} {s : Set α} (H : Function.Surjective f) :
+    (f '' s)ᶜ ⊆ f '' sᶜ :=
+  sorry
+
+theorem image_compl_eq {f : α → β} {s : Set α} (H : Function.Bijective f) :
+    f '' sᶜ = (f '' s)ᶜ :=
+  sorry
+
+theorem image_sdiff {f : α → β} (hf : Function.Injective f) (s t : Set α) :
+    f '' (s \ t) = f '' s \ f '' t :=
+  sorry
+
+theorem Nonempty.image (f : α → β) {s : Set α} : s.Nonempty → (f '' s).Nonempty :=
+  sorry
+
+theorem Nonempty.of_image {f : α → β} {s : Set α} : (f '' s).Nonempty → s.Nonempty :=
+  sorry
+
+theorem image_nonempty {f : α → β} {s : Set α} : (f '' s).Nonempty ↔ s.Nonempty :=
+  sorry
+
+theorem Nonempty.preimage {s : Set β} (hs : s.Nonempty) {f : α → β}
+    (hf : Function.Surjective f) : (f ⁻¹' s).Nonempty :=
+  sorry
+
+theorem image_inter_preimage (f : α → β) (s : Set α) (t : Set β) :
+    f '' (s ∩ f ⁻¹' t) = f '' s ∩ t :=
+  sorry
+
+theorem image_preimage_inter (f : α → β) (s : Set α) (t : Set β) :
+    f '' (f ⁻¹' t ∩ s) = t ∩ f '' s :=
+  sorry
+
+theorem image_sdiff_preimage {f : α → β} {s : Set α} {t : Set β} :
+    f '' (s \ f ⁻¹' t) = f '' s \ t :=
+  sorry
+
+theorem subset_image_union (f : α → β) (s : Set α) (t : Set β) :
+    f '' (s ∪ f ⁻¹' t) ⊆ f '' s ∪ t :=
+  sorry
+
+theorem subset_image_iff {t : Set β} : t ⊆ f '' s ↔ ∃ u, u ⊆ s ∧ f '' u = t :=
+  sorry
+
+theorem image_subset_image_iff {f : α → β} (hf : Function.Injective f) :
+    f '' s ⊆ f '' t ↔ s ⊆ t :=
+  sorry
+
+theorem preimage_injective : Function.Injective (preimage f) ↔ Function.Surjective f :=
+  sorry
+
+theorem preimage_surjective : Function.Surjective (preimage f) ↔ Function.Injective f :=
+  sorry
+
+theorem image_surjective : Function.Surjective (image f) ↔ Function.Surjective f :=
+  sorry
+
+theorem image_injective : Function.Injective (image f) ↔ Function.Injective f :=
+  sorry
+
+theorem preimage_eq_iff_eq_image {f : α → β} (hf : Function.Bijective f) {s : Set β}
+    {t : Set α} : f ⁻¹' s = t ↔ s = f '' t :=
+  sorry
+
+theorem eq_preimage_iff_image_eq {f : α → β} (hf : Function.Bijective f) {s : Set α}
+    {t : Set β} : s = f ⁻¹' t ↔ f '' s = t :=
+  sorry
+
+/-! ### Range -/
+
+theorem forall_mem_range {p : β → Prop} : (∀ a ∈ range f, p a) ↔ ∀ i, p (f i) :=
+  sorry
+
+theorem exists_range_iff {p : β → Prop} : (∃ a ∈ range f, p a) ↔ ∃ i, p (f i) :=
+  sorry
+
+theorem subset_range_of_surjective {f : α → β} (h : Function.Surjective f) (s : Set β) :
+    s ⊆ range f :=
+  sorry
+
+theorem image_subset_range (f : α → β) (s : Set α) : f '' s ⊆ range f :=
+  sorry
+
+theorem mem_range_of_mem_image (f : α → β) (s : Set α) {x : β} (h : x ∈ f '' s) :
+    x ∈ range f :=
+  sorry
+
+-- Mathlib: `ι : Sort*`, here as for `range`
+theorem range_comp {ι : Type w} (g : α → β) (f : ι → α) : range (g ∘ f) = g '' range f :=
+  sorry
+
+theorem range_subset_iff {s : Set β} : range f ⊆ s ↔ ∀ y, f y ∈ s :=
+  sorry
+
+theorem range_comp_subset_range (f : α → β) (g : β → γ) : range (g ∘ f) ⊆ range g :=
+  sorry
+
+theorem range_nonempty [Nonempty α] (f : α → β) : (range f).Nonempty :=
+  sorry
+
+theorem range_nonempty_iff_nonempty : (range f).Nonempty ↔ Nonempty α :=
+  sorry
+
+theorem range_id : range (@id α) = univ :=
+  sorry
+
+theorem range_const [Nonempty α] {c : β} : (range λ _ : α => c) = {c} :=
+  sorry
+
+theorem preimage_range (f : α → β) : f ⁻¹' range f = univ :=
+  sorry
+
+theorem image_preimage_eq_range_inter {f : α → β} {t : Set β} : f '' (f ⁻¹' t) = range f ∩ t :=
+  sorry
+
+theorem image_preimage_eq_inter_range {f : α → β} {t : Set β} : f '' (f ⁻¹' t) = t ∩ range f :=
+  sorry
+
+theorem image_preimage_eq_of_subset {f : α → β} {s : Set β} (hs : s ⊆ range f) :
+    f '' (f ⁻¹' s) = s :=
+  sorry
+
+theorem image_preimage_eq_iff {f : α → β} {s : Set β} : f '' (f ⁻¹' s) = s ↔ s ⊆ range f :=
+  sorry
+
+theorem preimage_subset_preimage_iff {s t : Set α} {f : β → α} (hs : s ⊆ range f) :
+    f ⁻¹' s ⊆ f ⁻¹' t ↔ s ⊆ t :=
+  sorry
+
+theorem preimage_inter_range {f : α → β} {s : Set β} : f ⁻¹' (s ∩ range f) = f ⁻¹' s :=
+  sorry
+
+theorem preimage_range_inter {f : α → β} {s : Set β} : f ⁻¹' (range f ∩ s) = f ⁻¹' s :=
+  sorry
+
+theorem preimage_image_preimage {f : α → β} {s : Set β} : f ⁻¹' (f '' (f ⁻¹' s)) = f ⁻¹' s :=
+  sorry
+
+theorem preimage_singleton_nonempty {f : α → β} {y : β} : (f ⁻¹' {y}).Nonempty ↔ y ∈ range f :=
+  sorry
+
+theorem preimage_singleton_eq_empty {f : α → β} {y : β} : f ⁻¹' {y} = ∅ ↔ y ∉ range f :=
+  sorry
+
+theorem range_subset_singleton {f : α → β} {x : β} : range f ⊆ {x} ↔ f = Function.const α x :=
+  sorry
+
+theorem image_eq_range (f : α → β) (s : Set α) : f '' s = range λ x : s => f x :=
+  sorry
+
+end More
+
 end Set
+
+namespace Function
+
+variable {α : Type u} {β : Type v} {f : α → β}
+
+theorem Injective.mem_set_image (hf : Function.Injective f) {s : Set α} {a : α} :
+    f a ∈ f '' s ↔ a ∈ s :=
+  sorry
+
+theorem Injective.image_injective (hf : Function.Injective f) :
+    Function.Injective (Set.image f) :=
+  sorry
+
+theorem Surjective.preimage_injective (hf : Function.Surjective f) :
+    Function.Injective (Set.preimage f) :=
+  sorry
+
+theorem Surjective.image_surjective (hf : Function.Surjective f) :
+    Function.Surjective (Set.image f) :=
+  sorry
+
+theorem Injective.preimage_surjective (hf : Function.Injective f) :
+    Function.Surjective (Set.preimage f) :=
+  sorry
+
+theorem Surjective.range_comp {ι ι' : Type w} {f : ι → ι'} (hf : Function.Surjective f)
+    (g : ι' → α) : Set.range (g ∘ f) = Set.range g :=
+  sorry
+
+theorem Injective.mem_range_iff_existsUnique (hf : Function.Injective f) {b : β} :
+    b ∈ Set.range f ↔ ∃! a, f a = b :=
+  sorry
+
+theorem LeftInverse.preimage_preimage {g : β → α} (h : Function.LeftInverse g f) (s : Set α) :
+    f ⁻¹' (g ⁻¹' s) = s :=
+  sorry
+
+end Function
 
 end My

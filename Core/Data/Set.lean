@@ -266,6 +266,245 @@ instance : Compl (Set α) where
 theorem mem_compl_iff (s : Set α) (x : α) : x ∈ sᶜ ↔ x ∉ s :=
   Iff.rfl
 
+/-! ### Membership and inclusion
+
+Mathlib: `Mathlib/Data/Set/Basic.lean`, as the rest of this file. -/
+
+section Basic
+
+variable {s t u s₁ s₂ t₁ t₂ : Set α} {a : α}
+
+theorem mem_of_mem_of_subset {x : α} {s t : Set α} (hx : x ∈ s) (h : s ⊆ t) : x ∈ t :=
+  sorry
+
+theorem Subset.rfl {s : Set α} : s ⊆ s :=
+  sorry
+
+theorem mem_of_eq_of_mem {x y : α} {s : Set α} (hx : x = y) (h : y ∈ s) : x ∈ s :=
+  sorry
+
+theorem Subset.antisymm_iff {a b : Set α} : a = b ↔ a ⊆ b ∧ b ⊆ a :=
+  sorry
+
+theorem eq_of_subset_of_subset {a b : Set α} : a ⊆ b → b ⊆ a → a = b :=
+  sorry
+
+theorem mem_of_subset_of_mem {s₁ s₂ : Set α} {a : α} (h : s₁ ⊆ s₂) : a ∈ s₁ → a ∈ s₂ :=
+  sorry
+
+theorem notMem_subset (h : s ⊆ t) : a ∉ t → a ∉ s :=
+  sorry
+
+theorem not_subset : ¬s ⊆ t ↔ ∃ a ∈ s, a ∉ t :=
+  sorry
+
+theorem not_subset_iff_exists_mem_notMem {s t : Set α} : ¬s ⊆ t ↔ ∃ x, x ∈ s ∧ x ∉ t :=
+  sorry
+
+/-! ### The empty set and nonempty sets -/
+
+theorem notMem_empty (x : α) : x ∉ (∅ : Set α) :=
+  sorry
+
+theorem nonempty_of_mem {x : α} (h : x ∈ s) : s.Nonempty :=
+  sorry
+
+theorem Nonempty.mono (ht : s ⊆ t) (hs : s.Nonempty) : t.Nonempty :=
+  sorry
+
+theorem Nonempty.not_subset_empty : s.Nonempty → ¬s ⊆ ∅ :=
+  sorry
+
+theorem nonempty_of_not_subset (h : ¬s ⊆ t) : (s \ t).Nonempty :=
+  sorry
+
+theorem Nonempty.inl (hs : s.Nonempty) : (s ∪ t).Nonempty :=
+  sorry
+
+theorem Nonempty.inr (ht : t.Nonempty) : (s ∪ t).Nonempty :=
+  sorry
+
+theorem union_nonempty : (s ∪ t).Nonempty ↔ s.Nonempty ∨ t.Nonempty :=
+  sorry
+
+theorem Nonempty.left (h : (s ∩ t).Nonempty) : s.Nonempty :=
+  sorry
+
+theorem Nonempty.right (h : (s ∩ t).Nonempty) : t.Nonempty :=
+  sorry
+
+theorem univ_nonempty [Nonempty α] : (univ : Set α).Nonempty :=
+  sorry
+
+theorem subset_empty_iff {s : Set α} : s ⊆ ∅ ↔ s = ∅ :=
+  sorry
+
+theorem eq_empty_iff_forall_notMem {s : Set α} : s = ∅ ↔ ∀ x, x ∉ s :=
+  sorry
+
+theorem eq_empty_of_forall_notMem (h : ∀ x, x ∉ s) : s = ∅ :=
+  sorry
+
+theorem eq_empty_of_subset_empty {s : Set α} : s ⊆ ∅ → s = ∅ :=
+  sorry
+
+theorem not_nonempty_iff_eq_empty : ¬s.Nonempty ↔ s = ∅ :=
+  sorry
+
+theorem nonempty_iff_ne_empty : s.Nonempty ↔ s ≠ ∅ :=
+  sorry
+
+theorem not_nonempty_empty : ¬(∅ : Set α).Nonempty :=
+  sorry
+
+theorem eq_empty_or_nonempty (s : Set α) : s = ∅ ∨ s.Nonempty :=
+  sorry
+
+/-! ### The universal set -/
+
+theorem univ_subset_iff {s : Set α} : univ ⊆ s ↔ s = univ :=
+  sorry
+
+theorem eq_univ_of_forall {s : Set α} : (∀ x, x ∈ s) → s = univ :=
+  sorry
+
+theorem eq_univ_of_subset (h : s ⊆ t) (hs : s = univ) : t = univ :=
+  sorry
+
+theorem ne_univ_iff_exists_notMem (s : Set α) : s ≠ univ ↔ ∃ a, a ∉ s :=
+  sorry
+
+/-! ### Union -/
+
+theorem mem_union_left {x : α} {a : Set α} (b : Set α) : x ∈ a → x ∈ a ∪ b :=
+  sorry
+
+theorem mem_union_right {x : α} {b : Set α} (a : Set α) : x ∈ b → x ∈ a ∪ b :=
+  sorry
+
+theorem union_self (a : Set α) : a ∪ a = a :=
+  sorry
+
+theorem union_empty (a : Set α) : a ∪ ∅ = a :=
+  sorry
+
+theorem empty_union (a : Set α) : ∅ ∪ a = a :=
+  sorry
+
+theorem union_assoc (a b c : Set α) : a ∪ b ∪ c = a ∪ (b ∪ c) :=
+  sorry
+
+theorem union_left_comm (s₁ s₂ s₃ : Set α) : s₁ ∪ (s₂ ∪ s₃) = s₂ ∪ (s₁ ∪ s₃) :=
+  sorry
+
+theorem union_right_comm (s₁ s₂ s₃ : Set α) : s₁ ∪ s₂ ∪ s₃ = s₁ ∪ s₃ ∪ s₂ :=
+  sorry
+
+theorem union_eq_left {s t : Set α} : s ∪ t = s ↔ t ⊆ s :=
+  sorry
+
+theorem union_eq_right {s t : Set α} : s ∪ t = t ↔ s ⊆ t :=
+  sorry
+
+theorem union_subset_iff {s t u : Set α} : s ∪ t ⊆ u ↔ s ⊆ u ∧ t ⊆ u :=
+  sorry
+
+theorem union_subset_union (h₁ : s₁ ⊆ s₂) (h₂ : t₁ ⊆ t₂) : s₁ ∪ t₁ ⊆ s₂ ∪ t₂ :=
+  sorry
+
+theorem union_subset_union_left (t : Set α) (h : s₁ ⊆ s₂) : s₁ ∪ t ⊆ s₂ ∪ t :=
+  sorry
+
+theorem union_subset_union_right (s : Set α) (h : t₁ ⊆ t₂) : s ∪ t₁ ⊆ s ∪ t₂ :=
+  sorry
+
+theorem subset_union_of_subset_left (h : s ⊆ t) (u : Set α) : s ⊆ t ∪ u :=
+  sorry
+
+theorem subset_union_of_subset_right (h : s ⊆ u) (t : Set α) : s ⊆ t ∪ u :=
+  sorry
+
+theorem union_empty_iff {s t : Set α} : s ∪ t = ∅ ↔ s = ∅ ∧ t = ∅ :=
+  sorry
+
+theorem union_univ (s : Set α) : s ∪ univ = univ :=
+  sorry
+
+theorem univ_union (s : Set α) : univ ∪ s = univ :=
+  sorry
+
+/-! ### Intersection -/
+
+theorem mem_of_mem_inter_left {x : α} {a b : Set α} (h : x ∈ a ∩ b) : x ∈ a :=
+  sorry
+
+theorem mem_of_mem_inter_right {x : α} {a b : Set α} (h : x ∈ a ∩ b) : x ∈ b :=
+  sorry
+
+theorem inter_self (a : Set α) : a ∩ a = a :=
+  sorry
+
+theorem inter_empty (a : Set α) : a ∩ ∅ = ∅ :=
+  sorry
+
+theorem empty_inter (a : Set α) : ∅ ∩ a = ∅ :=
+  sorry
+
+theorem inter_assoc (a b c : Set α) : a ∩ b ∩ c = a ∩ (b ∩ c) :=
+  sorry
+
+theorem inter_left_comm (s₁ s₂ s₃ : Set α) : s₁ ∩ (s₂ ∩ s₃) = s₂ ∩ (s₁ ∩ s₃) :=
+  sorry
+
+theorem inter_right_comm (s₁ s₂ s₃ : Set α) : s₁ ∩ s₂ ∩ s₃ = s₁ ∩ s₃ ∩ s₂ :=
+  sorry
+
+theorem subset_inter_iff {s t r : Set α} : r ⊆ s ∩ t ↔ r ⊆ s ∧ r ⊆ t :=
+  sorry
+
+theorem inter_eq_left : s ∩ t = s ↔ s ⊆ t :=
+  sorry
+
+theorem inter_eq_right : s ∩ t = t ↔ t ⊆ s :=
+  sorry
+
+theorem inter_univ (a : Set α) : a ∩ univ = a :=
+  sorry
+
+theorem univ_inter (a : Set α) : univ ∩ a = a :=
+  sorry
+
+theorem inter_subset_inter (h₁ : s₁ ⊆ t₁) (h₂ : s₂ ⊆ t₂) : s₁ ∩ s₂ ⊆ t₁ ∩ t₂ :=
+  sorry
+
+theorem inter_subset_inter_left (u : Set α) (H : s ⊆ t) : s ∩ u ⊆ t ∩ u :=
+  sorry
+
+theorem inter_subset_inter_right (u : Set α) (H : s ⊆ t) : u ∩ s ⊆ u ∩ t :=
+  sorry
+
+theorem union_inter_cancel_left : (s ∪ t) ∩ s = s :=
+  sorry
+
+theorem union_inter_cancel_right : (s ∪ t) ∩ t = t :=
+  sorry
+
+/-! ### Distributivity -/
+
+theorem inter_union_distrib_left (s t u : Set α) : s ∩ (t ∪ u) = s ∩ t ∪ s ∩ u :=
+  sorry
+
+theorem union_inter_distrib_right (s t u : Set α) : (s ∪ t) ∩ u = s ∩ u ∪ t ∩ u :=
+  sorry
+
+theorem union_inter_distrib_left (s t u : Set α) : s ∪ t ∩ u = (s ∪ t) ∩ (s ∪ u) :=
+  sorry
+
+theorem inter_union_distrib_right (s t u : Set α) : s ∩ t ∪ u = (s ∪ u) ∩ (t ∪ u) :=
+  sorry
+
+end Basic
+
 end Set
 
 end My

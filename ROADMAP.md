@@ -54,7 +54,8 @@ Live files in the same areas that belong elsewhere, so they don't hold 0 open:
   subgroups are done),
   `Logic/Relation` (`EqvGen`)
 - the Order theme: `Set/Lattice`, `Order/SetNotation`, `BooleanAlgebra/Set`, `Order/Max`,
-  `Order/Bounds/Defs`, `Order/Disjoint`, `Interval/Set/Defs`, `Logic/Pairwise`
+  `Order/Minimal`, `Order/Bounds/Defs`, `Order/Bounds/Basic`, `BooleanAlgebra/Basic`,
+  `Order/Disjoint`, `Interval/Set/Defs`, `Logic/Pairwise`
 - double cosets: `Group/Pointwise/Set`
 - no consumer yet: `Set/Function` (`MapsTo`, `InjOn`, `BijOn`), `Logic/Function/Conjugate`,
   `Setoid/Partition`
@@ -465,8 +466,8 @@ path Mathlib does not give it is not. These wait until the target module is in s
   (`Order/BooleanAlgebra/Set`), which sets need long before their Boolean algebra.
 - `Algebra/Group/Basic`: `conj_mul`, `conj_inv`, `conj_injective` → `Group/Conj`. Import cycle:
   `Group/End` (`MulAut.conj`) uses them and `Group/Conj` imports `Group/End`.
-- `Order/Max`: `Maximal`, `Minimal`, `maximal_def` → `Order/Defs/Unbundled` (the lemmas:
-  `Order/Minimal`) ⇒ bringing `Order/Defs/Unbundled` back from `ShadowRealm/`.
+- `Order/Max`: `Maximal`, `Minimal`, `maximal_def`, `minimal_def`, `Minimal.prop`,
+  `Minimal.le_of_le` and duals → `Order/Defs/Unbundled` (the other lemmas are in `Order/Minimal`) ⇒ bringing `Order/Defs/Unbundled` back from `ShadowRealm/`.
 - `Data/Set/Lattice`: the layered order instances on sets (`Lattice`, `OrderTop`, `OrderBot`,
   `CompleteLattice`, `DistribLattice`) and `sup_eq_union`, …; Mathlib has one `BooleanAlgebra`
   (`Order/BooleanAlgebra/Set`), one `CompleteAtomicBooleanAlgebra` (`Data/Set/BooleanAlgebra`),

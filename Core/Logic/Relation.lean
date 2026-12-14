@@ -42,6 +42,50 @@ theorem ReflTransGen.trans (hab : ReflTransGen r a b) (hbc : ReflTransGen r b c)
     ReflTransGen r a c :=
   sorry
 
+-- one more step at the start
+theorem ReflTransGen.head (hab : r a b) (hbc : ReflTransGen r b c) : ReflTransGen r a c :=
+  sorry
+
+theorem ReflTransGen.cases_tail : ReflTransGen r a b → b = a ∨ ∃ c, ReflTransGen r a c ∧ r c b :=
+  sorry
+
+theorem ReflTransGen.cases_head (h : ReflTransGen r a b) :
+    a = b ∨ ∃ c, r a c ∧ ReflTransGen r c b :=
+  sorry
+
+theorem ReflTransGen.cases_head_iff : ReflTransGen r a b ↔ a = b ∨ ∃ c, r a c ∧ ReflTransGen r c b :=
+  sorry
+
+-- induction on the first step (Mathlib also has the recursor of the inductive)
+theorem ReflTransGen.head_induction_on {motive : ∀ a : α, ReflTransGen r a b → Prop} {a : α}
+    (h : ReflTransGen r a b) (refl : motive b ReflTransGen.refl)
+    (head : ∀ {a c} (h' : r a c) (h : ReflTransGen r c b), motive c h → motive a (h.head h')) :
+    motive a h :=
+  sorry
+
+-- Mathlib: `r ≤ p → ReflTransGen r ≤ ReflTransGen p`, the order on relations
+theorem ReflTransGen.mono {p : α → α → Prop} (hrp : ∀ x y, r x y → p x y) :
+    ∀ x y, ReflTransGen r x y → ReflTransGen p x y :=
+  sorry
+
+-- Mathlib: `r ≤ (p on f) → ReflTransGen r ≤ (ReflTransGen p on f)`
+theorem ReflTransGen.lift {β : Type u} {p : β → β → Prop} (f : α → β)
+    (h : ∀ x y, r x y → p (f x) (f y)) :
+    ∀ x y, ReflTransGen r x y → ReflTransGen p (f x) (f y) :=
+  sorry
+
+-- Mathlib: `Function.swap r`
+theorem reflTransGen_swap : ReflTransGen (λ x y => r y x) a b ↔ ReflTransGen r b a :=
+  sorry
+
+theorem reflTransGen_iff_eq (h : ∀ b, ¬r a b) : ReflTransGen r a b ↔ b = a :=
+  sorry
+
+-- Mathlib: `r ≤ ReflTransGen p → ReflTransGen r ≤ ReflTransGen p`
+theorem reflTransGen_closed {p : α → α → Prop} (h : ∀ x y, r x y → ReflTransGen p x y) :
+    ∀ x y, ReflTransGen r x y → ReflTransGen p x y :=
+  sorry
+
 /-! ### Equivalence closure -/
 
 def EqvGen (r : α → α → Prop) : α → α → Prop :=
@@ -66,6 +110,10 @@ def EqvGen.setoid (r : α → α → Prop) : Setoid α :=
   sorry
 
 -- (Mathlib states `r ≤ p` with the order on relations)
+-- Mathlib: `ReflTransGen r ≤ EqvGen r`
+theorem reflTransGen_le_eqvGen : ∀ x y, ReflTransGen r x y → EqvGen r x y :=
+  sorry
+
 theorem EqvGen.mono {p : α → α → Prop} (hrp : ∀ x y, r x y → p x y) (h : EqvGen r a b) :
     EqvGen p a b :=
   sorry
@@ -78,6 +126,9 @@ variable {α : Type u} {r : α → α → Prop} {a b : α}
 
 -- closing an equivalence relation adds nothing; with `mono`: `EqvGen r` is the smallest one
 theorem eqvGen_iff (h : Equivalence r) : Relation.EqvGen r a b ↔ r a b :=
+  sorry
+
+theorem eqvGen_eq (h : Equivalence r) : Relation.EqvGen r = r :=
   sorry
 
 end Equivalence
@@ -93,6 +144,26 @@ def Join (r : α → α → Prop) : α → α → Prop :=
   sorry
 
 theorem join_def : Join r a b ↔ ∃ c, r a c ∧ r b c :=
+  sorry
+
+-- Mathlib: an instance `Std.Symm (Join r)`
+theorem Join.symm (h : Join r a b) : Join r b a :=
+  sorry
+
+-- Mathlib: an instance `Std.Refl (Join r)` from `[Std.Refl r]`
+theorem Join.refl (hr : ∀ a, r a a) (a : α) : Join r a a :=
+  sorry
+
+-- if any two single steps from a common start can be joined, `Join (ReflTransGen r)` is an
+-- equivalence (Mathlib: the hypothesis uses `ReflGen r b d`, spelled out here)
+theorem equivalence_join_reflTransGen
+    (h : ∀ a b c, r a b → r a c → ∃ d, (b = d ∨ r b d) ∧ ReflTransGen r c d) :
+    Equivalence (Join (ReflTransGen r)) :=
+  sorry
+
+-- Church–Rosser (Mathlib: the hypothesis uses `ReflGen r b d`, spelled out here)
+theorem church_rosser (h : ∀ a b c, r a b → r a c → ∃ d, (b = d ∨ r b d) ∧ ReflTransGen r c d)
+    (hab : ReflTransGen r a b) (hac : ReflTransGen r a c) : Join (ReflTransGen r) b c :=
   sorry
 
 end Relation

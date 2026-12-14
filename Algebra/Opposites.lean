@@ -72,6 +72,9 @@ theorem «forall» {p : αᵐᵒᵖ → Prop} : (∀ a, p a) ↔ ∀ a, p (op a)
 theorem «exists» {p : αᵐᵒᵖ → Prop} : (∃ a, p a) ↔ ∃ a, p (op a) :=
   sorry
 
+instance instSubsingleton [Subsingleton α] : Subsingleton αᵐᵒᵖ :=
+  sorry
+
 end MulOpposite
 
 end My

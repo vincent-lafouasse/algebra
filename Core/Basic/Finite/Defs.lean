@@ -62,12 +62,63 @@ theorem Equiv.infinite_iff (e : α ≃ β) : Infinite α ↔ Infinite β :=
 theorem finite_or_infinite (α : Sort u) : Finite α ∨ Infinite α :=
   sorry
 
+theorem not_infinite_iff_finite : ¬Infinite α ↔ Finite α :=
+  sorry
+
+theorem not_finite (α : Sort u) [Infinite α] [Finite α] : False :=
+  sorry
+
+protected theorem Finite.false [Infinite α] (_ : Finite α) : False :=
+  sorry
+
+protected theorem Infinite.false [Finite α] (_ : Infinite α) : False :=
+  sorry
+
+theorem Function.Bijective.finite_iff {f : α → β} (h : Function.Bijective f) :
+    Finite α ↔ Finite β :=
+  sorry
+
 /-! ### Finite sets -/
 
 protected def Set.Finite {α : Type u} (s : Set α) : Prop :=
   sorry
 
 theorem Set.finite_coe_iff {α : Type u} {s : Set α} : Finite s ↔ s.Finite :=
+  sorry
+
+namespace Set
+
+variable {α : Type u} {β : Type v}
+
+theorem toFinite (s : Set α) [Finite s] : s.Finite :=
+  sorry
+
+protected theorem Finite.to_subtype {s : Set α} (h : s.Finite) : Finite s :=
+  sorry
+
+protected def Infinite (s : Set α) : Prop :=
+  sorry
+
+-- (not in Mathlib, where the definition unfolds)
+theorem infinite_def {s : Set α} : s.Infinite ↔ ¬s.Finite :=
+  sorry
+
+theorem not_infinite {s : Set α} : ¬s.Infinite ↔ s.Finite :=
+  sorry
+
+theorem Infinite.not_finite {s : Set α} (hs : s.Infinite) : ¬s.Finite :=
+  sorry
+
+protected theorem finite_or_infinite (s : Set α) : s.Finite ∨ s.Infinite :=
+  sorry
+
+theorem infinite_coe_iff {s : Set α} : Infinite s ↔ s.Infinite :=
+  sorry
+
+end Set
+
+theorem Equiv.set_finite_iff {α : Type u} {β : Type v} {s : Set α} {t : Set β} (hst : s ≃ t) :
+    s.Finite ↔ t.Finite :=
   sorry
 
 end My

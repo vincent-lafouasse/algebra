@@ -1,4 +1,5 @@
 import Algebra.Group.Defs
+import Algebra.Group.Pow
 
 /-! # Units
 
@@ -71,6 +72,57 @@ instance instGroup : Group αˣ :=
 instance instCommGroupUnits {α : Type u} [CommMonoid α] : CommGroup αˣ :=
   { mul_comm := sorry }
 
+theorem mk_val (u : αˣ) (y : α) (h₁ : (u : α) * y = 1) (h₂ : y * u = 1) :
+    mk (u : α) y h₁ h₂ = u :=
+  sorry
+
+theorem val_eq_one {a : αˣ} : (a : α) = 1 ↔ a = 1 :=
+  sorry
+
+theorem inv_eq_val_inv : a.inv = ((a⁻¹ : αˣ) : α) :=
+  sorry
+
+-- an equal copy of `u`, with chosen values for `val` and `inv`
+def copy (u : αˣ) (val : α) (hv : val = u) (inv : α) (hi : inv = ↑u⁻¹) : αˣ :=
+  sorry
+
+theorem copy_eq (u : αˣ) (val : α) (hv : val = u) (inv : α) (hi : inv = ↑u⁻¹) :
+    u.copy val hv inv hi = u :=
+  sorry
+
+section Cancel
+
+variable {u : αˣ}
+
+theorem inv_mul_of_eq {a : α} (h : ↑u = a) : ↑u⁻¹ * a = 1 :=
+  sorry
+
+theorem mul_inv_of_eq {a : α} (h : ↑u = a) : a * ↑u⁻¹ = 1 :=
+  sorry
+
+theorem mul_inv_cancel_left (a : αˣ) (b : α) : (a : α) * (↑a⁻¹ * b) = b :=
+  sorry
+
+theorem inv_mul_cancel_left (a : αˣ) (b : α) : (↑a⁻¹ : α) * (a * b) = b :=
+  sorry
+
+theorem inv_mul_eq_iff_eq_mul {b c : α} : ↑a⁻¹ * b = c ↔ b = a * c :=
+  sorry
+
+theorem commute_coe_inv : Commute (a : α) ↑a⁻¹ :=
+  sorry
+
+theorem commute_inv_coe : Commute ↑a⁻¹ (a : α) :=
+  sorry
+
+theorem val_pow_eq_pow_val (n : ℕ) : ↑(a ^ n) = ((a : α) ^ n : α) :=
+  sorry
+
+theorem inv_pow_eq_pow_inv (n : ℕ) : ↑(a ^ n)⁻¹ = ((↑a⁻¹ : α) ^ n : α) :=
+  sorry
+
+end Cancel
+
 end Units
 
 def IsUnit {M : Type u} [Monoid M] (a : M) : Prop :=
@@ -89,5 +141,73 @@ theorem isUnit_one : IsUnit (1 : M) :=
 
 theorem IsUnit.mul : IsUnit a → IsUnit b → IsUnit (a * b) :=
   sorry
+
+theorem isUnit_iff_exists {x : M} : IsUnit x ↔ ∃ b, x * b = 1 ∧ b * x = 1 :=
+  sorry
+
+theorem isUnit_iff_exists_and_exists : IsUnit a ↔ (∃ b, a * b = 1) ∧ (∃ c, c * a = 1) :=
+  sorry
+
+theorem IsUnit.exists_right_inv (h : IsUnit a) : ∃ b, a * b = 1 :=
+  sorry
+
+theorem IsUnit.exists_left_inv (h : IsUnit a) : ∃ b, b * a = 1 :=
+  sorry
+
+theorem IsUnit.pow (n : ℕ) : IsUnit a → IsUnit (a ^ n) :=
+  sorry
+
+theorem Units.isUnit_mul_units (a : M) (u : Mˣ) : IsUnit (a * u) ↔ IsUnit a :=
+  sorry
+
+theorem Units.isUnit_units_mul (u : Mˣ) (a : M) : IsUnit (↑u * a) ↔ IsUnit a :=
+  sorry
+
+theorem IsUnit.mul_left_iff (ha : IsUnit a) : IsUnit (a * b) ↔ IsUnit b :=
+  sorry
+
+theorem IsUnit.mul_right_iff (hb : IsUnit b) : IsUnit (a * b) ↔ IsUnit a :=
+  sorry
+
+theorem Group.isUnit {G : Type u} [Group G] (a : G) : IsUnit a :=
+  sorry
+
+/-! ### The unit of `IsUnit a` -/
+
+-- the unit whose value is `a`, by choice
+protected noncomputable def IsUnit.unit (h : IsUnit a) : Mˣ :=
+  sorry
+
+theorem IsUnit.unit_spec (h : IsUnit a) : ↑h.unit = a :=
+  sorry
+
+theorem IsUnit.unit_one (h : IsUnit (1 : M)) : h.unit = 1 :=
+  sorry
+
+theorem IsUnit.unit_mul (ha : IsUnit a) (hb : IsUnit b) : (ha.mul hb).unit = ha.unit * hb.unit :=
+  sorry
+
+theorem IsUnit.val_inv_mul (h : IsUnit a) : ↑h.unit⁻¹ * a = 1 :=
+  sorry
+
+theorem IsUnit.mul_val_inv (h : IsUnit a) : a * ↑h.unit⁻¹ = 1 :=
+  sorry
+
+/-! ### Monoids with a single unit -/
+
+section Subsingleton
+
+variable [Subsingleton Mˣ]
+
+theorem Units.eq_one (u : Mˣ) : u = 1 :=
+  sorry
+
+theorem IsUnit.eq_one : IsUnit a → a = 1 :=
+  sorry
+
+theorem isUnit_iff_eq_one : IsUnit a ↔ a = 1 :=
+  sorry
+
+end Subsingleton
 
 end My

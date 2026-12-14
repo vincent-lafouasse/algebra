@@ -330,6 +330,14 @@ theorem inv_bijective : Function.Bijective (Inv.inv : G → G) :=
 -- `⁻¹` moves across `=`
 theorem inv_eq_iff_eq_inv : a⁻¹ = b ↔ a = b⁻¹ := by rw [← inv_inj, inv_inv]
 
+theorem leftInverse_mul_right_inv_mul (c : G) :
+    Function.LeftInverse (λ x => c * x) λ x => c⁻¹ * x :=
+  sorry
+
+theorem leftInverse_inv_mul_mul_right (c : G) :
+    Function.LeftInverse (λ x => c⁻¹ * x) λ x => c * x :=
+  sorry
+
 section
 
 variable (G)
@@ -420,6 +428,15 @@ theorem mul_inv_cancel_comm_assoc (a b : G) : a * (b * a⁻¹) = b := by
 theorem mul_inv (a b : G) : (a * b)⁻¹ = a⁻¹ * b⁻¹ := by
   rw [mul_inv_rev]
   exact mul_comm b⁻¹ a⁻¹
+
+theorem mul_mul_inv_cancel'_right (a b : G) : a * (b * a⁻¹) = b :=
+  sorry
+
+theorem mul_inv_eq_mul_inv_iff_mul_eq_mul {a b c d : G} : a * b⁻¹ = c * d⁻¹ ↔ a * d = c * b :=
+  sorry
+
+theorem inv_mul_eq_inv_mul_iff_mul_eq_mul {a b c d : G} : b⁻¹ * a = d⁻¹ * c ↔ a * d = c * b :=
+  sorry
 
 end CommGroup
 

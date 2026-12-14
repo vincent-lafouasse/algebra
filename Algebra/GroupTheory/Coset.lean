@@ -154,6 +154,49 @@ theorem normal_iff_eq_cosets (H : Subgroup G) :
     H.Normal ↔ ∀ g : G, g • (H : Set G) = op g • (H : Set G) :=
   sorry
 
+/-! ### Translating cosets
+
+Mathlib: `Mathlib/GroupTheory/Coset/Basic.lean` (for a `Mul`, `Semigroup` or `Monoid`). -/
+
+theorem mem_leftCoset {s : Set G} {x : G} (a : G) (hxS : x ∈ s) : a * x ∈ a • s :=
+  sorry
+
+theorem mem_rightCoset {s : Set G} {x : G} (a : G) (hxS : x ∈ s) : x * a ∈ op a • s :=
+  sorry
+
+theorem leftCoset_assoc (s : Set G) (a b : G) : a • (b • s) = (a * b) • s :=
+  sorry
+
+theorem rightCoset_assoc (s : Set G) (a b : G) : op b • op a • s = op (a * b) • s :=
+  sorry
+
+theorem leftCoset_rightCoset (s : Set G) (a b : G) : op b • a • s = a • (op b • s) :=
+  sorry
+
+theorem one_leftCoset (s : Set G) : (1 : G) • s = s :=
+  sorry
+
+theorem rightCoset_one (s : Set G) : op (1 : G) • s = s :=
+  sorry
+
+section Subgroup
+
+variable {s : Subgroup G}
+
+theorem mem_leftCoset_leftCoset {a : G} (ha : a • (s : Set G) = s) : a ∈ s :=
+  sorry
+
+theorem mem_rightCoset_rightCoset {a : G} (ha : op a • (s : Set G) = s) : a ∈ s :=
+  sorry
+
+theorem leftCoset_mem_leftCoset {a : G} (ha : a ∈ s) : a • (s : Set G) = s :=
+  sorry
+
+theorem rightCoset_mem_rightCoset {a : G} (ha : a ∈ s) : op a • (s : Set G) = s :=
+  sorry
+
+end Subgroup
+
 /-! ### The relation "same left coset" -/
 
 namespace QuotientGroup
@@ -237,6 +280,41 @@ theorem eq_class_eq_leftCoset (H : Subgroup G) (g : G) :
   rw [inv_inv]
   rfl
 
+theorem forall_mk {C : G ⧸ H → Prop} : (∀ x : G ⧸ H, C x) ↔ ∀ x : G, C x :=
+  sorry
+
+theorem exists_mk {C : G ⧸ H → Prop} : (∃ x : G ⧸ H, C x) ↔ ∃ x : G, C x :=
+  sorry
+
+theorem range_mk : Set.range (QuotientGroup.mk (H := H)) = Set.univ :=
+  sorry
+
+theorem mk_mul_of_mem {b : G} (a : G) (hb : b ∈ H) : (mk (a * b) : G ⧸ H) = mk a :=
+  sorry
+
+theorem mk_mul_eq_iff {a b c : G} : (mk (a * b) : G ⧸ H) = mk c ↔ (mk b : G ⧸ H) = mk (a⁻¹ * c) :=
+  sorry
+
+theorem mk_mul_left_cancel_iff {a b c : G} :
+    (mk (a * b) : G ⧸ H) = mk (a * c) ↔ (mk b : G ⧸ H) = mk c :=
+  sorry
+
+theorem preimage_mk_one (N : Subgroup G) : mk ⁻¹' {(mk : G → G ⧸ N) 1} = (N : Set G) :=
+  sorry
+
+theorem mk_eq_one_iff {a : G} : (a : G ⧸ H) = ((1 : G) : G ⧸ H) ↔ a ∈ H :=
+  sorry
+
+-- (Mathlib: `a.out`, through `Quotient.out`)
+theorem out_eq' (a : G ⧸ H) : mk (Quotient.out a) = a :=
+  sorry
+
+theorem out_mem_iff {a : G ⧸ H} : Quotient.out a ∈ H ↔ a = ((1 : G) : G ⧸ H) :=
+  sorry
+
+theorem mk_out_eq_mul (g : G) : ∃ h : H, Quotient.out (mk g : G ⧸ H) = g * h :=
+  sorry
+
 end Classes
 
 end QuotientGroup
@@ -257,6 +335,14 @@ def rightCosetEquivSubgroup (g : G) : (op g • (s : Set G) : Set G) ≃ s :=
 
 -- a (non-canonical) bijection, through a choice of representatives
 noncomputable def groupEquivQuotientProdSubgroup : G ≃ (G ⧸ s) × s :=
+  sorry
+
+-- equal subgroups have the same quotient
+def quotientEquivOfEq {t : Subgroup G} (h : s = t) : G ⧸ s ≃ G ⧸ t :=
+  sorry
+
+theorem quotientEquivOfEq_mk {t : Subgroup G} (h : s = t) (a : G) :
+    quotientEquivOfEq h (QuotientGroup.mk a) = QuotientGroup.mk a :=
   sorry
 
 end Subgroup

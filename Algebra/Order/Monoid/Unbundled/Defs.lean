@@ -1,6 +1,8 @@
 import Core.Data.Nat.Basic
 import Core.Logic.Function
 import Core.Data.Int.Notation
+import Core.Order.Defs.PartialOrder
+import Algebra.Group.Monoid
 
 /-! # Monotonicity of multiplication and addition, unbundled
 
@@ -153,6 +155,96 @@ theorem add_le_add_iff_right [AddRightMono α] [AddRightReflectLE α] (a : α) :
   sorry
 
 end Add
+
+/-! ### Mathlib: `Algebra/Order/Monoid/Unbundled/Basic.lean` -/
+
+section LT
+
+variable [Mul α] [LT α]
+
+theorem mul_lt_mul_iff_left [MulLeftStrictMono α] [MulLeftReflectLT α] (a : α) {b c : α} :
+    a * b < a * c ↔ b < c :=
+  sorry
+
+theorem mul_lt_mul_iff_right [MulRightStrictMono α] [MulRightReflectLT α] (a : α) {b c : α} :
+    b * a < c * a ↔ b < c :=
+  sorry
+
+end LT
+
+section MulPreorder
+
+variable [Mul α] [Preorder α] {d e f : α}
+
+theorem mul_le_mul' [MulLeftMono α] [MulRightMono α] (h₁ : a ≤ b) (h₂ : c ≤ d) :
+    a * c ≤ b * d :=
+  sorry
+
+theorem mul_le_mul_three [MulLeftMono α] [MulRightMono α] (h₁ : a ≤ d) (h₂ : b ≤ e)
+    (h₃ : c ≤ f) : a * b * c ≤ d * e * f :=
+  sorry
+
+end MulPreorder
+
+section OneLE
+
+variable [MulOneClass α] [LE α]
+
+theorem le_mul_of_one_le_right' [MulLeftMono α] (h : 1 ≤ b) : a ≤ a * b :=
+  sorry
+
+theorem mul_le_of_le_one_right' [MulLeftMono α] (h : b ≤ 1) : a * b ≤ a :=
+  sorry
+
+theorem le_mul_of_one_le_left' [MulRightMono α] (h : 1 ≤ b) : a ≤ b * a :=
+  sorry
+
+theorem mul_le_of_le_one_left' [MulRightMono α] (h : b ≤ 1) : b * a ≤ a :=
+  sorry
+
+theorem one_le_of_le_mul_right [MulLeftReflectLE α] (h : a ≤ a * b) : 1 ≤ b :=
+  sorry
+
+theorem le_one_of_mul_le_right [MulLeftReflectLE α] (h : a * b ≤ a) : b ≤ 1 :=
+  sorry
+
+theorem le_mul_iff_one_le_right' [MulLeftMono α] [MulLeftReflectLE α] (a : α) {b : α} :
+    a ≤ a * b ↔ 1 ≤ b :=
+  sorry
+
+theorem le_mul_iff_one_le_left' [MulRightMono α] [MulRightReflectLE α] (a : α) {b : α} :
+    a ≤ b * a ↔ 1 ≤ b :=
+  sorry
+
+theorem mul_le_iff_le_one_right' [MulLeftMono α] [MulLeftReflectLE α] (a : α) {b : α} :
+    a * b ≤ a ↔ b ≤ 1 :=
+  sorry
+
+theorem mul_le_iff_le_one_left' [MulRightMono α] [MulRightReflectLE α] : a * b ≤ b ↔ a ≤ 1 :=
+  sorry
+
+end OneLE
+
+section OnePreorder
+
+variable [MulOneClass α] [Preorder α]
+
+theorem Left.one_le_mul [MulLeftMono α] (ha : 1 ≤ a) (hb : 1 ≤ b) : 1 ≤ a * b :=
+  sorry
+
+theorem mul_le_of_le_of_le_one [MulLeftMono α] (hbc : b ≤ c) (ha : a ≤ 1) : b * a ≤ c :=
+  sorry
+
+theorem le_mul_of_le_of_one_le [MulLeftMono α] (hbc : b ≤ c) (ha : 1 ≤ a) : b ≤ c * a :=
+  sorry
+
+theorem mul_le_of_le_one_of_le [MulRightMono α] (ha : a ≤ 1) (hbc : b ≤ c) : a * b ≤ c :=
+  sorry
+
+theorem le_mul_of_one_le_of_le [MulRightMono α] (ha : 1 ≤ a) (hbc : b ≤ c) : b ≤ a * c :=
+  sorry
+
+end OnePreorder
 
 end Lemmas
 

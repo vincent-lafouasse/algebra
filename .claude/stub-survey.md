@@ -47,38 +47,41 @@ checked and documented before the next.
 - C1: `Order/Monotone/Defs` (StrictAnti, …On variants), `Order/Basic` (comparisons,
   `DenselyOrdered`).
 
-## Next: C2 (started, nothing written yet)
+- C2: `Bounds/Defs` (interfaces), new `Bounds/Basic`, `Max` (`No*Order`, `IsMin`/`IsBot`
+  lemmas, `Minimal.prop`), new `Minimal`.
+- C3: `BoundedOrder`, `Disjoint` (+`IsCompl`, `ComplementedLattice`), `CompleteLattice/Defs`,
+  `GaloisConnection/Defs` (+`GaloisCoinsertion`), `Defs/LinearOrder` (min/max), `Hom/Basic`,
+  `Antichain`, `Atoms`, `Cover`, new `BooleanAlgebra/Basic`, `Setoid/Basic` (order, `comap`),
+  `Setoid/Partition`, `Setoid.ext` in `Data/Quot`. Check: 1578.
 
-- `Core/Order/Bounds/Defs.lean`: add interfaces `isLeast_def`, `isGreatest_def`, `isLUB_def`,
-  `isGLB_def` (Mathlib: `IsLeast s a := a ∈ s ∧ a ∈ lowerBounds s`, `IsGreatest` dual,
-  `IsLUB s := IsLeast (upperBounds s)`, `IsGLB s := IsGreatest (lowerBounds s)`).
-- New `Core/Order/Bounds/Basic.lean` (Mathlib path), importing `Bounds/Defs`,
-  `Interval/Set/Defs`, `BoundedOrder`, `Max`: monotonicity of bounds, `IsLeast`/`IsLUB`
-  relations and uniqueness, unions/intersections, intervals (`isLeast_Ici`, `isLUB_Iic`,
-  `upperBounds_Icc`, …), singleton/empty/univ, `IsCofinalFor.rfl/trans/mono_*`,
-  `IsLUB.exists_between`, `lt_isLUB_iff`. Signatures already extracted with `sig.py`. Skip
-  `BddAbove.union` (needs `IsDirectedOrder`). Needs ROADMAP + files.md rows.
-- `Core/Order/Max.lean`: add `isMin_def`, `isBot_def`, `minimal_def`; classes `NoMaxOrder`,
-  `NoMinOrder`, `NoTopOrder`, `NoBotOrder`; `IsBot.isMin`, `IsMin.not_lt`,
-  `not_isMin_of_lt`, `isMin_iff_forall_not_lt`, `not_isMin_iff`, `Subsingleton.isBot`,
-  `IsMin.eq_of_le`/`eq_of_ge`, `IsBot.lt_of_ne`, `IsTop.lt_of_ne`, `IsBot.mono`, `IsMin.mono`,
-  and the `Max`/`Top` duals.
-- New `Core/Order/Minimal.lean` (Mathlib `Order/Minimal`) for `Maximal`/`Minimal` lemmas:
-  `Minimal.mono`, `minimal_iff_forall_lt`, `Minimal.not_lt`, `Minimal.eq_of_ge`,
-  `minimal_iff_isMin`, `IsLeast.minimal`, `Minimal.le`, … (definitions stay in `Max` until the
-  ROADMAP translocation to `Order/Defs/Unbundled`).
+- D: `Logic/Function` (inverses, composition), `Logic/Equiv` (coercion, `symm`, congr
+  equivalences), `Data/Set` (membership, empty/univ, `∪`/`∩`), `Set/Image`, `Equiv/Set`
+  (`ofInjective`, `image`, `setCongr`), `Logic/Relation` (`ReflTransGen` cases/induction,
+  Church–Rosser with `ReflGen` spelled out), `Data/Quot` (`Quot.lift₂`, `out`, …),
+  `SetLike/Basic`, `Set/Function`, `Set/Disjoint`, `Finite/Defs` (`Set.Infinite`).
+  Skipped: `Cardinal/Finite` (needs `Fintype`/`ENat`).
+- E: `Topology/Basic`, `Closure` (dense sets), `Continuous` (closure, `DenseRange`), `Order`
+  (`generateFrom`, discrete/indiscrete). Filters/`nhds`/induced topologies out of scope.
+  Check after E: 2070.
+- New tool: `sig2.py MATHLIB_PATH name…` resolves names declared inside `namespace` blocks
+  (`sig.py` only finds fully qualified ones).
 
-## Remaining batches
+- F: `Group/End` (powers fixing points, `subtypePerm`, `MulAut.toPerm`), `Units/Defs`
+  (`IsUnit.unit`, now imports `Group/Pow`), `Units/Equiv` (`toUnits`, `Units.mulLeft`),
+  `Group/Basic` + `Group/Pow` (non-`div` remainder, with `-- Mathlib:` provenance in `Pow`),
+  `Group/Action` (`SMulCommClass`, `IsScalarTower`), `GroupAction` (orbits, `fixedBy`),
+  `Subgroup/ZPowers` (now imports `Subgroup/Map`, as Mathlib), `Center`, `Centralizer`,
+  `Coset` (coset translation, `QuotientGroup.mk` lemmas, `quotientEquivOfEq`).
+  Then `Opposite(s)` (powers, `SemiconjBy`/`Commute`), `Pointwise/Set` (`s⁻¹`, `1`, basic
+  algebra of `s * t`; now imports `Group/Defs`), `Order/Monoid` (core of
+  `Unbundled/Basic`; `Unbundled/Defs` now imports `PartialOrder` and `Group/Monoid`),
+  `Exact/Basic`. Check after F: 2294.
 
-- C3: `GaloisConnection/Defs` (16/38), `CompleteLattice/Defs` (4/40), `Order/Disjoint`
-  (17/97), `BoundedOrder` (6/74), `Order/Hom/Basic` (6/257), `Antichain`, `Atoms`, `Cover`,
-  `Setoid/Basic`, `Setoid/Partition`, `BooleanAlgebra`.
-- D: `Data/Set` (Basic 24/280, Image 26/301, Function 14/290, Disjoint), `Logic/Function`
-  (Basic 24/233), `Logic/Equiv` (28/218), `Logic/Relation`, `Data/Quot`, `Basic/Finite/Defs`,
-  `SetLike/Basic`, `Cardinal/Finite`.
-- E: `Topology/Basic`, `Closure`, `Continuous`, `Order`.
-- F: `Group/End` (22/135), `Units/Defs`, `Units/Equiv`, `Group/Action`, `GroupAction`,
-  `Coset`, `Pointwise/Set`, `Subgroup/ZPowers`, `Center`, `Centralizer`, `Opposite(s)`,
-  `Order/Monoid`, `Exact/Basic`, `Group/Basic` (84/221).
-- Per file: 10–40 stubs that state real facts in current scope; prefer completing a file when
-  close.
+## Remaining
+
+- The long tail of `Order/Monoid/Unbundled/Basic` (strict and mixed variants, `min`/`max`,
+  `MulLECancellable`, `Monotone.mul'`), `Unbundled/Defs` covariance plumbing, and the
+  `LinearMap` half of `Exact/Basic` (no modules yet).
+- Skipped for missing infrastructure: `Cardinal/Finite` (`Fintype`, `ENat`), filters/`nhds`,
+  induced topologies, `Nat.iterate`, `Set` `insert`, `⋃ i`, order on relations (`r ≤ p`
+  stubs use the `∀ x y` form).

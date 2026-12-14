@@ -30,12 +30,15 @@ import Core.Basic.Finite.Defs
 import Core.Basic.ExistsUnique
 import Core.Order.Setoid.Partition
 import Core.Order.BooleanAlgebra.Defs
+import Core.Order.BooleanAlgebra.Basic
 import Core.Order.SetNotation
 import Core.Data.Set.Lattice
 import Core.Order.BooleanAlgebra.Set
 import Core.Logic.Relation
 import Core.Order.Max
+import Core.Order.Minimal
 import Core.Order.Bounds.Defs
+import Core.Order.Bounds.Basic
 import Core.Order.Disjoint
 import Core.Data.Set.Disjoint
 import Core.SetTheory.Cardinal.Finite

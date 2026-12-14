@@ -1,5 +1,6 @@
 import Algebra.Order.Monoid.Unbundled.Defs
 import Algebra.Group.Monoid
+import Core.Order.Defs.LinearOrder
 
 /-! # Ordered monoids
 
@@ -38,5 +39,29 @@ instance IsOrderedCancelMonoid.toMulLeftReflectLE [IsOrderedCancelMonoid α] : M
 instance IsOrderedCancelMonoid.toMulRightReflectLE [IsOrderedCancelMonoid α] :
     MulRightReflectLE α :=
   sorry
+
+theorem IsOrderedMonoid.of_mulLeftMono [MulLeftMono α] : IsOrderedMonoid α :=
+  sorry
+
+theorem IsOrderedMonoid.of_mulRightMono [MulRightMono α] : IsOrderedMonoid α :=
+  sorry
+
+section Linear
+
+variable {β : Type u} [CommMonoid β] [LinearOrder β] [IsOrderedMonoid β] {a : β}
+
+theorem one_le_mul_self_iff : 1 ≤ a * a ↔ 1 ≤ a :=
+  sorry
+
+theorem one_lt_mul_self_iff : 1 < a * a ↔ 1 < a :=
+  sorry
+
+theorem mul_self_le_one_iff : a * a ≤ 1 ↔ a ≤ 1 :=
+  sorry
+
+theorem mul_self_lt_one_iff : a * a < 1 ↔ a < 1 :=
+  sorry
+
+end Linear
 
 end My

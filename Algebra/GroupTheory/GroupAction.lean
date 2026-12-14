@@ -41,6 +41,30 @@ theorem mem_orbit_self (a : α) : a ∈ orbit G a :=
 theorem orbit_eq_iff {a b : α} : orbit G a = orbit G b ↔ a ∈ orbit G b :=
   sorry
 
+theorem mem_orbit_of_mem_orbit {a₁ a₂ : α} (m : G) (h : a₂ ∈ orbit G a₁) : m • a₂ ∈ orbit G a₁ :=
+  sorry
+
+theorem nonempty_orbit (a : α) : Set.Nonempty (orbit G a) :=
+  sorry
+
+theorem orbit_smul_subset (m : G) (a : α) : orbit G (m • a) ⊆ orbit G a :=
+  sorry
+
+theorem orbit_smul (g : G) (a : α) : orbit G (g • a) = orbit G a :=
+  sorry
+
+theorem mem_orbit_smul (g : G) (a : α) : a ∈ orbit G (g • a) :=
+  sorry
+
+theorem smul_mem_orbit_smul (g h : G) (a : α) : g • a ∈ orbit G (h • a) :=
+  sorry
+
+theorem mem_orbit_symm {a₁ a₂ : α} : a₁ ∈ orbit G a₂ ↔ a₂ ∈ orbit G a₁ :=
+  sorry
+
+theorem mem_orbit_trans {a b c : α} (hab : a ∈ orbit G b) (hbc : b ∈ orbit G c) : a ∈ orbit G c :=
+  sorry
+
 /-! ### Being in the same orbit -/
 
 variable (G α)
@@ -76,6 +100,14 @@ def fixedPoints (G : Type u) (α : Type v) [Group G] [MulAction G α] : Set α :
   sorry
 
 theorem mem_fixedPoints {a : α} : a ∈ fixedPoints G α ↔ ∀ g : G, g • a = a :=
+  sorry
+
+variable (α) in
+-- the points that `m` fixes
+def fixedBy (m : G) : Set α :=
+  sorry
+
+theorem mem_fixedBy {m : G} {a : α} : a ∈ fixedBy α m ↔ m • a = a :=
   sorry
 
 /-! ### Orbit–stabilizer

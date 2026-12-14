@@ -62,4 +62,35 @@ theorem IsClosed.inter (h₁ : IsClosed s₁) (h₂ : IsClosed s₂) : IsClosed 
 theorem IsClosed.sdiff (h₁ : IsClosed s) (h₂ : IsOpen t) : IsClosed (s \ t) :=
   sorry
 
+section Pred
+
+variable {p₁ p₂ : X → Prop}
+
+theorem isOpen_const {p : Prop} : IsOpen {_x : X | p} :=
+  sorry
+
+theorem IsOpen.and : IsOpen {x | p₁ x} → IsOpen {x | p₂ x} → IsOpen {x | p₁ x ∧ p₂ x} :=
+  sorry
+
+theorem isClosed_const {p : Prop} : IsClosed {_x : X | p} :=
+  sorry
+
+theorem IsClosed.and : IsClosed {x | p₁ x} → IsClosed {x | p₂ x} → IsClosed {x | p₁ x ∧ p₂ x} :=
+  sorry
+
+theorem IsClosed.not {p : X → Prop} : IsClosed {a | p a} → IsOpen {a | ¬p a} :=
+  sorry
+
+theorem isClosed_imp {p q : X → Prop} (hp : IsOpen {x | p x}) (hq : IsClosed {x | q x}) :
+    IsClosed {x | p x → q x} :=
+  sorry
+
+end Pred
+
+theorem IsOpen.isLocallyClosed (hs : IsOpen s) : IsLocallyClosed s :=
+  sorry
+
+theorem IsClosed.isLocallyClosed (hs : IsClosed s) : IsLocallyClosed s :=
+  sorry
+
 end My

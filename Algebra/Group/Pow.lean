@@ -202,6 +202,19 @@ theorem pow_mul_comm' (g : M) (n : ℕ) : g ^ n * g = g * g ^ n :=
 theorem mul_pow {M : Type u} [CommMonoid M] (a b : M) (n : ℕ) : (a * b) ^ n = a ^ n * b ^ n :=
   Commute.mul_pow (Commute.all a b) n
 
+-- Mathlib: `Algebra/Group/Basic.lean`, as the next three
+theorem mul_pow_sub_one {n : ℕ} (hn : n ≠ 0) (a : M) : a * a ^ (n - 1) = a ^ n :=
+  sorry
+
+theorem pow_sub_one_mul {n : ℕ} (hn : n ≠ 0) (a : M) : a ^ (n - 1) * a = a ^ n :=
+  sorry
+
+theorem pow_eq_pow_mod {a : M} {n : ℕ} (m : ℕ) (ha : a ^ n = 1) : a ^ m = a ^ (m % n) :=
+  sorry
+
+theorem pow_mul_pow_eq_one {a b : M} : ∀ n : ℕ, a * b = 1 → a ^ n * b ^ n = 1 :=
+  sorry
+
 end Monoid
 
 section Group
@@ -510,6 +523,21 @@ end Commute
 -- Mathlib: `Algebra/Group/Basic.lean`
 theorem mul_zpow {G : Type u} [CommGroup G] (a b : G) (k : ℤ) : (a * b) ^ k = a ^ k * b ^ k :=
   Commute.mul_zpow (Commute.all a b) k
+
+-- Mathlib: `Algebra/Group/Basic.lean`, as the next four (Mathlib: `[DivisionMonoid α]` here)
+theorem mul_zpow_neg_one (a b : G) : (a * b) ^ (-1 : ℤ) = b ^ (-1 : ℤ) * a ^ (-1 : ℤ) :=
+  sorry
+
+theorem zpow_eq_zpow_emod {x : G} (m : ℤ) {n : ℤ} (h : x ^ n = 1) : x ^ m = x ^ (m % n) :=
+  sorry
+
+theorem zpow_induction_left {g : G} {P : G → Prop} (h_one : P (1 : G))
+    (h_mul : ∀ a, P a → P (g * a)) (h_inv : ∀ a, P a → P (g⁻¹ * a)) (n : ℤ) : P (g ^ n) :=
+  sorry
+
+theorem zpow_induction_right {g : G} {P : G → Prop} (h_one : P (1 : G))
+    (h_mul : ∀ a, P a → P (a * g)) (h_inv : ∀ a, P a → P (a * g⁻¹)) (n : ℤ) : P (g ^ n) :=
+  sorry
 
 end Group
 

@@ -4,8 +4,8 @@ import Core.Data.Set.Image
 
 /-! # The kernel of a function, and the first isomorphism theorem for sets
 
-Mathlib: `Mathlib/Order/Setoid/Basic.lean` (only the kernel part; that file also makes
-`Setoid α` a complete lattice).
+Mathlib: `Mathlib/Order/Setoid/Basic.lean` (the kernel part, the order on setoids and
+`comap`; that file also makes `Setoid α` a complete lattice, not here).
 
 `Setoid.ker f` relates `x` and `y` when `f x = f y`. Its classes are the fibers of `f`, so the
 quotient by it is "`α` with the points `f` can't tell apart glued together", and `f` becomes
@@ -137,6 +137,83 @@ noncomputable def quotientKerEquivRange (f : α → β) : Quotient (Setoid.ker f
   refine Equiv.trans ?_ e
   apply Quotient.congrRight
   exact λ a b => Iff.symm <| ker_rangeFactorization f a b
+
+/-! ### Basic facts -/
+
+theorem eq_iff_rel_eq {r₁ r₂ : Setoid α} : r₁ = r₂ ↔ (r₁ : α → α → Prop) = r₂ :=
+  sorry
+
+theorem refl' (r : Setoid α) (x : α) : r x x :=
+  sorry
+
+theorem symm' (r : Setoid α) : ∀ {x y : α}, r x y → r y x :=
+  sorry
+
+theorem trans' (r : Setoid α) : ∀ {x y z : α}, r x y → r y z → r x z :=
+  sorry
+
+theorem comm' (s : Setoid α) {x y : α} : s x y ↔ s y x :=
+  sorry
+
+theorem comm [Setoid α] {x y : α} : x ≈ y ↔ y ≈ x :=
+  sorry
+
+theorem ker_mk_eq (r : Setoid α) : Setoid.ker (Quotient.mk r) = r :=
+  sorry
+
+/-! ### The order: `r ≤ s` when `r` relates fewer pairs
+
+Mathlib: an `LE` instance, then a `PartialOrder`, then a `CompleteLattice`. -/
+
+instance : PartialOrder (Setoid α) :=
+  sorry
+
+theorem le_def {r s : Setoid α} : r ≤ s ↔ ∀ {x y}, r x y → s x y :=
+  sorry
+
+-- (Mathlib passes `H` itself to `Quotient.lift`, where `≤` unfolds; here it goes through `le_def`)
+theorem lift_unique {γ : Type v} {r : Setoid α} {f : α → γ} (H : r ≤ Setoid.ker f)
+    (g : Quotient r → γ) (Hg : f = g ∘ Quotient.mk r) :
+    Quotient.lift f (λ _ _ h => ker_def.mp (le_def.mp H h)) = g :=
+  sorry
+
+theorem ker_eq_lift_of_injective {r : Setoid α} (f : α → β) (H : r ≤ Setoid.ker f)
+    (h : Function.Injective (Quotient.lift f (λ _ _ h => ker_def.mp (le_def.mp H h)))) :
+    Setoid.ker f = r :=
+  sorry
+
+theorem lift_injective_iff_ker_eq_of_le {r : Setoid α} {f : α → β} (hle : r ≤ Setoid.ker f) :
+    Function.Injective (Quotient.lift f (λ _ _ h => ker_def.mp (le_def.mp hle h))) ↔ Setoid.ker f = r :=
+  sorry
+
+/-! ### Pulling a setoid back along a function -/
+
+-- `x` and `y` are related when `f x` and `f y` are
+protected def comap (f : α → β) (r : Setoid β) : Setoid α :=
+  sorry
+
+theorem comap_rel (f : α → β) (r : Setoid β) (x y : α) :
+    Setoid.comap f r x y ↔ r (f x) (f y) :=
+  sorry
+
+theorem comap_eq {f : α → β} {r : Setoid β} :
+    Setoid.comap f r = Setoid.ker (Quotient.mk r ∘ f) :=
+  sorry
+
+-- (Mathlib: `c.comap id`; dot notation would look in the root `Setoid` namespace)
+theorem comap_id (c : Setoid α) : Setoid.comap id c = c :=
+  sorry
+
+theorem comap_comp {γ : Type v} (c : Setoid γ) (g : β → γ) (f : α → β) :
+    Setoid.comap (g ∘ f) c = Setoid.comap f (Setoid.comap g c) :=
+  sorry
+
+theorem ker_comp {γ : Type v} (g : β → γ) (f : α → β) :
+    Setoid.ker (g ∘ f) = Setoid.comap f (Setoid.ker g) :=
+  sorry
+
+theorem ker_le_comap (f : α → β) (s : Setoid β) : Setoid.ker f ≤ Setoid.comap f s :=
+  sorry
 
 end Setoid
 

@@ -10,7 +10,7 @@ Mathlib: `Mathlib/Algebra/Group/End.lean`.
 Mathlib's convention: `e₁ * e₂` is "first `e₂`, then `e₁`", like function composition, so
 `e₁ * e₂ = e₂.trans e₁`. -/
 
-universe u
+universe u v
 
 namespace My
 
@@ -68,7 +68,86 @@ theorem eq_inv_iff_eq {f : Perm α} {x y : α} : x = f⁻¹ y ↔ f x = y :=
 theorem inv_eq_iff_eq {f : Perm α} {x y : α} : f⁻¹ x = y ↔ x = f y :=
   sorry
 
+theorem inv_symm (f : Perm α) : f⁻¹.symm = f :=
+  sorry
+
+theorem symm_inv (f : Perm α) : f.symm⁻¹ = f :=
+  sorry
+
+theorem commute_iff_functionCommute {f g : Perm α} : Commute f g ↔ Function.Commute f g :=
+  sorry
+
+/-! ### Powers and fixed points -/
+
+section Pow
+
+variable {f : Perm α}
+
+theorem pow_apply_eq_self_of_apply_eq_self {x : α} (hfx : f x = x) : ∀ n : ℕ, (f ^ n) x = x :=
+  sorry
+
+theorem zpow_apply_eq_self_of_apply_eq_self {x : α} (hfx : f x = x) : ∀ n : ℤ, (f ^ n) x = x :=
+  sorry
+
+theorem pow_apply_eq_of_apply_apply_eq_self {x : α} (hffx : f (f x) = x) :
+    ∀ n : ℕ, (f ^ n) x = x ∨ (f ^ n) x = f x :=
+  sorry
+
+theorem apply_pow_apply_eq_iff (f : Perm α) (n : ℕ) {x : α} :
+    f ((f ^ n) x) = (f ^ n) x ↔ f x = x :=
+  sorry
+
+theorem apply_zpow_apply_eq_iff (f : Perm α) (n : ℤ) {x : α} :
+    f ((f ^ n) x) = (f ^ n) x ↔ f x = x :=
+  sorry
+
+theorem zpow_apply_comm (σ : Perm α) (m n : ℤ) {x : α} :
+    (σ ^ m) ((σ ^ n) x) = (σ ^ n) ((σ ^ m) x) :=
+  sorry
+
+end Pow
+
+/-! ### Restriction to a stable subtype -/
+
+section Subtype
+
+variable {p : α → Prop}
+
+-- `f` on the elements satisfying `p`, which `f` preserves
+def subtypePerm (f : Perm α) (h : ∀ x, p (f x) ↔ p x) : Perm {x // p x} :=
+  sorry
+
+theorem subtypePerm_apply (f : Perm α) (h : ∀ x, p (f x) ↔ p x) (x : {x // p x}) :
+    subtypePerm f h x = ⟨f x, (h _).2 x.property⟩ :=
+  sorry
+
+-- Mathlib: `h` is a default argument `fun _ => Iff.rfl`
+theorem subtypePerm_one (p : α → Prop) (h : ∀ x, p ((1 : Perm α) x) ↔ p x) :
+    @subtypePerm α p 1 h = 1 :=
+  sorry
+
+-- Mathlib: `hfg` is built from `hf` and `hg`, through `(f * g) x = f (g x)` by `rfl`
+theorem subtypePerm_mul (f g : Perm α) (hf : ∀ x, p (f x) ↔ p x) (hg : ∀ x, p (g x) ↔ p x)
+    (hfg : ∀ x, p ((f * g) x) ↔ p x) :
+    (subtypePerm f hf * subtypePerm g hg : Perm {x // p x}) = subtypePerm (f * g) hfg :=
+  sorry
+
+end Subtype
+
 end Equiv.Perm
+
+namespace Equiv
+
+variable {α : Type u} {β : Type v}
+
+theorem permCongr_eq_mul (e p : Perm α) : e.permCongr p = e * p * e⁻¹ :=
+  sorry
+
+theorem permCongr_mul (e : α ≃ β) (p q : Perm α) :
+    e.permCongr (p * q) = e.permCongr p * e.permCongr q :=
+  sorry
+
+end Equiv
 
 /-! ### Composing translations
 
@@ -163,6 +242,32 @@ theorem one_apply (x : G) : (1 : MulAut G) x = x :=
 
 theorem inv_apply (e : MulAut G) (x : G) : e⁻¹ x = MulEquiv.symm e x :=
   rfl
+
+theorem coe_mul (e₁ e₂ : MulAut G) : ((e₁ * e₂ : MulAut G) : G → G) = e₁ ∘ e₂ :=
+  sorry
+
+theorem coe_one : ((1 : MulAut G) : G → G) = id :=
+  sorry
+
+theorem inv_symm (e : MulAut G) : MulEquiv.symm e⁻¹ = e :=
+  sorry
+
+theorem symm_inv (e : MulAut G) : (MulEquiv.symm e)⁻¹ = e :=
+  sorry
+
+theorem apply_inv_self (e : MulAut G) (m : G) : e (e⁻¹ m) = m :=
+  sorry
+
+theorem inv_apply_self (e : MulAut G) (m : G) : e⁻¹ (e m) = m :=
+  sorry
+
+-- an automorphism as a permutation of the underlying type
+def toPerm : MulAut G →* Equiv.Perm G :=
+  sorry
+
+-- (not in Mathlib, where the definition unfolds)
+theorem toPerm_apply (e : MulAut G) (x : G) : toPerm e x = e x :=
+  sorry
 
 /-! ### Conjugation
 
