@@ -178,9 +178,23 @@ theorem compl_inf : (x ⊓ y)ᶜ = xᶜ ⊔ yᶜ :=
     _ = xᶜ ⊔ yᶜ := by rw [compl_compl]
 
 -- (Mathlib: in `Order/BooleanAlgebra/Basic.lean`)
-instance (priority := 100) BooleanAlgebra.toGeneralizedBooleanAlgebra :
-    GeneralizedBooleanAlgebra α :=
-  { toDistribLattice := sorry, toSDiff := sorry, toBot := sorry, sup_inf_sdiff := sorry,
-    inf_inf_sdiff := sorry }
+instance (priority := 100) BooleanAlgebra.toGeneralizedBooleanAlgebra : GeneralizedBooleanAlgebra α
+    where
+  toDistribLattice := toDistribLattice
+  toSDiff := toSDiff
+  toBot := OrderBot.toBot
+  sup_inf_sdiff _ _ := by
+    rw [@sdiff_eq]
+    rw [← @inf_sup_left]
+    rw [@sup_compl_eq_top]
+    rw [inf_top_eq]
+  inf_inf_sdiff a b := by
+    rw [@sdiff_eq]
+    rw [@inf_inf_distrib_left]
+    rw [@inf_inf_inf_comm]
+    rw [@inf_idem]
+    rw [@inf_inf_inf_comm]
+    rw [@inf_compl_eq_bot]
+    rw [@inf_bot_eq]
 
 end My
