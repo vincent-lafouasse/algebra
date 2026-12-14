@@ -202,33 +202,28 @@ theorem preimage_inter {s t : Set β} : f ⁻¹' (s ∩ t) = f ⁻¹' s ∩ f �
 
 theorem preimage_union {s t : Set β} : f ⁻¹' (s ∪ t) = f ⁻¹' s ∪ f ⁻¹' t := by
   apply Set.Subset.antisymm
-  · intro _ h
-    exact
-      match h with
-      | Or.inl hs => Or.inl hs
-      | Or.inr ht => Or.inr ht
-  · intro _ h
-    exact
-      match h with
-      | Or.inl hs => Or.inl hs
-      | Or.inr ht => Or.inr ht
+  · exact λ _ h =>
+    match h with
+    | Or.inl hs => Or.inl hs
+    | Or.inr ht => Or.inr ht
+  · exact λ _ h =>
+    match h with
+    | Or.inl hs => Or.inl hs
+    | Or.inr ht => Or.inr ht
 
 theorem preimage_univ : f ⁻¹' univ = univ :=
   Set.Subset.antisymm (λ _ _ => Set.mem_univ _) (λ _ _ => Set.mem_univ _)
 
 theorem image_union (f : α → β) (s t : Set α) : f '' (s ∪ t) = f '' s ∪ f '' t := by
   apply Set.Subset.antisymm
-  · intro y ⟨x, ⟨hx, hf⟩⟩
-    exact
+  · exact λ y ⟨x, ⟨hx, hf⟩⟩ =>
       match hx with
       | Or.inl hs => Or.inl ⟨x, ⟨hs, hf⟩⟩
       | Or.inr ht => Or.inr ⟨x, ⟨ht, hf⟩⟩
-  · intro y h
-    match h with
-    | Or.inl ⟨x, ⟨hs, hf⟩⟩ =>
-      exists x; exact ⟨Or.inl hs, hf⟩
-    | Or.inr ⟨x, ⟨ht, hf⟩⟩ =>
-      exists x; exact ⟨Or.inr ht, hf⟩
+  · exact λ y h =>
+      match h with
+      | Or.inl ⟨x, ⟨hs, hf⟩⟩ => Exists.intro x ⟨Or.inl hs, hf⟩
+      | Or.inr ⟨x, ⟨ht, hf⟩⟩ => Exists.intro x ⟨Or.inr ht, hf⟩
 
 -- only `⊆`: two different points of `s` and `t` can have the same image
 theorem image_inter_subset (f : α → β) (s t : Set α) : f '' (s ∩ t) ⊆ f '' s ∩ f '' t :=
