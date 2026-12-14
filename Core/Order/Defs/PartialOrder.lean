@@ -173,9 +173,12 @@ theorem lt_of_ne_of_le : a ≠ b → a ≤ b → a < b :=
   sorry
 
 -- splitting `≤` into `<` or `=` without choice, when `≤` is decidable
+-- (the linter exempts the `Decidable` namespace, but only at the root: `My.Decidable` misses it)
+set_option linter.extra.unusedDecidableInType false in
 protected theorem Decidable.lt_or_eq_of_le [DecidableLE α] (hab : a ≤ b) : a < b ∨ a = b :=
   sorry
 
+set_option linter.extra.unusedDecidableInType false in
 protected theorem Decidable.le_iff_lt_or_eq [DecidableLE α] : a ≤ b ↔ a < b ∨ a = b :=
   sorry
 
