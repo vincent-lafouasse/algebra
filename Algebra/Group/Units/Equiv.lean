@@ -52,9 +52,9 @@ end Equiv
 
 -- (Mathlib: `_root_.Group.mulLeft_bijective`, stated in the `Equiv` section)
 theorem Group.mulLeft_bijective {G : Type u} [Group G] (a : G) : Function.Bijective (a * ·) :=
-  sorry
+  Equiv.bijective <| Equiv.mulLeft a
 
 theorem Group.mulRight_bijective {G : Type u} [Group G] (a : G) : Function.Bijective (· * a) :=
-  sorry
+  Equiv.bijective <| Equiv.mulRight a
 
 end My
