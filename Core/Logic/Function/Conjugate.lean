@@ -106,6 +106,57 @@ theorem id_left : Function.Commute id f :=
 
 end Commute
 
+/-! ### Semiconjugating binary operations
+
+`Semiconj₂ f ga gb`: `f (ga x y) = gb (f x) (f y)`, so `f` is a hom from `ga` to `gb`. A
+surjective `f` carries associativity and idempotence forward, an injective one back. Not here:
+`comp_eq` (⇒ `bicompr`, `bicompl`). -/
+
+section Semiconj₂
+
+variable {α : Type u} {β : Type v} {γ : Type w}
+
+def Semiconj₂ (f : α → β) (ga : α → α → α) (gb : β → β → β) : Prop :=
+  sorry
+
+theorem semiconj₂_def {f : α → β} {ga : α → α → α} {gb : β → β → β} :
+    Semiconj₂ f ga gb ↔ ∀ x y, f (ga x y) = gb (f x) (f y) :=
+  sorry
+
+namespace Semiconj₂
+
+variable {f : α → β} {ga : α → α → α} {gb : β → β → β}
+
+protected theorem eq (h : Semiconj₂ f ga gb) (x y : α) : f (ga x y) = gb (f x) (f y) :=
+  sorry
+
+theorem id_left (op : α → α → α) : Semiconj₂ id op op :=
+  sorry
+
+theorem comp {f' : β → γ} {gc : γ → γ → γ} (hf' : Semiconj₂ f' gb gc) (hf : Semiconj₂ f ga gb) :
+    Semiconj₂ (f' ∘ f) ga gc :=
+  sorry
+
+theorem isAssociative_right [Std.Associative ga] (h : Semiconj₂ f ga gb)
+    (h_surj : Function.Surjective f) : Std.Associative gb :=
+  sorry
+
+theorem isAssociative_left [Std.Associative gb] (h : Semiconj₂ f ga gb)
+    (h_inj : Function.Injective f) : Std.Associative ga :=
+  sorry
+
+theorem isIdempotent_right [Std.IdempotentOp ga] (h : Semiconj₂ f ga gb)
+    (h_surj : Function.Surjective f) : Std.IdempotentOp gb :=
+  sorry
+
+theorem isIdempotent_left [Std.IdempotentOp gb] (h : Semiconj₂ f ga gb)
+    (h_inj : Function.Injective f) : Std.IdempotentOp ga :=
+  sorry
+
+end Semiconj₂
+
+end Semiconj₂
+
 end Function
 
 end My

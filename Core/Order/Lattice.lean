@@ -82,6 +82,12 @@ theorem le_sup_of_le_right (h : c ≤ b) : c ≤ a ⊔ b := by
   have : b ≤ a ⊔ b := SemilatticeSup.le_sup_right a b
   exact le_trans h this
 
+theorem lt_sup_of_lt_left (h : c < a) : c < a ⊔ b :=
+  sorry
+
+theorem lt_sup_of_lt_right (h : c < b) : c < a ⊔ b :=
+  sorry
+
 theorem sup_eq_left : a ⊔ b = a ↔ b ≤ a := by
   apply Iff.intro
   · intro h
@@ -214,6 +220,12 @@ theorem inf_le_of_left_le (h : a ≤ c) : a ⊓ b ≤ c := by
 theorem inf_le_of_right_le (h : b ≤ c) : a ⊓ b ≤ c := by
   have : a ⊓ b ≤ b := SemilatticeInf.inf_le_right a b
   exact le_trans this h
+
+theorem inf_lt_of_left_lt (h : a < c) : a ⊓ b < c :=
+  sorry
+
+theorem inf_lt_of_right_lt (h : b < c) : a ⊓ b < c :=
+  sorry
 
 theorem inf_eq_left : a ⊓ b = a ↔ a ≤ b := by
   apply Iff.intro

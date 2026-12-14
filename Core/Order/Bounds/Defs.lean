@@ -9,7 +9,8 @@ Mathlib writes each definition once and gets the dual from `@[to_dual]`; here bo
 out.
 
 The `_def` lemmas are the interface (the definitions stay opaque). Some are not in Mathlib,
-where these definitions unfold by `Iff.rfl`: here, `mem_lowerBounds`, `bddBelow_def`. -/
+where these definitions unfold by `Iff.rfl`: here, `mem_lowerBounds`, `bddBelow_def`, and the
+`isCofinal`/`isCoinitial` ones. Not here: `OrderSupSet`, `OrderInfSet`. -/
 
 universe u
 
@@ -62,6 +63,36 @@ def IsLUB (s : Set α) : α → Prop :=
   sorry
 
 def IsGLB (s : Set α) : α → Prop :=
+  sorry
+
+/-! ### Cofinal and coinitial sets -/
+
+-- every element of `s` lies below some element of `t`
+def IsCofinalFor (s t : Set α) : Prop :=
+  sorry
+
+-- every element of `s` lies above some element of `t`
+def IsCoinitialFor (s t : Set α) : Prop :=
+  sorry
+
+-- `s` reaches above every element
+def IsCofinal (s : Set α) : Prop :=
+  sorry
+
+-- `s` reaches below every element
+def IsCoinitial (s : Set α) : Prop :=
+  sorry
+
+theorem isCofinalFor_def {t : Set α} : IsCofinalFor s t ↔ ∀ ⦃a⦄, a ∈ s → ∃ b ∈ t, a ≤ b :=
+  sorry
+
+theorem isCoinitialFor_def {t : Set α} : IsCoinitialFor s t ↔ ∀ ⦃a⦄, a ∈ s → ∃ b ∈ t, b ≤ a :=
+  sorry
+
+theorem isCofinal_def : IsCofinal s ↔ ∀ x, ∃ y ∈ s, x ≤ y :=
+  sorry
+
+theorem isCoinitial_def : IsCoinitial s ↔ ∀ x, ∃ y ∈ s, y ≤ x :=
   sorry
 
 end My

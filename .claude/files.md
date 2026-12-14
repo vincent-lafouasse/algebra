@@ -7,7 +7,7 @@ The README only describes the libraries at directory level.
 | File | Contents | Mathlib |
 |---|---|---|
 | `Core/Logic/Function.lean` | injective/surjective/bijective, `surjInv`, `invFun`, `swap` | `Logic/Function/{Defs,Basic}` |
-| `Core/Logic/Function/Conjugate.lean` | `Function.Semiconj`, `Function.Commute` | `Logic/Function/Conjugate` |
+| `Core/Logic/Function/Conjugate.lean` | `Function.Semiconj`, `Function.Commute`, `Function.Semiconj₂` | `Logic/Function/Conjugate` |
 | `Core/Logic/Equiv.lean` | bijections `α ≃ β`, permutations `Equiv.Perm α`; `Quot.congr`, `Quotient.congr` | `Logic/Equiv/Defs` |
 | `Core/Logic/Equiv/Set.lean` | `Equiv.image_eq_preimage_symm`: image under `e` = preimage under `e.symm` | `Logic/Equiv/Set` |
 | `Core/Logic/Relation.lean` | `ReflTransGen`, `EqvGen`, `Join` | `Logic/Relation` |
@@ -30,10 +30,10 @@ The README only describes the libraries at directory level.
 | `Core/Data/Int.lean` | `Int.induction_on`, `negSucc` stepping facts | `Data/Int/Init` |
 | `Core/Data/Quot.lean` | `⟦a⟧`, `Quotient.eq`, `Quotient.map₂`, `Quotient.out`, `Quot.map`, `Quot.eq` for any relation | `Data/Quot` |
 | `Core/Order/Notation.lean` | `⊥`, `⊤`, `⊓`, `⊔`, `ᶜ` | `Order/Notation` |
-| `Core/Order/Defs/PartialOrder.lean` | `Preorder`, `PartialOrder`, `<` (`lt_iff_le_not_ge`), `WCovBy` `⩿`, `CovBy` `⋖` | `Order/Defs/PartialOrder` |
+| `Core/Order/Defs/PartialOrder.lean` | `Preorder`, `PartialOrder`, `<` (`lt_iff_le_not_ge`), `≤` as `<` or `=`, `WCovBy` `⩿`, `CovBy` `⋖` | `Order/Defs/PartialOrder` |
 | `Core/Order/Defs/LinearOrder.lean` | `LinearOrder`: total, decidable `≤`, `min`/`max`/`compare` | `Order/Defs/LinearOrder` |
 | `Core/Order/Basic.lean` | `Preorder.lift`, `PartialOrder.lift`; the order on subtypes | `Order/Basic` |
-| `Core/Order/Interval/Set/Defs.lean` | intervals `Set.Ioo`, `Ico`, `Ioc`, `Icc`, `Ioi`, `Ici`, `Iio`, `Iic` | `Order/Interval/Set/Defs` |
+| `Core/Order/Interval/Set/Defs.lean` | intervals `Set.Ioo`, `Ico`, `Ioc`, `Icc`, `Ioi`, `Ici`, `Iio`, `Iic`; `Set.OrdConnected` | `Order/Interval/Set/Defs` |
 | `Core/Order/Monotone/Defs.lean` | `Monotone`, `Antitone`, `StrictMono` | `Order/Monotone/Defs` |
 | `Core/Order/GaloisConnection/Defs.lean` | `GaloisConnection l u`, `GaloisInsertion` | `Order/GaloisConnection/Defs` |
 | `Core/Order/Hom/Basic.lean` | order isomorphisms `α ≃o β`, order homs `α →o β` | `Order/Hom/Basic` |
@@ -47,13 +47,13 @@ The README only describes the libraries at directory level.
 | `Core/Order/Atoms.lean` | `IsAtom`, `IsCoatom`, `IsSimpleOrder` | `Order/Atoms` |
 | `Core/Data/Nat/Basic.lean` | `Nat` as a `LinearOrder` | `Data/Nat/Basic` |
 | `Core/Data/Int/Order/Basic.lean` | `Int` as a `LinearOrder` | `Data/Int/Order/Basic` |
-| `Core/Order/Bounds/Defs.lean` | `SupSet`, `InfSet`; `upperBounds`, `BddAbove`, `IsLeast`, `IsLUB` and duals | `Order/Bounds/{Defs,Basic}` |
+| `Core/Order/Bounds/Defs.lean` | `SupSet`, `InfSet`; `upperBounds`, `BddAbove`, `IsLeast`, `IsLUB`, `IsCofinal`, `IsCofinalFor` and duals | `Order/Bounds/{Defs,Basic}` |
 | `Core/Order/Disjoint.lean` | `Disjoint a b`, `Codisjoint a b`, `disjoint_iff`, `codisjoint_iff`, `Disjoint.mono`, `disjoint_sup_left` and duals, `Disjoint.le_of_codisjoint`, `IsCompl` | `Order/Disjoint` |
 | `Core/Order/Setoid/Basic.lean` | `Setoid.ker f`, the first isomorphism theorem for sets | `Order/Setoid/Basic` |
 | `Core/Order/Setoid/Partition.lean` | equivalence relations are partitions: `classes`, `mkClasses`, `IsPartition` | `Order/Setoid/Partition` |
 | `Core/SetTheory/Cardinal/Finite.lean` | `Nat.card α`: the number of elements, `0` if infinite; without `Cardinal` | `SetTheory/Cardinal/Finite` |
-| `Algebra/Regular/Defs.lean` | `IsLeftRegular`, `IsRightRegular` | `Algebra/Regular/Defs` |
-| `Algebra/Group/Semigroup.lean` | `Semigroup`, `CommMagma`, `CommSemigroup`, cancellation mixins | `Algebra/Group/Semigroup` |
+| `Algebra/Regular/Defs.lean` | `IsLeftRegular`, `IsRightRegular`, `IsRegular` | `Algebra/Regular/Defs` |
+| `Algebra/Group/Semigroup.lean` | `Semigroup`, `CommMagma`, `CommSemigroup`, cancellation mixins, `IsMulCommutative`, `SemiconjBy` | `Algebra/Group/Semigroup` |
 | `Algebra/Group/Monoid.lean` | `MulOneClass`, `Monoid`, `CommMonoid`, cancellative monoids | `Algebra/Group/Monoid` |
 | `Algebra/Order/Monoid/Unbundled/Defs.lean` | `CovariantClass`, `MulLeftMono`, `MulLeftReflectLE` and siblings, additive copies; ℕ and ℤ instances | `Algebra/Order/Monoid/Unbundled/{Defs,Basic}` |
 | `Algebra/Order/Monoid/Defs.lean` | `IsOrderedMonoid`, `IsOrderedCancelMonoid` | `Algebra/Order/Monoid/Defs` |
@@ -85,6 +85,11 @@ The README only describes the libraries at directory level.
 | `Algebra/GroupTheory/GroupAction.lean` | `orbit`, `stabilizer`, `fixedPoints`, `orbitRel`, orbit–stabilizer | `GroupTheory/GroupAction/{Defs,Quotient}` |
 | `Algebra/GroupTheory/Perm/Subgroup.lean` | Cayley's theorem, `Equiv.Perm.subgroupOfMulAction` | `GroupTheory/Perm/Subgroup` |
 | `Algebra/GroupTheory/Subgroup/Simple.lean` | `IsSimpleGroup` | `GroupTheory/Subgroup/Simple` |
+| `Core/Topology/Defs/Basic.lean` | `TopologicalSpace` by open sets; `IsClosed`, `interior`, `closure`, `frontier`, `Dense`, `IsLocallyClosed`, `coborder`, `Continuous`, open and closed maps; `IsOpen[t]`-style notation | `Topology/Defs/Basic` |
+| `Core/Topology/Basic.lean` | open sets under finite unions, closed sets under finite unions and `⋂₀`; `isOpen_compl_iff`; `TopologicalSpace.ext` | `Topology/Basic` |
+| `Core/Topology/Closure.lean` | `interior`, `closure`: interface, monotonicity, idempotence, complements, `mem_closure_iff` | `Topology/Closure` |
+| `Core/Topology/Continuous.lean` | `continuous_def`, `id`, composition, constants, closed-set form | `Topology/Continuous` |
+| `Core/Topology/Order.lean` | complete lattice of topologies (finer is smaller), `generateFrom`, `DiscreteTopology` (`⊥`), `IndiscreteTopology` (`⊤`) | `Topology/Order` |
 | `Exercises/` | exercise sheets, stated with the library above | |
 | `Applications/README.md` | leaf applications (Rubik's cube, chemistry, finite-dimensional QM, …), outside `Algebra`'s Mathlib scope; roadmap only, no Lean yet | `Archive/` (the role, not the content) |
 
@@ -119,11 +124,6 @@ Unbuilt all-stub files, at the path they will take when brought back.
 | `Core/Order/UpperLower/Basic.lean` | the complete lattice of lower sets, `LowerSet.Iic` | `Order/UpperLower/{CompleteLattice,Principal}` |
 | `Core/Order/Irreducible.lean` | `SupIrred` | `Order/Irreducible` |
 | `Core/Order/Birkhoff.lean` | Birkhoff: finite posets ↔ finite distributive lattices | `Order/Birkhoff` |
-| `Core/Topology/Defs/Basic.lean` | `TopologicalSpace` by open sets; `IsClosed`, `interior`, `closure`, `frontier`, `Dense`, `Continuous`, open and closed maps; `IsOpen[t]`-style notation | `Topology/Defs/Basic` |
-| `Core/Topology/Basic.lean` | open sets under finite unions, closed sets under finite unions and `⋂₀`; `isOpen_compl_iff`; `TopologicalSpace.ext` | `Topology/Basic` |
-| `Core/Topology/Closure.lean` | `interior`, `closure`: interface, monotonicity, idempotence, complements, `mem_closure_iff` | `Topology/Closure` |
-| `Core/Topology/Continuous.lean` | `continuous_def`, `id`, composition, constants, closed-set form | `Topology/Continuous` |
-| `Core/Topology/Order.lean` | complete lattice of topologies (finer is smaller), `generateFrom`, `DiscreteTopology` (`⊥`), `IndiscreteTopology` (`⊤`) | `Topology/Order` |
 | `Algebra/Group/Prod.lean` | `G × H`, `fst`, `snd`, `inl`, `inr`, `MonoidHom.prod` | `Algebra/Notation/Prod`, `Algebra/Group/Prod` |
 | `Algebra/Group/TypeTags/Basic.lean` | `Multiplicative α`, the group `Multiplicative ℤ` | `Algebra/Group/TypeTags/Basic` |
 | `Algebra/Group/Ext.lean` | `X.ext` for every class from `Semigroup` to `CommGroup`, `Quasigroup`, `Loop` | `Algebra/Group/Ext`, `Algebra/Group/Monoid` |

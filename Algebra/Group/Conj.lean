@@ -14,7 +14,10 @@ classes are the conjugacy classes `ConjClasses G`, a quotient type, like `G ⧸ 
 - in a commutative group every class is a single element (`isConj_iff_eq`, `mkEquiv`).
 
 The elementwise lemmas (`conj_mul`, `conj_inv`, `conj_injective`) are in
-`Algebra/Group/Basic.lean`. -/
+`Algebra/Group/Basic.lean`.
+
+Not here: `ConjClasses.quotient_mk_eq_mk`, `ConjClasses.quot_mk_eq_mk` (they need `ConjClasses G`
+to be `Quotient (IsConj.setoid G)` by definition; here it is opaque). -/
 
 universe u v
 

@@ -6,9 +6,10 @@ import Core.Logic.Function.Conjugate
 Mathlib: `Mathlib/Algebra/Group/Commute/Defs.lean`, `Mathlib/Algebra/Group/Commute/Basic.lean`.
 
 `Commute a b` says `a * b = b * a`; `commute_iff_eq` is the way in and out.
-(Mathlib defines it as `SemiconjBy a b b`, which unfolds to the same equation.) -/
+(Mathlib defines it as `SemiconjBy a b b`, which unfolds to the same equation; here
+`Commute.semiconjBy` relates the two.) -/
 
-universe u
+universe u v
 
 namespace My
 
@@ -41,6 +42,13 @@ protected theorem symm (h : Commute a b) : Commute b a :=
 
 protected theorem symm_iff : Commute a b ↔ Commute b a :=
   ⟨Commute.symm, Commute.symm⟩
+
+protected theorem semiconjBy (h : Commute a b) : SemiconjBy a b b :=
+  sorry
+
+-- `Commute` through any map is reflexive
+instance on_refl {G : Type v} {f : G → S} : Std.Refl λ a b => Commute (f a) (f b) :=
+  sorry
 
 end Mul
 
@@ -168,6 +176,10 @@ protected theorem mul_inv (hab : Commute a b) : (a * b)⁻¹ = a⁻¹ * b⁻¹ :
   rw [inv_inj]
   exact Commute.eq hab
 
+-- (Mathlib has both this and `mul_inv`, with the same statement)
+protected theorem inv (hab : Commute a b) : (a * b)⁻¹ = a⁻¹ * b⁻¹ :=
+  sorry
+
 protected theorem conj_iff (h : G) : Commute (h * a * h⁻¹) (h * b * h⁻¹) ↔ Commute a b := by
   rw [commute_iff_eq, commute_iff_eq]
   rw [conj_mul, conj_mul]
@@ -184,5 +196,30 @@ end Commute
 
 theorem Commute.all {M : Type u} [CommMagma M] (a b : M) : Commute a b :=
   mul_comm a b |> Commute.of_eq
+
+/-! ### Through regular elements and left/right multiplication -/
+
+section Semigroup
+
+variable {S : Type u} [Semigroup S] {a b c : S}
+
+protected theorem IsLeftRegular.commute_mul_left_iff (reg : IsLeftRegular a) :
+    Commute (a * b) a ↔ Commute a b :=
+  sorry
+
+protected theorem IsRightRegular.commute_mul_right_iff (reg : IsRightRegular a) :
+    Commute (b * a) a ↔ Commute a b :=
+  sorry
+
+-- `SemiconjBy` for elements gives `Function.Semiconj` for the multiplication maps
+theorem SemiconjBy.function_semiconj_mul_left (h : SemiconjBy a b c) :
+    Function.Semiconj (a * ·) (b * ·) (c * ·) :=
+  sorry
+
+theorem SemiconjBy.function_semiconj_mul_right_swap (h : SemiconjBy a b c) :
+    Function.Semiconj (· * a) (· * c) (· * b) :=
+  sorry
+
+end Semigroup
 
 end My

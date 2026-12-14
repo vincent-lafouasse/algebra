@@ -22,4 +22,12 @@ def IsLeftRegular (c : R) : Prop :=
 def IsRightRegular (c : R) : Prop :=
   Function.Injective (· * c)
 
+-- both: `c` cancels on either side
+structure IsRegular (c : R) : Prop where
+  left : IsLeftRegular c
+  right : IsRightRegular c
+
+theorem isRegular_iff {c : R} : IsRegular c ↔ IsLeftRegular c ∧ IsRightRegular c :=
+  sorry
+
 end My

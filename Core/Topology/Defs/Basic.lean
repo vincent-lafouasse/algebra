@@ -12,6 +12,8 @@ closure are all said through open sets.
 - `IsClosed s`: the complement is open (a class in Mathlib, so instances can find it);
 - `interior s`: the largest open subset of `s`; `closure s`: the smallest closed superset;
   `frontier s`: their difference;
+- `IsLocallyClosed s`: an open set intersected with a closed one; `coborder s`: the largest
+  set in which `s` is closed;
 - `Dense s`: every point is in `closure s`;
 - `Continuous f`: preimages of open sets are open (a structure, so it is never unfolded);
 - `IsOpenMap f`, `IsClosedMap f`: images of open (closed) sets are open (closed).
@@ -59,6 +61,10 @@ end Defs
 def IsClopen {X : Type u} [TopologicalSpace X] (s : Set X) : Prop :=
   IsClosed s ∧ IsOpen s
 
+-- an open set cut down by a closed one
+def IsLocallyClosed {X : Type u} [TopologicalSpace X] (s : Set X) : Prop :=
+  ∃ (U Z : Set X), IsOpen U ∧ IsClosed Z ∧ s = U ∩ Z
+
 def interior {X : Type u} [TopologicalSpace X] (s : Set X) : Set X :=
   sUnion {u : Set X | IsOpen u ∧ u ⊆ s}
 
@@ -67,6 +73,15 @@ def closure {X : Type u} [TopologicalSpace X] (s : Set X) : Set X :=
 
 def frontier {X : Type u} [TopologicalSpace X] (s : Set X) : Set X :=
   closure s \ interior s
+
+-- everything except the points of `closure s` outside `s`: `s` is closed in it
+-- (`coborder_def` is the interface)
+def coborder {X : Type u} [TopologicalSpace X] (s : Set X) : Set X :=
+  sorry
+
+theorem coborder_def {X : Type u} [TopologicalSpace X] (s : Set X) :
+    coborder s = (closure s \ s)ᶜ :=
+  sorry
 
 def Dense {X : Type u} [TopologicalSpace X] (s : Set X) : Prop :=
   ∀ x, x ∈ closure s

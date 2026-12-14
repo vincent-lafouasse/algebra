@@ -91,6 +91,22 @@ theorem ne_of_lt (h : a < b) : a ≠ b :=
 
 theorem lt_asymm (h : a < b) : ¬b < a := λ h' => lt_irrefl a (lt_trans h h')
 
+theorem le_of_lt_or_eq (h : a < b ∨ a = b) : a ≤ b :=
+  sorry
+
+theorem le_of_eq_or_lt (h : a = b ∨ a < b) : a ≤ b :=
+  sorry
+
+-- `<` and `≤` swap together: three ways of saying it
+theorem lt_iff_gt_iff_le_iff_ge : (a < b ↔ b < a) ↔ (a ≤ b ↔ b ≤ a) :=
+  sorry
+
+theorem lt_iff_le_iff_gt_iff_ge : (a < b ↔ a ≤ b) ↔ (b < a ↔ b ≤ a) :=
+  sorry
+
+theorem lt_iff_ge_iff_gt_iff_le : (a < b ↔ b ≤ a) ↔ (b < a ↔ a ≤ b) :=
+  sorry
+
 -- `<` is decidable if `≤` is.
 @[instance_reducible]
 def decidableLTOfDecidableLE [DecidableLE α] : DecidableLT α :=
@@ -151,6 +167,19 @@ theorem eq_of_forall_ge_iff (H : ∀ c, a ≤ c ↔ b ≤ c) : a = b :=
   le_antisymm hab hba
 
 theorem lt_of_le_of_ne : a ≤ b → a ≠ b → a < b :=
+  sorry
+
+theorem lt_of_ne_of_le : a ≠ b → a ≤ b → a < b :=
+  sorry
+
+-- splitting `≤` into `<` or `=` without choice, when `≤` is decidable
+protected theorem Decidable.lt_or_eq_of_le [DecidableLE α] (hab : a ≤ b) : a < b ∨ a = b :=
+  sorry
+
+protected theorem Decidable.le_iff_lt_or_eq [DecidableLE α] : a ≤ b ↔ a < b ∨ a = b :=
+  sorry
+
+theorem lt_or_eq_of_le : a ≤ b → a < b ∨ a = b :=
   sorry
 
 theorem le_iff_lt_or_eq : a ≤ b ↔ a < b ∨ a = b :=
