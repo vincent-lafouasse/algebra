@@ -96,20 +96,8 @@ theorem le_compl_iff_disjoint_left {a b : α} : a ≤ bᶜ ↔ Disjoint b a := b
 -- (Mathlib: in `Order/BooleanAlgebra/Basic.lean`)
 theorem codisjoint_iff_compl_le_right : Codisjoint x y ↔ xᶜ ≤ y := by
   apply Iff.intro
-  · intro hd
-    rw [codisjoint_iff] at hd
-    apply sup_eq_right.mp
-    have h : ⊥ ⊔ y = y := bot_sup_eq y
-    rw [← inf_compl_eq_bot (x := x)] at h
-    rw [sup_inf_right] at h
-    rw [hd] at h
-    rw [top_inf_eq] at h
-    exact h
-  · intro h a hx hy
-    have hxy : x ⊔ xᶜ ≤ x ⊔ y := sup_le_sup_left h x
-    rw [sup_compl_eq_top] at hxy
-    have ha : x ⊔ y ≤ a := sup_le hx hy
-    exact le_trans hxy ha
+  · exact λ hd => Disjoint.le_of_codisjoint disjoint_compl_left hd
+  · exact λ h => Codisjoint.mono_right h codisjoint_compl_right
 
 theorem codisjoint_iff_compl_le_left : Codisjoint x y ↔ yᶜ ≤ x := by
   rw [codisjoint_comm]
