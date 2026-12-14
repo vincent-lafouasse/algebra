@@ -86,7 +86,15 @@ theorem RightInverse.surjective {f : α → β} {g : β → α} (h : Function.Ri
 -- (Mathlib: `Mathlib/Logic/Function/Basic.lean`)
 theorem LeftInverse.eq_rightInverse {f : α → β} {g₁ g₂ : β → α} (h₁ : Function.LeftInverse g₁ f)
     (h₂ : Function.RightInverse g₂ f) : g₁ = g₂ :=
-  sorry
+  have h₁ : g₁ ∘ f = @id α := Function.LeftInverse.id h₁
+  have h₂ : f ∘ g₂ = @id β := Function.RightInverse.id h₂
+  calc
+    g₁
+    _ = g₁ ∘ @id β := Eq.symm (Function.comp_id g₁)
+    _ = g₁ ∘ (f ∘ g₂) := by rw [h₂]
+    _ = (g₁ ∘ f) ∘ g₂ := by rw [comp_assoc]
+    _ = (@id α) ∘ g₂ := by rw [h₁]
+    _ = g₂ := Function.id_comp g₂
 
 /-! ### Involutions
 
