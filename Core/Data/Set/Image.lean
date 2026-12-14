@@ -155,7 +155,7 @@ theorem preimage_subset_image_of_inverse {f : α → β} {g : β → α} (h : Fu
     (s : Set β) : f ⁻¹' s ⊆ g '' s := by
   have hcomp : g ∘ f = id := Function.RightInverse.id h
   replace h : f ⁻¹' s = g '' (f '' (f ⁻¹' s)) := by rw [← @image_comp, hcomp, image_id]
-  have h' : g '' (f '' (f ⁻¹' s)) ⊆ g '' s := sorry
+  have h' : g '' (f '' (f ⁻¹' s)) ⊆ g '' s := image_mono (f := g) <| image_preimage_subset f s
   rw [← h] at h'
   exact h'
 
