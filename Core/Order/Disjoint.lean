@@ -145,8 +145,11 @@ variable [DistribLattice α] [OrderTop α] {a b c : α}
 theorem codisjoint_inf_left : Codisjoint (a ⊓ b) c ↔ Codisjoint a c ∧ Codisjoint b c :=
   sorry
 
-theorem codisjoint_inf_right : Codisjoint a (b ⊓ c) ↔ Codisjoint a b ∧ Codisjoint a c :=
-  sorry
+theorem codisjoint_inf_right : Codisjoint a (b ⊓ c) ↔ Codisjoint a b ∧ Codisjoint a c := by
+  rw [@codisjoint_comm (a := a) (b := b ⊓ c)]
+  rw [@codisjoint_comm (a := a) (b := b)]
+  rw [@codisjoint_comm (a := a) (b := c)]
+  exact codisjoint_inf_left
 
 theorem Codisjoint.inf_left (ha : Codisjoint a c) (hb : Codisjoint b c) : Codisjoint (a ⊓ b) c :=
   sorry
