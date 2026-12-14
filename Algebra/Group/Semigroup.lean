@@ -81,13 +81,13 @@ section Semiconj
 variable {M : Type u} [Mul M]
 
 def SemiconjBy (a x y : M) : Prop :=
-  sorry
+  a * x = y * a
 
 theorem semiconjBy_def {a x y : M} : SemiconjBy a x y ↔ a * x = y * a :=
-  sorry
+  Iff.rfl
 
 protected theorem SemiconjBy.eq {a x y : M} (h : SemiconjBy a x y) : a * x = y * a :=
-  sorry
+  h
 
 end Semiconj
 
