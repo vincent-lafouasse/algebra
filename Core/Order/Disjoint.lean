@@ -142,8 +142,20 @@ section DistribLatticeTop
 variable [DistribLattice α] [OrderTop α] {a b c : α}
 
 -- codisjoint from a meet is codisjoint from each part
-theorem codisjoint_inf_left : Codisjoint (a ⊓ b) c ↔ Codisjoint a c ∧ Codisjoint b c :=
-  sorry
+theorem codisjoint_inf_left : Codisjoint (a ⊓ b) c ↔ Codisjoint a c ∧ Codisjoint b c := by
+  apply Iff.intro
+  · intro h
+    rw [@codisjoint_iff_le_sup]
+    rw [@codisjoint_iff_le_sup]
+    rw [@codisjoint_iff_le_sup] at h
+    rw [@sup_inf_right] at h
+    exact le_inf_iff.mp h
+  · intro ⟨ha, hb⟩
+    rw [@codisjoint_iff_le_sup]
+    rw [@codisjoint_iff_le_sup] at ha
+    rw [@codisjoint_iff_le_sup] at hb
+    rw [@sup_inf_right]
+    exact le_inf ha hb
 
 theorem codisjoint_inf_right : Codisjoint a (b ⊓ c) ↔ Codisjoint a b ∧ Codisjoint a c := by
   rw [@codisjoint_comm (a := a) (b := b ⊓ c)]
