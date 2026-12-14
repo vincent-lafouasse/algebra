@@ -152,10 +152,10 @@ theorem codisjoint_inf_right : Codisjoint a (b ⊓ c) ↔ Codisjoint a b ∧ Cod
   exact codisjoint_inf_left
 
 theorem Codisjoint.inf_left (ha : Codisjoint a c) (hb : Codisjoint b c) : Codisjoint (a ⊓ b) c :=
-  sorry
+  codisjoint_inf_left.mpr ⟨ha, hb⟩
 
 theorem Codisjoint.inf_right (hb : Codisjoint a b) (hc : Codisjoint a c) : Codisjoint a (b ⊓ c) :=
-  sorry
+  codisjoint_inf_right.mpr ⟨hb, hc⟩
 
 end DistribLatticeTop
 
