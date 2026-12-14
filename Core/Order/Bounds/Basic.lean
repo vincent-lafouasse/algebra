@@ -64,8 +64,7 @@ protected theorem IsCofinalFor.mono_right (htu : t ⊆ u) (hst : IsCofinalFor s 
     IsCofinalFor s u :=
   sorry
 
-theorem upperBounds_mono_of_isCofinalFor (hst : IsCofinalFor s t) :
-    upperBounds t ⊆ upperBounds s :=
+theorem upperBounds_mono_of_isCofinalFor (hst : IsCofinalFor s t) : upperBounds t ⊆ upperBounds s :=
   sorry
 
 /-! ### Monotonicity -/
@@ -96,12 +95,12 @@ theorem BddAbove.mono ⦃s t : Set α⦄ (h : s ⊆ t) : BddAbove t → BddAbove
 theorem BddBelow.mono ⦃s t : Set α⦄ (h : s ⊆ t) : BddBelow t → BddBelow s :=
   sorry
 
-theorem IsLUB.of_subset_of_superset {s t p : Set α} (hs : IsLUB s a) (hp : IsLUB p a)
-    (hst : s ⊆ t) (htp : t ⊆ p) : IsLUB t a :=
+theorem IsLUB.of_subset_of_superset {s t p : Set α} (hs : IsLUB s a) (hp : IsLUB p a) (hst : s ⊆ t)
+    (htp : t ⊆ p) : IsLUB t a :=
   sorry
 
-theorem IsGLB.of_subset_of_superset {s t p : Set α} (hs : IsGLB s a) (hp : IsGLB p a)
-    (hst : s ⊆ t) (htp : t ⊆ p) : IsGLB t a :=
+theorem IsGLB.of_subset_of_superset {s t p : Set α} (hs : IsGLB s a) (hp : IsGLB p a) (hst : s ⊆ t)
+    (htp : t ⊆ p) : IsGLB t a :=
   sorry
 
 theorem IsLeast.mono (ha : IsLeast s a) (hb : IsLeast t b) (hst : s ⊆ t) : b ≤ a :=
@@ -405,8 +404,8 @@ theorem isLUB_lt_iff (ha : IsLUB s a) : a < b ↔ ∃ c ∈ upperBounds s, c < b
 theorem lt_isGLB_iff (ha : IsGLB s a) : b < a ↔ ∃ c ∈ lowerBounds s, b < c :=
   sorry
 
-theorem le_of_isLUB_le_isGLB {x y : α} (ha : IsGLB s a) (hb : IsLUB s b) (hab : b ≤ a)
-    (hx : x ∈ s) (hy : y ∈ s) : x ≤ y :=
+theorem le_of_isLUB_le_isGLB {x y : α} (ha : IsGLB s a) (hb : IsLUB s b) (hab : b ≤ a) (hx : x ∈ s)
+    (hy : y ∈ s) : x ≤ y :=
   sorry
 
 end Preorder

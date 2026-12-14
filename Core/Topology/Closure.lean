@@ -163,12 +163,10 @@ theorem IsOpen.subset_interior_closure (s_open : IsOpen s) : s ⊆ interior (clo
 theorem IsClosed.closure_interior_subset (s_closed : IsClosed s) : closure (interior s) ⊆ s :=
   sorry
 
-theorem closure_interior_idem :
-    closure (interior (closure (interior s))) = closure (interior s) :=
+theorem closure_interior_idem : closure (interior (closure (interior s))) = closure (interior s) :=
   sorry
 
-theorem interior_closure_idem :
-    interior (closure (interior (closure s))) = interior (closure s) :=
+theorem interior_closure_idem : interior (closure (interior (closure s))) = interior (closure s) :=
   sorry
 
 theorem interior_union_isClosed_of_interior_empty (h₁ : IsClosed s) (h₂ : interior t = ∅) :

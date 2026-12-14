@@ -275,8 +275,7 @@ theorem monotone_image : Monotone (image f) :=
 theorem image_comp_image {g : β → γ} : image g ∘ image f = image (g ∘ f) :=
   sorry
 
-theorem image_image (g : β → γ) (f : α → β) (s : Set α) :
-    g '' (f '' s) = (λ x => g (f x)) '' s :=
+theorem image_image (g : β → γ) (f : α → β) (s : Set α) : g '' (f '' s) = (λ x => g (f x)) '' s :=
   sorry
 
 theorem image_comm {β' : Type v} {f : β → γ} {g : α → β} {f' : α → β'} {g' : β' → γ}
@@ -301,8 +300,7 @@ theorem subset_image_compl {f : α → β} {s : Set α} (H : Function.Surjective
     (f '' s)ᶜ ⊆ f '' sᶜ :=
   sorry
 
-theorem image_compl_eq {f : α → β} {s : Set α} (H : Function.Bijective f) :
-    f '' sᶜ = (f '' s)ᶜ :=
+theorem image_compl_eq {f : α → β} {s : Set α} (H : Function.Bijective f) : f '' sᶜ = (f '' s)ᶜ :=
   sorry
 
 theorem image_sdiff {f : α → β} (hf : Function.Injective f) (s t : Set α) :
@@ -318,8 +316,8 @@ theorem Nonempty.of_image {f : α → β} {s : Set α} : (f '' s).Nonempty → s
 theorem image_nonempty {f : α → β} {s : Set α} : (f '' s).Nonempty ↔ s.Nonempty :=
   sorry
 
-theorem Nonempty.preimage {s : Set β} (hs : s.Nonempty) {f : α → β}
-    (hf : Function.Surjective f) : (f ⁻¹' s).Nonempty :=
+theorem Nonempty.preimage {s : Set β} (hs : s.Nonempty) {f : α → β} (hf : Function.Surjective f) :
+    (f ⁻¹' s).Nonempty :=
   sorry
 
 theorem image_inter_preimage (f : α → β) (s : Set α) (t : Set β) :
@@ -334,15 +332,13 @@ theorem image_sdiff_preimage {f : α → β} {s : Set α} {t : Set β} :
     f '' (s \ f ⁻¹' t) = f '' s \ t :=
   sorry
 
-theorem subset_image_union (f : α → β) (s : Set α) (t : Set β) :
-    f '' (s ∪ f ⁻¹' t) ⊆ f '' s ∪ t :=
+theorem subset_image_union (f : α → β) (s : Set α) (t : Set β) : f '' (s ∪ f ⁻¹' t) ⊆ f '' s ∪ t :=
   sorry
 
 theorem subset_image_iff {t : Set β} : t ⊆ f '' s ↔ ∃ u, u ⊆ s ∧ f '' u = t :=
   sorry
 
-theorem image_subset_image_iff {f : α → β} (hf : Function.Injective f) :
-    f '' s ⊆ f '' t ↔ s ⊆ t :=
+theorem image_subset_image_iff {f : α → β} (hf : Function.Injective f) : f '' s ⊆ f '' t ↔ s ⊆ t :=
   sorry
 
 theorem preimage_injective : Function.Injective (preimage f) ↔ Function.Surjective f :=
@@ -357,12 +353,12 @@ theorem image_surjective : Function.Surjective (image f) ↔ Function.Surjective
 theorem image_injective : Function.Injective (image f) ↔ Function.Injective f :=
   sorry
 
-theorem preimage_eq_iff_eq_image {f : α → β} (hf : Function.Bijective f) {s : Set β}
-    {t : Set α} : f ⁻¹' s = t ↔ s = f '' t :=
+theorem preimage_eq_iff_eq_image {f : α → β} (hf : Function.Bijective f) {s : Set β} {t : Set α} :
+    f ⁻¹' s = t ↔ s = f '' t :=
   sorry
 
-theorem eq_preimage_iff_image_eq {f : α → β} (hf : Function.Bijective f) {s : Set α}
-    {t : Set β} : s = f ⁻¹' t ↔ f '' s = t :=
+theorem eq_preimage_iff_image_eq {f : α → β} (hf : Function.Bijective f) {s : Set α} {t : Set β} :
+    s = f ⁻¹' t ↔ f '' s = t :=
   sorry
 
 /-! ### Range -/
@@ -380,8 +376,7 @@ theorem subset_range_of_surjective {f : α → β} (h : Function.Surjective f) (
 theorem image_subset_range (f : α → β) (s : Set α) : f '' s ⊆ range f :=
   sorry
 
-theorem mem_range_of_mem_image (f : α → β) (s : Set α) {x : β} (h : x ∈ f '' s) :
-    x ∈ range f :=
+theorem mem_range_of_mem_image (f : α → β) (s : Set α) {x : β} (h : x ∈ f '' s) : x ∈ range f :=
   sorry
 
 -- Mathlib: `ι : Sort*`, here as for `range`
@@ -459,8 +454,7 @@ theorem Injective.mem_set_image (hf : Function.Injective f) {s : Set α} {a : α
     f a ∈ f '' s ↔ a ∈ s :=
   sorry
 
-theorem Injective.image_injective (hf : Function.Injective f) :
-    Function.Injective (Set.image f) :=
+theorem Injective.image_injective (hf : Function.Injective f) : Function.Injective (Set.image f) :=
   sorry
 
 theorem Surjective.preimage_injective (hf : Function.Surjective f) :

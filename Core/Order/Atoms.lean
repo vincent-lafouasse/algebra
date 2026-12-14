@@ -88,16 +88,13 @@ theorem IsCoatom.lt_top [OrderTop α] (h : IsCoatom a) : a < ⊤ :=
 theorem IsAtom.le_iff_eq [OrderBot α] {b : α} (ha : IsAtom a) (hb : b ≠ ⊥) : b ≤ a ↔ b = a :=
   sorry
 
-theorem IsCoatom.le_iff_eq [OrderTop α] {b : α} (ha : IsCoatom a) (hb : b ≠ ⊤) :
-    a ≤ b ↔ b = a :=
+theorem IsCoatom.le_iff_eq [OrderTop α] {b : α} (ha : IsCoatom a) (hb : b ≠ ⊤) : a ≤ b ↔ b = a :=
   sorry
 
-theorem IsAtom.ne_iff_eq_bot [OrderBot α] {b : α} (ha : IsAtom a) (hba : b ≤ a) :
-    b ≠ a ↔ b = ⊥ :=
+theorem IsAtom.ne_iff_eq_bot [OrderBot α] {b : α} (ha : IsAtom a) (hba : b ≤ a) : b ≠ a ↔ b = ⊥ :=
   sorry
 
-theorem IsAtom.ne_bot_iff_eq [OrderBot α] {b : α} (ha : IsAtom a) (hba : b ≤ a) :
-    b ≠ ⊥ ↔ b = a :=
+theorem IsAtom.ne_bot_iff_eq [OrderBot α] {b : α} (ha : IsAtom a) (hba : b ≤ a) : b ≠ ⊥ ↔ b = a :=
   sorry
 
 end PartialOrder
@@ -134,8 +131,7 @@ theorem IsCoatom.codisjoint_of_ne (ha : IsCoatom a) (hb : IsCoatom b) (hab : a �
     Codisjoint a b :=
   sorry
 
-theorem IsCoatom.sup_eq_top_of_ne (ha : IsCoatom a) (hb : IsCoatom b) (hab : a ≠ b) :
-    a ⊔ b = ⊤ :=
+theorem IsCoatom.sup_eq_top_of_ne (ha : IsCoatom a) (hb : IsCoatom b) (hab : a ≠ b) : a ⊔ b = ⊤ :=
   sorry
 
 end SemilatticeSup

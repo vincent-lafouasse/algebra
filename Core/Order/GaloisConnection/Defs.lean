@@ -118,8 +118,8 @@ include gc
 theorem u_l_u_eq_u' : u ∘ l ∘ u = u :=
   sorry
 
-theorem u_unique {l' : α → β} {u' : β → α} (gc' : GaloisConnection l' u')
-    (hl : ∀ a, l a = l' a) {b : β} : u b = u' b :=
+theorem u_unique {l' : α → β} {u' : β → α} (gc' : GaloisConnection l' u') (hl : ∀ a, l a = l' a)
+    {b : β} : u b = u' b :=
   sorry
 
 theorem exists_eq_u (a : α) : (∃ b : β, a = u b) ↔ a = u (l a) :=
@@ -139,8 +139,8 @@ include gc
 theorem l_u_l_eq_l' : l ∘ u ∘ l = l :=
   sorry
 
-theorem l_unique {l' : α → β} {u' : β → α} (gc' : GaloisConnection l' u')
-    (hu : ∀ b, u b = u' b) {a : α} : l a = l' a :=
+theorem l_unique {l' : α → β} {u' : β → α} (gc' : GaloisConnection l' u') (hu : ∀ b, u b = u' b)
+    {a : α} : l a = l' a :=
   sorry
 
 theorem exists_eq_l (b : β) : (∃ a : α, b = l a) ↔ b = l (u b) :=
@@ -236,8 +236,8 @@ theorem l_top [Preorder α] [PartialOrder β] [OrderTop α] [OrderTop β] {l : �
     (gi : GaloisInsertion l u) : l ⊤ = ⊤ :=
   sorry
 
-theorem strictMono_u [Preorder α] [Preorder β] {l : α → β} {u : β → α}
-    (gi : GaloisInsertion l u) : StrictMono u :=
+theorem strictMono_u [Preorder α] [Preorder β] {l : α → β} {u : β → α} (gi : GaloisInsertion l u) :
+    StrictMono u :=
   sorry
 
 end GaloisInsertion
@@ -271,16 +271,15 @@ namespace GaloisCoinsertion
 
 variable {l : α → β} {u : β → α}
 
-theorem u_l_eq [PartialOrder α] [Preorder β] (gi : GaloisCoinsertion l u) (a : α) :
-    u (l a) = a :=
+theorem u_l_eq [PartialOrder α] [Preorder β] (gi : GaloisCoinsertion l u) (a : α) : u (l a) = a :=
   sorry
 
 theorem leftInverse_u_l [PartialOrder α] [Preorder β] (gi : GaloisCoinsertion l u) :
     Function.LeftInverse u l :=
   sorry
 
-theorem u_bot [PartialOrder α] [Preorder β] [OrderBot α] [OrderBot β]
-    (gi : GaloisCoinsertion l u) : u ⊥ = ⊥ :=
+theorem u_bot [PartialOrder α] [Preorder β] [OrderBot α] [OrderBot β] (gi : GaloisCoinsertion l u) :
+    u ⊥ = ⊥ :=
   sorry
 
 theorem u_surjective [PartialOrder α] [Preorder β] (gi : GaloisCoinsertion l u) :

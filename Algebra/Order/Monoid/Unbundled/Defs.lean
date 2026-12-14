@@ -176,12 +176,11 @@ section MulPreorder
 
 variable [Mul α] [Preorder α] {d e f : α}
 
-theorem mul_le_mul' [MulLeftMono α] [MulRightMono α] (h₁ : a ≤ b) (h₂ : c ≤ d) :
-    a * c ≤ b * d :=
+theorem mul_le_mul' [MulLeftMono α] [MulRightMono α] (h₁ : a ≤ b) (h₂ : c ≤ d) : a * c ≤ b * d :=
   sorry
 
-theorem mul_le_mul_three [MulLeftMono α] [MulRightMono α] (h₁ : a ≤ d) (h₂ : b ≤ e)
-    (h₃ : c ≤ f) : a * b * c ≤ d * e * f :=
+theorem mul_le_mul_three [MulLeftMono α] [MulRightMono α] (h₁ : a ≤ d) (h₂ : b ≤ e) (h₃ : c ≤ f) :
+    a * b * c ≤ d * e * f :=
   sorry
 
 end MulPreorder

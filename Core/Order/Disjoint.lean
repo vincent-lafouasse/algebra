@@ -388,8 +388,7 @@ theorem Disjoint.left_le_of_le_sup_right (h : a ≤ b ⊔ c) (hd : Disjoint a c)
 theorem Disjoint.left_le_of_le_sup_left (h : a ≤ c ⊔ b) (hd : Disjoint a c) : a ≤ b :=
   sorry
 
-theorem sup_left_inj_of_disjoint (ha : Disjoint c a) (hb : Disjoint c b) :
-    a ⊔ c = b ⊔ c ↔ a = b :=
+theorem sup_left_inj_of_disjoint (ha : Disjoint c a) (hb : Disjoint c b) : a ⊔ c = b ⊔ c ↔ a = b :=
   sorry
 
 end DistribLatticeBot
@@ -476,12 +475,10 @@ theorem right_unique (hxy : IsCompl x y) (hxz : IsCompl x z) : y = z :=
 theorem left_unique (hxz : IsCompl x z) (hyz : IsCompl y z) : x = y :=
   sorry
 
-theorem sup_inf {x' y' : α} (h : IsCompl x y) (h' : IsCompl x' y') :
-    IsCompl (x ⊔ x') (y ⊓ y') :=
+theorem sup_inf {x' y' : α} (h : IsCompl x y) (h' : IsCompl x' y') : IsCompl (x ⊔ x') (y ⊓ y') :=
   sorry
 
-theorem inf_sup {x' y' : α} (h : IsCompl x y) (h' : IsCompl x' y') :
-    IsCompl (x ⊓ x') (y ⊔ y') :=
+theorem inf_sup {x' y' : α} (h : IsCompl x y) (h' : IsCompl x' y') : IsCompl (x ⊓ x') (y ⊔ y') :=
   sorry
 
 end DistribLattice

@@ -125,16 +125,14 @@ section Membership
 
 variable {A : Type u} {B : Type v} [Membership B A]
 
-theorem not_le_iff_exists_mem_notMem [LE A] [IsMemLE A B] {p q : A} :
-    ¬p ≤ q ↔ ∃ x ∈ p, x ∉ q :=
+theorem not_le_iff_exists_mem_notMem [LE A] [IsMemLE A B] {p q : A} : ¬p ≤ q ↔ ∃ x ∈ p, x ∉ q :=
   sorry
 
 theorem lt_iff_le_and_exists_mem_notMem [Preorder A] [IsMemLE A B] {p q : A} :
     p < q ↔ p ≤ q ∧ ∃ x ∈ q, x ∉ p :=
   sorry
 
-theorem exists_mem_notMem_of_lt [Preorder A] [IsMemLE A B] {p q : A} (h : p < q) :
-    ∃ x ∈ q, x ∉ p :=
+theorem exists_mem_notMem_of_lt [Preorder A] [IsMemLE A B] {p q : A} (h : p < q) : ∃ x ∈ q, x ∉ p :=
   sorry
 
 end Membership

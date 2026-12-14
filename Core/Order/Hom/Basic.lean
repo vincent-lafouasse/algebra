@@ -259,8 +259,7 @@ theorem comp_id (f : α →o β) : comp f id = f :=
 theorem id_comp (f : α →o β) : comp id f = f :=
   sorry
 
-theorem comp_assoc (f : γ →o δ) (g : β →o γ) (h : α →o β) :
-    (f.comp g).comp h = f.comp (g.comp h) :=
+theorem comp_assoc (f : γ →o δ) (g : β →o γ) (h : α →o β) : (f.comp g).comp h = f.comp (g.comp h) :=
   sorry
 
 end comp

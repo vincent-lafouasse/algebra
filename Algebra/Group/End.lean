@@ -93,8 +93,7 @@ theorem pow_apply_eq_of_apply_apply_eq_self {x : α} (hffx : f (f x) = x) :
     ∀ n : ℕ, (f ^ n) x = x ∨ (f ^ n) x = f x :=
   sorry
 
-theorem apply_pow_apply_eq_iff (f : Perm α) (n : ℕ) {x : α} :
-    f ((f ^ n) x) = (f ^ n) x ↔ f x = x :=
+theorem apply_pow_apply_eq_iff (f : Perm α) (n : ℕ) {x : α} : f ((f ^ n) x) = (f ^ n) x ↔ f x = x :=
   sorry
 
 theorem apply_zpow_apply_eq_iff (f : Perm α) (n : ℤ) {x : α} :
@@ -114,10 +113,10 @@ section Subtype
 variable {p : α → Prop}
 
 -- `f` on the elements satisfying `p`, which `f` preserves
-def subtypePerm (f : Perm α) (h : ∀ x, p (f x) ↔ p x) : Perm {x // p x} :=
+def subtypePerm (f : Perm α) (h : ∀ x, p (f x) ↔ p x) : Perm { x // p x } :=
   sorry
 
-theorem subtypePerm_apply (f : Perm α) (h : ∀ x, p (f x) ↔ p x) (x : {x // p x}) :
+theorem subtypePerm_apply (f : Perm α) (h : ∀ x, p (f x) ↔ p x) (x : { x // p x }) :
     subtypePerm f h x = ⟨f x, (h _).2 x.property⟩ :=
   sorry
 
@@ -129,7 +128,7 @@ theorem subtypePerm_one (p : α → Prop) (h : ∀ x, p ((1 : Perm α) x) ↔ p 
 -- Mathlib: `hfg` is built from `hf` and `hg`, through `(f * g) x = f (g x)` by `rfl`
 theorem subtypePerm_mul (f g : Perm α) (hf : ∀ x, p (f x) ↔ p x) (hg : ∀ x, p (g x) ↔ p x)
     (hfg : ∀ x, p ((f * g) x) ↔ p x) :
-    (subtypePerm f hf * subtypePerm g hg : Perm {x // p x}) = subtypePerm (f * g) hfg :=
+    (subtypePerm f hf * subtypePerm g hg : Perm { x // p x }) = subtypePerm (f * g) hfg :=
   sorry
 
 end Subtype

@@ -17,7 +17,6 @@ universe u
 namespace My
 
 open Set
-
 variable {α : Type u}
 
 section Preorder

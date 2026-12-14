@@ -108,13 +108,11 @@ theorem classes_mkClasses (c : Set (Set α)) (hc : IsPartition c) :
 
 /-! ### More on classes -/
 
-theorem eq_iff_classes_eq {r₁ r₂ : Setoid α} :
-    r₁ = r₂ ↔ ∀ x, {y | r₁ x y} = {y | r₂ x y} :=
+theorem eq_iff_classes_eq {r₁ r₂ : Setoid α} : r₁ = r₂ ↔ ∀ x, {y | r₁ x y} = {y | r₂ x y} :=
   sorry
 
 -- (Mathlib: `r.classes`; dot notation would look in the root `Setoid` namespace)
-theorem rel_iff_exists_classes (r : Setoid α) {x y : α} :
-    r x y ↔ ∃ c ∈ classes r, x ∈ c ∧ y ∈ c :=
+theorem rel_iff_exists_classes (r : Setoid α) {x y : α} : r x y ↔ ∃ c ∈ classes r, x ∈ c ∧ y ∈ c :=
   sorry
 
 theorem classes_inj {r₁ r₂ : Setoid α} : r₁ = r₂ ↔ classes r₁ = classes r₂ :=

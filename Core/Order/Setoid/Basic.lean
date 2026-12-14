@@ -183,7 +183,8 @@ theorem ker_eq_lift_of_injective {r : Setoid α} (f : α → β) (H : r ≤ Seto
   sorry
 
 theorem lift_injective_iff_ker_eq_of_le {r : Setoid α} {f : α → β} (hle : r ≤ Setoid.ker f) :
-    Function.Injective (Quotient.lift f (λ _ _ h => ker_def.mp (le_def.mp hle h))) ↔ Setoid.ker f = r :=
+    Function.Injective (Quotient.lift f (λ _ _ h => ker_def.mp (le_def.mp hle h))) ↔
+      Setoid.ker f = r :=
   sorry
 
 /-! ### Pulling a setoid back along a function -/
@@ -192,12 +193,10 @@ theorem lift_injective_iff_ker_eq_of_le {r : Setoid α} {f : α → β} (hle : r
 protected def comap (f : α → β) (r : Setoid β) : Setoid α :=
   sorry
 
-theorem comap_rel (f : α → β) (r : Setoid β) (x y : α) :
-    Setoid.comap f r x y ↔ r (f x) (f y) :=
+theorem comap_rel (f : α → β) (r : Setoid β) (x y : α) : Setoid.comap f r x y ↔ r (f x) (f y) :=
   sorry
 
-theorem comap_eq {f : α → β} {r : Setoid β} :
-    Setoid.comap f r = Setoid.ker (Quotient.mk r ∘ f) :=
+theorem comap_eq {f : α → β} {r : Setoid β} : Setoid.comap f r = Setoid.ker (Quotient.mk r ∘ f) :=
   sorry
 
 -- (Mathlib: `c.comap id`; dot notation would look in the root `Setoid` namespace)

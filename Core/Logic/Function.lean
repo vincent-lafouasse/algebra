@@ -249,8 +249,7 @@ theorem RightInverse.comp_eq_id {f : α → β} {g : β → α} (h : Function.Ri
     g ∘ f = id :=
   sorry
 
-theorem rightInverse_iff_comp {f : α → β} {g : β → α} :
-    Function.RightInverse f g ↔ g ∘ f = id :=
+theorem rightInverse_iff_comp {f : α → β} {g : β → α} : Function.RightInverse f g ↔ g ∘ f = id :=
   sorry
 
 theorem LeftInverse.comp {f : α → β} {g : β → α} {h : β → γ} {i : γ → β}
@@ -277,8 +276,8 @@ theorem RightInverse.injective {f : α → β} {g : β → α} (h : Function.Rig
     Function.Injective f :=
   sorry
 
-theorem LeftInverse.rightInverse_of_injective {f : α → β} {g : β → α}
-    (h : Function.LeftInverse f g) (hf : Function.Injective f) : Function.RightInverse f g :=
+theorem LeftInverse.rightInverse_of_injective {f : α → β} {g : β → α} (h : Function.LeftInverse f g)
+    (hf : Function.Injective f) : Function.RightInverse f g :=
   sorry
 
 theorem LeftInverse.rightInverse_of_surjective {f : α → β} {g : β → α}
@@ -381,8 +380,7 @@ theorem surjective_comp_left_iff [Nonempty α] {g : β → γ} :
     Function.Surjective (g ∘ · : (α → β) → α → γ) ↔ Function.Surjective g :=
   sorry
 
-theorem Bijective.comp_left {g : β → γ} (hg : Bijective g) :
-    Bijective (g ∘ · : (α → β) → α → γ) :=
+theorem Bijective.comp_left {g : β → γ} (hg : Bijective g) : Bijective (g ∘ · : (α → β) → α → γ) :=
   sorry
 
 theorem Bijective.comp_right (hf : Bijective f) : Bijective λ g : β → γ => g ∘ f :=
@@ -415,8 +413,7 @@ theorem ne_iff {β : α → Sort v} {f₁ f₂ : ∀ a, β a} : f₁ ≠ f₂ �
 theorem const_injective [Nonempty α] : Function.Injective (Function.const α : β → α → β) :=
   sorry
 
-theorem const_inj [Nonempty α] {y₁ y₂ : β} :
-    Function.const α y₁ = Function.const α y₂ ↔ y₁ = y₂ :=
+theorem const_inj [Nonempty α] {y₁ y₂ : β} : Function.const α y₁ = Function.const α y₂ ↔ y₁ = y₂ :=
   sorry
 
 theorem Injective.existsUnique_iff_exists (hf : Function.Injective f) {b : β} :
@@ -459,8 +456,8 @@ theorem invFun_surjective [Nonempty α] (hf : Function.Injective f) :
     Function.Surjective (invFun f) :=
   sorry
 
-theorem invFun_eq_of_injective_of_rightInverse [Nonempty α] {g : β → α}
-    (hf : Function.Injective f) (hg : Function.RightInverse g f) : invFun f = g :=
+theorem invFun_eq_of_injective_of_rightInverse [Nonempty α] {g : β → α} (hf : Function.Injective f)
+    (hg : Function.RightInverse g f) : invFun f = g :=
   sorry
 
 theorem Injective.hasLeftInverse [Nonempty α] (hf : Function.Injective f) :

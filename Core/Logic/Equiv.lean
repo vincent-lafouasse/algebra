@@ -226,8 +226,7 @@ theorem eq_symm_apply (e : α ≃ β) {x : β} {y : α} : y = e.symm x ↔ e y =
 theorem apply_eq_iff_eq_symm_apply {x : α} {y : β} (f : α ≃ β) : f x = y ↔ x = f.symm y :=
   sorry
 
-theorem symm_trans_apply (f : α ≃ β) (g : β ≃ γ) (a : γ) :
-    (f.trans g).symm a = f.symm (g.symm a) :=
+theorem symm_trans_apply (f : α ≃ β) (g : β ≃ γ) (a : γ) : (f.trans g).symm a = f.symm (g.symm a) :=
   sorry
 
 theorem symm_trans (f : α ≃ β) (g : β ≃ γ) : (f.trans g).symm = g.symm.trans f.symm :=
@@ -344,8 +343,7 @@ theorem equivCongr_apply_apply {δ : Sort x} (ab : α ≃ β) (cd : γ ≃ δ) (
 def permCongr (e : α ≃ β) : Perm α ≃ Perm β :=
   sorry
 
-theorem permCongr_apply (e : α ≃ β) (p : Perm α) (x : β) :
-    e.permCongr p x = e (p (e.symm x)) :=
+theorem permCongr_apply (e : α ≃ β) (p : Perm α) (x : β) : e.permCongr p x = e (p (e.symm x)) :=
   sorry
 
 end Equiv

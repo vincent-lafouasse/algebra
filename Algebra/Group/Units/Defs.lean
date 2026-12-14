@@ -72,8 +72,7 @@ instance instGroup : Group αˣ :=
 instance instCommGroupUnits {α : Type u} [CommMonoid α] : CommGroup αˣ :=
   { mul_comm := sorry }
 
-theorem mk_val (u : αˣ) (y : α) (h₁ : (u : α) * y = 1) (h₂ : y * u = 1) :
-    mk (u : α) y h₁ h₂ = u :=
+theorem mk_val (u : αˣ) (y : α) (h₁ : (u : α) * y = 1) (h₂ : y * u = 1) : mk (u : α) y h₁ h₂ = u :=
   sorry
 
 theorem val_eq_one {a : αˣ} : (a : α) = 1 ↔ a = 1 :=

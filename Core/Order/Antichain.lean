@@ -87,8 +87,7 @@ def IsStrongAntichain (r : α → α → Prop) (s : Set α) : Prop :=
   sorry
 
 -- (not in Mathlib, where the definition unfolds)
-theorem isStrongAntichain_def :
-    IsStrongAntichain r s ↔ s.Pairwise λ a b => ∀ c, ¬r a c ∨ ¬r b c :=
+theorem isStrongAntichain_def : IsStrongAntichain r s ↔ s.Pairwise λ a b => ∀ c, ¬r a c ∨ ¬r b c :=
   sorry
 
 namespace IsStrongAntichain

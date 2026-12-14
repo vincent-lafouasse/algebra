@@ -78,8 +78,7 @@ theorem unop_zpow (x : αᵐᵒᵖ) (z : ℤ) : unop (x ^ z) = unop x ^ z :=
 theorem semiconjBy_op {a x y : α} : SemiconjBy (op a) (op y) (op x) ↔ SemiconjBy a x y :=
   sorry
 
-theorem semiconjBy_unop {a x y : αᵐᵒᵖ} :
-    SemiconjBy (unop a) (unop y) (unop x) ↔ SemiconjBy a x y :=
+theorem semiconjBy_unop {a x y : αᵐᵒᵖ} : SemiconjBy (unop a) (unop y) (unop x) ↔ SemiconjBy a x y :=
   sorry
 
 theorem commute_op {x y : α} : Commute (op x) (op y) ↔ Commute x y :=
@@ -96,7 +95,6 @@ instance MulOpposite.instCommGroup {α : Type u} [CommGroup α] : CommGroup α�
 section
 
 open MulOpposite
-
 variable {α : Type u} [Group α]
 
 theorem SemiconjBy.op {a x y : α} (h : SemiconjBy a x y) : SemiconjBy (op a) (op y) (op x) :=

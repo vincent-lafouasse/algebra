@@ -53,7 +53,8 @@ theorem ReflTransGen.cases_head (h : ReflTransGen r a b) :
     a = b ∨ ∃ c, r a c ∧ ReflTransGen r c b :=
   sorry
 
-theorem ReflTransGen.cases_head_iff : ReflTransGen r a b ↔ a = b ∨ ∃ c, r a c ∧ ReflTransGen r c b :=
+theorem ReflTransGen.cases_head_iff :
+    ReflTransGen r a b ↔ a = b ∨ ∃ c, r a c ∧ ReflTransGen r c b :=
   sorry
 
 -- induction on the first step (Mathlib also has the recursor of the inductive)
@@ -70,8 +71,7 @@ theorem ReflTransGen.mono {p : α → α → Prop} (hrp : ∀ x y, r x y → p x
 
 -- Mathlib: `r ≤ (p on f) → ReflTransGen r ≤ (ReflTransGen p on f)`
 theorem ReflTransGen.lift {β : Type u} {p : β → β → Prop} (f : α → β)
-    (h : ∀ x y, r x y → p (f x) (f y)) :
-    ∀ x y, ReflTransGen r x y → ReflTransGen p (f x) (f y) :=
+    (h : ∀ x y, r x y → p (f x) (f y)) : ∀ x y, ReflTransGen r x y → ReflTransGen p (f x) (f y) :=
   sorry
 
 -- Mathlib: `Function.swap r`

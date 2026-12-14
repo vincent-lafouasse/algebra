@@ -80,8 +80,7 @@ theorem Continuous.frontier_preimage_subset (hf : Continuous f) (t : Set Y) :
     frontier (f ⁻¹' t) ⊆ f ⁻¹' frontier t :=
   sorry
 
-theorem image_closure_subset_closure_image (h : Continuous f) :
-    f '' closure s ⊆ closure (f '' s) :=
+theorem image_closure_subset_closure_image (h : Continuous f) : f '' closure s ⊆ closure (f '' s) :=
   sorry
 
 theorem closure_image_closure (h : Continuous f) : closure (f '' closure s) = closure (f '' s) :=
@@ -95,8 +94,8 @@ theorem continuous_iff_image_closure_subset_closure_image :
     Continuous f ↔ ∀ s, f '' closure s ⊆ closure (f '' s) :=
   sorry
 
-theorem map_mem_closure {t : Set Y} (hf : Continuous f) (hx : x ∈ closure s)
-    (ht : MapsTo f s t) : f x ∈ closure t :=
+theorem map_mem_closure {t : Set Y} (hf : Continuous f) (hx : x ∈ closure s) (ht : MapsTo f s t) :
+    f x ∈ closure t :=
   sorry
 
 protected theorem Set.MapsTo.closure {t : Set Y} (h : MapsTo f s t) (hc : Continuous f) :
@@ -137,8 +136,8 @@ theorem DenseRange.nonempty_iff {f : α → Y} (hf : DenseRange f) : Nonempty α
 theorem DenseRange.nonempty {f : α → Y} [Nonempty Y] (hf : DenseRange f) : Nonempty α :=
   sorry
 
-theorem DenseRange.dense_image {s : Set X} (hf' : DenseRange f) (hf : Continuous f)
-    (hs : Dense s) : Dense (f '' s) :=
+theorem DenseRange.dense_image {s : Set X} (hf' : DenseRange f) (hf : Continuous f) (hs : Dense s) :
+    Dense (f '' s) :=
   sorry
 
 end DenseRange

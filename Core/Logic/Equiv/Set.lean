@@ -68,12 +68,10 @@ theorem image_subset (e : α ≃ β) (s t : Set α) : e '' s ⊆ e '' t ↔ s �
 theorem image_eq_iff_eq (e : α ≃ β) (s t : Set α) : e '' s = e '' t ↔ s = t :=
   sorry
 
-theorem preimage_eq_iff_eq_image (e : α ≃ β) (s : Set β) (t : Set α) :
-    e ⁻¹' s = t ↔ s = e '' t :=
+theorem preimage_eq_iff_eq_image (e : α ≃ β) (s : Set β) (t : Set α) : e ⁻¹' s = t ↔ s = e '' t :=
   sorry
 
-theorem eq_preimage_iff_image_eq (e : α ≃ β) (s : Set α) (t : Set β) :
-    s = e ⁻¹' t ↔ e '' s = t :=
+theorem eq_preimage_iff_image_eq (e : α ≃ β) (s : Set α) (t : Set β) : s = e ⁻¹' t ↔ e '' s = t :=
   sorry
 
 /-! ### Equivalences onto images and ranges -/

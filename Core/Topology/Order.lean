@@ -65,8 +65,7 @@ theorem le_generateFrom_iff_subset_isOpen {g : Set (Set α)} {t : TopologicalSpa
     t ≤ generateFrom g ↔ g ⊆ {s | IsOpen[t] s} :=
   sorry
 
-theorem generateFrom_anti {g₁ g₂ : Set (Set α)} (h : g₁ ⊆ g₂) :
-    generateFrom g₂ ≤ generateFrom g₁ :=
+theorem generateFrom_anti {g₁ g₂ : Set (Set α)} (h : g₁ ⊆ g₂) : generateFrom g₂ ≤ generateFrom g₁ :=
   sorry
 
 theorem generateFrom_setOfPred_isOpen (t : TopologicalSpace α) :
@@ -122,8 +121,8 @@ theorem IndiscreteTopology.isClosed_iff [TopologicalSpace α] [IndiscreteTopolog
     IsClosed C ↔ C = ∅ ∨ C = univ :=
   sorry
 
-theorem dense_indiscrete [TopologicalSpace α] [IndiscreteTopology α] {s : Set α}
-    (h : s.Nonempty) : Dense s :=
+theorem dense_indiscrete [TopologicalSpace α] [IndiscreteTopology α] {s : Set α} (h : s.Nonempty) :
+    Dense s :=
   sorry
 
 theorem closure_indiscrete [TopologicalSpace α] [IndiscreteTopology α] {s : Set α}
