@@ -75,10 +75,10 @@ theorem disjoint_sup_right : Disjoint a (b ⊔ c) ↔ Disjoint a b ∧ Disjoint 
   exact disjoint_sup_left
 
 theorem Disjoint.sup_left (ha : Disjoint a c) (hb : Disjoint b c) : Disjoint (a ⊔ b) c :=
-  sorry
+  disjoint_sup_left.mpr ⟨ha, hb⟩
 
 theorem Disjoint.sup_right (hb : Disjoint a b) (hc : Disjoint a c) : Disjoint a (b ⊔ c) :=
-  sorry
+  disjoint_sup_right.mpr ⟨hb, hc⟩
 
 end DistribLatticeBot
 
