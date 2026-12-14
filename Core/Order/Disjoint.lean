@@ -180,6 +180,17 @@ theorem Codisjoint.inf_right (hb : Codisjoint a b) (hc : Codisjoint a c) : Codis
 
 end DistribLatticeTop
 
+section DistribLatticeBounded
+
+variable [DistribLattice α] [BoundedOrder α] {a b c : α}
+
+-- disjoint from `b`, and `b` codisjoint with `c`: then below `c`
+-- (Mathlib: section `DistribLattice`)
+theorem Disjoint.le_of_codisjoint (hab : Disjoint a b) (hbc : Codisjoint b c) : a ≤ c :=
+  sorry
+
+end DistribLatticeBounded
+
 /-! ### Complements -/
 
 -- `x` and `y` are complements: disjoint and codisjoint
