@@ -24,6 +24,9 @@ variable {M : Type u} [Monoid M]
 
 /-! ### Natural powers -/
 
+-- Core already defines `npowRec` (`Init/Data/Zero.lean`) with the same equations; Mathlib uses
+-- that one as the default `Monoid.npow`. This copy shadows it inside `My`. When `npow` becomes a
+-- field of `Monoid`, it may give way to core's.
 def npowRec : ℕ → M → M
   | Nat.zero, _ => 1
   | Nat.succ n, g => npowRec n g * g
