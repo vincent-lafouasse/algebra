@@ -43,8 +43,7 @@ variable [SemilatticeInf α] [OrderBot α] {a b : α}
 
 theorem disjoint_iff_inf_le : Disjoint a b ↔ a ⊓ b ≤ ⊥ := by
   apply Iff.intro
-  · intro h
-    sorry
+  · exact λ h => h inf_le_left inf_le_right
   · exact λ h x ha hb => le_trans (le_inf ha hb) h
 
 theorem disjoint_iff : Disjoint a b ↔ a ⊓ b = ⊥ :=
