@@ -74,8 +74,8 @@ theorem lt_irrefl (a : α) : ¬a < a := λ h =>
 theorem lt_of_lt_of_le (hab : a < b) (hbc : b ≤ c) : a < c := by
   have ⟨hab_le, not_hab_le⟩ := lt_iff_le_not_ge.mp hab
   apply lt_of_le_not_ge <| le_trans hab_le hbc
-  intro h
-  exact not_hab_le <| Preorder.le_trans b c a hbc h
+  intro hca
+  exact not_hab_le <| Preorder.le_trans b c a hbc hca
 
 theorem lt_of_le_of_lt (hab : a ≤ b) (hbc : b < c) : a < c :=
   sorry
