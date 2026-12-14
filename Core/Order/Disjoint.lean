@@ -62,8 +62,7 @@ def Codisjoint (a b : α) : Prop :=
 theorem codisjoint_def {a b : α} : Codisjoint a b ↔ ∀ ⦃x⦄, a ≤ x → b ≤ x → ⊤ ≤ x :=
   Iff.rfl
 
-theorem Codisjoint.symm ⦃a b : α⦄ : Codisjoint a b → Codisjoint b a :=
-  sorry
+theorem Codisjoint.symm ⦃a b : α⦄ : Codisjoint a b → Codisjoint b a := λ h _ hb ha => h ha hb
 
 theorem codisjoint_comm {a b : α} : Codisjoint a b ↔ Codisjoint b a :=
   Iff.intro (Codisjoint.symm (a := a) (b := b)) (Codisjoint.symm (a := b) (b := a))
