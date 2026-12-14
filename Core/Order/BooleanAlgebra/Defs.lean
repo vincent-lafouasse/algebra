@@ -128,6 +128,12 @@ theorem codisjoint_iff_compl_le_left : Codisjoint x y ↔ yᶜ ≤ x := by
   rw [codisjoint_comm]
   exact codisjoint_iff_compl_le_right
 
+-- complements are unique: anything disjoint and codisjoint with `a` is `aᶜ`
+-- (Mathlib: `Mathlib/Order/Heyting/Basic.lean`, for Heyting algebras; `compl_unique` below is
+-- the same statement through `IsCompl.of_eq`)
+theorem IsCompl.compl_eq {a b : α} (h : IsCompl a b) : aᶜ = b :=
+  sorry
+
 -- complements are unique: anything meeting `a` in `⊥` and joining it to `⊤` is `aᶜ`
 -- (Mathlib: `Mathlib/Order/Heyting/Basic.lean`, for Heyting algebras)
 theorem compl_unique {a b : α} (h₀ : a ⊓ b = ⊥) (h₁ : a ⊔ b = ⊤) : aᶜ = b := by
