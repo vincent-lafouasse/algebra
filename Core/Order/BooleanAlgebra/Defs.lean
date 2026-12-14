@@ -78,7 +78,7 @@ theorem codisjoint_compl_right : Codisjoint x xᶜ :=
 
 -- (Mathlib: in `Order/BooleanAlgebra/Basic.lean`)
 theorem isCompl_compl : IsCompl x xᶜ :=
-  sorry
+  ⟨disjoint_compl_right, codisjoint_compl_right⟩
 
 /-! ### Below and above a complement
 
