@@ -34,6 +34,16 @@ theorem Disjoint.symm ⦃a b : α⦄ : Disjoint a b → Disjoint b a := λ h _ h
 theorem disjoint_comm {a b : α} : Disjoint a b ↔ Disjoint b a :=
   Iff.intro (Disjoint.symm (a := a) (b := b)) (Disjoint.symm (a := b) (b := a))
 
+-- below something disjoint is disjoint
+theorem Disjoint.mono {a b c d : α} (h₁ : a ≤ b) (h₂ : c ≤ d) : Disjoint b d → Disjoint a c :=
+  sorry
+
+theorem Disjoint.mono_left {a b c : α} (h : a ≤ b) : Disjoint b c → Disjoint a c :=
+  sorry
+
+theorem Disjoint.mono_right {a b c : α} (h : b ≤ c) : Disjoint a c → Disjoint a b :=
+  sorry
+
 end PartialOrderBot
 
 section SemilatticeInfBot
@@ -49,6 +59,25 @@ theorem disjoint_iff : Disjoint a b ↔ a ⊓ b = ⊥ :=
   Iff.trans disjoint_iff_inf_le eq_bot_iff.symm
 
 end SemilatticeInfBot
+
+section DistribLatticeBot
+
+variable [DistribLattice α] [OrderBot α] {a b c : α}
+
+-- disjoint from a join is disjoint from each part
+theorem disjoint_sup_left : Disjoint (a ⊔ b) c ↔ Disjoint a c ∧ Disjoint b c :=
+  sorry
+
+theorem disjoint_sup_right : Disjoint a (b ⊔ c) ↔ Disjoint a b ∧ Disjoint a c :=
+  sorry
+
+theorem Disjoint.sup_left (ha : Disjoint a c) (hb : Disjoint b c) : Disjoint (a ⊔ b) c :=
+  sorry
+
+theorem Disjoint.sup_right (hb : Disjoint a b) (hc : Disjoint a c) : Disjoint a (b ⊔ c) :=
+  sorry
+
+end DistribLatticeBot
 
 /-! ### Codisjoint -/
 
@@ -67,6 +96,17 @@ theorem Codisjoint.symm ⦃a b : α⦄ : Codisjoint a b → Codisjoint b a := λ
 theorem codisjoint_comm {a b : α} : Codisjoint a b ↔ Codisjoint b a :=
   Iff.intro (Codisjoint.symm (a := a) (b := b)) (Codisjoint.symm (a := b) (b := a))
 
+-- above something codisjoint is codisjoint
+theorem Codisjoint.mono {a b c d : α} (h₁ : a ≤ b) (h₂ : c ≤ d) :
+    Codisjoint a c → Codisjoint b d :=
+  sorry
+
+theorem Codisjoint.mono_left {a b c : α} (h : a ≤ b) : Codisjoint a c → Codisjoint b c :=
+  sorry
+
+theorem Codisjoint.mono_right {a b c : α} (h : b ≤ c) : Codisjoint a b → Codisjoint a c :=
+  sorry
+
 end PartialOrderTop
 
 section SemilatticeSupTop
@@ -82,5 +122,26 @@ theorem codisjoint_iff : Codisjoint a b ↔ a ⊔ b = ⊤ :=
   Iff.trans codisjoint_iff_le_sup top_le_iff
 
 end SemilatticeSupTop
+
+section DistribLatticeTop
+
+variable [DistribLattice α] [OrderTop α] {a b c : α}
+
+-- codisjoint from a meet is codisjoint from each part
+theorem codisjoint_inf_left : Codisjoint (a ⊓ b) c ↔ Codisjoint a c ∧ Codisjoint b c :=
+  sorry
+
+theorem codisjoint_inf_right : Codisjoint a (b ⊓ c) ↔ Codisjoint a b ∧ Codisjoint a c :=
+  sorry
+
+theorem Codisjoint.inf_left (ha : Codisjoint a c) (hb : Codisjoint b c) :
+    Codisjoint (a ⊓ b) c :=
+  sorry
+
+theorem Codisjoint.inf_right (hb : Codisjoint a b) (hc : Codisjoint a c) :
+    Codisjoint a (b ⊓ c) :=
+  sorry
+
+end DistribLatticeTop
 
 end My
