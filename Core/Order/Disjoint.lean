@@ -60,13 +60,13 @@ def Codisjoint (a b : α) : Prop :=
   ∀ ⦃x⦄, a ≤ x → b ≤ x → ⊤ ≤ x
 
 theorem codisjoint_def {a b : α} : Codisjoint a b ↔ ∀ ⦃x⦄, a ≤ x → b ≤ x → ⊤ ≤ x :=
-  sorry
-
-theorem codisjoint_comm {a b : α} : Codisjoint a b ↔ Codisjoint b a :=
-  sorry
+  Iff.rfl
 
 theorem Codisjoint.symm ⦃a b : α⦄ : Codisjoint a b → Codisjoint b a :=
   sorry
+
+theorem codisjoint_comm {a b : α} : Codisjoint a b ↔ Codisjoint b a :=
+  Iff.intro (Codisjoint.symm (a := a) (b := b)) (Codisjoint.symm (a := b) (b := a))
 
 end PartialOrderTop
 
