@@ -2,6 +2,7 @@ import Algebra.Quotient
 import Core.Data.Quot
 import Algebra.Group.Opposite
 import Algebra.Group.Subgroup.Normal
+import Core.Logic.Equiv.Set
 
 /-! # Cosets
 
@@ -61,38 +62,15 @@ namespace Set
 
 variable {t : Set G} {a b : G}
 
-theorem image_mul_left : (a * ·) '' t = (a⁻¹ * ·) ⁻¹' t := by
-  apply Set.ext
-  intro x
-  rw [mem_image]
-  rw [mem_preimage]
-  apply Iff.intro
-  · intro ⟨b, ⟨htb, h⟩⟩
-    rw [← eq_inv_mul_iff_mul_eq] at h
-    subst h
-    exact htb
-  · intro h
-    refine ⟨a⁻¹ * x, ?_⟩
-    refine ⟨h, ?_⟩
-    rw [mul_inv_cancel_left]
+theorem image_mul_left : (a * ·) '' t = (a⁻¹ * ·) ⁻¹' t :=
+  Equiv.image_eq_preimage_symm (Equiv.mulLeft a) t
 
 theorem image_mul_left' : (a⁻¹ * ·) '' t = (a * ·) ⁻¹' t := by
   rw [image_mul_left]
   rw [inv_inv]
 
-theorem image_mul_right : (· * b) '' t = (· * b⁻¹) ⁻¹' t := by
-  apply Set.ext
-  intro x
-  rw [mem_image]
-  rw [mem_preimage]
-  apply Iff.intro
-  · intro ⟨x', ⟨ht, h⟩⟩
-    rw [← eq_mul_inv_iff_mul_eq] at h
-    rw [← h]
-    exact ht
-  · intro h
-    refine ⟨x * b⁻¹, h, ?_⟩
-    rw [inv_mul_cancel_right]
+theorem image_mul_right : (· * b) '' t = (· * b⁻¹) ⁻¹' t :=
+  Equiv.image_eq_preimage_symm (Equiv.mulRight b) t
 
 theorem image_mul_right' : (· * b⁻¹) '' t = (· * b) ⁻¹' t := by
   rw [image_mul_right]
