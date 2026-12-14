@@ -172,10 +172,8 @@ theorem image_subset_preimage_of_inverse (h : Function.LeftInverse g f) (s : Set
 
 theorem preimage_subset_image_of_inverse (h : Function.LeftInverse g f) (s : Set β) :
     f ⁻¹' s ⊆ g '' s := by
-  have hcomp : g ∘ f = id := Function.RightInverse.id h
-  replace h : f ⁻¹' s = g '' (f '' (f ⁻¹' s)) := by rw [← @image_comp, hcomp, image_id]
   have h' : g '' (f '' (f ⁻¹' s)) ⊆ g '' s := image_mono (f := g) <| image_preimage_subset f s
-  rw [← h] at h'
+  rw [Function.LeftInverse.image_image h (f ⁻¹' s)] at h'
   exact h'
 
 -- with a two-sided inverse `g`, taking the image under `f` is taking the preimage under `g`
