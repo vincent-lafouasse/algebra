@@ -188,7 +188,9 @@ structure IsCompl [PartialOrder α] [BoundedOrder α] (x y : α) : Prop where
   protected codisjoint : Codisjoint x y
 
 theorem isCompl_iff [PartialOrder α] [BoundedOrder α] {a b : α} :
-    IsCompl a b ↔ Disjoint a b ∧ Codisjoint a b :=
-  sorry
+    IsCompl a b ↔ Disjoint a b ∧ Codisjoint a b := by
+  apply Iff.intro
+  · exact λ h => And.intro h.disjoint h.codisjoint
+  · exact λ ⟨hd, hc⟩ => IsCompl.mk hd hc
 
 end My
