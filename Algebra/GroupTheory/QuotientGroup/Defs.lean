@@ -1,4 +1,5 @@
 import Algebra.GroupTheory.Coset
+import Core.Basic.Nontrivial.Defs
 
 /-! # Quotient groups `G ⧸ N`
 
@@ -8,7 +9,7 @@ Mathlib: `Mathlib/GroupTheory/QuotientGroup/Defs.lean`.
 `Coset/Defs`): the set of left cosets, with `QuotientGroup.mk`, `eq` and `induction_on`. This file
 adds the group structure when `N` is normal: `↑a * ↑b := ↑(a * b)` is then well defined. -/
 
-universe u v
+universe u v w
 
 namespace My
 
@@ -24,6 +25,13 @@ instance : One (G ⧸ N) :=
 
 theorem mk_one : ((1 : G) : G ⧸ N) = 1 :=
   rfl
+
+-- the quotient is a single point exactly when `N` is everything
+protected theorem subsingleton_iff : Subsingleton (G ⧸ N) ↔ N = ⊤ :=
+  sorry
+
+protected theorem nontrivial_iff : Nontrivial (G ⧸ N) ↔ N ≠ ⊤ :=
+  sorry
 
 -- from here on, `*` and `⁻¹` need `N` normal
 variable [nH : N.Normal]
@@ -99,6 +107,16 @@ instance Quotient.group : Group (G ⧸ N) :=
     rw [mk_one]
   Group.ofLeftAxioms this_mul_assoc this_one_mul this_inv_mul_cancel
 
+-- a quotient of a commutative group is commutative
+instance Quotient.commGroup {G : Type u} [CommGroup G] (N : Subgroup G) : CommGroup (G ⧸ N) :=
+  sorry
+
+theorem mk_pow (a : G) (n : ℕ) : ((a ^ n : G) : G ⧸ N) = (a : G ⧸ N) ^ n :=
+  sorry
+
+theorem mk_zpow (a : G) (n : ℤ) : ((a ^ n : G) : G ⧸ N) = (a : G ⧸ N) ^ n :=
+  sorry
+
 theorem eq_one_iff {N : Subgroup G} (x : G) : (x : G ⧸ N) = 1 ↔ x ∈ N := by
   rw [← @mk_one]
   rw [@QuotientGroup.eq]
@@ -117,6 +135,27 @@ def mk' : G →* G ⧸ N :=
 theorem mk'_apply (x : G) : mk' N x = x :=
   rfl
 
+theorem coe_mk' : (mk' N : G → G ⧸ N) = mk :=
+  sorry
+
+theorem mk'_eq_mk' {x y : G} : mk' N x = mk' N y ↔ ∃ z ∈ N, x * z = y :=
+  sorry
+
+-- two homs out of `G ⧸ N` that agree after `mk'` are equal
+theorem monoidHom_ext {M : Type v} [Monoid M] ⦃f g : G ⧸ N →* M⦄
+    (h : f.comp (mk' N) = g.comp (mk' N)) : f = g :=
+  sorry
+
+theorem mk'_comp_subtype : (mk' N).comp N.subtype = 1 :=
+  sorry
+
+theorem range_mk' : (QuotientGroup.mk' N).range = ⊤ :=
+  sorry
+
+-- `N` maps to the identity of `G ⧸ N`
+theorem map_mk'_self : N.map (mk' N) = ⊥ :=
+  sorry
+
 theorem mk'_surjective : Function.Surjective (mk' N) :=
   mk_surjective
 
@@ -125,6 +164,11 @@ theorem ker_mk' : (mk' N).ker = N := by
   intro x
   rw [MonoidHom.mem_ker]
   exact eq_one_iff x
+
+-- exactness at `H`, said through the quotient by the range
+theorem ker_le_range_iff {H : Type v} {I : Type w} [Group H] [Group I] (f : G →* H) [f.range.Normal]
+    (g : H →* I) : g.ker ≤ f.range ↔ (mk' f.range).comp g.ker.subtype = 1 :=
+  sorry
 
 end QuotientGroup
 

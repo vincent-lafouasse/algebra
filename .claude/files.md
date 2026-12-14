@@ -80,7 +80,7 @@ The README only describes the libraries at directory level.
 | `Algebra/GroupTheory/Coset.lean` | `a • s` and `op a • s`, translating sets, left and right cosets, normal iff they agree, `leftRel`, `G ⧸ H` as the set of left cosets (`QuotientGroup.mk`, `eq`, `induction_on`), `G ≃ (G ⧸ H) × H` | `GroupTheory/Coset/{Defs,Basic}`, `Algebra/Group/Pointwise/Set/Basic` |
 | `Algebra/Exact/Basic.lean` | exact pairs `Function.MulExact`; `ker g = range f` | `Algebra/Exact/Basic` |
 | `Algebra/Quotient.lean` | the notation `A ⧸ b` (`HasQuotient`) | `Algebra/Quotient` |
-| `Algebra/GroupTheory/QuotientGroup/` | `G ⧸ N` as a group, `lift`, `map`, the three isomorphism theorems, the correspondence theorem | `GroupTheory/QuotientGroup/{Defs,Basic}` |
+| `Algebra/GroupTheory/QuotientGroup/` | `G ⧸ N` as a group (commutative for `G` commutative), `lift`, `map`, `G ⧸ ⊥ ≃* G`, the three isomorphism theorems, the correspondence theorem | `GroupTheory/QuotientGroup/{Defs,Basic}` |
 | `Algebra/GroupTheory/Out.lean` | `Inn G`, `Out G`, `G ⧸ center G ≃* Inn G` | (not in Mathlib; uses `MulAut.conj.range`) |
 | `Algebra/GroupTheory/GroupAction.lean` | `orbit`, `stabilizer`, `fixedPoints`, `orbitRel`, orbit–stabilizer | `GroupTheory/GroupAction/{Defs,Quotient}` |
 | `Algebra/GroupTheory/Perm/Subgroup.lean` | Cayley's theorem, `Equiv.Perm.subgroupOfMulAction` | `GroupTheory/Perm/Subgroup` |

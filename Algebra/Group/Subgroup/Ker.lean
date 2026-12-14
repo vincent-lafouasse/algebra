@@ -238,6 +238,21 @@ theorem range_eq_map (f : G →* N) : f.range = Subgroup.map f ⊤ := by
   show Set.range f = f '' Set.univ
   rw [Set.image_univ]
 
+theorem comap_ker {P : Type w} [Group P] (g : N →* P) (f : G →* N) :
+    g.ker.comap f = (g.comp f).ker :=
+  sorry
+
+theorem ker_comp_mulEquiv {P : Type w} [Group P] (g : N →* P) (iso : G ≃* N) :
+    (g.comp iso.toMonoidHom).ker = Subgroup.map iso.symm.toMonoidHom g.ker :=
+  sorry
+
+theorem comap_range_self (f : G →* N) : f.range.comap f = ⊤ :=
+  sorry
+
+theorem map_range {P : Type w} [Group P] (g : N →* P) (f : G →* N) :
+    f.range.map g = (g.comp f).range :=
+  sorry
+
 end MonoidHom
 
 namespace Subgroup
@@ -269,6 +284,89 @@ theorem map_comap_eq_self_of_surjective {f : G →* N} (hf : Function.Surjective
 theorem map_top_of_surjective (f : G →* N) (h : Function.Surjective f) : map f ⊤ = ⊤ := by
   rw [← MonoidHom.range_eq_map]
   exact MonoidHom.range_eq_top.mpr h
+
+/-! ### The image as a function of the kernel
+
+`map f` forgets exactly what `f.ker` cannot see: `comap f (map f H) = H ⊔ f.ker`
+(`comap_map_eq`), so `map f` is injective on subgroups above the kernel, and on all of them
+for an injective `f`. Dually `map f (comap f H) = f.range ⊓ H` (`map_comap_eq`). -/
+
+theorem map_eq_bot_iff (H : Subgroup G) {f : G →* N} : H.map f = ⊥ ↔ H ≤ f.ker :=
+  sorry
+
+theorem map_eq_bot_iff_of_injective (H : Subgroup G) {f : G →* N} (hf : Function.Injective f) :
+    H.map f = ⊥ ↔ H = ⊥ :=
+  sorry
+
+theorem map_ker_self (f : G →* N) : f.ker.map f = ⊥ :=
+  sorry
+
+theorem map_le_range (f : G →* N) (H : Subgroup G) : map f H ≤ f.range :=
+  sorry
+
+theorem map_subtype_le {H : Subgroup G} (K : Subgroup H) : K.map H.subtype ≤ H :=
+  sorry
+
+theorem ker_le_comap (f : G →* N) (H : Subgroup N) : f.ker ≤ comap f H :=
+  sorry
+
+theorem comap_map_eq (f : G →* N) (H : Subgroup G) : comap f (map f H) = H ⊔ f.ker :=
+  sorry
+
+theorem map_comap_eq_self {f : G →* N} {H : Subgroup N} (h : H ≤ f.range) : map f (comap f H) = H :=
+  sorry
+
+theorem comap_map_eq_self {f : G →* N} {H : Subgroup G} (h : f.ker ≤ H) : comap f (map f H) = H :=
+  sorry
+
+theorem comap_map_eq_self_of_injective {f : G →* N} (h : Function.Injective f) (H : Subgroup G) :
+    comap f (map f H) = H :=
+  sorry
+
+-- the preimage is disjoint from the range exactly when it is the kernel
+theorem comap_eq_ker {f : G →* N} {H : Subgroup N} : H.comap f = f.ker ↔ Disjoint H f.range :=
+  sorry
+
+theorem comap_le_comap_of_le_range {f : G →* N} {K L : Subgroup N} (hf : K ≤ f.range) :
+    K.comap f ≤ L.comap f ↔ K ≤ L :=
+  sorry
+
+theorem comap_le_comap_of_surjective {f : G →* N} {K L : Subgroup N} (hf : Function.Surjective f) :
+    K.comap f ≤ L.comap f ↔ K ≤ L :=
+  sorry
+
+theorem comap_injective {f : G →* N} (h : Function.Surjective f) : Function.Injective (comap f) :=
+  sorry
+
+theorem map_le_map_iff {f : G →* N} {H K : Subgroup G} : H.map f ≤ K.map f ↔ H ≤ K ⊔ f.ker :=
+  sorry
+
+theorem map_le_map_iff' {f : G →* N} {H K : Subgroup G} :
+    H.map f ≤ K.map f ↔ H ⊔ f.ker ≤ K ⊔ f.ker :=
+  sorry
+
+theorem map_eq_map_iff {f : G →* N} {H K : Subgroup G} :
+    H.map f = K.map f ↔ H ⊔ f.ker = K ⊔ f.ker :=
+  sorry
+
+theorem map_le_map_iff_of_injective {f : G →* N} (hf : Function.Injective f) {H K : Subgroup G} :
+    H.map f ≤ K.map f ↔ H ≤ K :=
+  sorry
+
+theorem map_injective {f : G →* N} (h : Function.Injective f) : Function.Injective (map f) :=
+  sorry
+
+theorem map_injective_of_ker_le (f : G →* N) {H K : Subgroup G} (hH : f.ker ≤ H) (hK : f.ker ≤ K)
+    (hf : map f H = map f K) : H = K :=
+  sorry
+
+theorem comap_sup_eq_of_le_range (f : G →* N) {H K : Subgroup N} (hH : H ≤ f.range)
+    (hK : K ≤ f.range) : comap f H ⊔ comap f K = comap f (H ⊔ K) :=
+  sorry
+
+theorem comap_sup_eq (f : G →* N) (H K : Subgroup N) (hf : Function.Surjective f) :
+    comap f H ⊔ comap f K = comap f (H ⊔ K) :=
+  sorry
 
 end Subgroup
 

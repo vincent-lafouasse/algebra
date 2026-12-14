@@ -121,6 +121,18 @@ noncomputable def quotientKerEquivOfSurjective (hφ : Function.Surjective φ) : 
   have hf : Function.Bijective (kerLift φ) := ⟨hi, hs⟩
   MulEquiv.ofBijective (kerLift φ) hf
 
+-- `φ` with a right inverse: `G ⧸ ker φ ≃* H`, computably (the inverse is `mk ∘ ψ`)
+def quotientKerEquivOfRightInverse (ψ : H → G) (hφ : Function.RightInverse ψ φ) : G ⧸ φ.ker ≃* H :=
+  sorry
+
+theorem quotientKerEquivOfRightInverse_apply (ψ : H → G) (hφ : Function.RightInverse ψ φ)
+    (a : G ⧸ φ.ker) : quotientKerEquivOfRightInverse φ ψ hφ a = kerLift φ a :=
+  sorry
+
+theorem quotientKerEquivOfRightInverse_symm_apply (ψ : H → G) (hφ : Function.RightInverse ψ φ)
+    (a : H) : (quotientKerEquivOfRightInverse φ ψ hφ).symm a = (ψ a : G ⧸ φ.ker) :=
+  sorry
+
 /-! ### Maps between quotients
 
 (Mathlib: `Mathlib/GroupTheory/QuotientGroup/Defs.lean`.) A hom `f : G →* H` that sends `N`
@@ -198,10 +210,44 @@ theorem le_comap_mk' (N : Subgroup G) [N.Normal] (H : Subgroup (G ⧸ N)) :
     N ≤ Subgroup.comap (QuotientGroup.mk' N) H :=
   sorry
 
+-- the preimage of the image of `H` in `G ⧸ N` is `N ⊔ H`
+theorem comap_map_mk' (N H : Subgroup G) [N.Normal] :
+    Subgroup.comap (mk' N) (Subgroup.map (mk' N) H) = N ⊔ H :=
+  sorry
+
 def comapMk'OrderIso (N : Subgroup G) [hn : N.Normal] : Subgroup (G ⧸ N) ≃o Set.Ici N :=
   sorry
 
 end CorrespTheorem
+
+/-! ### Quotients by `⊥`, `⊤`, and equal subgroups -/
+
+section Trivial
+
+variable {G : Type u} [Group G]
+
+-- `G ⧸ ⊥ ≃* G` (`quotientBot_symm_apply` is the interface)
+def quotientBot : G ⧸ (⊥ : Subgroup G) ≃* G :=
+  sorry
+
+theorem quotientBot_symm_apply (a : G) : (quotientBot : G ⧸ (⊥ : Subgroup G) ≃* G).symm a = a :=
+  sorry
+
+-- equal subgroups, isomorphic quotients (`M = N` is not a definitional equality)
+def quotientMulEquivOfEq {M N : Subgroup G} [M.Normal] [N.Normal] (h : M = N) : G ⧸ M ≃* G ⧸ N :=
+  sorry
+
+theorem quotientMulEquivOfEq_mk {M N : Subgroup G} [M.Normal] [N.Normal] (h : M = N) (x : G) :
+    QuotientGroup.quotientMulEquivOfEq h (QuotientGroup.mk x) = QuotientGroup.mk x :=
+  sorry
+
+theorem subsingleton_quotient_top : Subsingleton (G ⧸ (⊤ : Subgroup G)) :=
+  sorry
+
+theorem subgroup_eq_top_of_subsingleton (H : Subgroup G) (h : Subsingleton (G ⧸ H)) : H = ⊤ :=
+  sorry
+
+end Trivial
 
 end QuotientGroup
 

@@ -472,6 +472,9 @@ path Mathlib does not give it is not. These wait until the target module is in s
   `normal_comap` (`Subgroup/Basic`); Mathlib's is direct.
 - `Subgroup/Ker`: `Subgroup.map_top_of_surjective` → `Subgroup/Map`. Its proof goes through
   `MonoidHom.range_eq_map` (`Subgroup/Ker`); Mathlib's does not.
+- `QuotientGroup/Basic`: `lift`, `lift_mk`, `map`, `map_mk` (and `eq_of_leftRel_of_le_ker`) →
+  `QuotientGroup/Defs`, with Mathlib's lemmas on them (`lift_mk'`, `ker_lift`, `map_id`,
+  `map_map`, `congr`, …). Nothing blocks it.
 
 ## Decisions pending
 
