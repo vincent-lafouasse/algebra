@@ -24,6 +24,8 @@ namespace Set
 
 variable {α : Type u} {β : Type v} {γ : Type w}
 
+variable {f : α → β} {g : β → γ}
+
 def image (f : α → β) (s : Set α) : Set β :=
   {b | ∃ a, a ∈ s ∧ f a = b}
 
@@ -48,13 +50,13 @@ theorem mem_image (f : α → β) (s : Set α) (y : β) : y ∈ f '' s ↔ ∃ x
 theorem mem_image_of_mem (f : α → β) {x : α} {s : Set α} (h : x ∈ s) : f x ∈ f '' s :=
   ⟨x, ⟨h, rfl⟩⟩
 
-theorem mem_preimage {f : α → β} {t : Set β} {a : α} : a ∈ f ⁻¹' t ↔ f a ∈ t :=
+theorem mem_preimage {t : Set β} {a : α} : a ∈ f ⁻¹' t ↔ f a ∈ t :=
   Iff.rfl
 
-theorem mem_range {f : α → β} {y : β} : y ∈ range f ↔ ∃ x, f x = y :=
+theorem mem_range {y : β} : y ∈ range f ↔ ∃ x, f x = y :=
   Iff.rfl
 
-theorem mem_range_self {f : α → β} (x : α) : f x ∈ range f :=
+theorem mem_range_self (x : α) : f x ∈ range f :=
   ⟨x, rfl⟩
 
 /-! ### Corestriction to the range
@@ -78,14 +80,14 @@ theorem rangeFactorization_surjective (f : α → β) : Function.Surjective (ran
 
 -- the image is the smallest set whose preimage contains `s`
 -- a barely concealed Galois connection
-theorem image_subset_iff {f : α → β} {s : Set α} {t : Set β} : f '' s ⊆ t ↔ s ⊆ f ⁻¹' t := by
+theorem image_subset_iff {s : Set α} {t : Set β} : f '' s ⊆ t ↔ s ⊆ f ⁻¹' t := by
   apply Iff.intro
   · exact λ h _ h' => h (mem_image_of_mem f h')
   · intro h y ⟨x, ⟨hxs, hfx⟩⟩
     subst hfx
     exact h hxs
 
-theorem preimage_subset_iff {f : α → β} {s : Set α} {t : Set β} :
+theorem preimage_subset_iff {s : Set α} {t : Set β} :
     f ⁻¹' t ⊆ s ↔ ∀ (a : α), f a ∈ t → a ∈ s := by
   apply Iff.intro
   · exact λ h x hfx => h <| mem_preimage.mpr hfx
@@ -94,19 +96,19 @@ theorem preimage_subset_iff {f : α → β} {s : Set α} {t : Set β} :
 theorem subset_preimage_image (f : α → β) (s : Set α) : s ⊆ f ⁻¹' (f '' s) :=
   image_subset_iff.mp (Subset.refl (f '' s))
 
-theorem image_mono {f : α → β} {s t : Set α} (h : s ⊆ t) : f '' s ⊆ f '' t := by
+theorem image_mono {s t : Set α} (h : s ⊆ t) : f '' s ⊆ f '' t := by
   rw [image_subset_iff (s := s) (t := f '' t)]
   exact Subset.trans h (subset_preimage_image f t)
 
 theorem image_preimage_subset (f : α → β) (t : Set β) : f '' (f ⁻¹' t) ⊆ t :=
   image_subset_iff.mpr (Subset.refl (f ⁻¹' t))
 
-theorem preimage_mono {f : α → β} {s t : Set β} (h : s ⊆ t) : f ⁻¹' s ⊆ f ⁻¹' t := by
+theorem preimage_mono {s t : Set β} (h : s ⊆ t) : f ⁻¹' s ⊆ f ⁻¹' t := by
   rw [← image_subset_iff (s := f ⁻¹' s) (t := t)]
   exact Subset.trans (image_preimage_subset f s) h
 
 -- the two inclusions above become equalities under the right hypothesis on `f`.
-theorem preimage_image_eq {f : α → β} (s : Set α) (hf : Function.Injective f) :
+theorem preimage_image_eq (s : Set α) (hf : Function.Injective f) :
     f ⁻¹' (f '' s) = s := by
   refine Subset.antisymm ?_ (subset_preimage_image f s)
   intro x ⟨x', ⟨h, he⟩⟩
@@ -114,7 +116,7 @@ theorem preimage_image_eq {f : α → β} (s : Set α) (hf : Function.Injective 
   subst he
   exact h
 
-theorem image_preimage_eq {f : α → β} (t : Set β) (hf : Function.Surjective f) :
+theorem image_preimage_eq (t : Set β) (hf : Function.Surjective f) :
     f '' (f ⁻¹' t) = t := by
   refine Subset.antisymm (image_preimage_subset f t) ?_
   intro y h
@@ -146,19 +148,18 @@ theorem image_comp (g : β → γ) (f : α → β) (s : Set α) : g ∘ f '' s =
     rw [hf]
     exact hg
 
-theorem preimage_comp {g : β → γ} {f : α → β} {u : Set γ} : g ∘ f ⁻¹' u = f ⁻¹' (g ⁻¹' u) :=
+theorem preimage_comp {u : Set γ} : g ∘ f ⁻¹' u = f ⁻¹' (g ⁻¹' u) :=
   Set.Subset.antisymm (λ _ => mem_preimage.mp) (λ _ => mem_preimage.mp)
 
 end Set
 
 namespace Function
 
-variable {α : Type u} {β : Type v}
+variable {α : Type u} {β : Type v} {f : α → β} {g : β → α}
 
 -- a left inverse undoes an image
 -- (Mathlib: `Function.LeftInverse.image_image`, in `Mathlib/Data/Set/Image.lean`)
-theorem LeftInverse.image_image {f : α → β} {g : β → α} (h : Function.LeftInverse g f)
-    (s : Set α) : g '' (f '' s) = s :=
+theorem LeftInverse.image_image (h : Function.LeftInverse g f) (s : Set α) : g '' (f '' s) = s :=
   sorry
 
 end Function
@@ -167,13 +168,15 @@ namespace Set
 
 variable {α : Type u} {β : Type v} {γ : Type w}
 
-theorem image_subset_preimage_of_inverse {f : α → β} {g : β → α} (h : Function.LeftInverse g f)
+variable {f : α → β} {g : β → α}
+
+theorem image_subset_preimage_of_inverse (h : Function.LeftInverse g f)
     (s : Set α) : f '' s ⊆ g ⁻¹' s := by
   have hcomp : g ∘ f = id := Function.LeftInverse.id h
   rw [← @image_subset_iff, ← @image_comp, hcomp, image_id]
   exact le_refl s
 
-theorem preimage_subset_image_of_inverse {f : α → β} {g : β → α} (h : Function.LeftInverse g f)
+theorem preimage_subset_image_of_inverse (h : Function.LeftInverse g f)
     (s : Set β) : f ⁻¹' s ⊆ g '' s := by
   have hcomp : g ∘ f = id := Function.RightInverse.id h
   replace h : f ⁻¹' s = g '' (f '' (f ⁻¹' s)) := by rw [← @image_comp, hcomp, image_id]
@@ -183,7 +186,7 @@ theorem preimage_subset_image_of_inverse {f : α → β} {g : β → α} (h : Fu
 
 -- with a two-sided inverse `g`, taking the image under `f` is taking the preimage under `g`
 -- (Mathlib: `Mathlib/Data/Set/Image.lean`)
-theorem image_eq_preimage_of_inverse {f : α → β} {g : β → α} (h₁ : Function.LeftInverse g f)
+theorem image_eq_preimage_of_inverse (h₁ : Function.LeftInverse g f)
     (h₂ : Function.RightInverse g f) : image f = preimage g := by
   funext s
   apply Subset.antisymm
@@ -197,15 +200,15 @@ statement of `GaloisConnection (image f) (preimage f)`, `⊆` being `≤` on set
 `subset_preimage_image` is `le_u_l`, `image_preimage_subset` is `l_u_le`, and `image_mono`,
 `preimage_mono` are `monotone_l`, `monotone_u`. -/
 
-protected theorem image_preimage {f : α → β} : GaloisConnection (image f) (preimage f) := λ _s _t =>
+protected theorem image_preimage : GaloisConnection (image f) (preimage f) := λ _s _t =>
   image_subset_iff
 
 /-! ### `∩`, `∪`, `∅`, `univ`, `{a}` -/
 
-theorem preimage_inter {f : α → β} {s t : Set β} : f ⁻¹' (s ∩ t) = f ⁻¹' s ∩ f ⁻¹' t :=
+theorem preimage_inter {s t : Set β} : f ⁻¹' (s ∩ t) = f ⁻¹' s ∩ f ⁻¹' t :=
   Set.Subset.antisymm (λ _ ⟨hs, ht⟩ => ⟨hs, ht⟩) (λ _ ⟨hs, ht⟩ => ⟨hs, ht⟩)
 
-theorem preimage_union {f : α → β} {s t : Set β} : f ⁻¹' (s ∪ t) = f ⁻¹' s ∪ f ⁻¹' t := by
+theorem preimage_union {s t : Set β} : f ⁻¹' (s ∪ t) = f ⁻¹' s ∪ f ⁻¹' t := by
   apply Set.Subset.antisymm
   · intro _ h
     exact
@@ -218,7 +221,7 @@ theorem preimage_union {f : α → β} {s t : Set β} : f ⁻¹' (s ∪ t) = f �
       | Or.inl hs => Or.inl hs
       | Or.inr ht => Or.inr ht
 
-theorem preimage_univ {f : α → β} : f ⁻¹' univ = univ :=
+theorem preimage_univ : f ⁻¹' univ = univ :=
   Set.Subset.antisymm (λ _ _ => Set.mem_univ _) (λ _ _ => Set.mem_univ _)
 
 theorem image_union (f : α → β) (s t : Set α) : f '' (s ∪ t) = f '' s ∪ f '' t := by
@@ -239,7 +242,7 @@ theorem image_union (f : α → β) (s t : Set α) : f '' (s ∪ t) = f '' s ∪
 theorem image_inter_subset (f : α → β) (s t : Set α) : f '' (s ∩ t) ⊆ f '' s ∩ f '' t :=
   λ _ ⟨x, ⟨⟨hs, ht⟩, hf⟩⟩ => ⟨⟨x, ⟨hs, hf⟩⟩, ⟨x, ⟨ht, hf⟩⟩⟩
 
-theorem image_inter {f : α → β} {s t : Set α} (hf : Function.Injective f) :
+theorem image_inter {s t : Set α} (hf : Function.Injective f) :
     f '' (s ∩ t) = f '' s ∩ f '' t := by
   refine Set.Subset.antisymm (image_inter_subset f s t) ?_
   intro y ⟨⟨x, ⟨hs, hfx⟩⟩, ⟨x', ⟨ht, hfx'⟩⟩⟩
@@ -254,7 +257,7 @@ theorem image_empty (f : α → β) : f '' ∅ = ∅ := by
   · intro y y_in_empty
     exact False.elim y_in_empty
 
-theorem image_singleton {f : α → β} {a : α} : f '' {a} = {f a} := by
+theorem image_singleton {a : α} : f '' {a} = {f a} := by
   apply Set.Subset.antisymm
   · intro y ⟨x, ⟨hx, hf⟩⟩
     rw [mem_singleton_iff] at hx
@@ -267,14 +270,14 @@ theorem image_singleton {f : α → β} {a : α} : f '' {a} = {f a} := by
     rw [mem_singleton_iff] at h
     exact Eq.symm h
 
-theorem image_univ {f : α → β} : f '' univ = range f := by
+theorem image_univ : f '' univ = range f := by
   apply Set.Subset.antisymm
   · intro y ⟨x, ⟨_, hf⟩⟩
     exists x
   · intro y ⟨x, hf⟩
     exists x
 
-theorem range_eq_univ {f : α → β} : range f = univ ↔ Function.Surjective f := by
+theorem range_eq_univ : range f = univ ↔ Function.Surjective f := by
   rw [eq_univ_iff_forall]
   exact forall_congr' λ _ => mem_range
 
