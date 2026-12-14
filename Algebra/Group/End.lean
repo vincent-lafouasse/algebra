@@ -170,8 +170,8 @@ theorem inv_apply (e : MulAut G) (x : G) : e⁻¹ x = MulEquiv.symm e x :=
 
 def conj : G →* MulAut G where
   toFun g :=
-    { toFun := λ x => g * x * g⁻¹
-      invFun := λ x => g⁻¹ * x * g
+    { toFun := (g * · * g⁻¹)
+      invFun := (g⁻¹ * · * g)
       left_inv := by
         intro x
         show g⁻¹ * (g * x * g⁻¹) * g = x
