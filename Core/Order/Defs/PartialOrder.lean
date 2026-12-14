@@ -86,7 +86,8 @@ theorem lt_of_le_of_lt (hab : a ≤ b) (hbc : b < c) : a < c := by
 theorem lt_trans : a < b → b < c → a < c := λ hab hbc => lt_of_le_of_lt (le_of_lt hab) hbc
 
 theorem ne_of_lt (h : a < b) : a ≠ b :=
-  sorry
+  have ⟨_, hba_nle⟩ := lt_iff_le_not_ge.mp h
+  λ hab => hba_nle <| le_of_eq hab.symm
 
 theorem lt_asymm (h : a < b) : ¬b < a :=
   sorry
