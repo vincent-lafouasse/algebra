@@ -43,7 +43,8 @@ Done: `Set`, `Logic/Function`, `Logic/Equiv`, `Group/Semigroup`,
 `Group/Monoid`, `Group/Basic`, `Group/Commute`, `Group/Hom`, `Group/Equiv`, `MinimalAxioms`,
 `Subgroup/Defs`, `Subgroup/Ker`, `Coset`, `Set/Image`, `Data/Quot`, `Setoid/Basic`,
 `Subgroup/Lattice`, `Subgroup/Map`, `Subgroup/Normal`, `Order/Lattice`, `Order/BoundedOrder`,
-`Order/Basic`, `SetLike/Basic`, `Group/Pow`, `Center`, `ExistsUnique`.
+`Order/Basic`, `SetLike/Basic`, `Group/Pow`, `Center`, `ExistsUnique`, `Logic/Equiv/Set`,
+`Group/Units/Equiv`.
 
 Live files in the same areas that belong elsewhere, so they don't hold 0 open:
 - milestone 2: `Subgroup/ZPowers`, `Cardinal/Finite`
@@ -53,7 +54,6 @@ Live files in the same areas that belong elsewhere, so they don't hold 0 open:
   `Logic/Relation` (`EqvGen`)
 - the Order theme: `Set/Lattice`, `Order/Max`, `Order/Bounds/Defs`, `Order/Disjoint`
 - double cosets: `Group/Pointwise/Set`
-- `Coset` through `Equiv.mulLeft`: `Logic/Equiv/Set`
 - no consumer yet: `Set/Function` (`MapsTo`, `InjOn`, `BijOn`), `Logic/Function/Conjugate`,
   `Setoid/Partition`
 
@@ -79,7 +79,7 @@ Independent of Noether: only the coset relation `leftRel` and `G ⧸ H` *as a se
   - ⇒ pigeonhole `Fin.equiv_iff_eq` (`Core/Data/Fin/Embedding`) ○
   - ⇒ `Finite`, `Infinite` (`Core/Basic/Finite/Defs`) ○
 - ⇒ `groupEquivQuotientProdSubgroup : G ≃ (G ⧸ H) × H` (○)
-  - ⇒ `Quotient.out` ✓, `Equiv.mulLeft` (`Group/Units/Equiv`) ○
+  - ⇒ `Quotient.out` ✓, `Equiv.mulLeft` (`Group/Units/Equiv`) ✓
 - ⇒ `zpowers`, `mem_zpowers_iff` (`Subgroup/ZPowers`) ○: for `orderOf` and cyclic groups
 - Gives: `Subgroup.card_subgroup_dvd_card`, `index_mul_card`, `orderOf_dvd_card`.
 - Right after, with little more:
