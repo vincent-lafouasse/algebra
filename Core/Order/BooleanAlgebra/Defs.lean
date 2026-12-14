@@ -81,7 +81,13 @@ theorem codisjoint_iff_compl_le_right : Codisjoint x y ↔ xᶜ ≤ y := by
   apply Iff.intro
   · intro hd
     rw [codisjoint_iff] at hd
-    sorry
+    apply sup_eq_right.mp
+    have h : ⊥ ⊔ y = y := bot_sup_eq y
+    rw [← inf_compl_eq_bot (x := x)] at h
+    rw [sup_inf_right] at h
+    rw [hd] at h
+    rw [top_inf_eq] at h
+    exact h
   · intro h a hx hy
     sorry
 
