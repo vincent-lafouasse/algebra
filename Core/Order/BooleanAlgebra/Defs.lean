@@ -65,10 +65,10 @@ Boolean algebra. Once Heyting and co-Heyting algebras are in, these become insta
 lemmas. -/
 
 theorem disjoint_compl_left : Disjoint xᶜ x :=
-  sorry
+  disjoint_iff.mpr compl_inf_eq_bot
 
 theorem disjoint_compl_right : Disjoint x xᶜ :=
-  sorry
+  disjoint_comm.mp disjoint_compl_left
 
 -- (Mathlib: in `Order/BooleanAlgebra/Basic.lean`)
 theorem isCompl_compl : IsCompl x xᶜ :=
