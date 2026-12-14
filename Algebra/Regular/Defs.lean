@@ -27,7 +27,9 @@ structure IsRegular (c : R) : Prop where
   left : IsLeftRegular c
   right : IsRightRegular c
 
-theorem isRegular_iff {c : R} : IsRegular c ↔ IsLeftRegular c ∧ IsRightRegular c :=
-  sorry
+theorem isRegular_iff {c : R} : IsRegular c ↔ IsLeftRegular c ∧ IsRightRegular c := by
+  apply Iff.intro
+  case mp => exact λ reg => And.intro reg.left reg.right
+  case mpr => exact λ ⟨left, right⟩ => IsRegular.mk left right
 
 end My
