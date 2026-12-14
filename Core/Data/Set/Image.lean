@@ -118,11 +118,11 @@ theorem image_preimage_eq {f : α → β} (t : Set β) (hf : Function.Surjective
 
 theorem image_subset_preimage_of_inverse {f : α → β} {g : β → α} (h : Function.LeftInverse g f)
     (s : Set α) : f '' s ⊆ g ⁻¹' s := by
-  apply image_subset_iff.mp
-  intro x ⟨y, ⟨⟨x', ⟨hs', hfx'⟩⟩, hgy⟩⟩
-  rw [← hfx', h] at hgy
-  rw [← hgy]
-  exact hs'
+  rw [@image_subset_iff]
+  intro _ hs
+  rw [@mem_preimage, mem_preimage]
+  rw [h]
+  exact hs
 
 theorem preimage_subset_image_of_inverse {f : α → β} {g : β → α} (h : Function.LeftInverse g f)
     (s : Set β) : f ⁻¹' s ⊆ g '' s := by
