@@ -65,11 +65,8 @@ theorem le_compl_iff_disjoint_right {a b : α} : a ≤ bᶜ ↔ Disjoint a b := 
     sorry
 
 theorem le_compl_iff_disjoint_left {a b : α} : a ≤ bᶜ ↔ Disjoint b a := by
-  apply Iff.intro
-  · intro h
-    sorry
-  · intro h
-    sorry
+  rw [disjoint_comm]
+  exact le_compl_iff_disjoint_right
 
 -- (Mathlib: in `Order/BooleanAlgebra/Basic.lean`)
 theorem codisjoint_iff_compl_le_right : Codisjoint x y ↔ xᶜ ≤ y :=
