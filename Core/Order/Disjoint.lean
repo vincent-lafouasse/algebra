@@ -199,7 +199,8 @@ protected theorem IsCompl.symm [PartialOrder α] [BoundedOrder α] {x y : α} (h
   codisjoint := codisjoint_comm.mp h.codisjoint
 
 theorem IsCompl.of_eq [Lattice α] [BoundedOrder α] {x y : α} (h₁ : x ⊓ y = ⊥) (h₂ : x ⊔ y = ⊤) :
-    IsCompl x y :=
-  sorry
+    IsCompl x y where
+  disjoint := disjoint_iff.mpr h₁
+  codisjoint := codisjoint_iff.mpr h₂
 
 end My
