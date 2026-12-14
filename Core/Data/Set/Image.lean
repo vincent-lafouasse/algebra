@@ -126,7 +126,14 @@ theorem image_subset_preimage_of_inverse {f : α → β} {g : β → α} (h : Fu
 
 theorem preimage_subset_image_of_inverse {f : α → β} {g : β → α} (h : Function.LeftInverse g f)
     (s : Set β) : f ⁻¹' s ⊆ g '' s := by
-  sorry
+  have hg : Function.Surjective g := Function.RightInverse.surjective h
+  replace h : g ⁻¹' (f ⁻¹' s) ⊆ s := by
+    intro x hx
+    rw [@mem_preimage, @mem_preimage] at hx
+    sorry
+  replace h := image_mono (f := g) h
+  rw [image_preimage_eq (f ⁻¹' s) hg] at h
+  exact h
 
 -- with a two-sided inverse `g`, taking the image under `f` is taking the preimage under `g`
 -- (Mathlib: `Mathlib/Data/Set/Image.lean`)
