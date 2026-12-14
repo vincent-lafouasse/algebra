@@ -116,7 +116,8 @@ theorem codisjoint_comm {a b : α} : Codisjoint a b ↔ Codisjoint b a :=
   Iff.intro (Codisjoint.symm (a := a) (b := b)) (Codisjoint.symm (a := b) (b := a))
 
 -- above something codisjoint is codisjoint
-theorem Codisjoint.mono {a b c d : α} (h₁ : a ≤ b) (h₂ : c ≤ d) : Codisjoint a c → Codisjoint b d := by
+theorem Codisjoint.mono {a b c d : α} (h₁ : a ≤ b) (h₂ : c ≤ d) :
+    Codisjoint a c → Codisjoint b d := by
   intro h
   rw [@codisjoint_def]
   rw [@codisjoint_def] at h
