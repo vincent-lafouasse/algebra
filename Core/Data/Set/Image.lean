@@ -89,7 +89,7 @@ theorem preimage_subset_iff {f : α → β} {s : Set α} {t : Set β} :
     f ⁻¹' t ⊆ s ↔ ∀ (a : α), f a ∈ t → a ∈ s := by
   apply Iff.intro
   · exact λ h x hfx => h <| mem_preimage.mpr hfx
-  · exact λ h x hx => (h x) hx
+  · exact λ h x hx => h x hx
 
 theorem subset_preimage_image (f : α → β) (s : Set α) : s ⊆ f ⁻¹' (f '' s) :=
   image_subset_iff.mp (Subset.refl (f '' s))
@@ -151,7 +151,7 @@ theorem preimage_comp {g : β → γ} {f : α → β} {u : Set γ} : g ∘ f ⁻
 
 theorem image_subset_preimage_of_inverse {f : α → β} {g : β → α} (h : Function.LeftInverse g f)
     (s : Set α) : f '' s ⊆ g ⁻¹' s := by
-  have hcomp : g ∘ f = id := Function.RightInverse.id h
+  have hcomp : g ∘ f = id := Function.LeftInverse.id h
   rw [← @image_subset_iff, ← @image_comp, hcomp, image_id]
   exact le_refl s
 
