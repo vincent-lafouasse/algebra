@@ -17,14 +17,17 @@ namespace Equiv
 variable {G : Type u} [Group G]
 
 /-- Left multiplication by `a`, as a permutation of `G`. -/
-protected def mulLeft (a : G) : Perm G :=
-  sorry
+protected def mulLeft (a : G) : Perm G where
+  toFun := (a * ·)
+  invFun := (a⁻¹ * ·)
+  left_inv := inv_mul_cancel_left a
+  right_inv := mul_inv_cancel_left a
 
 theorem coe_mulLeft (a : G) : ((Equiv.mulLeft a : Perm G) : G → G) = (a * ·) :=
-  sorry
+  rfl
 
 theorem mulLeft_symm_apply (a : G) : ((Equiv.mulLeft a).symm : G → G) = (a⁻¹ * ·) :=
-  sorry
+  rfl
 
 theorem mulLeft_symm (a : G) : (Equiv.mulLeft a).symm = Equiv.mulLeft a⁻¹ :=
   sorry
