@@ -49,7 +49,7 @@ theorem conj_apply (c a : G) : conj c a = c * a * c⁻¹ :=
   rfl
 
 -- the packaged version is the same map
-theorem MulAut.conj_apply_eq_conj (c a : G) : MulAut.conj c a = conj c a :=
+theorem MulAut.conj_apply_eq_conj (c a : G) : MulAut.conj c a = My.conj c a :=
   rfl
 
 -- (not in Mathlib: `isConj_iff` read through `conj`)
