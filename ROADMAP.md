@@ -380,7 +380,7 @@ avoids it with algebraic lattices (`Applications`).
 
 ## Infrastructure (meta-Lean)
 
-### `to_additive` and `to_dual`
+### `to_additive`, `to_dual`, `to_set_notation`
 
 - **`to_additive`** (·): halves every additive copy. Needed in practice before rings. `/` and
   `div` lemmas wait for it. Lives in `Base`. Scope, in order: translate a theorem's `Expr`s through a
@@ -391,6 +391,11 @@ avoids it with algebraic lattices (`Applications`).
   `⊤` ↔ `⊥`, `≤` flipped (a reorder on `LE.le`). Names mostly given explicitly
   (`le_sup_left` ↔ `inf_le_left`), plus self-dual and existing pairs. Alternative without
   metaprogramming: `OrderDual`. The `inf`/`bot` halves are proved by hand.
+- **`to_set_notation`** (·): Mathlib's `Tactic/SetNotationForOrder.lean`. On a type tagged
+  `@[use_set_notation_for_order]` (`Set`), `⊆` elaborates to `≤` and `≤` prints as `⊆`; the
+  attribute then names the `⊆` version of an order lemma (`le_of_eq` → `subset_of_eq`, `Eq.le` →
+  `Eq.subset`, `le_trans` → `subset_trans`). Here `⊆` is its own relation, equal to `≤` by
+  definition, so the order lemmas apply to sets as they are.
 
 ### Normalisation tactics
 
