@@ -145,8 +145,10 @@ theorem compl_le_compl_iff_le : yᶜ ≤ xᶜ ↔ x ≤ y := by
   rw [compl_compl, compl_compl] at h
   exact h
 
-theorem compl_le_iff_compl_le : xᶜ ≤ y ↔ yᶜ ≤ x :=
-  sorry
+theorem compl_le_iff_compl_le : xᶜ ≤ y ↔ yᶜ ≤ x := by
+  rw [← @codisjoint_iff_compl_le_left]
+  rw [← @codisjoint_iff_compl_le_left]
+  exact codisjoint_comm
 
 /-! ### De Morgan -/
 
