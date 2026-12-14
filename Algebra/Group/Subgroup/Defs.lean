@@ -48,12 +48,8 @@ theorem mem_carrier {H : Subgroup G} {x : G} : x ∈ H.carrier ↔ x ∈ H :=
   Iff.rfl
 
 -- two subgroups with the same elements are equal (the closure proofs don't matter)
-theorem ext {H K : Subgroup G} (h : ∀ x, x ∈ H ↔ x ∈ K) : H = K := by
-  obtain ⟨ch, hmh, h1h, hih⟩ := H
-  obtain ⟨ck, hmk, h1k, hik⟩ := K
-  have c_eq : ch = ck := Set.ext h
-  subst c_eq
-  rfl
+theorem ext {H K : Subgroup G} (h : ∀ x, x ∈ H ↔ x ∈ K) : H = K :=
+  SetLike.ext h
 
 theorem ext_iff {H K : Subgroup G} : H = K ↔ ∀ x, x ∈ H ↔ x ∈ K := by
   refine ⟨?_, ext⟩
