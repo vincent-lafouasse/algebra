@@ -68,7 +68,11 @@ variable [DistribLattice α] [OrderBot α] {a b c : α}
 theorem disjoint_sup_left : Disjoint (a ⊔ b) c ↔ Disjoint a c ∧ Disjoint b c := by
   apply Iff.intro
   · intro h
-    sorry
+    rw [@disjoint_iff_inf_le]
+    rw [@disjoint_iff_inf_le]
+    rw [@disjoint_iff_inf_le] at h
+    rw [inf_sup_right] at h
+    exact sup_le_iff.mp h
   · intro ⟨ha, hb⟩
     rw [@disjoint_iff_inf_le]
     rw [@disjoint_iff_inf_le] at ha
