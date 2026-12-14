@@ -54,7 +54,7 @@ instance : @Trans α α α LE.le LE.le LE.le :=
 /-! ### The strict order `<` -/
 
 theorem lt_iff_le_not_ge : a < b ↔ a ≤ b ∧ ¬b ≤ a :=
-  sorry
+  Preorder.lt_iff_le_not_ge a b
 
 theorem lt_of_le_not_ge (hab : a ≤ b) (hba : ¬b ≤ a) : a < b :=
   sorry
