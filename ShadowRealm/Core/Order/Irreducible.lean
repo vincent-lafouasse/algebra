@@ -1,4 +1,4 @@
-import Core.Order.Lattice
+import Core.Order.Defs.Lattice
 import Core.Order.Max
 
 /-! # Irreducible elements

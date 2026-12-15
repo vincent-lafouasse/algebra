@@ -1,9 +1,12 @@
 import Core.Data.Set
 import Algebra.Group.Defs
+import Algebra.Group.Units.Equiv
+import Core.Logic.Equiv.Set
 
 /-! # Products of sets
 
-Mathlib: `Mathlib/Algebra/Group/Pointwise/Set/Basic.lean` (`Set.mul`, `Set.mem_mul`),
+Mathlib: `Mathlib/Algebra/Group/Pointwise/Set/Basic.lean` (`Set.mul`, `Set.mem_mul`, translating
+sets: `Set.image_mul_left`, …),
 `Mathlib/Algebra/Group/Pointwise/Set/Scalar.lean` (`Set.smulSet`).
 
 `s * t = {x * y | x ∈ s, y ∈ t}`, and `a • t = {a • y | y ∈ t}` for any `SMul α β`: with `*` as
@@ -122,7 +125,7 @@ end Inv
 
 section Group
 
-variable {G : Type u} [Group G] {s t : Set G} {a : G}
+variable {G : Type u} [Group G] {s t : Set G} {a b : G}
 
 -- Mathlib: `[InvolutiveInv α]`
 theorem inv_mem_inv : a⁻¹ ∈ s⁻¹ ↔ a ∈ s :=
@@ -145,6 +148,39 @@ theorem mul_univ (hs : s.Nonempty) : s * (univ : Set G) = univ :=
 
 theorem univ_mul (ht : t.Nonempty) : (univ : Set G) * t = univ :=
   sorry
+
+-- translating by `a` is a bijection with inverse translation by `a⁻¹`, so an image under one
+-- is a preimage under the other
+theorem image_mul_left : (a * ·) '' t = (a⁻¹ * ·) ⁻¹' t :=
+  Equiv.image_eq_preimage_symm (Equiv.mulLeft a) t
+
+theorem image_mul_left' : (a⁻¹ * ·) '' t = (a * ·) ⁻¹' t := by
+  rw [image_mul_left]
+  rw [inv_inv]
+
+theorem image_mul_right : (· * b) '' t = (· * b⁻¹) ⁻¹' t :=
+  Equiv.image_eq_preimage_symm (Equiv.mulRight b) t
+
+theorem image_mul_right' : (· * b⁻¹) '' t = (· * b) ⁻¹' t := by
+  rw [image_mul_right]
+  rw [inv_inv]
+
+-- the one `x` with `a * x = b`
+theorem preimage_mul_left_singleton : (a * ·) ⁻¹' {b} = {a⁻¹ * b} := by
+  apply Set.ext
+  intro x
+  rw [mem_preimage]
+  rw [mem_singleton_iff]
+  rw [mem_singleton_iff]
+  rw [eq_inv_mul_iff_mul_eq]
+
+theorem preimage_mul_right_singleton : (· * a) ⁻¹' {b} = {b * a⁻¹} := by
+  apply Set.ext
+  intro x
+  rw [mem_preimage]
+  rw [mem_singleton_iff]
+  rw [mem_singleton_iff]
+  rw [eq_mul_inv_iff_mul_eq]
 
 end Group
 

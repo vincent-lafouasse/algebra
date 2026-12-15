@@ -8,8 +8,7 @@ import Algebra.Group.Action
 
 /-! # Cosets
 
-Mathlib: `Mathlib/GroupTheory/Coset/Defs.lean`, `Mathlib/GroupTheory/Coset/Basic.lean`,
-`Mathlib/Algebra/Group/Pointwise/Set/Basic.lean` (translating sets).
+Mathlib: `Mathlib/GroupTheory/Coset/Defs.lean`, `Mathlib/GroupTheory/Coset/Basic.lean`.
 
 The left coset `aH` is written `a • (H : Set G)`: the set `a • s = {a * y | y ∈ s}`. The right
 coset `Ha` is written `op a • (H : Set G)`, an action of `Gᵐᵒᵖ`: the set `{y * a | y ∈ s}`. Both
@@ -39,54 +38,6 @@ theorem Set.mem_op_smul_set {α : Type u} [Mul α] {a : α} {s : Set α} {x : α
   sorry
 
 variable {G : Type u} [Group G]
-
-/-! ### Translating sets
-
-Mathlib: `Mathlib/Algebra/Group/Pointwise/Set/Basic.lean`. Translating by `a` is a bijection with
-inverse translation by `a⁻¹`, so an image under one is a preimage under the other. -/
-
-namespace Set
-
-variable {t : Set G} {a b : G}
-
--- (Mathlib: `Algebra/Group/Pointwise/Set/Basic.lean`)
-theorem image_mul_left : (a * ·) '' t = (a⁻¹ * ·) ⁻¹' t :=
-  Equiv.image_eq_preimage_symm (Equiv.mulLeft a) t
-
--- (Mathlib: `Algebra/Group/Pointwise/Set/Basic.lean`)
-theorem image_mul_left' : (a⁻¹ * ·) '' t = (a * ·) ⁻¹' t := by
-  rw [image_mul_left]
-  rw [inv_inv]
-
--- (Mathlib: `Algebra/Group/Pointwise/Set/Basic.lean`)
-theorem image_mul_right : (· * b) '' t = (· * b⁻¹) ⁻¹' t :=
-  Equiv.image_eq_preimage_symm (Equiv.mulRight b) t
-
--- (Mathlib: `Algebra/Group/Pointwise/Set/Basic.lean`)
-theorem image_mul_right' : (· * b⁻¹) '' t = (· * b) ⁻¹' t := by
-  rw [image_mul_right]
-  rw [inv_inv]
-
--- the one `x` with `a * x = b`
--- (Mathlib: `Algebra/Group/Pointwise/Set/Basic.lean`)
-theorem preimage_mul_left_singleton : (a * ·) ⁻¹' {b} = {a⁻¹ * b} := by
-  apply Set.ext
-  intro x
-  rw [mem_preimage]
-  rw [mem_singleton_iff]
-  rw [mem_singleton_iff]
-  rw [eq_inv_mul_iff_mul_eq]
-
--- (Mathlib: `Algebra/Group/Pointwise/Set/Basic.lean`)
-theorem preimage_mul_right_singleton : (· * a) ⁻¹' {b} = {b * a⁻¹} := by
-  apply Set.ext
-  intro x
-  rw [mem_preimage]
-  rw [mem_singleton_iff]
-  rw [mem_singleton_iff]
-  rw [eq_mul_inv_iff_mul_eq]
-
-end Set
 
 theorem leftCoset_eq_image_mul_left {s : Set G} : a • s = (a * ·) '' s :=
   sorry

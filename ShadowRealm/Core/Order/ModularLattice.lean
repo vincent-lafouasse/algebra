@@ -1,4 +1,4 @@
-import Core.Order.Lattice
+import Core.Order.Defs.Lattice
 import Core.Order.Hom.Basic
 import Core.Order.Interval.Set.Defs
 

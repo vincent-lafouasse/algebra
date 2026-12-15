@@ -20,7 +20,7 @@ import Core.Order.Monotone.Defs
 import Core.Order.GaloisConnection.Defs
 import Core.Order.Interval.Set.Defs
 import Core.Order.Hom.Basic
-import Core.Order.Lattice
+import Core.Order.Defs.Lattice
 import Core.Order.BoundedOrder
 import Core.Order.CompleteLattice.Defs
 import Core.Basic.Nontrivial.Defs
