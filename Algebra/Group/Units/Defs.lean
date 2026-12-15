@@ -56,8 +56,10 @@ theorem val_injective : Function.Injective (val : αˣ → α) := by
 theorem ext {u v : αˣ} (huv : u.val = v.val) : u = v :=
   val_injective huv
 
-theorem val_inj {a b : αˣ} : (a : α) = b ↔ a = b :=
-  sorry
+theorem val_inj {a b : αˣ} : (a : α) = b ↔ a = b := by
+  apply Iff.intro
+  case mp => exact ext
+  case mpr => exact λ he => congrArg Units.val he
 
 instance : Mul αˣ :=
   sorry
