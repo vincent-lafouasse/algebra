@@ -44,6 +44,14 @@ theorem op_inj {x y : α} : op x = op y ↔ x = y :=
 theorem unop_inj {x y : αᵐᵒᵖ} : unop x = unop y ↔ x = y :=
   Iff.intro (congrArg op) (congrArg unop)
 
+-- future lemma
+theorem left_inverse_op_unop : Function.LeftInverse (α := αᵐᵒᵖ) (β := α) op unop :=
+  op_unop
+
+-- future lemma
+theorem left_inverse_unop_op : Function.LeftInverse (α := α) (β := αᵐᵒᵖ) unop op :=
+  unop_op
+
 def opEquiv : α ≃ αᵐᵒᵖ where
   toFun := op
   invFun := unop
