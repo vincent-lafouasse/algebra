@@ -211,8 +211,7 @@ def carrier : ConjClasses α → Set α :=
 theorem mem_carrier_mk {a : α} : a ∈ carrier (ConjClasses.mk a) :=
   sorry
 
-theorem mem_carrier_iff_mk_eq {a : α} {b : ConjClasses α} :
-    a ∈ carrier b ↔ ConjClasses.mk a = b :=
+theorem mem_carrier_iff_mk_eq {a : α} {b : ConjClasses α} : a ∈ carrier b ↔ ConjClasses.mk a = b :=
   sorry
 
 theorem carrier_eq_preimage_mk {a : ConjClasses α} : a.carrier = ConjClasses.mk ⁻¹' {a} :=

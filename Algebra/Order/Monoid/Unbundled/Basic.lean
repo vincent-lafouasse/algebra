@@ -845,8 +845,8 @@ protected theorem isRightRegular [Mul α] [IsMulCommutative α] [PartialOrder α
     (ha : MulLECancellable a) : IsRightRegular a :=
   sorry
 
-protected theorem inj_left [Mul α] [IsMulCommutative α] [PartialOrder α]
-    (hc : MulLECancellable c) : a * c = b * c ↔ a = b :=
+protected theorem inj_left [Mul α] [IsMulCommutative α] [PartialOrder α] (hc : MulLECancellable c) :
+    a * c = b * c ↔ a = b :=
   sorry
 
 variable [LE α]
