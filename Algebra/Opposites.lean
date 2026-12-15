@@ -29,10 +29,10 @@ namespace MulOpposite
 variable {α : Type u}
 
 theorem unop_op (x : α) : unop (op x) = x :=
-  sorry
+  rfl
 
 theorem op_unop (x : αᵐᵒᵖ) : op (unop x) = x :=
-  sorry
+  rfl
 
 theorem op_injective : Function.Injective (op : α → αᵐᵒᵖ) :=
   sorry
