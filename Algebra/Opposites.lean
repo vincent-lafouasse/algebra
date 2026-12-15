@@ -38,11 +38,19 @@ theorem op_injective : Function.Injective (op : α → αᵐᵒᵖ) := λ _ _ he
 
 theorem unop_injective : Function.Injective (unop : αᵐᵒᵖ → α) := λ _ _ he => congrArg op he
 
-theorem op_inj {x y : α} : op x = op y ↔ x = y :=
-  sorry
+theorem op_inj {x y : α} : op x = op y ↔ x = y := by
+  apply Iff.intro
+  case mp =>
+    intro h; exact congrArg unop h
+  case mpr =>
+    intro h; exact congrArg op h
 
-theorem unop_inj {x y : αᵐᵒᵖ} : unop x = unop y ↔ x = y :=
-  sorry
+theorem unop_inj {x y : αᵐᵒᵖ} : unop x = unop y ↔ x = y := by
+  apply Iff.intro
+  case mp =>
+    intro h; exact congrArg op h
+  case mpr =>
+    intro h; exact congrArg unop h
 
 /-- `op`, as a bijection. -/
 def opEquiv : α ≃ αᵐᵒᵖ :=
