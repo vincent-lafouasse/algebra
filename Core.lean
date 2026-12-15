@@ -36,6 +36,7 @@ import Core.Order.BooleanAlgebra.Defs
 import Core.Order.BooleanAlgebra.Basic
 import Core.Order.SetNotation
 import Core.Data.Set.Lattice
+import Core.Data.Set.Lattice.Indexed
 import Core.Order.BooleanAlgebra.Set
 import Core.Logic.Relation
 import Core.Order.Max

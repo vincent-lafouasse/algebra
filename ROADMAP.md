@@ -57,9 +57,10 @@ Live files in the same areas that belong elsewhere, so they don't hold 0 open:
 - presentations (`FreeGroup`, `PresentedGroup`): `Subgroup/Basic` (`normalClosure`; its normal
   subgroups are done),
   `Logic/Relation` (`EqvGen`)
-- the Order theme: `Set/Lattice`, `Order/SetNotation`, `BooleanAlgebra/Set`, `Order/Max`,
-  `Order/Minimal`, `Order/Bounds/Defs`, `Order/Bounds/Basic`, `BooleanAlgebra/Basic`,
-  `Order/Disjoint`, `Interval/Set/Defs`, `Logic/Pairwise`
+- the Order theme: `Set/Lattice`, `Set/Lattice/Indexed`, `CompleteLattice/Basic`,
+  `Order/SetNotation`, `BooleanAlgebra/Set`, `Order/Max`, `Order/Minimal`, `Order/Bounds/Defs`,
+  `Order/Bounds/Basic`, `BooleanAlgebra/Basic`, `Order/Disjoint`, `Interval/Set/Defs`,
+  `Logic/Pairwise`
 - double cosets: `Group/Pointwise/Set`
 - instances on `αᵐᵒᵖ` (`Algebra/Opposites`): `Basic/IsEmpty/Defs`, `Basic/Unique` (⇒
   `Basic/IsEmpty/Defs`, `ExistsUnique`, `Logic/Function`)
@@ -458,9 +459,9 @@ Mathlib statements skipped until what they are about exists here.
 - `Option` ⇒ `Equiv.optionCongr` and friends.
 - `Nat.iterate` (`f^[n]`) ⇒ `Function.Commute.iterate_*`, `Perm` powers as iterates.
 - `insert`, `{a, b}` on sets ⇒ the `Set.insert` and pair lemmas.
-- Indexed `⋃ i`, `⋂ i`, `⨆ i`, `⨅ i` (stubbed in `Order/SetNotation`; no bounded binders) ⇒
-  `Set.iUnion` lemmas, `isOpen_iUnion`, the indexed `CompleteLattice` API (`le_iSup`,
-  `iSup_le`, …), `Subgroup.iSup_eq_closure`: ready to stub.
+- Bounded binders `⋃ i ∈ s`, `⨆ i ∈ s` (Mathlib's extended binders) ⇒ the `biUnion`/`biSup`
+  lemmas (the topology ones are stated with nested `⋃ i, ⋃ (_ : i ∈ s)`).
+- The `Finite` class ⇒ `isOpen_iInter_of_finite`, `isClosed_iUnion_of_finite`.
 - `Pi` and `Prod` orders ⇒ `r ≤ p` on relations (`Relation`, `Setoid` stubs state it as
   `∀ x y`), monotone families.
 - `Pi` instances (`1`, `*` on functions) ⇒ `MulExact.comp_eq_one` as `g.comp f = 1` (stated

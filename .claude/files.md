@@ -23,6 +23,7 @@ The README only describes the libraries at directory level.
 | `Core/Basic/ExistsUnique.lean` | `∃! x, p x` and `∃! x ∈ s, p x` (core has no `∃!`) | `Basic/ExistsUnique` |
 | `Core/Data/Set/Image.lean` | lemmas on images, preimages and ranges, `image_subset_iff`, `Set.image_preimage` | `Data/Set/Image`, `Data/Set/Lattice/Image` |
 | `Core/Data/Set/Lattice.lean` | `Set α` as a complete lattice (`⊔ = ∪`, `⊤ = univ`, …) | `Data/Set/Basic`, `Data/Set/BooleanAlgebra` (layered here) |
+| `Core/Data/Set/Lattice/Indexed.lean` | `⋃ i`, `⋂ i`: membership, inclusion, monotonicity, De Morgan, distributivity | `Data/Set/Lattice/Indexed` |
 | `Core/Order/SetNotation.lean` | `iSup`/`iInf` (`⨆`, `⨅`); `sSup`, `sInf` on sets; `⋃₀`, `⋂₀`; `iUnion`/`iInter` (`⋃ i`, `⋂ i`) | `Order/SetNotation` |
 | `Core/Order/BooleanAlgebra/Set.lean` | `Set α` as a Boolean algebra; complement lemmas, De Morgan for sets | `Order/BooleanAlgebra/Set` |
 | `Core/Data/Set/Disjoint.lean` | `Set.disjoint_left`: disjoint sets share no element; `∪`/`∩` and `Disjoint` | `Data/Set/Disjoint` |
@@ -81,7 +82,7 @@ The README only describes the libraries at directory level.
 | `Algebra/Group/Conj.lean` | `IsConj`, `ConjClasses`, `conjugatesOf` (monoids); `isConj_iff`, `conj` (groups) | `Algebra/Group/Conj` |
 | `Algebra/Group/Pointwise/Set.lean` | products of sets `s * t`, `s⁻¹`, `1 = {1}`; emptiness, singletons, `∪`/`∩`; translating sets (`image_mul_left`, …); `a • t` for any `SMul α β` | `Algebra/Group/Pointwise/Set/{Basic,Scalar}` |
 | `Algebra/Group/Action.lean` | `•` from `*` (`smul_eq_mul`, `Mul.toSMulMulOpposite`), `MulAction` over a monoid, `FaithfulSMul`, `toPerm`, `toPermHom`; a monoid on itself, `Gᵐᵒᵖ` on `G`, `MulAut G` on `G`; `SMulCommClass`, `IsScalarTower` | `Algebra/Group/Action/{Defs,Basic,End,Faithful,Opposite}` |
-| `Algebra/Group/Subgroup/` | `Subgroup`, `≤`, `⊥ ⊤ ⊓ ⊔`, `closure`, `Subgroup.gi`, the complete lattice, `ker`, `range`, `map`, `comap`, `subgroupOf`, `inclusion`, `eqLocus`, `ofInjective`, `zpowers`, `Normal`, `normalizer`, `normalClosure`, `H ⊔ N` with `N` normal, actions of subgroups | `Algebra/Group/Subgroup/` |
+| `Algebra/Group/Subgroup/` | `Subgroup`, `≤`, `⊥ ⊤ ⊓ ⊔`, `closure`, `Subgroup.gi`, the complete lattice, `iSup_eq_closure`, `ker`, `range`, `map`, `comap`, `subgroupOf`, `inclusion`, `eqLocus`, `ofInjective`, `zpowers`, `Normal`, `normalizer`, `normalClosure`, `H ⊔ N` with `N` normal, actions of subgroups | `Algebra/Group/Subgroup/` |
 | `Algebra/GroupTheory/Subgroup/Center.lean` | `center G`; image and preimage under homs | `GroupTheory/Subgroup/Center` |
 | `Algebra/GroupTheory/Subgroup/Centralizer.lean` | `centralizer s`; antitone, `≤ normalizer` | `GroupTheory/Subgroup/Centralizer` |
 | `Algebra/GroupTheory/Coset.lean` | `a • s` and `op a • s` read through `*`, left and right cosets, normal iff they agree, `leftRel`, `G ⧸ H` as the set of left cosets (`QuotientGroup.mk`, `eq`, `induction_on`), `G ≃ (G ⧸ H) × H` | `GroupTheory/Coset/{Defs,Basic}` |
@@ -93,7 +94,7 @@ The README only describes the libraries at directory level.
 | `Algebra/GroupTheory/Perm/Subgroup.lean` | Cayley's theorem, `Equiv.Perm.subgroupOfMulAction` | `GroupTheory/Perm/Subgroup` |
 | `Algebra/GroupTheory/Subgroup/Simple.lean` | `IsSimpleGroup` | `GroupTheory/Subgroup/Simple` |
 | `Core/Topology/Defs/Basic.lean` | `TopologicalSpace` by open sets; `IsClosed`, `interior`, `closure`, `frontier`, `Dense`, `IsLocallyClosed`, `coborder`, `Continuous`, open and closed maps; `IsOpen[t]`-style notation | `Topology/Defs/Basic` |
-| `Core/Topology/Basic.lean` | open sets under finite unions and finite `⋂₀`, closed sets under finite unions, finite `⋃₀` and `⋂₀`; `isOpen_compl_iff`; `TopologicalSpace.ext`; sets `{x \| p x}`, `IsLocallyClosed` | `Topology/Basic` |
+| `Core/Topology/Basic.lean` | open sets under unions (`⋃₀`, `⋃ i`) and finite intersections, closed sets dually; `isOpen_compl_iff`; `TopologicalSpace.ext`; sets `{x \| p x}`, `IsLocallyClosed` | `Topology/Basic` |
 | `Core/Topology/Closure.lean` | `interior`, `closure`: interface, monotonicity, idempotence, complements, `mem_closure_iff`; `Dense` | `Topology/Closure` |
 | `Core/Topology/Continuous.lean` | `continuous_def`, `id`, composition, constants, closed-set form; against interior/closure, `DenseRange` | `Topology/Continuous` |
 | `Core/Topology/Order.lean` | complete lattice of topologies (finer is smaller), `generateFrom`, `DiscreteTopology` (`⊥`), `IndiscreteTopology` (`⊤`), `dense_discrete` | `Topology/Order` |

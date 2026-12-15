@@ -8,12 +8,14 @@ Mathlib: [`Mathlib/Topology/Basic.lean`](https://github.com/leanprover-community
 Open sets are closed under arbitrary unions and finite intersections
 (`Set.Finite.isOpen_sInter`); closed sets under finite unions (`Set.Finite.isClosed_sUnion`)
 and arbitrary intersections `⋂₀`.
-`isOpen_compl_iff` and `isClosed_compl_iff` pass between the two. Indexed versions
-(`isOpen_iUnion`, `Set.Finite.isOpen_biInter`) wait for indexed `⋃`.
+`isOpen_compl_iff` and `isClosed_compl_iff` pass between the two. The indexed
+versions (`isOpen_iUnion`, `isClosed_iInter`, the bounded `biUnion`/`biInter` forms) follow.
+Not here yet: `isOpen_iInter_of_finite`, `isClosed_iUnion_of_finite` (⇒ the `Finite` class) and
+the `Finset` forms.
 
 A topology is determined by its open sets (`TopologicalSpace.ext`). -/
 
-universe u
+universe u v w
 
 namespace My
 
@@ -29,7 +31,7 @@ protected theorem TopologicalSpace.ext_iff {X : Type u} {t t' : TopologicalSpace
     t = t' ↔ ∀ s, IsOpen[t] s ↔ IsOpen[t'] s :=
   sorry
 
-variable {X : Type u} [TopologicalSpace X] {s s₁ s₂ t : Set X}
+variable {X : Type u} {α : Type w} {ι : Sort v} [TopologicalSpace X] {s s₁ s₂ t : Set X}
 
 theorem IsOpen.union (h₁ : IsOpen s₁) (h₂ : IsOpen s₂) : IsOpen (s₁ ∪ s₂) :=
   sorry
@@ -37,8 +39,21 @@ theorem IsOpen.union (h₁ : IsOpen s₁) (h₂ : IsOpen s₂) : IsOpen (s₁ �
 theorem isOpen_empty : IsOpen (∅ : Set X) :=
   sorry
 
+theorem isOpen_iUnion {f : ι → Set X} (h : ∀ i, IsOpen (f i)) : IsOpen (⋃ i, f i) :=
+  sorry
+
+-- (Mathlib writes `⋃ i ∈ s, f i`, notation for the same term)
+theorem isOpen_biUnion {s : Set α} {f : α → Set X} (h : ∀ i ∈ s, IsOpen (f i)) :
+    IsOpen (⋃ i, ⋃ (_ : i ∈ s), f i) :=
+  sorry
+
 theorem Set.Finite.isOpen_sInter {s : Set (Set X)} (hs : s.Finite) (h : ∀ t ∈ s, IsOpen t) :
     IsOpen (⋂₀ s) :=
+  sorry
+
+-- (Mathlib writes `⋂ i ∈ s, f i`, notation for the same term)
+theorem Set.Finite.isOpen_biInter {s : Set α} {f : α → Set X} (hs : s.Finite)
+    (h : ∀ i ∈ s, IsOpen (f i)) : IsOpen (⋂ i, ⋂ (_ : i ∈ s), f i) :=
   sorry
 
 theorem isOpen_compl_iff : IsOpen sᶜ ↔ IsClosed s :=
@@ -54,6 +69,19 @@ theorem IsClosed.union (h₁ : IsClosed s₁) (h₂ : IsClosed s₂) : IsClosed 
   sorry
 
 theorem isClosed_sInter {s : Set (Set X)} (h : ∀ t ∈ s, IsClosed t) : IsClosed (⋂₀ s) :=
+  sorry
+
+theorem isClosed_iInter {f : ι → Set X} (h : ∀ i, IsClosed (f i)) : IsClosed (⋂ i, f i) :=
+  sorry
+
+-- (Mathlib writes `⋂ i ∈ s, f i`, notation for the same term)
+theorem isClosed_biInter {s : Set α} {f : α → Set X} (h : ∀ i ∈ s, IsClosed (f i)) :
+    IsClosed (⋂ i, ⋂ (_ : i ∈ s), f i) :=
+  sorry
+
+-- (Mathlib writes `⋃ i ∈ s, f i`, notation for the same term)
+theorem Set.Finite.isClosed_biUnion {s : Set α} {f : α → Set X} (hs : s.Finite)
+    (h : ∀ i ∈ s, IsClosed (f i)) : IsClosed (⋃ i, ⋃ (_ : i ∈ s), f i) :=
   sorry
 
 theorem Set.Finite.isClosed_sUnion {s : Set (Set X)} (hs : s.Finite) (h : ∀ t ∈ s, IsClosed t) :
