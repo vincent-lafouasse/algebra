@@ -234,7 +234,7 @@ end Lift
 /-! ### Maps between quotients
 
 A hom `f : G →* H` that sends `N`
-into `K` induces `G ⧸ N →* H ⧸ K`: `lift` applied to `G → H → H ⧸ K`. -/
+into `K` induces `G ⧸ N →* H ⧸ K`. -/
 
 section Map
 

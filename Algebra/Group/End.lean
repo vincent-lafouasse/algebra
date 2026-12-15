@@ -32,7 +32,6 @@ instance : One (Perm α) :=
 instance : Inv (Perm α) :=
   sorry
 
--- the three left axioms; `Group.ofLeftAxioms` proves the rest (as for `MulAut`)
 instance permGroup : Group (Perm α) :=
   sorry
 

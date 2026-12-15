@@ -4,8 +4,8 @@ import Core.Topology.Defs.Basic
 
 Mathlib: [`Mathlib/Topology/Basic.lean`](https://github.com/leanprover-community/mathlib4/blob/81afe3a0946c01d15986110352287a067ed4f2e4/Mathlib/Topology/Basic.lean).
 
-Open sets are closed under finite unions as well as arbitrary ones; closed sets, through
-complements and De Morgan, under finite unions and arbitrary intersections `⋂₀`.
+Open sets are closed under finite unions as well as arbitrary ones; closed sets under finite
+unions and arbitrary intersections `⋂₀`.
 `isOpen_compl_iff` and `isClosed_compl_iff` pass between the two. Indexed and finite versions
 (`isOpen_iUnion`) wait for indexed `⋃`; `Set.Finite.isOpen_sInter` is not here yet.
 

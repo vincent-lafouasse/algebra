@@ -9,9 +9,8 @@ import Algebra.Group.Subgroup.Lattice
 Mathlib: `Mathlib/GroupTheory/DoubleCoset.lean`.
 
 The double coset of `a` is `H a K = {h * a * k | h ∈ H, k ∈ K}`. Like left cosets they
-partition `G`: two double cosets are equal or disjoint. Mathlib's setoid is
-`Setoid.ker (λ x => doubleCoset x H K)`: `x` and `y` are related when they have the same double
-coset.
+partition `G`: two double cosets are equal or disjoint. In the setoid, `x` and
+`y` are related when they have the same double coset.
 
 With `H = ⊥` they are the left cosets `a K`, and with `K = ⊥` the right cosets `H a`
 (`bot_rel_eq_leftRel`, `rel_bot_eq_right_group_rel`). -/

@@ -5,13 +5,8 @@ import Algebra.GroupTheory.FreeGroup.Basic
 Mathlib: `Mathlib/GroupTheory/FreeGroup/Reduce.lean`.
 
 `reduce L` cancels adjacent pairs until none are left. Every element of the free group has
-exactly one fully reduced word (`toWord`), so `FreeGroup α` could also have been defined as
-"reduced words, multiplied by concatenating then reducing". That gives decidable equality, and
-a second proof that `of` is injective.
-
-`reduce` is defined by recursion on the word (Mathlib: a fold that cancels against the head of
-what is already reduced). The key facts are `reduce.red` (it is a reduction) and `reduce.min`
-(nothing reduces further). -/
+exactly one fully reduced word (`toWord`); equality in `FreeGroup α` is decidable.
+`reduce.red`: `reduce L` is a reduction of `L`; `reduce.min`: nothing reduces it further. -/
 
 universe u
 

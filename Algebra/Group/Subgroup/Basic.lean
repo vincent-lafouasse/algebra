@@ -6,10 +6,9 @@ import Algebra.Group.Subgroup.ZPowers
 
 Mathlib: `Mathlib/Algebra/Group/Subgroup/Basic.lean`. The class `Normal` is in `Subgroup/Defs`.
 
-`normalClosure s` is the smallest normal subgroup containing `s`. Mathlib builds it as the
-`closure` of all conjugates of elements of `s` (`conjugatesOfSet s`); whatever the construction,
-the interface is `subset_normalClosure`, `normalClosure_normal` and `normalClosure_le_normal`,
-the same "smallest" shape as `closure`.
+`normalClosure s` is the smallest normal subgroup containing `s`. The interface is
+`subset_normalClosure`, `normalClosure_normal` and `normalClosure_le_normal`, the same
+"smallest" shape as `closure`.
 
 Presented groups are quotients of free groups by a normal closure: `⟨a, b | a² = b³ = 1⟩` is
 `FreeGroup {a, b} ⧸ normalClosure {a², b³}`. -/

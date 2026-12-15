@@ -48,8 +48,7 @@ Done: `Set`, `Logic/Function`, `Logic/Equiv`, `Group/Semigroup`,
 
 Live files in the same areas that belong elsewhere, so they don't hold 0 open:
 - milestone 2: `Subgroup/ZPowers`, `Cardinal/Finite`, `Fin/Pigeonhole`
-- milestone 3: `Subgroup/Lattice` (`closure`, `⊔`, the `CompleteLattice`; then derive `OrderTop`,
-  `OrderBot`, `SemilatticeInf` from it)
+- milestone 3: `Subgroup/Lattice` (`closure`, `⊔`, the `CompleteLattice`)
 - presentations (`FreeGroup`, `PresentedGroup`): `Subgroup/Basic` (`normalClosure`; its normal
   subgroups are done),
   `Logic/Relation` (`EqvGen`)
@@ -80,7 +79,8 @@ Independent of Noether: only the coset relation `leftRel` and `G ⧸ H` *as a se
 `Coset` (✓), for any subgroup, normal or not.
 
 - ⇒ a cardinality layer ○: `Nat.card` (`Core/SetTheory/Cardinal/Finite`), same name, `0`
-  convention and interface as Mathlib's, but defined from `Fin` instead of `Cardinal`. `card_eq_of_equiv_fin`, `card_congr`, `card_prod`, …
+  convention and interface as Mathlib's, without `Cardinal`. `card_eq_of_equiv_fin`, `card_congr`,
+  `card_prod`, …
   - ⇒ pigeonhole `Fin.equiv_iff_eq` (`Core/Data/Fin/Embedding`) ○
   - ⇒ `Finite`, `Infinite` (`Core/Basic/Finite/Defs`) ○
 - ⇒ `groupEquivQuotientProdSubgroup : G ≃ (G ⧸ H) × H` (○)
@@ -109,7 +109,7 @@ Independent of Noether: only the coset relation `leftRel` and `G ⧸ H` *as a se
 Not in Mathlib for groups: `Order/JordanHolder.lean` proves it for an abstract lattice, and the
 subgroup instance is a TODO.
 
-- ⇒ 3: **Zassenhaus** (two applications of Noether 2) ⇒ **Schreier refinement** ⇒
+- ⇒ 3: **Zassenhaus** ⇒ **Schreier refinement** ⇒
   **Jordan–Hölder** (⇒ `IsSimpleGroup` ✓)
 - ⇒ subnormal series and their equivalence (·)
 - → the lattice route: `Core/Order/ModularLattice` ○, or Ω-groups (see Decisions pending)
@@ -119,9 +119,8 @@ subgroup instance is a TODO.
 
 - 5: Burnside's lemma, Poincaré.
 - 6: `List`, `Multiset`, `Finset`, `∑`/`∏`.
-- 7: the N/C theorem, the class equation, Cauchy (McKay's proof: `ℤ/p` rotating tuples), **Sylow
-  I–III** (also via `GLₙ(𝔽_p)` and its unitriangular Sylow), Frattini, finite nilpotent groups;
-  groups of order `pq`, `pq²` (⇒ `⋊`).
+- 7: the N/C theorem, the class equation, Cauchy, **Sylow I–III**, Frattini, finite nilpotent
+  groups; groups of order `pq`, `pq²` (⇒ `⋊`).
 - 8: cycles, `Perm.sign` (⇒ Units `Mˣ`), `A₅` simple, `Aₙ` simple for n ≥ 5; **Frobenius–Zolotarev**
   (`(a/p)` = sign of `x ↦ ax`; ⇒ `ZMod p`); `Aut(Sₙ) = Sₙ` except the outer automorphism of `S₆`;
   rotations of the cube ≅ `S₄`, of the tetrahedron ≅ `A₄`.
@@ -226,7 +225,7 @@ Setoid ── classes ⇄ partitions (Core/Order/Setoid/Partition) ○ ⇐ ∃! 
   → `FreeGroup/Reduce` (unique reduced words).
 - `PresentedGroup`: ⇒ `FreeGroup`, `normalClosure` (`Subgroup/Basic`), `QuotientGroup.lift`.
 - `Setoid/Partition`: ⇒ `∃!` ✓, `Set.Nonempty` ✓. → the textbook Lagrange ("the cosets partition
-  `G`"); the repo's route is the bijection `G ≃ (G ⧸ H) × H`.
+  `G`").
 - `DoubleCoset`: ⇒ `Setoid.ker` ✓, `s * t` (`Group/Pointwise/Set`) ○, `Disjoint` (`Core/Order/Disjoint`) ○.
 
 ### Order

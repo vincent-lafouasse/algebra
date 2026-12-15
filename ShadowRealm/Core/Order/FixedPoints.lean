@@ -7,8 +7,8 @@ import Core.Order.Bounds.Defs
 Mathlib: `Mathlib/Order/FixedPoints.lean`, `Mathlib/Logic/Function/Defs.lean` (`IsFixedPt`),
 `Mathlib/Dynamics/FixedPoints/Defs.lean` (`Function.fixedPoints`).
 
-In a complete lattice, a monotone `f` has a least fixed point
-`lfp f = sInf {a | f a ≤ a}` and a greatest one, `gfp f = sSup {a | a ≤ f a}`.
+In a complete lattice, a monotone `f` has a least fixed point `lfp f` and a greatest one,
+`gfp f` (Knaster–Tarski).
 
 Mathlib bundles `lfp` itself as a monotone map, `(α →o α) →o α`; here it is a plain function on
 `α →o α`. -/

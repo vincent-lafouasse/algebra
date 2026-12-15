@@ -4,7 +4,7 @@ import Core.Data.Fin.Pigeonhole
 
 Mathlib: `Mathlib/Data/Fin/Embedding.lean` (`equiv_iff_eq`).
 
-By pigeonhole (`Fin.le_of_injective`), `Fin m ≃ Fin n` forces `m = n`. -/
+`Fin m ≃ Fin n` forces `m = n`. -/
 
 namespace My
 

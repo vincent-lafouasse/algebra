@@ -92,7 +92,7 @@ def setCongr (e : α ≃ β) : Set α ≃ Set β :=
 theorem setCongr_apply (e : α ≃ β) (s : Set α) : e.setCongr s = e '' s :=
   sorry
 
--- `f` with its codomain cut down to its range, inverted by choice
+-- an injective `f`, as a bijection onto its range
 noncomputable def ofInjective (f : α → β) (hf : Function.Injective f) : α ≃ Set.range f :=
   sorry
 

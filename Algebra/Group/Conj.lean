@@ -148,8 +148,7 @@ theorem one_eq_mk_one : (1 : ConjClasses α) = ConjClasses.mk 1 :=
 theorem exists_rep (a : ConjClasses α) : ∃ a0 : α, ConjClasses.mk a0 = a :=
   sorry
 
-/-- A hom maps conjugacy classes to conjugacy classes: `MonoidHom.map_isConj` is what makes
-this well defined. -/
+/-- A hom maps conjugacy classes to conjugacy classes. -/
 def map (f : α →* β) : ConjClasses α → ConjClasses β :=
   sorry
 
@@ -203,8 +202,7 @@ namespace ConjClasses
 
 variable {α : Type u} [Monoid α]
 
-/-- The set a class represents: `conjugatesOf` of any representative
-(`IsConj.conjugatesOf_eq` is what makes this well defined). -/
+/-- The set a class represents: `conjugatesOf` of any representative. -/
 def carrier : ConjClasses α → Set α :=
   sorry
 

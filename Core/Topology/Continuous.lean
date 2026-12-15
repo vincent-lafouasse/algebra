@@ -7,9 +7,8 @@ import Core.Data.Set.Function
 Mathlib: [`Mathlib/Topology/Continuous.lean`](https://github.com/leanprover-community/mathlib4/blob/81afe3a0946c01d15986110352287a067ed4f2e4/Mathlib/Topology/Continuous.lean).
 
 `continuous_def` is the interface of the `Continuous` structure. Continuity is equivalently
-about closed sets (`continuous_iff_isClosed`), since preimages commute with complements. The
-pointwise notion `ContinuousAt` is a statement about neighbourhood filters and waits for them;
-Mathlib proves `continuous_const` through it, but its statement needs only open sets. -/
+about closed sets (`continuous_iff_isClosed`). The pointwise notion `ContinuousAt` is a
+statement about neighbourhood filters and waits for them; `continuous_const` does not need it. -/
 
 universe u v w
 

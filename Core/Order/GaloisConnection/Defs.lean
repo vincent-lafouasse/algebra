@@ -204,7 +204,7 @@ structure GaloisInsertion [Preorder α] [Preorder β] (l : α → β) (u : β �
   le_l_u : ∀ x, x ≤ l (u x)
   choice_eq : ∀ a h, choice a h = l a
 
--- a connection with `b ≤ l (u b)` is an insertion (`choice` is just `l`)
+-- a connection with `b ≤ l (u b)` is an insertion
 def GaloisConnection.toGaloisInsertion [Preorder α] [Preorder β] {l : α → β} {u : β → α}
     (gc : GaloisConnection l u) (h : ∀ b, b ≤ l (u b)) : GaloisInsertion l u :=
   sorry
@@ -242,7 +242,7 @@ theorem strictMono_u [Preorder α] [Preorder β] {l : α → β} {u : β → α}
 
 end GaloisInsertion
 
--- a Galois insertion with `choice` given by `l`
+-- a Galois insertion from monotone `l`, `u` with `l (u b) = b`
 def GaloisInsertion.monotoneIntro [Preorder α] [Preorder β] {l : α → β} {u : β → α}
     (hu : Monotone u) (hl : Monotone l) (h_u_l : ∀ a, a ≤ u (l a)) (h_l_u : ∀ b, l (u b) = b) :
     GaloisInsertion l u :=

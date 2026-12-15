@@ -229,7 +229,7 @@ theorem Group.isUnit {G : Type u} [Group G] (a : G) : IsUnit a :=
 
 /-! ### The unit of `IsUnit a` -/
 
--- the unit whose value is `a`, by choice
+-- the unit whose value is `a`
 protected noncomputable def IsUnit.unit (h : IsUnit a) : Mˣ :=
   sorry
 

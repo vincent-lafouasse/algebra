@@ -11,10 +11,9 @@ distributivity. Distributive lattices are modular. The normal subgroups of a gro
 modular lattice (all subgroups don't, in general).
 
 The *diamond isomorphism* is the second isomorphism theorem with the algebra taken out: the
-intervals `[a ⊓ b, a]` and `[b, a ⊔ b]` are isomorphic as orders, by `x ↦ x ⊔ b` and
-`y ↦ a ⊓ y`. For subgroups, with `N` normal: the subgroups between `H ⊓ N` and `H`
-correspond to those between `N` and `H ⊔ N`, which is what `H ⧸ (H ⊓ N) ≃* (H ⊔ N) ⧸ N`
-says about subgroups. -/
+intervals `[a ⊓ b, a]` and `[b, a ⊔ b]` are isomorphic as orders. For subgroups, with `N`
+normal: the subgroups between `H ⊓ N` and `H` correspond to those between `N` and `H ⊔ N`,
+which is what `H ⧸ (H ⊓ N) ≃* (H ⊔ N) ⧸ N` says about subgroups. -/
 
 universe u
 

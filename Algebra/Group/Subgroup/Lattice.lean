@@ -120,7 +120,6 @@ def closure (s : Set G) : Subgroup G where
   inv_mem' := sorry
 
 -- the interface
--- (Mathlib proves it from `mem_sInf`)
 theorem mem_closure {s : Set G} {x : G} :
     x ∈ closure s ↔ ∀ K : Subgroup G, s ⊆ (K : Set G) → x ∈ K :=
   sorry

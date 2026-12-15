@@ -65,7 +65,7 @@ theorem ofAdd_neg [Neg α] (x : α) : ofAdd (-x) = (ofAdd x)⁻¹ :=
 theorem toAdd_inv [Neg α] (x : Multiplicative α) : toAdd x⁻¹ = -toAdd x :=
   sorry
 
--- `(ℤ, +, 0, -)` written as `(*, 1, ⁻¹)`: the group axioms are `Int.add_assoc`, …
+-- `(ℤ, +, 0, -)` written as `(*, 1, ⁻¹)`
 instance : CommGroup (Multiplicative ℤ) :=
   sorry
 

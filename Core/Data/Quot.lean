@@ -240,7 +240,7 @@ theorem lift₂_mk (f : α → β → γ) (hr : ∀ a b₁ b₂, s b₁ b₂ →
     Quot.lift₂ f hr hs (Quot.mk r a) (Quot.mk s b) = f a b :=
   sorry
 
--- a representative of each class, by choice
+-- a representative of each class
 noncomputable def out (q : Quot r) : α :=
   sorry
 

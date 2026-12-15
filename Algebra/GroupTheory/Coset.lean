@@ -273,7 +273,7 @@ def leftCosetEquivSubgroup (g : G) : (g • (s : Set G) : Set G) ≃ s :=
 def rightCosetEquivSubgroup (g : G) : (op g • (s : Set G) : Set G) ≃ s :=
   sorry
 
--- a (non-canonical) bijection, through a choice of representatives
+-- a (non-canonical) bijection
 noncomputable def groupEquivQuotientProdSubgroup : G ≃ (G ⧸ s) × s :=
   sorry
 

@@ -70,7 +70,7 @@ theorem lt_self_iff_false (x : α) : x < x ↔ False :=
 theorem ne_of_not_le (h : ¬a ≤ b) : a ≠ b :=
   sorry
 
--- on a one-point type all elements are equal, so `≤` always holds and `<` never does
+-- on a one-point type `≤` always holds and `<` never does
 theorem le_of_subsingleton [Subsingleton α] : a ≤ b :=
   sorry
 

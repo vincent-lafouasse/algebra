@@ -44,8 +44,7 @@ def Out : Type u :=
 instance : Group (Out G) :=
   sorry
 
-/-- `G ⧸ Z(G) ≃* Inn(G)` (not in Mathlib under this name). The first isomorphism theorem
-applied to `MulAut.conj`, whose kernel is the center (`MulAut.ker_conj`). -/
+/-- `G ⧸ Z(G) ≃* Inn(G)` (not in Mathlib under this name). -/
 noncomputable def quotientCenterEquivInn : G ⧸ Subgroup.center G ≃* Inn G :=
   sorry
 

@@ -5,8 +5,8 @@ import Core.Basic.Finite.Defs
 Mathlib: `Mathlib/SetTheory/Cardinal/Finite.lean`.
 
 `Nat.card α` is the number of elements of `α` if `α` is finite, and `0` if it is infinite. Mathlib
-defines it through cardinals (`Cardinal.toNat (Cardinal.mk α)`); here it is defined directly
-from `Fin`, with the same name, the same `0` convention and the same interface. -/
+defines it through cardinals (`Cardinal.toNat (Cardinal.mk α)`), which are not here; the name,
+the `0` convention and the interface are Mathlib's. -/
 
 universe u v
 

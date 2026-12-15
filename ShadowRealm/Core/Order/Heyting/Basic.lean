@@ -8,7 +8,7 @@ Mathlib: `Mathlib/Order/Notation.lean` (`HImp`, `⇨`), `Mathlib/Order/Heyting/B
 A Heyting algebra is a bounded lattice with an implication `a ⇨ b`, the largest `c` with
 `c ⊓ a ≤ b` (`le_himp_iff`). It is the algebra of intuitionistic logic, as Boolean algebras are
 of classical logic: `aᶜ = a ⇨ ⊥`, but `aᶜᶜ = a` can fail (only `a ≤ aᶜᶜ`). The open sets of a
-topological space form one. Every Boolean algebra is a Heyting algebra, with `a ⇨ b = aᶜ ⊔ b`.
+topological space form one. Every Boolean algebra is a Heyting algebra.
 
 Not here: co-Heyting and bi-Heyting algebras (`\`, `￢`), Mathlib's route from Boolean
 algebras. -/

@@ -14,7 +14,6 @@ namespace Subgroup
 
 variable {G : Type u} [Group G]
 
--- closure is `zpow_add`, `zpow_neg`, `zpow_zero`
 def zpowers (g : G) : Subgroup G where
   carrier := {x | ∃ k : ℤ, g ^ k = x}
   mul_mem' := sorry

@@ -11,17 +11,13 @@ The free group on `α` is words in the letters `x` and `x⁻¹` (`x : α`), wher
 `List (α × Bool)`.
 
 `Red.Step` cancels one adjacent pair `(x, b) (x, !b)`; `Red` is any number of steps
-(`ReflTransGen`). Mathlib's `FreeGroup α` is `Quot Red.Step`: a quotient by a relation that is
-*not* an equivalence, so `Relation.EqvGen` (`Core/Logic/Relation.lean`) and `Quot.eqvGen_exact`
-(`Core/Data/Quot.lean`) describe when two words are equal in it.
+(`ReflTransGen`).
 
 The universal property (`lift`): a map `α → G` into any group extends to exactly one hom
 `FreeGroup α →* G`.
 
 The main theorem is that two words are equal in `FreeGroup α` iff they reduce to a common word
-(`Red.exact`), which rests on Church–Rosser for `Red` (`church_rosser`): two reductions of the
-same word can always be brought back together. The other route, `Reduce.lean`, picks the unique
-fully reduced word.
+(`Red.exact`). `Reduce.lean` has the fully reduced word.
 
 Mathlib defines `Red.Step` as an `inductive` with one constructor, `Red.Step.not`; here it is
 an opaque `def`, with `Red.Step.not` as its stated rule. `red_def` is not in Mathlib, where `Red`

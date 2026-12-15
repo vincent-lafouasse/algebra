@@ -1,7 +1,4 @@
-/-! # Lists: structural induction and `simp`
-
-`induction l with | nil => _ | cons x xs ih => _`, `simp [defs, ih]`, `simp only`, `simp?`,
-`exact?`. -/
+/-! # Lists: structural induction and `simp` -/
 
 namespace Exercises.Lists
 
@@ -11,19 +8,16 @@ def rev : List α → List α
   | [] => []
   | x :: xs => rev xs ++ [x]
 
--- `simp [rev, ih]` unfolds `rev` one step and uses the induction hypothesis
 theorem length_rev (l : List α) : (rev l).length = l.length :=
   sorry
 
--- needs associativity of `++`
 theorem rev_append (l₁ l₂ : List α) : rev (l₁ ++ l₂) = rev l₂ ++ rev l₁ :=
   sorry
 
--- reuse the previous theorem
 theorem rev_rev (l : List α) : rev (rev l) = l :=
   sorry
 
--- core's `List.map`; `simp only [List.map, Function.comp]` unfolds one step
+-- with core's `List.map`
 theorem map_map' (f : α → β) (g : β → γ) (l : List α) : (l.map f).map g = l.map (g ∘ f) :=
   sorry
 

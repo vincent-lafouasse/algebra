@@ -31,7 +31,6 @@ namespace ConjAct
 open MulAction Subgroup
 variable {G : Type u} [Group G]
 
--- the same group, under another name
 instance : Group (ConjAct G) :=
   sorry
 
