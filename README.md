@@ -10,8 +10,10 @@ no Mathlib counterpart are marked "(not in Mathlib)".
 
 ## What is here
 
-The library has two layers.
+The library has two layers, on top of a meta-Lean library.
 
+- **`Base`** holds commands and tactics that import only Lean (`lemma`, later `to_additive`).
+  It is empty so far.
 - **`Core`** holds what the algebra needs that is not algebra itself: functions and
   bijections, sets and images, quotients, and order theory up to complete lattices and
   Boolean algebras. It imports only Lean's core, and `ℕ` and `ℤ` enter it as linear orders.

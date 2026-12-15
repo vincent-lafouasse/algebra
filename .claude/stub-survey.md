@@ -38,7 +38,7 @@ checked and documented before the next.
 
 ## Done (812 → 892 postulated at last check; tree committed at `36a4de6`)
 
-- A: near-complete files: `Order/Lattice`, `Order/Defs/PartialOrder`, `Interval/Set/Defs`,
+- A: near-complete files: `Order/Defs/Lattice`, `Order/Defs/PartialOrder`, `Interval/Set/Defs`,
   `Bounds/Defs` (cofinal), `Logic/Pairwise`, `Function/Conjugate` (`Semiconj₂`),
   `Regular/Defs`, `Group/Semigroup`, `Group/Commute`, `Topology/Defs/Basic`.
 - B1: `Group/Hom`, `Group/Equiv`.

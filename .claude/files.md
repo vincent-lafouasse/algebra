@@ -101,6 +101,7 @@ The README only describes the libraries at directory level.
 
 | File | Contents |
 |---|---|
+| `Base/Tactic/Lemma.lean` | the `lemma` command (Mathlib: `Tactic/Lemma`); empty so far |
 | `Tools/Detective.lean` | Detective: the import graph: `lake exe detective` |
 
 ## ShadowRealm

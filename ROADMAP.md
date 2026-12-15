@@ -181,8 +181,7 @@ solvable group", which is Galois proper (12).
    - ⇒ `Perm` ◐ (`End`), `sign`, `alternatingGroup`, cycle types · (8)
    - → "the smallest" needs Sylow (7): stretch
 7. **Solvable groups**: `IsSolvable` ○ (`Solvable`); `S₄` solvable, **`S₅` not**
-   (`Equiv.Perm.not_isSolvable_fin_5`). ⇒ 6. Via subnormal series with abelian factors, so no
-   `closure`; → Mathlib's `derivedSeries` (⇒ `⁅H, K⁆` ⇒ `closure`).
+   (`Equiv.Perm.not_isSolvable_fin_5`). ⇒ 6, `derivedSeries` (⇒ `⁅H, K⁆` ⇒ `closure`).
 
 ## Track: linear algebra fast
 
@@ -252,7 +251,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
   space has a basis, Krull (maximal ideals exist), existence of algebraic closures.
 - `ModularLattice` ⇒ `Lattice`, `Icc`, `≃o`.
 - Boolean algebras, beyond `BooleanAlgebra/Defs` ○ (complements, De Morgan):
-  - Heyting algebras (`⇨`) ○, `GeneralizedBooleanAlgebra` (`\` without `⊤`) ○
+  - Heyting algebras (`⇨`) ○
   - symmetric difference `∆`: `(Set α, ∆)` is an abelian group ·
   - Boolean rings ⇄ Boolean algebras · (⇒ 9)
   - atoms; finite Boolean algebras are power sets of their atoms · (⇒ cardinality layer)
@@ -287,7 +286,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 |---|---|---|---|
 | `G × H` | `Group/Prod` | ○ | — |
 | `∀ i, f i` | `Group/Pi` | ○ | — |
-| `Gᵐᵒᵖ` | `Group/Opposite` | ○ | `Algebra/Opposites` (the type) |
+| `Gᵐᵒᵖ` | `Group/Opposite` | ○ | `Algebra/Opposites` |
 | `Multiplicative α` | `Group/TypeTags/Basic` | ○ | — |
 | `Perm α`, `MulAut G` | `Group/End` | ◐ | `Equiv`, `MulEquiv` |
 | `Mˣ` | `Group/Units/Defs` | ○ | — (needed by `Perm.sign`, `(ℤ ⧸ nℤ)ˣ`, Euler) |
@@ -437,8 +436,9 @@ Not implementing: `ext`, `linarith` (core's `grind_linarith` and `lia` cover it:
 ### The dependency graph
 
 Module level: Detective, `lake exe detective` ◐ (`Tools/Detective`, its own traversal of the
-`.olean` headers), the import graph of `Core` and `Algebra` as DOT (`scripts/deps.sh`). Next:
-transitive reduction. Later: hard error on a missing build, warning on a stale one.
+`.olean` headers), the import graph of `Base`, `Core` and `Algebra` as DOT and an interactive
+viewer (`scripts/deps.sh`, `deps/`). Next: transitive reduction. Later: hard error on a missing
+build, warning on a stale one.
 
 Constant level: walk the elaborated proof terms for the DAG of which declarations each proof uses.
 Edges from statements vs from proofs; the cone of a theorem coloured by `check.py` status; dead
@@ -532,7 +532,8 @@ path Mathlib does not give it is not. These wait until the target module is in s
   after the algebra (Mathlib). Settle before ℤ → ℚ → ℝ builds ℝ.
 - **Power laws from the universal property of ℕ and ℤ**: prove `pow_add` and `zpow_add` (powers
   form a hom), plus uniqueness (`MonoidHom.ext_mnat`, `ext_mint`); most other laws are then "two
-  homs agree at 1". Mathlib: `powersHom`, `zpowersHom`. ⇒ `Multiplicative ℤ` (`Group/TypeTags` ○).
+  homs agree at 1". Mathlib: `powersHom`, `zpowersHom`. ⇒ `Multiplicative ℤ`
+  (`Group/TypeTags/Basic` ○).
 - **This repo as a monorepo**: one Lake build with parallel libraries (`Core`, `Algebra`,
   `CategoryTheory`, `Topology`, `Analysis`, `Lambda` for λ-calculus and combinatory logic) and
   bridges between siblings. The Tao repo stays separate either way.
