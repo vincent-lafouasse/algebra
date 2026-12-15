@@ -50,11 +50,11 @@ def conj (c a : G) : G :=
 
 -- the interface: the only lemma that looks inside `conj`
 theorem conj_apply (c a : G) : conj c a = c * a * c⁻¹ :=
-  rfl
+  sorry
 
 -- the packaged version is the same map
 theorem MulAut.conj_apply_eq_conj (c a : G) : MulAut.conj c a = My.conj c a :=
-  rfl
+  sorry
 
 -- (not in Mathlib: `isConj_iff` read through `conj`)
 theorem isConj_iff_conj {a b : G} : IsConj a b ↔ ∃ c : G, conj c a = b :=
@@ -69,7 +69,7 @@ theorem IsConj.symm {a b : G} : IsConj a b → IsConj b a :=
   sorry
 
 theorem isConj_comm {g h : G} : IsConj g h ↔ IsConj h g :=
-  Iff.intro IsConj.symm IsConj.symm
+  sorry
 
 theorem IsConj.trans {a b c : G} : IsConj a b → IsConj b c → IsConj a c :=
   sorry
