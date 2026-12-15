@@ -67,9 +67,7 @@ instance : Mul αˣ where
     case inv_val => calc
       (bᵢ * aᵢ) * (aᵥ * bᵥ)
       _ = bᵢ * (aᵢ * aᵥ) * bᵥ := by simp only [mul_assoc]
-      _ = bᵢ * 1 * bᵥ := by rw [havi]
-      _ = bᵢ * bᵥ := by rw [mul_one]
-      _ = 1 := hbvi
+      _ = 1 := by rw [havi, mul_one, hbvi]
     case val_inv => sorry
 
 instance : One αˣ :=
