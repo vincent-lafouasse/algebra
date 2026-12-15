@@ -81,7 +81,8 @@ instance instNontrivial [Nontrivial α] : Nontrivial αᵐᵒᵖ :=
   ⟨op x, op y, he'⟩
 
 instance instInhabited [Inhabited α] : Inhabited αᵐᵒᵖ :=
-  sorry
+  let ⟨x⟩ := ‹Inhabited α›
+  Inhabited.mk (op x)
 
 instance instSubsingleton [Subsingleton α] : Subsingleton αᵐᵒᵖ :=
   sorry
