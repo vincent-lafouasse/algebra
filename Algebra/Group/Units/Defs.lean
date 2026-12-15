@@ -37,7 +37,7 @@ instance instInv : Inv αˣ where
 theorem val_mk (a : α) (b h₁ h₂) : ↑(Units.mk a b h₁ h₂) = a :=
   rfl
 
--- private lemma perhaps
+-- future lemma
 theorem inv_eq_of_val_eq (h : a.val = b.val) : a.inv = b.inv :=
   calc
     a.inv
