@@ -97,7 +97,7 @@ Independent of Noether: only the coset relation `leftRel` and `G ⧸ H` *as a se
 
 - ⇒ everything in 1
 - ⇒ Noether 2: `subgroupOf` (`Subgroup/Map`) ✓, `normal_subgroupOf` (`Subgroup/Basic`) ✓,
-  `mem_sup_of_normal_right` (`Subgroup/Pointwise`) ○
+  `mem_sup_of_normal_right` (`Subgroup/Lattice`) ○
   - ⇒ `closure_induction` (`Subgroup/Lattice`) ○
 - ⇒ Noether 3: `QuotientGroup.map`, `Normal.map` for surjective homs, `map`/`comap` (`Subgroup/Map`) ◐
 - ⇒ correspondence: `comap`, `≃o` (`Core/Order/Hom/Basic`), `Set.Ici` (`Core/Order/Interval/Set/Defs`) ○
