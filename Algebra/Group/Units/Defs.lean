@@ -84,13 +84,13 @@ instance : One αˣ where
       inv_val := one_mul 1 }
 
 theorem val_mul : (↑(a * b) : α) = a * b :=
-  sorry
+  rfl
 
 theorem val_one : ((1 : αˣ) : α) = 1 :=
-  sorry
+  rfl
 
 theorem inv_mk (x y : α) (h₁ h₂) : (mk x y h₁ h₂)⁻¹ = mk y x h₂ h₁ :=
-  sorry
+  rfl
 
 theorem inv_mul : (↑a⁻¹ * a : α) = 1 :=
   sorry
