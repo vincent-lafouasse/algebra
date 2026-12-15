@@ -9,7 +9,8 @@ checked and documented before the next.
 - Statements only, every body `sorry`. Exceptions: class/structure fields (they are part of the
   statement) and bodies of pure naming Prop predicates (e.g. `IsLocallyClosed`).
 - Exact Mathlib names and shapes (source: `~/.cache/mathlib4-src/Mathlib`). Deviations get a
-  one-line comment: `(Mathlib: …)`.
+  one-line comment: `(Mathlib: …)`. A declaration that Mathlib keeps in another module carries
+  that file's path on its own comment (rules and checker: `.claude/tag-audit.md`).
 - Opaque definitions: a new `def` is `sorry`, with an interface lemma (`_def`, `mem_…`,
   `…_apply`); interface names not in Mathlib are marked `(not in Mathlib, …)`.
 - Mathlib default-argument proofs become plain arguments (commented).
@@ -23,7 +24,7 @@ checked and documented before the next.
   also get a `ROADMAP.md` row. Layout mismatches go to ROADMAP "Layout: deferred
   translocations" (or are fixed when nothing blocks them, after asking).
 - Moving declarations: verbatim; afterwards compare non-`sorry` declaration bodies against
-  HEAD (none lost, none gained).
+  HEAD (none gained; a proof lost to a realignment, e.g. lowering a class, is listed).
 
 ## Tools (`.claude/stub-survey/`)
 
@@ -112,7 +113,10 @@ justified. Acted on in the following session: classes lowered to Mathlib's (`Gro
 `MulAction`, `MonoidHom`, `IsMax`/`Maximal`, `CommSemigroup` lemmas, `IsMulCommutative`,
 `GeneralizedBooleanAlgebra`), `αᵐᵒᵖ` instances moved to `Algebra/Opposites`, `Commute` as
 `SemiconjBy a b b`, `Set.range` over `Sort`, missing instances stubbed. Lowering a class is
-done even when it costs proofs (each lost proof listed). Not ready → ROADMAP "Deferred stubs";
-coset `•` → ROADMAP "Open threads".
+done even when it costs proofs (each lost proof listed). Not ready → ROADMAP "Deferred stubs".
+Done afterwards: coset `•` as Mathlib's `Set.smulSet`, `Basic/IsEmpty/Defs` and `Basic/Unique`,
+`CompleteSemilatticeSup`/`Inf` under `CompleteLattice`, the monoid and group hierarchy on
+`αᵐᵒᵖ`, `out_eq'` as `mk a.out` (root `export` aliases in `Data/Quot`); then per-declaration
+relocation tags throughout (`.claude/tag-audit.md`).
 
 Rerun when a batch of infrastructure lands: grep the comments, classify, report, then act.

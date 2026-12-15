@@ -18,7 +18,7 @@ The README only describes the libraries at directory level.
 | `Core/Basic/Finite/Defs.lean` | `Finite α` (in bijection with some `Fin n`), `Infinite α`, `Set.Finite`, `Set.Infinite` | `Basic/Finite/Defs` |
 | `Core/Data/Fin/Pigeonhole.lean` | pigeonhole: `le_of_injective`, `le_of_surjective` | `Data/Fin/Pigeonhole` |
 | `Core/Data/Fin/Embedding.lean` | `Fin m ≃ Fin n` forces `m = n` | `Data/Fin/Embedding` |
-| `Core/Data/Set.lean` | `Set α`, `{x \| p x}`, `⊆` (= `≤`, a partial order), `{a}`, `univ`, `∅`, `∩ ∪ \`, `↥s`, `Set.Nonempty`, `f '' s`, `f ⁻¹' t`, `range f` (domain a `Sort`), `rangeFactorization`, `sᶜ`; emptiness, `univ`, `∪`/`∩` algebra and distributivity | `Data/Set/{Defs,Basic,Operations}` |
+| `Core/Data/Set.lean` | `Set α`, `{x \| p x}`, `⊆` (= `≤`, a partial order), `{a}`, `univ`, `∅`, `∩ ∪ \`, `↥s`, `Set.Nonempty`, `f '' s`, `f ⁻¹' t`, `range f` (domain a `Sort`), `rangeFactorization`, `sᶜ`; emptiness, `univ`, `∪`/`∩` algebra and distributivity | `Data/Set/{Defs,Basic,Operations,Insert}` |
 | `Core/Basic/SetLike/Basic.lean` | `SetLike A B`: structures with an injective coercion to `Set B`; `ext'`, `mem_coe`; `≤` as inclusion (`IsMemLE`, `PartialOrder.ofSetLike`) | `Basic/SetLike/Basic` |
 | `Core/Basic/ExistsUnique.lean` | `∃! x, p x` and `∃! x ∈ s, p x` (core has no `∃!`) | `Basic/ExistsUnique` |
 | `Core/Data/Set/Image.lean` | lemmas on images, preimages and ranges, `image_subset_iff`, `Set.image_preimage` | `Data/Set/Image`, `Data/Set/Lattice/Image` |
@@ -30,7 +30,7 @@ The README only describes the libraries at directory level.
 | `Core/Data/Nat/Notation.lean` | the notation `ℕ` for `Nat` | `Data/Nat/Notation` |
 | `Core/Data/Int/Notation.lean` | the notation `ℤ` for `Int` | `Data/Int/Notation` |
 | `Core/Data/Int.lean` | `Int.induction_on`, `negSucc` stepping facts | `Data/Int/Init` |
-| `Core/Data/Quot.lean` | `⟦a⟧`, `Setoid.ext`, `Quotient.eq`, `Quotient.map₂`, `Quotient.out`, `Quot.map`, `Quot.eq` for any relation | `Data/Quot` |
+| `Core/Data/Quot.lean` | `⟦a⟧`, `Setoid.ext`, `Quotient.eq`, `Quotient.map₂`, `Quotient.out`, `Quot.map`, `Quot.eq` for any relation; root aliases so that `q.out` works on core's `Quot`, `Quotient` | `Data/Quot` |
 | `Core/Order/Notation.lean` | `⊥`, `⊤`, `⊓`, `⊔`, `ᶜ` | `Order/Notation` |
 | `Core/Order/Defs/PartialOrder.lean` | `Preorder`, `PartialOrder`, `<` (`lt_iff_le_not_ge`), `≤` as `<` or `=`, `WCovBy` `⩿`, `CovBy` `⋖` | `Order/Defs/PartialOrder` |
 | `Core/Order/Defs/LinearOrder.lean` | `LinearOrder`: total, decidable `≤`, `min`/`max`/`compare`; the `min`/`max` lemmas | `Order/Defs/LinearOrder` |

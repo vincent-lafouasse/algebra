@@ -4,8 +4,9 @@ Abstract algebra in Lean 4, built from the axioms up without Mathlib.
 
 Everything is built on Lean's core alone, starting from functions and sets. Names,
 namespaces, statements and file layout follow Mathlib, so Mathlib's documentation
-doubles as a reference. Each file's header names the Mathlib files it mirrors, and
-declarations with no Mathlib counterpart are marked "(not in Mathlib)".
+doubles as a reference. Each file's header names the Mathlib files it mirrors. A declaration
+that Mathlib keeps in another file carries that file's path in a comment, and declarations with
+no Mathlib counterpart are marked "(not in Mathlib)".
 
 ## What is here
 
