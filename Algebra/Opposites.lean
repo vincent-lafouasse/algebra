@@ -85,7 +85,8 @@ instance instInhabited [Inhabited α] : Inhabited αᵐᵒᵖ :=
   Inhabited.mk (op x)
 
 instance instSubsingleton [Subsingleton α] : Subsingleton αᵐᵒᵖ :=
-  sorry
+  let ⟨h⟩ := ‹Subsingleton α›
+  Subsingleton.intro λ x y => unop_inj.mp (h (unop x) (unop y))
 
 instance instUnique [Unique α] : Unique αᵐᵒᵖ :=
   sorry
