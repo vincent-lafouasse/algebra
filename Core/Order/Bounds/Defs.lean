@@ -58,10 +58,10 @@ theorem bddBelow_def : BddBelow s ↔ ∃ x, ∀ y ∈ s, x ≤ y :=
 
 -- `a` is in `s` and below everything in `s`
 def IsLeast [LE α] (s : Set α) (a : α) : Prop :=
-  sorry
+  a ∈ s ∩ (lowerBounds s)
 
 def IsGreatest [LE α] (s : Set α) (a : α) : Prop :=
-  sorry
+  a ∈ s ∩ (upperBounds s)
 
 -- the least upper bound
 def IsLUB [LE α] (s : Set α) : α → Prop :=
