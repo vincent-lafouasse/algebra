@@ -397,6 +397,15 @@ algebraic forms of the fast track do not.
 
 ## Infrastructure (meta-Lean)
 
+Order: `lemma` (warm-up), then `group` (Normalisation tactics), then `to_additive` (`Expr`
+codegen).
+
+### `lemma`
+
+- **`lemma`** (·): Mathlib's `Tactic/Lemma.lean`, in `Base/Tactic/Lemma.lean` (empty). Until
+  then, stepping-stone results are written `theorem` with a `-- future lemma` comment;
+  `grep -rn 'future lemma' Core Algebra` finds them to convert.
+
 ### `to_additive`, `to_dual`, `to_set_notation`
 
 - **`to_additive`** (·): halves every additive copy. Needed before rings; `/` and `div` lemmas
