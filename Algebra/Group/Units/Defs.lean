@@ -54,7 +54,7 @@ theorem val_injective : Function.Injective (val : αˣ → α) := by
   rfl
 
 theorem ext {u v : αˣ} (huv : u.val = v.val) : u = v :=
-  sorry
+  val_injective huv
 
 theorem val_inj {a b : αˣ} : (a : α) = b ↔ a = b :=
   sorry
