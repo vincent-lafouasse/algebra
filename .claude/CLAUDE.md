@@ -5,6 +5,10 @@ A from-scratch Lean 4 algebra library on Lean core alone (Batteries only, for th
 shapes inside `namespace My`. The working arrangement (never implement, no spoilers, never
 commit, Mathlib fidelity, house style) is in the auto-loaded memory.
 
+Import direction: `Base → Core → Algebra → Applications`. A module imports only modules of its
+own library or of earlier ones; `Core` never imports `Algebra`. Revisit if another root library
+(`Analysis`) arrives.
+
 ## Where things are
 
 - `README.md`: prose overview, directory level only.
