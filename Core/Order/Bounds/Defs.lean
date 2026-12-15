@@ -63,19 +63,19 @@ def IsLeast [LE α] (s : Set α) (a : α) : Prop :=
 def IsGreatest [LE α] (s : Set α) (a : α) : Prop :=
   a ∈ s ∩ (upperBounds s)
 
+-- (not in Mathlib, where the definition unfolds)
+theorem isLeast_def : IsLeast s a ↔ a ∈ s ∧ a ∈ lowerBounds s :=
+  Iff.rfl
+
+-- (not in Mathlib, where the definition unfolds)
+theorem isGreatest_def : IsGreatest s a ↔ a ∈ s ∧ a ∈ upperBounds s :=
+  Iff.rfl
+
 -- the least upper bound
 def IsLUB [LE α] (s : Set α) : α → Prop :=
   sorry
 
 def IsGLB [LE α] (s : Set α) : α → Prop :=
-  sorry
-
--- (not in Mathlib, where the definition unfolds)
-theorem isLeast_def : IsLeast s a ↔ a ∈ s ∧ a ∈ lowerBounds s :=
-  sorry
-
--- (not in Mathlib, where the definition unfolds)
-theorem isGreatest_def : IsGreatest s a ↔ a ∈ s ∧ a ∈ upperBounds s :=
   sorry
 
 -- (not in Mathlib, where the definition unfolds)
