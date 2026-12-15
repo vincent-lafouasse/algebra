@@ -31,7 +31,6 @@ Tao *Analysis I* repository (on Mathlib) is planned and distinct.
 | `.claude/files.md` | one row per built file: content, Mathlib counterpart; ShadowRealm section |
 | `.claude/CLAUDE.md` | standing working notes (keep files.md and ROADMAP current) |
 | `.claude/stub-survey.md` | the Mathlib stub survey: conventions, batch log A–F, tools |
-| `.claude/departure-sweep.md` | report-only audit of every departure comment (see §5) |
 | `references.bib`, `local_ref/` | bibliography; local reference material |
 
 ### Commands
@@ -147,36 +146,34 @@ whole areas may be skipped (not field theory: Galois is wanted).
   first six `≤` lemmas, their additive copies and the ℕ/ℤ instances moved there from
   `Unbundled/Defs`, as in Mathlib). Skipped on purpose: deprecated names, `to_dual` aliases;
   blocked items listed in ROADMAP "Deferred stubs: missing infrastructure".
-- **`IsConj`** now has Mathlib's definition `∃ c : αˣ, SemiconjBy (↑c) a b` over `Monoid`
-  (`Algebra/Group/Conj.lean`); the lemmas stay under `[Group G]` with a comment (Mathlib states
-  most for `Monoid`). Proofs that looked inside the old definition became `sorry`
-  (`isConj_iff`, `isConj_iff_conj`, `IsConj.refl/symm/trans`); some are still open.
+- **`IsConj`** now has Mathlib's definition `∃ c : αˣ, SemiconjBy (↑c) a b` over `Monoid`.
+  Proofs that looked inside the old definition became `sorry` (`isConj_iff`,
+  `isConj_iff_conj`, `IsConj.refl/symm/trans`); some are still open.
 - Since then the owner proved the `Units` group structure (`Mul`, `One`, `Inv`,
   `instMonoid`, `instGroup`, `instCommGroupUnits`, `Units.mk_val`, …): see `git log`.
 
-### Departure sweep (`.claude/departure-sweep.md`)
+### Departure sweep (done, report retired)
 
-Report-only audit of 298 departure comments in 75 files (`Algebra/Group/Pow.lean` excluded: a
-zombie module whose every declaration carries its Mathlib path, split pending `DivInvMonoid`).
-
-- **reason gone: 12.** The missing piece now exists. Only `Conj.lean:32` (`ConjClasses`,
-  `IsConj.setoid`) touches definitions other proofs depend on.
-- **unclear: 14.** Mostly a class restricted beyond Mathlib's (`Group` for
-  `Monoid`/`MulOneClass`/`Mul`, `Preorder` for `LE`, `Type` for `Sort`) with no reason
-  recorded, where the general class now exists — likely expired reasons like `IsConj`. Fitting
-  Mathlib would touch `MulAction`, `MonoidHom`, the `αᵐᵒᵖ` instances, `Set.smulSet`,
-  `Set.range`, `CompleteLattice`, `IsMax`/`Maximal`.
-- stale: 0; justified: 272.
-
-Nothing from the sweep has been acted on. Each fix is the owner's decision, one at a time,
-reported before any change (a definition change can turn proofs into `sorry`).
+An audit of 298 departure comments in 75 files found 12 whose reason was gone and 14 with no
+recorded reason. Acted on: class requirements lowered to Mathlib's (`Group/Conj` and
+`ConjClasses` over `Monoid`, `MulAction` over `Monoid`, `MonoidHom` over `MulOneClass`,
+`IsMax`/`Maximal`/… over `LE`, the `CommSemigroup` lemmas of `Group/Basic`,
+`normal_of_isMulCommutative` and `MulLECancellable` over `IsMulCommutative`, `\` lemmas over
+`GeneralizedBooleanAlgebra`), `*`, `1`, `⁻¹` on `αᵐᵒᵖ` moved to `Algebra/Opposites` under
+`[Mul α]` etc., `Commute` defined as `SemiconjBy a b b`, `Set.range` over `Sort`, missing
+instances stubbed (`Setoid.completeLattice`, `GeneralizedBooleanAlgebra.toOrderBot`,
+`MulOpposite.instNontrivial`/`instDecidableEq`/`instInhabited`, `Join.symm`/`Join.refl`).
+Lost proofs: `inv_unique` (now Mathlib's `CommMonoid` statement), `normal_of_isMulCommutative`;
+the `mul_left_comm` family is conditional on `CommMagma.to_isCommutative`. Not ready: ROADMAP
+"Deferred stubs" (`Unique`, `IsEmpty`, `CompleteSemilatticeSup`/`Inf`). Held for the owner: the
+pointwise `SMul α (Set β)` behind cosets (`Set.smulSet` is the owner's definition).
 
 ### Open threads
 
-- Act (or not) on the sweep's 12 + 14 items.
-- `Algebra/Group/Opposite`: `*`, `1`, `⁻¹` on `αᵐᵒᵖ` exist only for a `Group`; Mathlib has
-  them under `[Mul α]` etc. (ROADMAP layout entry). Several `SemiconjBy.op`-style stubs carry
-  `[Group α]` for that reason.
+- Coset `•`: Mathlib's `Set.smulSet [SMul α β] : SMul α (Set β)` (`Pointwise/Set/Scalar`) in
+  place of `Set.smulSet`/`Set.opSmulSet` over `[Mul α]`; the owner's decision.
+- `αᵐᵒᵖ` is a monoid only through `instGroup`: `op_pow`, `Monoid.toOppositeMulAction` carry
+  `[Group α]` until Mathlib's `instSemigroup`, `instMonoid`, … are stubbed.
 - `Pointwise/Set`: `s⁻¹` and `1 : Set α` are global instances here, scoped to `Pointwise` in
   Mathlib.
 - Infrastructure that unblocks the most deferred stubs: `to_additive` (all additive copies,

@@ -22,7 +22,30 @@ universe u
 
 namespace My
 
-variable {α : Type u} [Preorder α]
+variable {α : Type u}
+
+/-! ### Orders without extremal elements -/
+
+class NoBotOrder (α : Type u) [LE α] : Prop where
+  exists_not_ge (a : α) : ∃ b, ¬a ≤ b
+
+class NoTopOrder (α : Type u) [LE α] : Prop where
+  exists_not_le (a : α) : ∃ b, ¬b ≤ a
+
+class NoMinOrder (α : Type u) [LT α] : Prop where
+  exists_lt (a : α) : ∃ b, b < a
+
+class NoMaxOrder (α : Type u) [LT α] : Prop where
+  exists_gt (a : α) : ∃ b, a < b
+
+export NoBotOrder (exists_not_ge)
+export NoTopOrder (exists_not_le)
+export NoMinOrder (exists_lt)
+export NoMaxOrder (exists_gt)
+
+section LE
+
+variable [LE α]
 
 def IsMax (a : α) : Prop :=
   sorry
@@ -82,24 +105,18 @@ theorem Maximal.le_of_ge {P : α → Prop} {x y : α} (h : Maximal P x) (hy : P 
     y ≤ x :=
   sorry
 
-/-! ### Orders without extremal elements -/
+theorem not_isBot [NoBotOrder α] (a : α) : ¬IsBot a :=
+  sorry
 
-class NoBotOrder (α : Type u) [LE α] : Prop where
-  exists_not_ge (a : α) : ∃ b, ¬a ≤ b
+theorem not_isTop [NoTopOrder α] (a : α) : ¬IsTop a :=
+  sorry
 
-class NoTopOrder (α : Type u) [LE α] : Prop where
-  exists_not_le (a : α) : ∃ b, ¬b ≤ a
+protected theorem IsBot.isMin {a : α} (h : IsBot a) : IsMin a :=
+  sorry
 
-class NoMinOrder (α : Type u) [LT α] : Prop where
-  exists_lt (a : α) : ∃ b, b < a
+end LE
 
-class NoMaxOrder (α : Type u) [LT α] : Prop where
-  exists_gt (a : α) : ∃ b, a < b
-
-export NoBotOrder (exists_not_ge)
-export NoTopOrder (exists_not_le)
-export NoMinOrder (exists_lt)
-export NoMaxOrder (exists_gt)
+variable [Preorder α]
 
 theorem noMinOrder_iff : NoMinOrder α ↔ ∀ x : α, ¬IsMin x :=
   sorry
@@ -112,15 +129,6 @@ theorem noMaxOrder_iff : NoMaxOrder α ↔ ∀ x : α, ¬IsMax x :=
 section Preorder
 
 variable {a b : α}
-
-theorem not_isBot [NoBotOrder α] (a : α) : ¬IsBot a :=
-  sorry
-
-theorem not_isTop [NoTopOrder α] (a : α) : ¬IsTop a :=
-  sorry
-
-protected theorem IsBot.isMin (h : IsBot a) : IsMin a :=
-  sorry
 
 theorem IsBot.mono (ha : IsBot a) (h : b ≤ a) : IsBot b :=
   sorry

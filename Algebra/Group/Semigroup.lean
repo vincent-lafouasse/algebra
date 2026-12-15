@@ -63,6 +63,8 @@ theorem mul_assoc {G : Type u} [Semigroup G] (a b c : G) : a * b * c = a * (b * 
 class IsMulCommutative (M : Type u) [Mul M] : Prop where
   is_comm : Std.Commutative (α := M) (· * ·)
 
+attribute [instance] IsMulCommutative.is_comm
+
 theorem isMulCommutative_iff {M : Type u} [Mul M] : IsMulCommutative M ↔ ∀ a b : M, a * b = b * a :=
   sorry
 
@@ -72,9 +74,9 @@ theorem mul_comm' {M : Type u} [Mul M] [IsMulCommutative M] (a b : M) : a * b = 
 
 /-! ### Semiconjugate elements
 
-`SemiconjBy a x y`: `a * x = y * a`. `Commute a b` is `SemiconjBy a b b` in Mathlib;
-here `Commute` has its own definition (`Algebra/Group/Commute`). `semiconjBy_def` is the
-interface (not in Mathlib, where the definition unfolds). -/
+`SemiconjBy a x y`: `a * x = y * a`. `Commute a b` is `SemiconjBy a b b`
+(`Algebra/Group/Commute`). `semiconjBy_def` is the interface (not in Mathlib, where the
+definition unfolds). -/
 
 section Semiconj
 

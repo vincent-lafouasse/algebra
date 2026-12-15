@@ -1,3 +1,5 @@
+import Core.Logic.Function
+
 /-! # Closures of relations
 
 Mathlib: `Mathlib/Logic/Relation.lean` (`ReflTransGen`, `EqvGen`, `Join`).
@@ -74,8 +76,7 @@ theorem ReflTransGen.lift {β : Type u} {p : β → β → Prop} (f : α → β)
     (h : ∀ x y, r x y → p (f x) (f y)) : ∀ x y, ReflTransGen r x y → ReflTransGen p (f x) (f y) :=
   sorry
 
--- Mathlib: `Function.swap r`
-theorem reflTransGen_swap : ReflTransGen (λ x y => r y x) a b ↔ ReflTransGen r b a :=
+theorem reflTransGen_swap : ReflTransGen (Function.swap r) a b ↔ ReflTransGen r b a :=
   sorry
 
 theorem reflTransGen_iff_eq (h : ∀ b, ¬r a b) : ReflTransGen r a b ↔ b = a :=
@@ -146,12 +147,10 @@ def Join (r : α → α → Prop) : α → α → Prop :=
 theorem join_def : Join r a b ↔ ∃ c, r a c ∧ r b c :=
   sorry
 
--- Mathlib: an instance `Std.Symm (Join r)`
-theorem Join.symm (h : Join r a b) : Join r b a :=
+protected instance Join.symm : Std.Symm (Join r) :=
   sorry
 
--- Mathlib: an instance `Std.Refl (Join r)` from `[Std.Refl r]`
-theorem Join.refl (hr : ∀ a, r a a) (a : α) : Join r a a :=
+protected instance Join.refl [Std.Refl r] : Std.Refl (Join r) :=
   sorry
 
 -- if any two single steps from a common start can be joined, `Join (ReflTransGen r)` is an

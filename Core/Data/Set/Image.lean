@@ -16,7 +16,7 @@ with `∪` but only gets `⊆` for `∩`; equality needs `f` injective.
 
 `image_subset_iff`: `f '' s ⊆ t ↔ s ⊆ f ⁻¹' t`. -/
 
-universe u v w
+universe u v w x
 
 namespace My
 
@@ -379,8 +379,7 @@ theorem image_subset_range (f : α → β) (s : Set α) : f '' s ⊆ range f :=
 theorem mem_range_of_mem_image (f : α → β) (s : Set α) {x : β} (h : x ∈ f '' s) : x ∈ range f :=
   sorry
 
--- Mathlib: `ι : Sort*`, here as for `range`
-theorem range_comp {ι : Type w} (g : α → β) (f : ι → α) : range (g ∘ f) = g '' range f :=
+theorem range_comp {ι : Sort w} (g : α → β) (f : ι → α) : range (g ∘ f) = g '' range f :=
   sorry
 
 theorem range_subset_iff {s : Set β} : range f ⊆ s ↔ ∀ y, f y ∈ s :=
@@ -469,7 +468,7 @@ theorem Injective.preimage_surjective (hf : Function.Injective f) :
     Function.Surjective (Set.preimage f) :=
   sorry
 
-theorem Surjective.range_comp {ι ι' : Type w} {f : ι → ι'} (hf : Function.Surjective f)
+theorem Surjective.range_comp {ι : Sort w} {ι' : Sort x} {f : ι → ι'} (hf : Function.Surjective f)
     (g : ι' → α) : Set.range (g ∘ f) = Set.range g :=
   sorry
 

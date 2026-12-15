@@ -6,8 +6,9 @@ import Core.Basic.Nontrivial.Defs
 Mathlib: `Mathlib/Order/BooleanAlgebra/Basic.lean`.
 
 How `\` interacts with `⊓`, `⊔` and `Disjoint`, and how the complement turns order and
-equations around. Mathlib states the `\` lemmas for `GeneralizedBooleanAlgebra`; here they are
-stated for `BooleanAlgebra`, which carries the `OrderBot` that `Disjoint` needs.
+equations around. The `\` lemmas are for a `GeneralizedBooleanAlgebra` (no `⊤`), whose `⊥` is
+the least element (`GeneralizedBooleanAlgebra.toOrderBot`); the complement lemmas need a
+`BooleanAlgebra`.
 
 Not here: `⇨`/`￢` (Heyting algebras), the `Prod`, `Pi`, `OrderDual` instances, and the
 transfer along injective maps and equivalences. -/
@@ -16,9 +17,13 @@ universe u
 
 namespace My
 
-variable {α : Type u} [BooleanAlgebra α] {x y z : α}
+variable {α : Type u} {x y z : α}
 
 /-! ### Difference -/
+
+section GeneralizedBooleanAlgebra
+
+variable [GeneralizedBooleanAlgebra α]
 
 theorem sup_inf_sdiff (x y : α) : x ⊓ y ⊔ x \ y = x :=
   sorry
@@ -28,6 +33,11 @@ theorem sup_sdiff_inf (x y : α) : x \ y ⊔ x ⊓ y = x :=
 
 theorem inf_sdiff_inf (x y : α) : x \ y ⊓ (x ⊓ y) = ⊥ :=
   sorry
+
+-- `⊥` is the algebra's own
+instance (priority := 100) GeneralizedBooleanAlgebra.toOrderBot : OrderBot α where
+  toBot := GeneralizedBooleanAlgebra.toBot
+  bot_le := sorry
 
 theorem disjoint_inf_sdiff : Disjoint (x ⊓ y) (x \ y) :=
   sorry
@@ -85,6 +95,12 @@ theorem inf_sdiff : (x ⊓ y) \ z = x \ z ⊓ y \ z :=
 
 theorem inf_sdiff_assoc (x y z : α) : (x ⊓ y) \ z = x ⊓ y \ z :=
   sorry
+
+end GeneralizedBooleanAlgebra
+
+section BooleanAlgebra
+
+variable [BooleanAlgebra α]
 
 /-! ### Complement -/
 
@@ -144,5 +160,7 @@ theorem disjoint_compl_left_iff : Disjoint xᶜ y ↔ y ≤ x :=
 
 theorem disjoint_compl_right_iff : Disjoint x yᶜ ↔ x ≤ y :=
   sorry
+
+end BooleanAlgebra
 
 end My

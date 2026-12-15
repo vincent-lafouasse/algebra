@@ -475,6 +475,9 @@ Mathlib statements skipped until what they are about exists here.
   `Monoid/Unbundled/Defs`.
 - `IsBotOneClass` (`Algebra/Order/IsBotOne`) ⇒ `one_lt_mul_of_left` and its siblings.
 - `cmp` on `My.LinearOrder` ⇒ `cmp_mul_left`, `cmp_mul_right`.
+- `Unique`, `IsEmpty` ⇒ `MulOpposite.instUnique`, `MulOpposite.instIsEmpty`.
+- `CompleteSemilatticeSup`, `CompleteSemilatticeInf` ⇒ `CompleteLattice` as Mathlib's (extending
+  them, fields through `IsLUB`/`IsGLB`); every `CompleteLattice` instance changes.
 
 ## Layout: deferred translocations
 
@@ -493,14 +496,12 @@ path Mathlib does not give it is not. These wait until the target module is in s
 - `Algebra/Group/Basic`: `conj_mul`, `conj_inv`, `conj_injective` → `Group/Conj`. Import cycle:
   `Group/End` (`MulAut.conj`) uses them and `Group/Conj` imports `Group/End`.
 - `Order/Max`: `Maximal`, `Minimal`, `maximal_def`, `minimal_def`, `Minimal.prop`,
-  `Minimal.le_of_le` and duals → `Order/Defs/Unbundled` (the other lemmas are in `Order/Minimal`) ⇒ bringing `Order/Defs/Unbundled` back from `ShadowRealm/`.
+  `Minimal.le_of_le` and duals → `Order/Defs/Unbundled` (the other lemmas are in `Order/Minimal`)
+  ⇒ bringing `Order/Defs/Unbundled` back from `ShadowRealm/`.
 - `Data/Set/Lattice`: the layered order instances on sets (`Lattice`, `OrderTop`, `OrderBot`,
   `CompleteLattice`, `DistribLattice`) and `sup_eq_union`, …; Mathlib has one `BooleanAlgebra`
   (`Order/BooleanAlgebra/Set`), one `CompleteAtomicBooleanAlgebra` (`Data/Set/BooleanAlgebra`),
   and the `_eq_` lemmas in `Data/Set/Basic`, which here comes first.
-- `Algebra/Group/Opposite`: the `Mul`, `One`, `Inv` instances and `op_mul`, `op_one`, `op_inv` →
-  `Algebra/Opposites`, where Mathlib states them under `[Mul α]`, `[One α]`, `[Inv α]`; here
-  they need `[Group α]`.
 - `Subgroup/Basic`: `MonoidHom.normal_ker` → `Subgroup/Ker`. Its proof goes through
   `normal_comap` (`Subgroup/Basic`); Mathlib's is direct.
 - `Subgroup/Ker`: `Subgroup.map_top_of_surjective` → `Subgroup/Map`. Its proof goes through

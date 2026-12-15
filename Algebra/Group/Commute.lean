@@ -5,9 +5,8 @@ import Core.Logic.Function.Conjugate
 
 Mathlib: `Mathlib/Algebra/Group/Commute/Defs.lean`, `Mathlib/Algebra/Group/Commute/Basic.lean`.
 
-`Commute a b` says `a * b = b * a`; `commute_iff_eq` is the way in and out.
-(Mathlib defines it as `SemiconjBy a b b`, which unfolds to the same equation; here
-`Commute.semiconjBy` relates the two.) -/
+`Commute a b` says `a * b = b * a`: it is `SemiconjBy a b b`, as in Mathlib. The definition is
+irreducible; `commute_iff_eq` is the way in and out, and `Commute.semiconjBy` relates the two. -/
 
 universe u v
 
@@ -15,7 +14,7 @@ namespace My
 
 @[irreducible]
 def Commute {S : Type u} [Mul S] (a b : S) : Prop :=
-  a * b = b * a
+  SemiconjBy a b b
 
 theorem commute_iff_eq {S : Type u} [Mul S] (a b : S) : Commute a b ↔ a * b = b * a := by
   unfold Commute

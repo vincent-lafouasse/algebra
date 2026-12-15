@@ -37,15 +37,6 @@ class Group (G : Type u) extends Monoid G, Inv G where
 -- (Mathlib: the same two parents)
 class CommGroup (G : Type u) extends Group G, CommMonoid G
 
-section Monoid
-
-variable {M : Type u} [Monoid M]
-
-instance Monoid.to_isAssociative : Std.Associative (λ (a b : M) => a * b) :=
-  Std.Associative.mk mul_assoc
-
-end Monoid
-
 section Group
 
 variable {G : Type u} [Group G]

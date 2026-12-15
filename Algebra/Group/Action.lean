@@ -7,8 +7,8 @@ Mathlib: `Mathlib/Algebra/Group/Action/Defs.lean` (`MulAction`, `smul_smul`, …
 flattened in.
 
 An action of `G` on a type `α` is an operation `g • a : α` (core's `SMul`) with
-`1 • a = a` and `(g * h) • a = g • (h • a)`. Mathlib asks only for a monoid; here `G` is a
-group, so every `g • ·` is a bijection (`inv_smul_smul`). Orbits and stabilizers are in
+`1 • a = a` and `(g * h) • a = g • (h • a)`, for a monoid `M`. When `G` is a group, every
+`g • ·` is a bijection (`inv_smul_smul`, `MulAction.toPerm`). Orbits and stabilizers are in
 `GroupTheory/GroupAction`.
 
 Conjugation (`g • x = g * x * g⁻¹`, orbits are conjugacy classes, stabilizers are
@@ -19,26 +19,54 @@ universe u v w
 
 namespace My
 
-class MulAction (G : Type u) (α : Type v) [Group G] extends SMul G α where
-  protected one_smul : ∀ a : α, (1 : G) • a = a
-  protected mul_smul : ∀ (g h : G) (a : α), (g * h) • a = g • h • a
+/-! ### Multiplication as `•`
 
-section
+`a • b = a * b` comes from core's `instSMulOfMul`. Right multiplication is a left action of
+`αᵐᵒᵖ`: `op a • b = b * a`. -/
 
-variable {G : Type u} {α : Type v} [Group G] [MulAction G α]
-
--- the axioms, as theorems outside the `MulAction` namespace (as in Mathlib)
--- `G` explicit (as in Mathlib): `one_smul G a`
-variable (G) in
-theorem one_smul (a : α) : (1 : G) • a = a :=
+instance (priority := 910) Mul.toSMulMulOpposite (α : Type u) [Mul α] : SMul αᵐᵒᵖ α :=
   sorry
 
-theorem mul_smul (g h : G) (a : α) : (g * h) • a = g • h • a :=
+theorem smul_eq_mul {α : Type u} [Mul α] (a b : α) : a • b = a * b :=
+  sorry
+
+theorem op_smul_eq_mul {α : Type u} [Mul α] (a b : α) : MulOpposite.op a • b = b * a :=
+  sorry
+
+class MulAction (M : Type u) (α : Type v) [Monoid M] extends SMul M α where
+  protected one_smul : ∀ a : α, (1 : M) • a = a
+  protected mul_smul : ∀ (x y : M) (a : α), (x * y) • a = x • y • a
+
+section Monoid
+
+variable {M : Type u} {α : Type v} [Monoid M] [MulAction M α]
+
+-- the axioms, as theorems outside the `MulAction` namespace (as in Mathlib)
+-- `M` explicit (as in Mathlib): `one_smul M a`
+variable (M) in
+theorem one_smul (a : α) : (1 : M) • a = a :=
+  sorry
+
+theorem mul_smul (x y : M) (a : α) : (x * y) • a = x • y • a :=
   sorry
 
 -- `mul_smul` read backwards
-theorem smul_smul (g h : G) (a : α) : g • h • a = (g * h) • a :=
+theorem smul_smul (a₁ a₂ : M) (b : α) : a₁ • a₂ • b = (a₁ * a₂) • b :=
   sorry
+
+variable (α) in
+theorem one_smul_eq_id : (((1 : M) • ·) : α → α) = id :=
+  sorry
+
+variable (α) in
+theorem comp_smul_left (a₁ a₂ : M) : (a₁ • ·) ∘ (a₂ • ·) = (((a₁ * a₂) • ·) : α → α) :=
+  sorry
+
+end Monoid
+
+section Group
+
+variable {G : Type u} {α : Type v} [Group G] [MulAction G α]
 
 theorem inv_smul_smul (g : G) (a : α) : g⁻¹ • g • a = a :=
   sorry
@@ -56,15 +84,7 @@ theorem inv_smul_eq_iff {g : G} {a b : α} : g⁻¹ • a = b ↔ a = g • b :=
 theorem eq_inv_smul_iff {g : G} {a b : α} : a = g⁻¹ • b ↔ g • a = b :=
   sorry
 
-variable (α) in
-theorem one_smul_eq_id : (((1 : G) • ·) : α → α) = id :=
-  sorry
-
-variable (α) in
-theorem comp_smul_left (a₁ a₂ : G) : (a₁ • ·) ∘ (a₂ • ·) = (((a₁ * a₂) • ·) : α → α) :=
-  sorry
-
-end
+end Group
 
 /-! ### Commuting actions and towers
 
@@ -130,32 +150,23 @@ end MulAction
 
 section Examples
 
+-- a monoid acts on itself by left multiplication
+instance (priority := 1100) Monoid.toMulAction (M : Type u) [Monoid M] : MulAction M M :=
+  sorry
+
+-- the action on itself is faithful
+instance (R : Type u) [MulOneClass R] : FaithfulSMul R R :=
+  sorry
+
 variable {G : Type u} [Group G]
-
--- `G` acts on itself by left multiplication (Mathlib: `Monoid.toMulAction`)
-instance Group.toMulAction : MulAction G G :=
-  sorry
-
-theorem smul_eq_mul (g x : G) : g • x = g * x :=
-  sorry
-
--- the action on itself is faithful (Mathlib: for any `MulOneClass`)
-instance : FaithfulSMul G G :=
-  sorry
 
 /-! #### Right multiplication, as a left action of `Gᵐᵒᵖ`
 
-(Mathlib: `Mul.toSMulMulOpposite` in `…/Action/Defs.lean`, `Monoid.toOppositeMulAction` in
-`…/Action/Opposite.lean`.) `op a • b = b * a`. Through
+(Mathlib: `Monoid.toOppositeMulAction` in `…/Action/Opposite.lean`.) `op a • b = b * a`. Through
 `MulAction.toPermHom Gᵐᵒᵖ G`, right translation becomes a hom, which is what
 `Equiv.mulRight_mul`'s reversed order was asking for. -/
 
-instance Mul.toSMulMulOpposite : SMul Gᵐᵒᵖ G :=
-  sorry
-
-theorem op_smul_eq_mul (a b : G) : MulOpposite.op a • b = b * a :=
-  sorry
-
+-- Mathlib: `[Monoid G]`; `Gᵐᵒᵖ` is a monoid here only through `MulOpposite.instGroup`
 instance Monoid.toOppositeMulAction : MulAction Gᵐᵒᵖ G :=
   sorry
 

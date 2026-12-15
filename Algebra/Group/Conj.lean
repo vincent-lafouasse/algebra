@@ -7,18 +7,18 @@ Mathlib: `Mathlib/Algebra/Group/Conj.lean`.
 
 `IsConj a b`: `b` is a conjugate `c * a * c⁻¹` of `a`, by a unit `c` (Mathlib's definition, which
 makes sense in a monoid). It is an equivalence relation, and its
-classes are the conjugacy classes `ConjClasses G`, a quotient type, like `G ⧸ H`.
+classes are the conjugacy classes `ConjClasses α`, a quotient type, like `G ⧸ H`.
 
-- `isConj_iff` is the way in and out of `IsConj`;
-- `conjugatesOf a : Set G` is the class of `a` as a set, `ConjClasses.carrier` the same seen
+- `isConj_iff` is the way in and out of `IsConj` in a group;
+- `conjugatesOf a : Set α` is the class of `a` as a set, `ConjClasses.carrier` the same seen
   from the quotient;
-- in a commutative group every class is a single element (`isConj_iff_eq`, `mkEquiv`).
+- in a commutative monoid every class is a single element (`isConj_iff_eq`, `mkEquiv`).
 
 The elementwise lemmas (`conj_mul`, `conj_inv`, `conj_injective`) are in
 `Algebra/Group/Basic.lean`.
 
-Not here: `ConjClasses.quotient_mk_eq_mk`, `ConjClasses.quot_mk_eq_mk` (they need `ConjClasses G`
-to be `Quotient (IsConj.setoid G)` by definition; here it is opaque). -/
+Not here: `ConjClasses.quotient_mk_eq_mk`, `ConjClasses.quot_mk_eq_mk` (they need `ConjClasses α`
+to be `Quotient (IsConj.setoid α)` by definition; here it is opaque). -/
 
 universe u v
 
@@ -29,13 +29,52 @@ namespace My
 def IsConj {α : Type u} [Monoid α] (a b : α) : Prop :=
   ∃ c : αˣ, SemiconjBy (↑c) a b
 
--- Mathlib states `IsConj.refl`, `symm`, `trans`, `isConj_comm`, `isConj_one_right`/`_left`,
--- `IsConj.pow`, `MonoidHom.map_isConj` for a `Monoid` and `isConj_iff_eq` for a `CommMonoid`;
--- here they are for groups
-variable {G : Type u} {H : Type v} [Group G] [Group H]
+section Monoid
 
--- the interface for groups: the only lemma that looks inside `IsConj`
-theorem isConj_iff {a b : G} : IsConj a b ↔ ∃ c : G, c * a * c⁻¹ = b :=
+variable {α : Type u} {β : Type v} [Monoid α] [Monoid β]
+
+/-! ### An equivalence relation -/
+
+theorem IsConj.refl (a : α) : IsConj a a :=
+  sorry
+
+theorem IsConj.symm {a b : α} : IsConj a b → IsConj b a :=
+  sorry
+
+theorem isConj_comm {g h : α} : IsConj g h ↔ IsConj h g :=
+  sorry
+
+theorem IsConj.trans {a b c : α} : IsConj a b → IsConj b c → IsConj a c :=
+  sorry
+
+theorem IsConj.pow {a b : α} (n : ℕ) : IsConj a b → IsConj (a ^ n) (b ^ n) :=
+  sorry
+
+-- in a commutative monoid, conjugate means equal
+theorem isConj_iff_eq {α : Type u} [CommMonoid α] {a b : α} : IsConj a b ↔ a = b :=
+  sorry
+
+-- a hom sends conjugates to conjugates
+protected theorem MonoidHom.map_isConj (f : α →* β) {a b : α} : IsConj a b → IsConj (f a) (f b) :=
+  sorry
+
+/-! ### Conjugates of special elements -/
+
+-- `1` is conjugate only to itself
+theorem isConj_one_right {a : α} : IsConj 1 a ↔ a = 1 :=
+  sorry
+
+theorem isConj_one_left {a : α} : IsConj a 1 ↔ a = 1 :=
+  sorry
+
+end Monoid
+
+section Group
+
+variable {α : Type u} [Group α]
+
+-- the interface for groups: `IsConj` with the conjugating element in `α`
+theorem isConj_iff {a b : α} : IsConj a b ↔ ∃ c : α, c * a * c⁻¹ = b :=
   sorry
 
 /-! ### Conjugation as a function (not in Mathlib)
@@ -45,149 +84,138 @@ Mathlib has none; it writes the product, or uses `MulAut.conj c`, the same map p
 automorphism. Rewriting lemmas (`conj_mul`, `Normal.conj_mem`, …) are stated about the
 product, the form that appears in goals; `conj_apply` converts between the two. -/
 
-def conj (c a : G) : G :=
+def conj (c a : α) : α :=
   c * a * c⁻¹
 
 -- the interface: the only lemma that looks inside `conj`
-theorem conj_apply (c a : G) : conj c a = c * a * c⁻¹ :=
+theorem conj_apply (c a : α) : conj c a = c * a * c⁻¹ :=
   sorry
 
 -- the packaged version is the same map
-theorem MulAut.conj_apply_eq_conj (c a : G) : MulAut.conj c a = My.conj c a :=
+theorem MulAut.conj_apply_eq_conj (c a : α) : MulAut.conj c a = My.conj c a :=
   sorry
 
 -- (not in Mathlib: `isConj_iff` read through `conj`)
-theorem isConj_iff_conj {a b : G} : IsConj a b ↔ ∃ c : G, conj c a = b :=
+theorem isConj_iff_conj {a b : α} : IsConj a b ↔ ∃ c : α, conj c a = b :=
   sorry
 
-/-! ### An equivalence relation -/
-
-theorem IsConj.refl (a : G) : IsConj a a :=
+theorem conj_pow {i : ℕ} {a b : α} : (a * b * a⁻¹) ^ i = a * b ^ i * a⁻¹ :=
   sorry
 
-theorem IsConj.symm {a b : G} : IsConj a b → IsConj b a :=
+theorem conj_zpow {i : ℤ} {a b : α} : (a * b * a⁻¹) ^ i = a * b ^ i * a⁻¹ :=
   sorry
 
-theorem isConj_comm {g h : G} : IsConj g h ↔ IsConj h g :=
-  sorry
-
-theorem IsConj.trans {a b c : G} : IsConj a b → IsConj b c → IsConj a c :=
-  sorry
-
-/-! ### Conjugates of special elements -/
-
--- `1` is conjugate only to itself
-theorem isConj_one_right {a : G} : IsConj 1 a ↔ a = 1 :=
-  sorry
-
-theorem isConj_one_left {a : G} : IsConj a 1 ↔ a = 1 :=
-  sorry
-
-theorem IsConj.pow {a b : G} (n : ℕ) : IsConj a b → IsConj (a ^ n) (b ^ n) :=
-  sorry
-
-theorem conj_pow {i : ℕ} {a b : G} : (a * b * a⁻¹) ^ i = a * b ^ i * a⁻¹ :=
-  sorry
-
-theorem conj_zpow {i : ℤ} {a b : G} : (a * b * a⁻¹) ^ i = a * b ^ i * a⁻¹ :=
-  sorry
-
--- in a commutative group, conjugate means equal
-theorem isConj_iff_eq {G : Type u} [CommGroup G] {a b : G} : IsConj a b ↔ a = b :=
-  sorry
-
--- a hom sends conjugates to conjugates
-protected theorem MonoidHom.map_isConj (f : G →* H) {a b : G} : IsConj a b → IsConj (f a) (f b) :=
-  sorry
+end Group
 
 /-! ### Conjugacy classes -/
 
 /-- `IsConj` as a `Setoid`: the relation together with the proof that it is an equivalence. -/
-protected def IsConj.setoid (G : Type u) [Group G] : Setoid G :=
+protected def IsConj.setoid (α : Type u) [Monoid α] : Setoid α :=
   sorry
 
-/-- The conjugacy classes of `G`: the quotient of `G` by `IsConj`. -/
-def ConjClasses (G : Type u) [Group G] : Type u :=
+/-- The conjugacy classes of `α`: the quotient of `α` by `IsConj`. -/
+def ConjClasses (α : Type u) [Monoid α] : Type u :=
   sorry
 
 namespace ConjClasses
 
+section Monoid
+
+variable {α : Type u} {β : Type v} [Monoid α] [Monoid β]
+
 /-- The class of `a`. -/
-protected def mk {G : Type u} [Group G] (a : G) : ConjClasses G :=
-  sorry
-
--- the class of `1`
-instance : One (ConjClasses G) :=
-  sorry
-
-theorem one_eq_mk_one : (1 : ConjClasses G) = ConjClasses.mk 1 :=
+protected def mk {α : Type u} [Monoid α] (a : α) : ConjClasses α :=
   sorry
 
 -- two classes are equal exactly when the representatives are conjugate
-theorem mk_eq_mk_iff_isConj {a b : G} : ConjClasses.mk a = ConjClasses.mk b ↔ IsConj a b :=
+theorem mk_eq_mk_iff_isConj {a b : α} : ConjClasses.mk a = ConjClasses.mk b ↔ IsConj a b :=
   sorry
 
 -- induction on classes
-theorem forall_isConj {p : ConjClasses G → Prop} : (∀ q, p q) ↔ ∀ a, p (ConjClasses.mk a) :=
+theorem forall_isConj {p : ConjClasses α → Prop} : (∀ a, p a) ↔ ∀ a, p (ConjClasses.mk a) :=
   sorry
 
-theorem mk_surjective : Function.Surjective (@ConjClasses.mk G _) :=
+theorem mk_surjective : Function.Surjective (@ConjClasses.mk α _) :=
   sorry
 
-theorem exists_rep (q : ConjClasses G) : ∃ a : G, ConjClasses.mk a = q :=
+-- the class of `1`
+instance : One (ConjClasses α) :=
+  sorry
+
+theorem one_eq_mk_one : (1 : ConjClasses α) = ConjClasses.mk 1 :=
+  sorry
+
+theorem exists_rep (a : ConjClasses α) : ∃ a0 : α, ConjClasses.mk a0 = a :=
   sorry
 
 /-- A hom maps conjugacy classes to conjugacy classes: `MonoidHom.map_isConj` is what makes
 this well defined. -/
-def map (f : G →* H) : ConjClasses G → ConjClasses H :=
+def map (f : α →* β) : ConjClasses α → ConjClasses β :=
   sorry
 
-theorem map_surjective {f : G →* H} (hf : Function.Surjective f) :
+theorem map_surjective {f : α →* β} (hf : Function.Surjective f) :
     Function.Surjective (ConjClasses.map f) :=
   sorry
 
--- in a commutative group, classes are elements
-theorem mk_injective {G : Type u} [CommGroup G] : Function.Injective (@ConjClasses.mk G _) :=
+end Monoid
+
+section CommMonoid
+
+variable {α : Type u} [CommMonoid α]
+
+-- in a commutative monoid, classes are elements
+theorem mk_injective : Function.Injective (@ConjClasses.mk α _) :=
   sorry
 
-theorem mk_bijective {G : Type u} [CommGroup G] : Function.Bijective (@ConjClasses.mk G _) :=
+theorem mk_bijective : Function.Bijective (@ConjClasses.mk α _) :=
   sorry
 
-/-- The bijection between a commutative group and its conjugacy classes. -/
-def mkEquiv {G : Type u} [CommGroup G] : G ≃ ConjClasses G :=
+/-- The bijection between a commutative monoid and its conjugacy classes. -/
+def mkEquiv : α ≃ ConjClasses α :=
   sorry
+
+end CommMonoid
 
 end ConjClasses
 
 /-! ### A class as a set -/
 
+section Monoid
+
+variable {α : Type u} [Monoid α]
+
 /-- The set of conjugates of `a`. -/
-def conjugatesOf (a : G) : Set G :=
+def conjugatesOf (a : α) : Set α :=
   sorry
 
-theorem mem_conjugatesOf_self {a : G} : a ∈ conjugatesOf a :=
+theorem mem_conjugatesOf_self {a : α} : a ∈ conjugatesOf a :=
   sorry
 
-theorem IsConj.conjugatesOf_eq {a b : G} (ab : IsConj a b) : conjugatesOf a = conjugatesOf b :=
+theorem IsConj.conjugatesOf_eq {a b : α} (ab : IsConj a b) : conjugatesOf a = conjugatesOf b :=
   sorry
 
-theorem isConj_iff_conjugatesOf_eq {a b : G} : IsConj a b ↔ conjugatesOf a = conjugatesOf b :=
+theorem isConj_iff_conjugatesOf_eq {a b : α} : IsConj a b ↔ conjugatesOf a = conjugatesOf b :=
   sorry
+
+end Monoid
 
 namespace ConjClasses
 
+variable {α : Type u} [Monoid α]
+
 /-- The set a class represents: `conjugatesOf` of any representative
 (`IsConj.conjugatesOf_eq` is what makes this well defined). -/
-def carrier : ConjClasses G → Set G :=
+def carrier : ConjClasses α → Set α :=
   sorry
 
-theorem mem_carrier_mk {a : G} : a ∈ carrier (ConjClasses.mk a) :=
+theorem mem_carrier_mk {a : α} : a ∈ carrier (ConjClasses.mk a) :=
   sorry
 
-theorem mem_carrier_iff_mk_eq {a : G} {q : ConjClasses G} : a ∈ carrier q ↔ ConjClasses.mk a = q :=
+theorem mem_carrier_iff_mk_eq {a : α} {b : ConjClasses α} :
+    a ∈ carrier b ↔ ConjClasses.mk a = b :=
   sorry
 
-theorem carrier_eq_preimage_mk {q : ConjClasses G} : q.carrier = ConjClasses.mk ⁻¹' {q} :=
+theorem carrier_eq_preimage_mk {a : ConjClasses α} : a.carrier = ConjClasses.mk ⁻¹' {a} :=
   sorry
 
 end ConjClasses

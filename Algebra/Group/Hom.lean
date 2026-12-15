@@ -4,7 +4,7 @@ import Algebra.Group.Pow
 
 Mathlib: `Mathlib/Algebra/Group/Hom/Defs.lean`.
 
-`M →* N` is a hom of monoids, as in Mathlib (there for any `MulOneClass`). It keeps both
+`M →* N` is a hom of monoids, for any `MulOneClass`, as in Mathlib. It keeps both
 `map_one'` and `map_mul'` as fields: for monoids, `map_one` doesn't follow (the constant map
 to `0`, into `{0, 1}` under `*`, respects `*` but sends `1` to `0`). For groups it does:
 `MonoidHom.mk'` builds a hom from `map_mul` alone. `map_inv` and `map_zpow` need groups too.
@@ -19,7 +19,7 @@ universe u v w x
 
 namespace My
 
-structure MonoidHom (M : Type u) (N : Type v) [Monoid M] [Monoid N] where
+structure MonoidHom (M : Type u) (N : Type v) [MulOneClass M] [MulOneClass N] where
   toFun : M → N
   map_one' : toFun 1 = 1
   map_mul' : ∀ x y : M, toFun (x * y) = toFun x * toFun y
@@ -28,9 +28,9 @@ infixr:25 " →* " => MonoidHom
 
 namespace MonoidHom
 
-section Monoid
+section MulOneClass
 
-variable {M : Type u} {N : Type v} {P : Type w} [Monoid M] [Monoid N] [Monoid P]
+variable {M : Type u} {N : Type v} {P : Type w} [MulOneClass M] [MulOneClass N] [MulOneClass P]
 
 attribute [coe] MonoidHom.toFun
 
@@ -56,15 +56,6 @@ protected theorem map_one (f : M →* N) : f 1 = 1 :=
 
 protected theorem map_mul (f : M →* N) (a b : M) : f (a * b) = f a * f b :=
   f.map_mul' a b
-
-protected theorem map_pow (f : M →* N) (a : M) (n : ℕ) : f (a ^ n) = f a ^ n := by
-  induction n with
-  | zero =>
-    rw [pow_zero, pow_zero]; exact MonoidHom.map_one f
-  | succ n ih =>
-    rw [pow_succ, pow_succ]
-    rw [MonoidHom.map_mul]
-    rw [ih]
 
 theorem toFun_eq_coe (f : M →* N) : f.toFun = f :=
   sorry
@@ -96,12 +87,12 @@ protected theorem ne_one_of_map {f : M →* N} {x : M} (hx : f x ≠ 1) : x ≠ 
 
 /-! ### Building homs -/
 
-protected def id (M : Type u) [Monoid M] : M →* M where
+protected def id (M : Type u) [MulOneClass M] : M →* M where
   toFun := id
   map_one' := rfl
   map_mul' := λ _ _ => rfl
 
-theorem id_apply (M : Type u) [Monoid M] (x : M) : MonoidHom.id M x = x :=
+theorem id_apply (M : Type u) [MulOneClass M] (x : M) : MonoidHom.id M x = x :=
   rfl
 
 /-- Composition: `g ∘* f` is `g` after `f`. -/
@@ -129,7 +120,7 @@ theorem id_comp (f : M →* N) : MonoidHom.id N ∘* f = f :=
 theorem comp_id (f : M →* N) : f ∘* MonoidHom.id M = f :=
   rfl
 
-theorem comp_assoc {L : Type x} [Monoid L] (f : M →* N) (g : N →* P) (h : P →* L) :
+theorem comp_assoc {L : Type x} [MulOneClass L] (f : M →* N) (g : N →* P) (h : P →* L) :
     (h ∘* g) ∘* f = h ∘* (g ∘* f) :=
   rfl
 
@@ -175,6 +166,21 @@ theorem one_comp (f : M →* N) : (1 : N →* P).comp f = 1 :=
 
 theorem comp_one (f : N →* P) : f.comp (1 : M →* N) = 1 :=
   sorry
+
+end MulOneClass
+
+section Monoid
+
+variable {M : Type u} {N : Type v} [Monoid M] [Monoid N]
+
+protected theorem map_pow (f : M →* N) (a : M) (n : ℕ) : f (a ^ n) = f a ^ n := by
+  induction n with
+  | zero =>
+    rw [pow_zero, pow_zero]; exact MonoidHom.map_one f
+  | succ n ih =>
+    rw [pow_succ, pow_succ]
+    rw [MonoidHom.map_mul]
+    rw [ih]
 
 end Monoid
 

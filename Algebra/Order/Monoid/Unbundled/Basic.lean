@@ -11,10 +11,8 @@ import Core.Order.Monotone.Defs
 Mathlib: `Mathlib/Algebra/Order/Monoid/Unbundled/Basic.lean`.
 
 Strict, mixed and one-sided forms of `a * c ≤ b * d`; products against `1`; `min`/`max`;
-monotone families under `*`; `MulLECancellable`. Mathlib's `[IsMulCommutative α]` is
-`CommMagma` (or `CommMonoid` over `MulOneClass`) here. The additive copies wait for
-`to_additive`, except those of the first six lemmas, written out by hand; ℕ and ℤ get their
-instances here.
+monotone families under `*`; `MulLECancellable`. The additive copies wait for `to_additive`,
+except those of the first six lemmas, written out by hand; ℕ and ℤ get their instances here.
 
 Not here: the `IsBotOneClass` lemmas (`Left.one_lt_mul_of_right`, …) and `cmp_mul_left`,
 `cmp_mul_right` (no `cmp`). -/
@@ -839,16 +837,16 @@ protected theorem inj_right [Mul α] [PartialOrder α] {a b c : α} (ha : MulLEC
     a * b = a * c ↔ b = c :=
   sorry
 
-protected theorem injective_left [CommMagma α] [PartialOrder α] (ha : MulLECancellable a) :
-    Function.Injective (· * a) :=
+protected theorem injective_left [Mul α] [IsMulCommutative α] [PartialOrder α]
+    (ha : MulLECancellable a) : Function.Injective (· * a) :=
   sorry
 
-protected theorem isRightRegular [CommMagma α] [PartialOrder α] {a : α} (ha : MulLECancellable a) :
-    IsRightRegular a :=
+protected theorem isRightRegular [Mul α] [IsMulCommutative α] [PartialOrder α] {a : α}
+    (ha : MulLECancellable a) : IsRightRegular a :=
   sorry
 
-protected theorem inj_left [CommMagma α] [PartialOrder α] (hc : MulLECancellable c) :
-    a * c = b * c ↔ a = b :=
+protected theorem inj_left [Mul α] [IsMulCommutative α] [PartialOrder α]
+    (hc : MulLECancellable c) : a * c = b * c ↔ a = b :=
   sorry
 
 variable [LE α]
@@ -857,8 +855,8 @@ protected theorem mul_le_mul_iff_left [Mul α] [MulLeftMono α] (ha : MulLECance
     a * b ≤ a * c ↔ b ≤ c :=
   sorry
 
-protected theorem mul_le_mul_iff_right [CommMagma α] [MulLeftMono α] (ha : MulLECancellable a) :
-    b * a ≤ c * a ↔ b ≤ c :=
+protected theorem mul_le_mul_iff_right [Mul α] [IsMulCommutative α] [MulLeftMono α]
+    (ha : MulLECancellable a) : b * a ≤ c * a ↔ b ≤ c :=
   sorry
 
 protected theorem le_mul_iff_one_le_right [MulOneClass α] [MulLeftMono α]
@@ -869,12 +867,12 @@ protected theorem mul_le_iff_le_one_right [MulOneClass α] [MulLeftMono α]
     (ha : MulLECancellable a) : a * b ≤ a ↔ b ≤ 1 :=
   sorry
 
-protected theorem le_mul_iff_one_le_left [CommMonoid α] [MulLeftMono α] (ha : MulLECancellable a) :
-    a ≤ b * a ↔ 1 ≤ b :=
+protected theorem le_mul_iff_one_le_left [MulOneClass α] [IsMulCommutative α] [MulLeftMono α]
+    (ha : MulLECancellable a) : a ≤ b * a ↔ 1 ≤ b :=
   sorry
 
-protected theorem mul_le_iff_le_one_left [CommMonoid α] [MulLeftMono α] (ha : MulLECancellable a) :
-    b * a ≤ a ↔ b ≤ 1 :=
+protected theorem mul_le_iff_le_one_left [MulOneClass α] [IsMulCommutative α] [MulLeftMono α]
+    (ha : MulLECancellable a) : b * a ≤ a ↔ b ≤ 1 :=
   sorry
 
 theorem mul [Semigroup α] (ha : MulLECancellable a) (hb : MulLECancellable b) :

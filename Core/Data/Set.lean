@@ -9,7 +9,7 @@ A set of elements of `α` is a predicate on `α`, wrapped in a structure: `Set.o
 one, and the field `s.Mem` gets the predicate back. Being a structure (not `def Set := α → Prop`),
 `Set α` does not unfold to a function. -/
 
-universe u v
+universe u v w
 
 namespace My
 
@@ -221,9 +221,6 @@ def image (f : α → β) (s : Set α) : Set β :=
 def preimage (f : α → β) (t : Set β) : Set α :=
   {a | f a ∈ t}
 
-def range (f : α → β) : Set β :=
-  {b | ∃ a, f a = b}
-
 /-- `f '' s`: the image of `s` under `f` -/
 infixl:80 " '' " => image
 
@@ -242,20 +239,31 @@ theorem mem_image_of_mem (f : α → β) {x : α} {s : Set α} (h : x ∈ s) : f
 theorem mem_preimage {t : Set β} {a : α} : a ∈ f ⁻¹' t ↔ f a ∈ t :=
   Iff.rfl
 
+end Image
+
+/-! ### Ranges -/
+
+section Range
+
+variable {ι : Sort w} {β : Type v} {f : ι → β}
+
+def range (f : ι → β) : Set β :=
+  {b | ∃ a, f a = b}
+
 theorem mem_range {y : β} : y ∈ range f ↔ ∃ x, f x = y :=
   Iff.rfl
 
-theorem mem_range_self (x : α) : f x ∈ range f :=
+theorem mem_range_self (x : ι) : f x ∈ range f :=
   ⟨x, rfl⟩
 
 /-! ### Corestriction to the range -/
 
-def rangeFactorization (f : α → β) : α → range f := λ x => ⟨f x, ⟨x, rfl⟩⟩
+def rangeFactorization (f : ι → β) : ι → range f := λ x => ⟨f x, ⟨x, rfl⟩⟩
 
-theorem rangeFactorization_surjective (f : α → β) : Function.Surjective (rangeFactorization f) :=
+theorem rangeFactorization_surjective (f : ι → β) : Function.Surjective (rangeFactorization f) :=
   λ ⟨_, ⟨x, hx⟩⟩ => Exists.intro x <| Subtype.ext hx
 
-end Image
+end Range
 
 /-! ### Complements -/
 

@@ -10,7 +10,6 @@ Mathlib: `Mathlib/Order/Minimal.lean`.
 `Minimal P x`: `x` satisfies `P` and nothing strictly below it does. The definitions, with
 `Minimal.prop` and `Minimal.le_of_le`, are in `Core/Order/Max.lean`.
 
-Mathlib's `[LE α]` lemmas take `[Preorder α]` here, since `Minimal` is defined on preorders.
 Mathlib states each lemma once and gets the dual from `@[to_dual]`; here both are spelled out.
 
 Not here: `MinimalFor`, `OrderDual`, `Subtype` and `OrderEmbedding` lemmas, and the existence
@@ -22,9 +21,9 @@ namespace My
 
 open Set
 
-section Preorder
+section LE
 
-variable {α : Type u} [Preorder α] {P Q : α → Prop} {x y : α}
+variable {α : Type u} [LE α] {P Q : α → Prop} {x y : α}
 
 theorem minimal_false : ¬Minimal (λ _ => False) x :=
   sorry
@@ -97,6 +96,12 @@ theorem maximal_and_iff_right_of_imp (hPQ : ∀ ⦃x⦄, P x → Q x) :
 theorem maximal_and_iff_left_of_imp (hPQ : ∀ ⦃x⦄, P x → Q x) :
     Maximal (λ x => Q x ∧ P x) x ↔ Q x ∧ Maximal P x :=
   sorry
+
+end LE
+
+section Preorder
+
+variable {α : Type u} [Preorder α] {P Q : α → Prop} {x y : α}
 
 /-! ### Through `<` -/
 

@@ -10,13 +10,13 @@ The README only describes the libraries at directory level.
 | `Core/Logic/Function/Conjugate.lean` | `Function.Semiconj`, `Function.Commute`, `Function.Semiconj₂` | `Logic/Function/Conjugate` |
 | `Core/Logic/Equiv.lean` | bijections `α ≃ β`, permutations `Equiv.Perm α`; `Quot.congr`, `Quotient.congr`; `symm`/`trans` lemmas, `arrowCongr`, `conj`, `equivCongr`, `permCongr` | `Logic/Equiv/Defs` |
 | `Core/Logic/Equiv/Set.lean` | `Equiv.image_eq_preimage_symm`: image under `e` = preimage under `e.symm`; `Equiv.image`, `setCongr`, `ofInjective` | `Logic/Equiv/Set` |
-| `Core/Logic/Relation.lean` | `ReflTransGen` (cases, `head_induction_on`), `EqvGen`, `Join`, `church_rosser` | `Logic/Relation` |
+| `Core/Logic/Relation.lean` | `ReflTransGen` (cases, `head_induction_on`), `EqvGen`, `Join` (`Std.Symm`, `Std.Refl` instances), `church_rosser` | `Logic/Relation` |
 | `Core/Logic/Pairwise.lean` | `Pairwise r`, `Set.Pairwise` | `Logic/Pairwise` |
 | `Core/Basic/Nontrivial/Defs.lean` | `Nontrivial α`: two distinct elements | `Basic/Nontrivial/Defs` |
 | `Core/Basic/Finite/Defs.lean` | `Finite α` (in bijection with some `Fin n`), `Infinite α`, `Set.Finite`, `Set.Infinite` | `Basic/Finite/Defs` |
 | `Core/Data/Fin/Pigeonhole.lean` | pigeonhole: `le_of_injective`, `le_of_surjective` | `Data/Fin/Pigeonhole` |
 | `Core/Data/Fin/Embedding.lean` | `Fin m ≃ Fin n` forces `m = n` | `Data/Fin/Embedding` |
-| `Core/Data/Set.lean` | `Set α`, `{x \| p x}`, `⊆` (= `≤`, a partial order), `{a}`, `univ`, `∅`, `∩ ∪ \`, `↥s`, `Set.Nonempty`, `f '' s`, `f ⁻¹' t`, `range f`, `rangeFactorization`, `sᶜ`; emptiness, `univ`, `∪`/`∩` algebra and distributivity | `Data/Set/{Defs,Basic,Operations}` |
+| `Core/Data/Set.lean` | `Set α`, `{x \| p x}`, `⊆` (= `≤`, a partial order), `{a}`, `univ`, `∅`, `∩ ∪ \`, `↥s`, `Set.Nonempty`, `f '' s`, `f ⁻¹' t`, `range f` (domain a `Sort`), `rangeFactorization`, `sᶜ`; emptiness, `univ`, `∪`/`∩` algebra and distributivity | `Data/Set/{Defs,Basic,Operations}` |
 | `Core/Basic/SetLike/Basic.lean` | `SetLike A B`: structures with an injective coercion to `Set B`; `ext'`, `mem_coe`; `≤` as inclusion (`IsMemLE`, `PartialOrder.ofSetLike`) | `Basic/SetLike/Basic` |
 | `Core/Basic/ExistsUnique.lean` | `∃! x, p x` and `∃! x ∈ s, p x` (core has no `∃!`) | `Basic/ExistsUnique` |
 | `Core/Data/Set/Image.lean` | lemmas on images, preimages and ranges, `image_subset_iff`, `Set.image_preimage` | `Data/Set/Image`, `Data/Set/Lattice/Image` |
@@ -40,9 +40,9 @@ The README only describes the libraries at directory level.
 | `Core/Order/BoundedOrder.lean` | `OrderTop`, `OrderBot`, `BoundedOrder`, `le_top`, `bot_le`, `inf_top_eq`, `sup_bot_eq`, …; `⊤` vs `IsTop`/`IsMax`/`<` | `Order/BoundedOrder/Basic`, `Order/BoundedOrder/Lattice` |
 | `Core/Order/Lattice.lean` | `SemilatticeSup`, `SemilatticeInf`, `Lattice`, `DistribLattice` | `Order/Defs/Lattice` |
 | `Core/Order/BooleanAlgebra/Defs.lean` | `GeneralizedBooleanAlgebra`, `BooleanAlgebra`: complements `xᶜ`, `isCompl_compl`, De Morgan | `Order/BooleanAlgebra/{Defs,Basic}`, `Order/Heyting/Basic` |
-| `Core/Order/BooleanAlgebra/Basic.lean` | `\` against `⊓`, `⊔`, `Disjoint`; complement lemmas (`compl_eq_iff_isCompl`, `compl_le_self`, …) | `Order/BooleanAlgebra/Basic` |
+| `Core/Order/BooleanAlgebra/Basic.lean` | `GeneralizedBooleanAlgebra.toOrderBot`; `\` against `⊓`, `⊔`, `Disjoint`; complement lemmas (`compl_eq_iff_isCompl`, `compl_le_self`, …) | `Order/BooleanAlgebra/Basic` |
 | `Core/Order/CompleteLattice/Defs.lean` | `CompleteLattice`; `isLUB_sSup`, `sSup_le_sSup` and duals | `Order/CompleteLattice/Defs` |
-| `Core/Order/Max.lean` | `IsMax`, `IsTop`, `NoMaxOrder`, `NoTopOrder` and duals; `Maximal`, `Minimal` | `Order/Max`, `Order/Defs/Unbundled` (`Maximal`, deferred) |
+| `Core/Order/Max.lean` | `IsMax`, `IsTop`, `NoMaxOrder`, `NoTopOrder` and duals; `Maximal`, `Minimal` (over `LE`) | `Order/Max`, `Order/Defs/Unbundled` (`Maximal`, deferred) |
 | `Core/Order/Minimal.lean` | lemmas on `Minimal`/`Maximal`: through `<`, uniqueness, `IsLeast`, `Icc`, sets by inclusion | `Order/Minimal` |
 | `Core/Order/Antichain.lean` | `IsAntichain r s`: pairwise unrelated; maximal elements form an antichain; `IsStrongAntichain` | `Order/Antichain` |
 | `Core/Order/Cover.lean` | lemmas on the covering relation `a ⋖ b` (Hasse edges), weak covering `a ⩿ b` | `Order/Cover` |
@@ -52,11 +52,11 @@ The README only describes the libraries at directory level.
 | `Core/Order/Bounds/Defs.lean` | `SupSet`, `InfSet`; `upperBounds`, `BddAbove`, `IsLeast`, `IsLUB`, `IsCofinal`, `IsCofinalFor` and duals | `Order/Bounds/{Defs,Basic}` |
 | `Core/Order/Bounds/Basic.lean` | bounds under inclusion, unions, intersections; on intervals, singletons, `∅`, `univ`; uniqueness of `IsLUB`; `IsLUB.exists_between` | `Order/Bounds/Basic` |
 | `Core/Order/Disjoint.lean` | `Disjoint a b`, `Codisjoint a b`, `disjoint_iff`, `codisjoint_iff`, `Disjoint.mono`, `disjoint_sup_left` and duals, `Disjoint.le_of_codisjoint`, `IsCompl` (uniqueness, `IsCompl.le_left_iff`, …), `ComplementedLattice` | `Order/Disjoint` |
-| `Core/Order/Setoid/Basic.lean` | `Setoid.ker f`, the first isomorphism theorem for sets; the order on setoids, `Setoid.comap` | `Order/Setoid/Basic` |
+| `Core/Order/Setoid/Basic.lean` | `Setoid.ker f`, the first isomorphism theorem for sets; the order on setoids, `Setoid.completeLattice`, `Setoid.comap` | `Order/Setoid/Basic` |
 | `Core/Order/Setoid/Partition.lean` | equivalence relations are partitions: `classes`, `mkClasses`, `IsPartition` | `Order/Setoid/Partition` |
 | `Core/SetTheory/Cardinal/Finite.lean` | `Nat.card α`: the number of elements, `0` if infinite; without `Cardinal` | `SetTheory/Cardinal/Finite` |
 | `Algebra/Regular/Defs.lean` | `IsLeftRegular`, `IsRightRegular`, `IsRegular` | `Algebra/Regular/Defs` |
-| `Algebra/Group/Semigroup.lean` | `Semigroup`, `CommMagma`, `CommSemigroup`, cancellation mixins, `IsMulCommutative`, `SemiconjBy` | `Algebra/Group/Semigroup` |
+| `Algebra/Group/Semigroup.lean` | `Semigroup`, `CommMagma`, `CommSemigroup`, cancellation mixins, `IsMulCommutative` (`is_comm` an instance), `SemiconjBy` | `Algebra/Group/Semigroup` |
 | `Algebra/Group/Monoid.lean` | `MulOneClass`, `Monoid`, `CommMonoid`, cancellative monoids | `Algebra/Group/Monoid` |
 | `Algebra/Order/Monoid/Unbundled/Defs.lean` | `CovariantClass`, `MulLeftMono`, `MulLeftReflectLE` and siblings, additive copies; covariance plumbing (`rel_iff_cov`, `Group.covconv`, `covariant_flip_iff`, …) | `Algebra/Order/Monoid/Unbundled/Defs` |
 | `Algebra/Order/Monoid/Unbundled/Basic.lean` | `mul_le_mul_right`, `mul_le_mul_iff_left` (with additive copies), `mul_le_mul'`, strict and mixed forms, products against `1`, `min`/`max`, `Monotone.mul'` and siblings, `MulLECancellable`; ℕ and ℤ instances | `Algebra/Order/Monoid/Unbundled/Basic` |
@@ -64,20 +64,20 @@ The README only describes the libraries at directory level.
 | `Algebra/Group/Defs.lean` | `Group`, `CommGroup`, `Group.toCancelMonoid`, finite cancellative monoids are groups | `Algebra/Group/Defs` |
 | `Algebra/Group/Quasigroup.lean` | `Quasigroup`, `Loop`; groups are the associative loops | not in Mathlib |
 | `Algebra/Group/MinimalAxioms.lean` | `Group.ofLeftAxioms`, `Group.ofRightAxioms` | `Algebra/Group/MinimalAxioms` |
-| `Algebra/Group/Basic.lean` | monoid rearrangements, then cancellation, inverses | `Algebra/Group/{Defs,Basic}` |
-| `Algebra/Group/Commute.lean` | `Commute a b` | `Algebra/Group/Commute/{Defs,Basic}` |
+| `Algebra/Group/Basic.lean` | `Semigroup.to_isAssociative`, commutative-semigroup rearrangements, monoid lemmas, `inv_unique`, then cancellation, inverses | `Algebra/Group/{Defs,Basic}` |
+| `Algebra/Group/Commute.lean` | `Commute a b` (`SemiconjBy a b b`) | `Algebra/Group/Commute/{Defs,Basic}` |
 | `Algebra/Group/Pow.lean` | `g ^ n` (Nat and Int); split pending | none; spread over `Group/Monoid`, `…/DivInvMonoid`, `…/Basic`, `…/Commute/Defs`, `…/Commute/Basic` |
-| `Algebra/Group/Hom.lean` | monoid homomorphisms `M →* N` (`map_inv`, `mk'` for groups), `copy`, `inverse`, the trivial hom `1`, cancelling surjections and injections | `Algebra/Group/Hom/Defs` |
+| `Algebra/Group/Hom.lean` | monoid homomorphisms `M →* N` over `MulOneClass` (`map_pow` for monoids; `map_inv`, `mk'` for groups), `copy`, `inverse`, the trivial hom `1`, cancelling surjections and injections | `Algebra/Group/Hom/Defs` |
 | `Algebra/Group/Equiv.lean` | isomorphisms `G ≃* H`; moving `e`, `e.symm` across equations; `MonoidHom.toMulEquiv` from two inverse homs | `Algebra/Group/Equiv/Defs` |
-| `Algebra/Opposites.lean` | the type `αᵐᵒᵖ`, `op`, `unop`; `Subsingleton` | `Algebra/Opposites` |
-| `Algebra/Group/Opposite.lean` | the opposite group `Gᵐᵒᵖ`, `CommGroup`; powers, `SemiconjBy.op`, `Commute.op` | `Algebra/Group/Opposite`, `Algebra/Opposites` (the instances, deferred) |
+| `Algebra/Opposites.lean` | the type `αᵐᵒᵖ`, `op`, `unop`; `Nontrivial`, `Inhabited`, `Subsingleton`, `DecidableEq`; `1`, `*` (reversed), `⁻¹`, `op_mul`, `op_one`, `op_inv` | `Algebra/Opposites` |
+| `Algebra/Group/Opposite.lean` | the opposite group `Gᵐᵒᵖ`, `CommGroup`; powers, `SemiconjBy.op`, `Commute.op` | `Algebra/Group/Opposite` |
 | `Algebra/Notation/Bracket.lean` | the notation `⁅x, y⁆` | `Algebra/Notation/Bracket` |
 | `Algebra/Group/Units/Defs.lean` | units `Mˣ`, a group; `IsUnit`, `IsUnit.unit` | `Algebra/Group/Units/Defs` |
 | `Algebra/Group/Units/Equiv.lean` | translations `Equiv.mulLeft`/`mulRight`, `Group.mulLeft_bijective`; `toUnits`, `Units.mulLeft`/`mulRight` | `Algebra/Group/Units/Equiv` |
 | `Algebra/Group/End.lean` | the group `Perm α`, how translations compose, `MulAut G`, `MulAut.conj`; powers fixing points, `subtypePerm`, `MulAut.toPerm` | `Algebra/Group/End` |
-| `Algebra/Group/Conj.lean` | `IsConj`, `ConjClasses`, `conjugatesOf` | `Algebra/Group/Conj` |
+| `Algebra/Group/Conj.lean` | `IsConj`, `ConjClasses`, `conjugatesOf` (monoids); `isConj_iff`, `conj` (groups) | `Algebra/Group/Conj` |
 | `Algebra/Group/Pointwise/Set.lean` | products of sets `s * t`, `s⁻¹`, `1 = {1}`; emptiness, singletons, `∪`/`∩` | `Algebra/Group/Pointwise/Set/Basic` |
-| `Algebra/Group/Action.lean` | `MulAction`, `FaithfulSMul`, `toPerm`, `toPermHom`; `G` on itself, `Gᵐᵒᵖ` on `G`, `MulAut G` on `G`; `SMulCommClass`, `IsScalarTower` | `Algebra/Group/Action/{Defs,Basic,End,Faithful,Opposite}` |
+| `Algebra/Group/Action.lean` | `•` from `*` (`smul_eq_mul`, `Mul.toSMulMulOpposite`), `MulAction` over a monoid, `FaithfulSMul`, `toPerm`, `toPermHom`; a monoid on itself, `Gᵐᵒᵖ` on `G`, `MulAut G` on `G`; `SMulCommClass`, `IsScalarTower` | `Algebra/Group/Action/{Defs,Basic,End,Faithful,Opposite}` |
 | `Algebra/Group/Subgroup/` | `Subgroup`, `≤`, `⊥ ⊤ ⊓ ⊔`, `closure`, `Subgroup.gi`, the complete lattice, `ker`, `range`, `map`, `comap`, `subgroupOf`, `inclusion`, `eqLocus`, `ofInjective`, `zpowers`, `Normal`, `normalizer`, `normalClosure`, `H * N`, actions of subgroups | `Algebra/Group/Subgroup/` |
 | `Algebra/GroupTheory/Subgroup/Center.lean` | `center G`; image and preimage under homs | `GroupTheory/Subgroup/Center` |
 | `Algebra/GroupTheory/Subgroup/Centralizer.lean` | `centralizer s`; antitone, `≤ normalizer` | `GroupTheory/Subgroup/Centralizer` |

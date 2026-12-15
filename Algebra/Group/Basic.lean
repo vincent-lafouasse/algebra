@@ -11,6 +11,34 @@ universe u
 
 namespace My
 
+section Semigroup
+
+variable {α : Type u} [Semigroup α]
+
+instance Semigroup.to_isAssociative : Std.Associative (α := α) (· * ·) :=
+  Std.Associative.mk mul_assoc
+
+end Semigroup
+
+section CommSemigroup
+
+variable {G : Type u} [CommSemigroup G]
+
+-- rearranging products
+theorem mul_left_comm (a b c : G) : a * (b * c) = b * (a * c) := by ac_rfl
+
+theorem mul_right_comm (a b c : G) : a * b * c = a * c * b := by ac_rfl
+
+theorem mul_mul_mul_comm (a b c d : G) : a * b * (c * d) = a * c * (b * d) := by ac_rfl
+
+theorem mul_mul_mul_comm' (a b c d : G) : a * b * c * d = a * c * b * d := by ac_rfl
+
+theorem mul_rotate (a b c : G) : a * b * c = b * c * a := by ac_rfl
+
+theorem mul_rotate' (a b c : G) : a * (b * c) = b * (c * a) := by ac_rfl
+
+end CommSemigroup
+
 /-! ### In any monoid
 
 These use only associativity and `1`, so they hold in every monoid: a ring under `*`, or
@@ -53,20 +81,11 @@ end Monoid
 
 section CommMonoid
 
-variable {M : Type u} [CommMonoid M]
+variable {M : Type u} [CommMonoid M] {x y z : M}
 
--- rearranging products (Mathlib: for any commutative semigroup)
-theorem mul_left_comm (a b c : M) : a * (b * c) = b * (a * c) := by ac_rfl
-
-theorem mul_right_comm (a b c : M) : a * b * c = a * c * b := by ac_rfl
-
-theorem mul_mul_mul_comm (a b c d : M) : a * b * (c * d) = a * c * (b * d) := by ac_rfl
-
-theorem mul_mul_mul_comm' (a b c d : M) : a * b * c * d = a * c * b * d := by ac_rfl
-
-theorem mul_rotate (a b c : M) : a * b * c = b * c * a := by ac_rfl
-
-theorem mul_rotate' (a b c : M) : a * (b * c) = b * (c * a) := by ac_rfl
+-- two inverses of `x` are equal
+theorem inv_unique (hy : x * y = 1) (hz : x * z = 1) : y = z :=
+  sorry
 
 end CommMonoid
 
@@ -261,10 +280,6 @@ theorem inv_inv (a : G) : a⁻¹⁻¹ = a := by
 
 -- `inv_inv` says exactly this; Mathlib then gets `inv_injective`, `inv_surjective`, … from it
 theorem inv_involutive : Function.Involutive (Inv.inv : G → G) := λ x => inv_inv x
-
--- two right inverses of `x` are equal (Mathlib: for commutative monoids, where one-sided is enough)
-theorem inv_unique {x y z : G} (hy : x * y = 1) (hz : x * z = 1) : y = z :=
-  mul_left_cancel (Eq.trans hy hz.symm)
 
 -- `a * b = 1` four ways: solve for `a` or for `b`, inverse on either side of the `=`
 theorem mul_eq_one_iff_eq_inv : a * b = 1 ↔ a = b⁻¹ := by

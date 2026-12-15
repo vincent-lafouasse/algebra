@@ -1,11 +1,12 @@
 import Core.Logic.Equiv
 import Core.Data.Quot
 import Core.Data.Set.Image
+import Core.Order.CompleteLattice.Defs
 
 /-! # The kernel of a function, and the first isomorphism theorem for sets
 
-Mathlib: `Mathlib/Order/Setoid/Basic.lean` (the kernel part, the order on setoids and
-`comap`; that file also makes `Setoid α` a complete lattice, not here).
+Mathlib: `Mathlib/Order/Setoid/Basic.lean` (the kernel part, the order on setoids, its complete
+lattice instance, and `comap`).
 
 `Setoid.ker f` relates `x` and `y` when `f x = f y`. Its classes are the fibers of `f`, so the
 quotient by it is "`α` with the points `f` can't tell apart glued together", and `f` becomes
@@ -167,6 +168,29 @@ Mathlib: an `LE` instance, then a `PartialOrder`, then a `CompleteLattice`. -/
 
 instance : PartialOrder (Setoid α) :=
   sorry
+
+-- the order is the `PartialOrder` above (Mathlib: built from `Min` and `InfSet` instances
+-- by `completeLatticeOfInf`, not here)
+instance completeLattice : CompleteLattice (Setoid α) where
+  toPartialOrder := inferInstance
+  max := sorry
+  le_sup_left := sorry
+  le_sup_right := sorry
+  sup_le := sorry
+  min := sorry
+  inf_le_left := sorry
+  inf_le_right := sorry
+  le_inf := sorry
+  sSup := sorry
+  sInf := sorry
+  top := sorry
+  le_top := sorry
+  bot := sorry
+  bot_le := sorry
+  le_sSup := sorry
+  sSup_le := sorry
+  sInf_le := sorry
+  le_sInf := sorry
 
 theorem le_def {r s : Setoid α} : r ≤ s ↔ ∀ {x y}, r x y → s x y :=
   sorry

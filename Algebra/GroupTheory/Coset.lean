@@ -305,7 +305,7 @@ theorem preimage_mk_one (N : Subgroup G) : mk ⁻¹' {(mk : G → G ⧸ N) 1} = 
 theorem mk_eq_one_iff {a : G} : (a : G ⧸ H) = ((1 : G) : G ⧸ H) ↔ a ∈ H :=
   sorry
 
--- (Mathlib: `a.out`, through `Quotient.out`)
+-- (Mathlib: `a.out`; `G ⧸ H` unfolds to core's `Quot`, and dot notation finds no root `Quot.out`)
 theorem out_eq' (a : G ⧸ H) : mk (Quotient.out a) = a :=
   sorry
 

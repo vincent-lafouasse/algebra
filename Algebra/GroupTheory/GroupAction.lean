@@ -110,15 +110,11 @@ def fixedBy (m : G) : Set α :=
 theorem mem_fixedBy {m : G} {a : α} : a ∈ fixedBy α m ↔ m • a = a :=
   sorry
 
-/-! ### Orbit–stabilizer
-
-The orbit is a set, so its type is the subtype `{b // b ∈ orbit G a}` (Mathlib writes
-`orbit G a`, coerced to a type). -/
+/-! ### Orbit–stabilizer -/
 
 variable (G)
 
-noncomputable def orbitEquivQuotientStabilizer (a : α) :
-    { b // b ∈ orbit G a } ≃ G ⧸ stabilizer G a :=
+noncomputable def orbitEquivQuotientStabilizer (a : α) : orbit G a ≃ G ⧸ stabilizer G a :=
   sorry
 
 end MulAction

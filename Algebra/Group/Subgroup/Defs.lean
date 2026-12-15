@@ -250,13 +250,10 @@ theorem Normal.mem_comm {H : Subgroup G} (nH : H.Normal) {a b : G} (h : a * b �
 theorem Normal.mem_comm_iff {H : Subgroup G} (nH : H.Normal) {a b : G} : a * b ∈ H ↔ b * a ∈ H :=
   Iff.intro (Normal.mem_comm nH) (Normal.mem_comm nH)
 
--- in a commutative group every subgroup is normal (Mathlib: for `[IsMulCommutative G]`)
-theorem normal_of_isMulCommutative {G : Type u} [CommGroup G] (H : Subgroup G) : H.Normal :=
-  {
-    conj_mem n hn g := by
-      rw [mul_comm]
-      rw [inv_mul_cancel_left]
-      exact hn }
+-- in a commutative group every subgroup is normal
+instance (priority := 100) normal_of_isMulCommutative {G : Type u} [Group G] [IsMulCommutative G]
+    (H : Subgroup G) : H.Normal :=
+  sorry
 
 /-! ### The normalizer
 
