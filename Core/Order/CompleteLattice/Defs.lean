@@ -31,7 +31,7 @@ section CompleteSemilatticeSup
 variable {α : Type u} [CompleteSemilatticeSup α] {s t : Set α} {a b : α}
 
 theorem isLUB_sSup (s : Set α) : IsLUB s (sSup s) :=
-  sorry
+  CompleteSemilatticeSup.isLUB_sSup s
 
 theorem le_sSup (h : a ∈ s) : a ≤ sSup s :=
   sorry
