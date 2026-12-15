@@ -99,22 +99,25 @@ theorem mul_inv : (a * ↑a⁻¹ : α) = 1 :=
   a.val_inv
 
 instance instMonoid : Monoid αˣ where
-  mul_assoc := λ ⟨aᵥ, aᵢ, haiv, havi⟩ ⟨bᵥ, bᵢ, hbiv, hbvi⟩ ⟨cᵥ, cᵢ, hciv, hcvi⟩ =>
-    sorry
-  one_mul := λ ⟨aᵥ, aᵢ, haiv, havi⟩ =>
-    sorry
-  mul_one := λ ⟨aᵥ, aᵢ, haiv, havi⟩ =>
-    sorry
+  mul_assoc a b c := by
+    apply Units.ext
+    simp only [val_mul]
+    exact mul_assoc a.val b.val c.val
+  one_mul x := by
+    apply Units.ext
+    rw [val_mul, val_one]
+    exact Monoid.one_mul x.val
+  mul_one x := by
+    apply Units.ext
+    rw [val_mul, val_one]
+    exact Monoid.mul_one x.val
 
 instance instGroup : Group αˣ where
-  inv_mul_cancel := λ ⟨aᵥ, aᵢ, haiv, havi⟩ =>
-    sorry
-  mul_inv_cancel := λ ⟨aᵥ, aᵢ, haiv, havi⟩ =>
-    sorry
+  inv_mul_cancel := λ ⟨aᵥ, aᵢ, haiv, havi⟩ => sorry
+  mul_inv_cancel := λ ⟨aᵥ, aᵢ, haiv, havi⟩ => sorry
 
 instance instCommGroupUnits {α : Type u} [CommMonoid α] : CommGroup αˣ where
-  mul_comm := λ ⟨aᵥ, aᵢ, haiv, havi⟩ ⟨bᵥ, bᵢ, hbiv, hbvi⟩ =>
-    sorry
+  mul_comm := λ ⟨aᵥ, aᵢ, haiv, havi⟩ ⟨bᵥ, bᵢ, hbiv, hbvi⟩ => sorry
 
 theorem mk_val (u : αˣ) (y : α) (h₁ : (u : α) * y = 1) (h₂ : y * u = 1) : mk (u : α) y h₁ h₂ = u :=
   sorry
