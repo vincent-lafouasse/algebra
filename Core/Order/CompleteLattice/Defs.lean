@@ -38,7 +38,8 @@ theorem isLUB_sSup (s : Set α) : IsLUB s (sSup s) :=
   CompleteSemilatticeSup.isLUB_sSup s
 
 theorem le_sSup (h : a ∈ s) : a ≤ sSup s :=
-  sorry
+  have ⟨hs, _⟩ := isLUB_sSup s
+  hs a h
 
 theorem sSup_le (h : ∀ b ∈ s, b ≤ a) : sSup s ≤ a :=
   sorry
