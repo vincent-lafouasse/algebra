@@ -50,6 +50,7 @@ theorem sSup_le (h : ∀ b ∈ s, b ≤ a) : sSup s ≤ a :=
   hs a h
 
 theorem isLUB_iff_sSup_eq : IsLUB s a ↔ sSup s = a := by
+  -- eh i'll finish this later, whenever
   apply Iff.intro
   case mp =>
     intro ⟨ha_up, ha_least⟩
