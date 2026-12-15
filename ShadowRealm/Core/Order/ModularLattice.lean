@@ -31,7 +31,8 @@ theorem sup_inf_le_assoc_of_le {x z : α} (y : α) : x ≤ z → (x ⊔ y) ⊓ z
 theorem sup_inf_assoc_of_le {x : α} (y : α) {z : α} (h : x ≤ z) : (x ⊔ y) ⊓ z = x ⊔ y ⊓ z :=
   sorry
 
--- the dual form (Mathlib has only the inequality)
+-- the dual of `sup_inf_le_assoc_of_le` (Mathlib also gets the dual equality
+-- `inf_sup_assoc_of_le` from `@[to_dual]`; not here)
 theorem inf_sup_le_assoc_of_le {x z : α} (y : α) : z ≤ x → x ⊓ (y ⊔ z) ≤ x ⊓ y ⊔ z :=
   sorry
 

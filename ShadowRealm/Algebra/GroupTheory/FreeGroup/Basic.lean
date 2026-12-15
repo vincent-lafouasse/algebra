@@ -12,8 +12,8 @@ The free group on `α` is words in the letters `x` and `x⁻¹` (`x : α`), wher
 
 `Red.Step` cancels one adjacent pair `(x, b) (x, !b)`; `Red` is any number of steps
 (`ReflTransGen`). Mathlib's `FreeGroup α` is `Quot Red.Step`: a quotient by a relation that is
-*not* an equivalence, so `Relation.EqvGen` and `Quot.eq` (`Core/Logic/Relation.lean`) describe
-when two words are equal in it.
+*not* an equivalence, so `Relation.EqvGen` (`Core/Logic/Relation.lean`) and `Quot.eqvGen_exact`
+(`Core/Data/Quot.lean`) describe when two words are equal in it.
 
 The universal property (`lift`): a map `α → G` into any group extends to exactly one hom
 `FreeGroup α →* G`.

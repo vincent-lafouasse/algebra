@@ -11,15 +11,14 @@ defaultTargets = [
 [leanOptions]
 linter.all = true
 linter.missingDocs = false
-# no "declaration uses `sorry`" warnings: `scripts/check.py` counts stubs from the axioms instead
+# no "declaration uses `sorry`" warnings: `scripts/check.py` counts the stubs instead
 warn.sorry = false
 
-# meta-Lean that imports nothing but Lean (`lemma`, `to_additive`, attributes). Tactics about
-# algebraic classes live with those classes (`Algebra/Tactic/`).
+# meta-Lean that imports nothing but Lean (`lemma`, later `to_additive`). Empty so far.
 [[lean_lib]]
 name = "Base"
 
-# foundations: logic, functions, bijections, sets, order. Imports nothing but core.
+# foundations: logic, functions, bijections, sets, order. Imports only `Base`.
 # Its own lib (and module prefix) so it can move to its own repo without renaming imports.
 [[lean_lib]]
 name = "Core"
@@ -37,7 +36,8 @@ name = "Exercises"
 [[lean_lib]]
 name = "Tools"
 
-# `lake exe detective`: the import graph of `Core` and `Algebra` (later: theorem dependencies)
+# `lake exe detective`: the import graph of `Base`, `Core` and `Algebra` (later: theorem
+# dependencies)
 [[lean_exe]]
 name = "detective"
 root = "Tools.Detective"

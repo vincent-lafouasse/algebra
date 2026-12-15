@@ -15,7 +15,8 @@ division fields are left out (`npow`, `zpow`, `div`): `^` is a plain definition,
 Rings will need the split: a ring's multiplication is a monoid, not a group. So every lemma
 that holds in any monoid is stated for `[Monoid M]`, and groups get it through
 `Group.toMonoid`. "No `⁻¹` in the statement" is not enough: cancellation
-(`mul_left_cancel`), `a * b = a ↔ b = 1`, and the uniqueness of inverses all fail in monoids.
+(`mul_left_cancel`), `a * b = a ↔ b = 1`, and the uniqueness of one-sided inverses all fail in
+monoids.
 In the monoid `ℕ → ℕ` under composition, a surjection has many right inverses.
 
 `mul_one` and `mul_inv_cancel` follow from the other three: `Group.ofLeftAxioms` and `Group.ofRightAxioms` (in

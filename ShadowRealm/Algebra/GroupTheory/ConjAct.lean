@@ -6,7 +6,7 @@ import Algebra.Group.Conj
 
 Mathlib: `Mathlib/GroupTheory/GroupAction/ConjAct.lean`.
 
-`G` acts on itself in two ways: left multiplication (`Group.toMulAction`) and conjugation,
+`G` acts on itself in two ways: left multiplication (`Monoid.toMulAction`) and conjugation,
 `g • h = g * h * g⁻¹`. One type can carry only one `•`, so conjugation goes through a copy of
 `G`: `ConjAct G`, the same group under another name. `toConjAct g` is `g` seen in the copy, and
 `toConjAct g • h = g * h * g⁻¹`.

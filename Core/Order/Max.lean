@@ -3,7 +3,7 @@ import Core.Basic.Nontrivial.Defs
 
 /-! # Maximal and minimal elements
 
-Mathlib: `Mathlib/Order/Max.lean` (`IsMax`, `IsTop`, …), `Mathlib/Order/Minimal.lean`
+Mathlib: `Mathlib/Order/Max.lean` (`IsMax`, `IsTop`, …), `Mathlib/Order/Defs/Unbundled.lean`
 (`Maximal`, `Minimal`).
 
 `IsMax a`: nothing is above `a` (Mathlib spells it `∀ ⦃b⦄, a ≤ b → b ≤ a`, without `<`).

@@ -61,7 +61,7 @@ theorem inf_bot (S : Subgroup G) : S ⊓ ⊥ = ⊥ :=
 
 variable {H K : Type} [Group H] [Group K]
 
--- the image of a commutative group is commutative: `obtain ⟨a, rfl⟩ := hx`, then `← map_mul`
+-- the image of a commutative group is commutative: `obtain ⟨a, rfl⟩ := hx`, then `← f.map_mul`
 theorem range_comm (f : G →* H) (hG : ∀ a b : G, a * b = b * a) {x y : H} (hx : x ∈ f.range)
     (hy : y ∈ f.range) : x * y = y * x :=
   sorry

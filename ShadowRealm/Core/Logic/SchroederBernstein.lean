@@ -5,9 +5,8 @@ import Core.Data.Set
 
 Mathlib: `Mathlib/SetTheory/Cardinal/SchroederBernstein.lean`.
 
-Injections both ways give a bijection. Mathlib states it for embeddings and proves it with a
-least fixed point on `Set α`; here it is stated for plain functions (Mathlib's exact statement
-takes `Function.Injective` hypotheses too). -/
+Injections both ways give a bijection. Mathlib states it for plain functions with
+`Function.Injective` hypotheses; `Function.Embedding.antisymm` is the version for embeddings. -/
 
 universe u v
 

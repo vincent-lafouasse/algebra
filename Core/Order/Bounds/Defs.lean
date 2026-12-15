@@ -9,10 +9,9 @@ Mathlib writes each definition once and gets the dual from `@[to_dual]`; here bo
 out.
 
 The `_def` lemmas are the interface (the definitions stay opaque). Some are not in Mathlib,
-where these definitions unfold by `Iff.rfl`: here, `mem_lowerBounds`, `bddBelow_def`,
-`isLeast_def`, `isGreatest_def`, `isLUB_def`, `isGLB_def`, and the `isCofinal`/`isCoinitial`
-ones. The lemmas are in `Core/Order/Bounds/Basic.lean`. Not here: `OrderSupSet`,
-`OrderInfSet`. -/
+where these definitions unfold by `Iff.rfl`: here, `isLeast_def`, `isGreatest_def`, `isLUB_def`,
+`isGLB_def`, and the `isCofinal`/`isCoinitial` ones. The lemmas are in
+`Core/Order/Bounds/Basic.lean`. Not here: `OrderSupSet`, `OrderInfSet`. -/
 
 universe u
 

@@ -7,7 +7,7 @@ Mathlib: [`Mathlib/Topology/Basic.lean`](https://github.com/leanprover-community
 Open sets are closed under finite unions as well as arbitrary ones; closed sets, through
 complements and De Morgan, under finite unions and arbitrary intersections `⋂₀`.
 `isOpen_compl_iff` and `isClosed_compl_iff` pass between the two. Indexed and finite versions
-(`isOpen_iUnion`, `Set.Finite.isOpen_sInter`) wait for indexed `⋃` and `Finset`.
+(`isOpen_iUnion`) wait for indexed `⋃`; `Set.Finite.isOpen_sInter` is not here yet.
 
 A topology is determined by its open sets (`TopologicalSpace.ext`). -/
 

@@ -10,7 +10,7 @@ Core Lean already has `Function.Injective`, `Function.Surjective`, `Function.Lef
 `Function.RightInverse g f` means `∀ y, f (g y) = y`: `g` is a right inverse *of `f`*.
 
 Not here: `Function.update`, `Function.extend`, `Injective2`, `IsPartialInv`, the `Pi`/`Prod`
-maps, Cantor's theorem (⇒ `Set`), and the lemmas that need `Nontrivial`. -/
+maps, Cantor's theorem, and the lemmas that need `Nontrivial`. -/
 
 universe u v w x
 

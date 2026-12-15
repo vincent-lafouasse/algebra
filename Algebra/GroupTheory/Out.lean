@@ -30,7 +30,7 @@ theorem mem_inn_iff {φ : MulAut G} : φ ∈ Inn G ↔ ∃ g : G, MulAut.conj g 
 theorem conj_mem_inn (g : G) : MulAut.conj g ∈ Inn G :=
   sorry
 
--- Mathlib states this for `MulAut.conj.range`
+-- (not in Mathlib)
 instance : (Inn G).Normal :=
   sorry
 

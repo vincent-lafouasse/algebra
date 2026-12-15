@@ -1,7 +1,7 @@
 import Algebra.Group.End
 import Algebra.Opposites
 
-/-! # The opposite group `Gᵐᵒᵖ`
+/-! # Group structure on the opposite `Gᵐᵒᵖ`
 
 Mathlib: `Mathlib/Algebra/Group/Opposite.lean`. The type, `op` and `unop`, the `Mul`, `One`,
 `Inv` instances and `op_mul`, `op_one`, `op_inv` are in `Algebra/Opposites`.
@@ -9,7 +9,7 @@ Mathlib: `Mathlib/Algebra/Group/Opposite.lean`. The type, `op` and `unop`, the `
 `Gᵐᵒᵖ` is a copy of `G` with the multiplication reversed: `op a * op b = op (b * a)`. It
 explains the reversed order in `Equiv.mulRight_mul`: right translation is a hom *out of
 `Gᵐᵒᵖ`*, and a right action of `G` is a left action of `Gᵐᵒᵖ`
-(`Algebra/GroupTheory/GroupAction.lean`).
+(`Algebra/Group/Action.lean`).
  -/
 
 universe u

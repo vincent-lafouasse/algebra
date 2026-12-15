@@ -8,7 +8,8 @@ Mathlib: `Mathlib/Order/BourbakiWitt.lean`.
 A chain-complete partial order: every nonempty chain has a supremum (`cSup`). On such an order,
 an inflationary map (`x ≤ f x`) has a fixed point, without the axiom of choice.
 
-Mathlib makes `NonemptyChain α` a `SetLike` with a `PartialOrder`; not here yet. -/
+Mathlib makes `NonemptyChain α` a `SetLike` with a `PartialOrder`; here it is a plain
+structure with a `carrier`. -/
 
 universe u
 

@@ -154,7 +154,7 @@ Mathlib: `Mathlib/Algebra/Group/End.lean`. The translations themselves are in
 `Algebra/Group/Units/Equiv.lean`.
 
 `a ↦ mulLeft a` is a hom `G → Perm G` (`mulLeft_mul`, `mulLeft_one`), and an injective one:
-that is Cayley's theorem (`Algebra/GroupTheory/GroupAction.lean`). Right translation reverses
+that is Cayley's theorem (`Algebra/GroupTheory/Perm/Subgroup.lean`). Right translation reverses
 the order: `mulRight (a * b) = mulRight b * mulRight a`. -/
 
 namespace Equiv

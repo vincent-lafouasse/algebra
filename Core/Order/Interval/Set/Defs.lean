@@ -83,7 +83,8 @@ theorem mem_Ioc {a b x : α} : x ∈ Ioc a b ↔ a < x ∧ x ≤ b :=
 theorem Ioc_def (a b : α) : {x | a < x ∧ x ≤ b} = Ioc a b :=
   sorry
 
--- the closed interval `[a, b]`: the diamond isomorphism (`ModularLattice.lean`) is between two
+-- the closed interval `[a, b]`: the diamond isomorphism (`Order/ModularLattice`) is between two
+-- of these
 def Icc (a b : α) : Set α :=
   sorry
 
