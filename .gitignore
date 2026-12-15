@@ -5,3 +5,4 @@ scripts/__pycache__/
 local*
 .DS_Store
 /deps/data.js
+/.claude/tag-audit/*.json
