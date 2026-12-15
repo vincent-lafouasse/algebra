@@ -56,16 +56,16 @@ theorem op_comp_unop : (op : α → αᵐᵒᵖ) ∘ unop = id :=
 theorem unop_comp_op : (unop : αᵐᵒᵖ → α) ∘ op = id :=
   rfl
 
+theorem op_surjective : Function.Surjective (op : α → αᵐᵒᵖ) :=
+  Function.LeftInverse.surjective op_unop
+
+theorem unop_surjective : Function.Surjective (unop : αᵐᵒᵖ → α) :=
+  Function.LeftInverse.surjective unop_op
+
 theorem op_bijective : Function.Bijective (op : α → αᵐᵒᵖ) :=
   sorry
 
 theorem unop_bijective : Function.Bijective (unop : αᵐᵒᵖ → α) :=
-  sorry
-
-theorem op_surjective : Function.Surjective (op : α → αᵐᵒᵖ) :=
-  sorry
-
-theorem unop_surjective : Function.Surjective (unop : αᵐᵒᵖ → α) :=
   sorry
 
 -- a statement about every element of `αᵐᵒᵖ` is one about every `op a`
