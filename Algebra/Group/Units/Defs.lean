@@ -123,7 +123,10 @@ instance instGroup : Group αˣ where
     exact Eq.symm val_one
 
 instance instCommGroupUnits {α : Type u} [CommMonoid α] : CommGroup αˣ where
-  mul_comm := λ ⟨aᵥ, aᵢ, haiv, havi⟩ ⟨bᵥ, bᵢ, hbiv, hbvi⟩ => sorry
+  mul_comm a b := by
+    apply Units.ext
+    simp only [val_mul]
+    exact mul_comm a.val b.val
 
 theorem mk_val (u : αˣ) (y : α) (h₁ : (u : α) * y = 1) (h₂ : y * u = 1) : mk (u : α) y h₁ h₂ = u :=
   sorry
