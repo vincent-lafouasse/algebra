@@ -96,7 +96,9 @@ instance instIsEmpty [IsEmpty α] : IsEmpty αᵐᵒᵖ :=
   let ⟨h⟩ := ‹IsEmpty α›
   IsEmpty.mk λ x => h (unop x)
 
-instance instDecidableEq [DecidableEq α] : DecidableEq αᵐᵒᵖ :=
+instance instDecidableEq [DecidableEq α] : DecidableEq αᵐᵒᵖ := by
+  intro x y
+  have dcd := ‹DecidableEq α› (unop x) (unop y)
   sorry
 
 instance instOne [One α] : One αᵐᵒᵖ where
