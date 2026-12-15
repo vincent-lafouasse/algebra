@@ -93,10 +93,10 @@ theorem inv_mk (x y : α) (h₁ h₂) : (mk x y h₁ h₂)⁻¹ = mk y x h₂ h�
   rfl
 
 theorem inv_mul : (↑a⁻¹ * a : α) = 1 :=
-  sorry
+  a.inv_val
 
 theorem mul_inv : (a * ↑a⁻¹ : α) = 1 :=
-  sorry
+  a.val_inv
 
 instance instMonoid : Monoid αˣ :=
   { mul_assoc := sorry, one_mul := sorry, mul_one := sorry }
