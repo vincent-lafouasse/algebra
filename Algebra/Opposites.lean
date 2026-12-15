@@ -97,8 +97,8 @@ instance instOne [One α] : One αᵐᵒᵖ where
   one := op (1 : α)
 
 -- the multiplication reversed
-instance instMul [Mul α] : Mul αᵐᵒᵖ :=
-  sorry
+instance instMul [Mul α] : Mul αᵐᵒᵖ where
+  mul x y := op (unop y * unop x)
 
 instance instInv [Inv α] : Inv αᵐᵒᵖ :=
   sorry
