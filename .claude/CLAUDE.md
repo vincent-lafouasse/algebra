@@ -69,6 +69,9 @@ before and after (no proved declaration lost or newly conditional unless intende
 - **Proof terms inside statements** that rely on Mathlib defeq are replaced by explicit
   hypotheses or interface lemmas, with a comment (`subtypePerm_mul`, `forall_zpowers`,
   `lift_unique`). Default-argument proofs become plain arguments (commented).
+- **Stub `def`s drop section variables** their type does not mention: with a `sorry` body,
+  `def orbitRel : Setoid α` loses `G` and its instances (`include` does not help). Spell the
+  binders out in the signature (`MulAction.orbitRel`).
 - **Universes:** files declare `universe u v …` explicitly; new type variables may need them.
 - `Decidable.*` lemmas whose instance is unused in the type need
   `set_option linter.extra.unusedDecidableInType false in`.
