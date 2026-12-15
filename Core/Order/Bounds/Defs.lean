@@ -43,18 +43,18 @@ theorem mem_lowerBounds : a ∈ lowerBounds s ↔ ∀ x ∈ s, a ≤ x :=
   Iff.rfl
 
 def BddAbove [LE α] (s : Set α) : Prop :=
-  sorry
+  (upperBounds s).Nonempty
 
 def BddBelow [LE α] (s : Set α) : Prop :=
-  sorry
+  (lowerBounds s).Nonempty
 
 -- (Mathlib: `Order/Bounds/Basic.lean`)
 theorem bddAbove_def : BddAbove s ↔ ∃ x, ∀ y ∈ s, y ≤ x :=
-  sorry
+  Iff.rfl
 
 -- (Mathlib: `Order/Bounds/Basic.lean`)
 theorem bddBelow_def : BddBelow s ↔ ∃ x, ∀ y ∈ s, x ≤ y :=
-  sorry
+  Iff.rfl
 
 -- `a` is in `s` and below everything in `s`
 def IsLeast [LE α] (s : Set α) (a : α) : Prop :=
