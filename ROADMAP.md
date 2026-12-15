@@ -42,7 +42,7 @@ for Euler (2), the class equation for Wedderburn (7), `Solvable` ○ and `A₅` 
 Done: `Set`, `Logic/Function`, `Logic/Equiv`, `Group/Semigroup`,
 `Group/Monoid`, `Group/Basic`, `Group/Commute`, `Group/Hom`, `Group/Equiv`, `MinimalAxioms`,
 `Subgroup/Defs`, `Subgroup/Ker`, `Coset`, `Set/Image`, `Data/Quot`, `Setoid/Basic`,
-`Subgroup/Map`, `Order/Lattice`, `Order/BoundedOrder`, `Algebra/Opposites`,
+`Subgroup/Map`, `Order/Defs/Lattice`, `Order/BoundedOrder`, `Algebra/Opposites`,
 `Order/Basic`, `SetLike/Basic`, `Group/Pow`, `Center`, `ExistsUnique`, `Logic/Equiv/Set`,
 `Group/Units/Equiv`.
 
@@ -505,12 +505,6 @@ path Mathlib does not give it is not. These wait until the target module is in s
   and the `_eq_` lemmas in `Data/Set/Basic`, which here comes first.
 - `Subgroup/Basic`: `MonoidHom.normal_ker` → `Subgroup/Ker`. Its proof goes through
   `normal_comap` (`Subgroup/Basic`); Mathlib's is direct.
-- `Order/Lattice`: its contents are Mathlib's `Order/Defs/Lattice` (every declaration with a
-  Mathlib counterpart); the file belongs at `Core/Order/Defs/Lattice.lean`.
-- `GroupTheory/Coset`: the translating-sets lemmas (`Set.image_mul_left`, `image_mul_right` and
-  primes, `preimage_mul_left_singleton`, `preimage_mul_right_singleton`) →
-  `Algebra/Group/Pointwise/Set`. Nothing blocks it; the proofs use `Equiv.mulLeft`/`mulRight`
-  (`Group/Units/Equiv`), which the target would import.
 - `Subgroup/Ker`: `Subgroup.map_top_of_surjective` → `Subgroup/Map`. Its proof goes through
   `MonoidHom.range_eq_map` (`Subgroup/Ker`); Mathlib's does not.
 

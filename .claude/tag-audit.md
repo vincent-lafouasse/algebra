@@ -31,7 +31,5 @@ python3 -I .claude/tag-audit/index.py && python3 -I .claude/tag-audit/scan.py \
 
 - False positives: `is` (`Core/Basic/SetLike/Basic`, `Core/Topology/Order`, a parse artefact)
   and `sInf_le_sInf` (`Core/Order/CompleteLattice/Defs`, a name collision).
-- `Core/Order/Lattice.lean`: all 79 hits; the file is Mathlib's `Order/Defs/Lattice` and is
-  recorded in ROADMAP's deferred translocations instead of tagged per declaration.
 - Not detected: declarations with no Mathlib name (layered instances, class-level departures
   such as `op_zpow` over `Group`); these were tagged by hand.

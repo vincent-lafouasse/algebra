@@ -40,7 +40,7 @@ The README only describes the libraries at directory level.
 | `Core/Order/GaloisConnection/Defs.lean` | `GaloisConnection l u`, `GaloisInsertion`, `GaloisCoinsertion`; uniqueness of adjoints, `⊤`/`⊥` | `Order/GaloisConnection/Defs` |
 | `Core/Order/Hom/Basic.lean` | order isomorphisms `α ≃o β` (`refl`, `symm`, `trans`), order homs `α →o β` (`id`, `comp`, pointwise order) | `Order/Hom/Basic` |
 | `Core/Order/BoundedOrder.lean` | `OrderTop`, `OrderBot`, `BoundedOrder`, `le_top`, `bot_le`, `inf_top_eq`, `sup_bot_eq`, …; `⊤` vs `IsTop`/`IsMax`/`<` | `Order/BoundedOrder/Basic`, `Order/BoundedOrder/Lattice` |
-| `Core/Order/Lattice.lean` | `SemilatticeSup`, `SemilatticeInf`, `Lattice`, `DistribLattice` | `Order/Defs/Lattice` |
+| `Core/Order/Defs/Lattice.lean` | `SemilatticeSup`, `SemilatticeInf`, `Lattice`, `DistribLattice` | `Order/Defs/Lattice` |
 | `Core/Order/BooleanAlgebra/Defs.lean` | `GeneralizedBooleanAlgebra`, `BooleanAlgebra`: complements `xᶜ`, `isCompl_compl`, De Morgan | `Order/BooleanAlgebra/{Defs,Basic}`, `Order/Heyting/Basic` |
 | `Core/Order/BooleanAlgebra/Basic.lean` | `GeneralizedBooleanAlgebra.toOrderBot`; `\` against `⊓`, `⊔`, `Disjoint`; complement lemmas (`compl_eq_iff_isCompl`, `compl_le_self`, …) | `Order/BooleanAlgebra/Basic` |
 | `Core/Order/CompleteLattice/Defs.lean` | `CompleteSemilatticeSup`/`Inf` (`isLUB_sSup`, `isGLB_sInf` as fields), `CompleteLattice`; `sSup_le_sSup` and duals | `Order/CompleteLattice/Defs` |
@@ -78,12 +78,12 @@ The README only describes the libraries at directory level.
 | `Algebra/Group/Units/Equiv.lean` | translations `Equiv.mulLeft`/`mulRight`, `Group.mulLeft_bijective`; `toUnits`, `Units.mulLeft`/`mulRight` | `Algebra/Group/Units/Equiv` |
 | `Algebra/Group/End.lean` | the group `Perm α`, how translations compose, `MulAut G`, `MulAut.conj`; powers fixing points, `subtypePerm`, `MulAut.toPerm` | `Algebra/Group/End` |
 | `Algebra/Group/Conj.lean` | `IsConj`, `ConjClasses`, `conjugatesOf` (monoids); `isConj_iff`, `conj` (groups) | `Algebra/Group/Conj` |
-| `Algebra/Group/Pointwise/Set.lean` | products of sets `s * t`, `s⁻¹`, `1 = {1}`; emptiness, singletons, `∪`/`∩`; `a • t` for any `SMul α β` | `Algebra/Group/Pointwise/Set/{Basic,Scalar}` |
+| `Algebra/Group/Pointwise/Set.lean` | products of sets `s * t`, `s⁻¹`, `1 = {1}`; emptiness, singletons, `∪`/`∩`; translating sets (`image_mul_left`, …); `a • t` for any `SMul α β` | `Algebra/Group/Pointwise/Set/{Basic,Scalar}` |
 | `Algebra/Group/Action.lean` | `•` from `*` (`smul_eq_mul`, `Mul.toSMulMulOpposite`), `MulAction` over a monoid, `FaithfulSMul`, `toPerm`, `toPermHom`; a monoid on itself, `Gᵐᵒᵖ` on `G`, `MulAut G` on `G`; `SMulCommClass`, `IsScalarTower` | `Algebra/Group/Action/{Defs,Basic,End,Faithful,Opposite}` |
 | `Algebra/Group/Subgroup/` | `Subgroup`, `≤`, `⊥ ⊤ ⊓ ⊔`, `closure`, `Subgroup.gi`, the complete lattice, `ker`, `range`, `map`, `comap`, `subgroupOf`, `inclusion`, `eqLocus`, `ofInjective`, `zpowers`, `Normal`, `normalizer`, `normalClosure`, `H * N`, actions of subgroups | `Algebra/Group/Subgroup/` |
 | `Algebra/GroupTheory/Subgroup/Center.lean` | `center G`; image and preimage under homs | `GroupTheory/Subgroup/Center` |
 | `Algebra/GroupTheory/Subgroup/Centralizer.lean` | `centralizer s`; antitone, `≤ normalizer` | `GroupTheory/Subgroup/Centralizer` |
-| `Algebra/GroupTheory/Coset.lean` | `a • s` and `op a • s` read through `*`, translating sets, left and right cosets, normal iff they agree, `leftRel`, `G ⧸ H` as the set of left cosets (`QuotientGroup.mk`, `eq`, `induction_on`), `G ≃ (G ⧸ H) × H` | `GroupTheory/Coset/{Defs,Basic}`, `Algebra/Group/Pointwise/Set/Basic` |
+| `Algebra/GroupTheory/Coset.lean` | `a • s` and `op a • s` read through `*`, left and right cosets, normal iff they agree, `leftRel`, `G ⧸ H` as the set of left cosets (`QuotientGroup.mk`, `eq`, `induction_on`), `G ≃ (G ⧸ H) × H` | `GroupTheory/Coset/{Defs,Basic}` |
 | `Algebra/Exact/Basic.lean` | exact pairs `Function.MulExact`; `ker g = range f`; composites are `1` | `Algebra/Exact/Basic` |
 | `Algebra/Quotient.lean` | the notation `A ⧸ b` (`HasQuotient`) | `Algebra/Quotient` |
 | `Algebra/GroupTheory/QuotientGroup/` | `G ⧸ N` as a group (commutative for `G` commutative), `lift`, `map`, `congr`, `G ⧸ ⊥ ≃* G`, the three isomorphism theorems, the correspondence theorem | `GroupTheory/QuotientGroup/{Defs,Basic}` |
