@@ -92,7 +92,7 @@ The README only describes the libraries at directory level.
 | `Algebra/GroupTheory/Perm/Subgroup.lean` | Cayley's theorem, `Equiv.Perm.subgroupOfMulAction` | `GroupTheory/Perm/Subgroup` |
 | `Algebra/GroupTheory/Subgroup/Simple.lean` | `IsSimpleGroup` | `GroupTheory/Subgroup/Simple` |
 | `Core/Topology/Defs/Basic.lean` | `TopologicalSpace` by open sets; `IsClosed`, `interior`, `closure`, `frontier`, `Dense`, `IsLocallyClosed`, `coborder`, `Continuous`, open and closed maps; `IsOpen[t]`-style notation | `Topology/Defs/Basic` |
-| `Core/Topology/Basic.lean` | open sets under finite unions, closed sets under finite unions and `⋂₀`; `isOpen_compl_iff`; `TopologicalSpace.ext`; sets `{x \| p x}`, `IsLocallyClosed` | `Topology/Basic` |
+| `Core/Topology/Basic.lean` | open sets under finite unions and finite `⋂₀`, closed sets under finite unions, finite `⋃₀` and `⋂₀`; `isOpen_compl_iff`; `TopologicalSpace.ext`; sets `{x \| p x}`, `IsLocallyClosed` | `Topology/Basic` |
 | `Core/Topology/Closure.lean` | `interior`, `closure`: interface, monotonicity, idempotence, complements, `mem_closure_iff`; `Dense` | `Topology/Closure` |
 | `Core/Topology/Continuous.lean` | `continuous_def`, `id`, composition, constants, closed-set form; against interior/closure, `DenseRange` | `Topology/Continuous` |
 | `Core/Topology/Order.lean` | complete lattice of topologies (finer is smaller), `generateFrom`, `DiscreteTopology` (`⊥`), `IndiscreteTopology` (`⊤`), `dense_discrete` | `Topology/Order` |
@@ -120,7 +120,7 @@ Unbuilt all-stub files, at the path they will take when brought back.
 | `Core/Order/Extension/Linear.lean` | Szpilrajn: every partial order extends to a linear order | `Order/Extension/Linear` |
 | `Core/Order/Concept.lean` | polars of a relation, formal concepts, their complete lattice | `Order/Concept` |
 | `Core/Order/Completion.lean` | Dedekind–MacNeille: `DedekindCut α`, `principal`, a complete lattice is its own completion | `Order/Completion` |
-| `Core/Order/BourbakiWitt.lean` | chain-complete partial orders; an inflationary map has a fixed point | `Order/BourbakiWitt` |
+| `Core/Order/BourbakiWitt.lean` | `NonemptyChain` (a `SetLike`), chain-complete partial orders; an inflationary map has a fixed point | `Order/BourbakiWitt` |
 | `Core/Order/OmegaCompletePartialOrder.lean` | chains `Nat →o α`, `OmegaCompletePartialOrder`, `ωScottContinuous` | `Order/OmegaCompletePartialOrder` |
 | `Core/Order/Kleene.lean` | Kleene's fixed-point theorem | `Order/FixedPoints` |
 | `Core/Order/IntervalOrder.lean` | interval orders, semiorders, Fishburn's theorem | not in Mathlib |

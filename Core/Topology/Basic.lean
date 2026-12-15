@@ -1,13 +1,15 @@
+import Core.Basic.Finite.Defs
 import Core.Topology.Defs.Basic
 
 /-! # Open and closed sets
 
 Mathlib: [`Mathlib/Topology/Basic.lean`](https://github.com/leanprover-community/mathlib4/blob/81afe3a0946c01d15986110352287a067ed4f2e4/Mathlib/Topology/Basic.lean).
 
-Open sets are closed under finite unions as well as arbitrary ones; closed sets under finite
-unions and arbitrary intersections `⋂₀`.
-`isOpen_compl_iff` and `isClosed_compl_iff` pass between the two. Indexed and finite versions
-(`isOpen_iUnion`) wait for indexed `⋃`; `Set.Finite.isOpen_sInter` is not here yet.
+Open sets are closed under arbitrary unions and finite intersections
+(`Set.Finite.isOpen_sInter`); closed sets under finite unions (`Set.Finite.isClosed_sUnion`)
+and arbitrary intersections `⋂₀`.
+`isOpen_compl_iff` and `isClosed_compl_iff` pass between the two. Indexed versions
+(`isOpen_iUnion`, `Set.Finite.isOpen_biInter`) wait for indexed `⋃`.
 
 A topology is determined by its open sets (`TopologicalSpace.ext`). -/
 
@@ -35,6 +37,10 @@ theorem IsOpen.union (h₁ : IsOpen s₁) (h₂ : IsOpen s₂) : IsOpen (s₁ �
 theorem isOpen_empty : IsOpen (∅ : Set X) :=
   sorry
 
+theorem Set.Finite.isOpen_sInter {s : Set (Set X)} (hs : s.Finite) (h : ∀ t ∈ s, IsOpen t) :
+    IsOpen (⋂₀ s) :=
+  sorry
+
 theorem isOpen_compl_iff : IsOpen sᶜ ↔ IsClosed s :=
   sorry
 
@@ -48,6 +54,10 @@ theorem IsClosed.union (h₁ : IsClosed s₁) (h₂ : IsClosed s₂) : IsClosed 
   sorry
 
 theorem isClosed_sInter {s : Set (Set X)} (h : ∀ t ∈ s, IsClosed t) : IsClosed (⋂₀ s) :=
+  sorry
+
+theorem Set.Finite.isClosed_sUnion {s : Set (Set X)} (hs : s.Finite) (h : ∀ t ∈ s, IsClosed t) :
+    IsClosed (⋃₀ s) :=
   sorry
 
 theorem isClosed_compl_iff : IsClosed sᶜ ↔ IsOpen s :=
