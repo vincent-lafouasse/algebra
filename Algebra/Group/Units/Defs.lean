@@ -76,8 +76,12 @@ instance : Mul αˣ where
         _ = aᵥ * (bᵥ * bᵢ) * aᵢ := by simp only [mul_assoc]
         _ = 1 := by rw [hbiv, mul_one, haiv]
 
-instance : One αˣ :=
-  sorry
+instance : One αˣ where
+  one :=
+    { val := 1
+      inv := 1
+      val_inv := one_mul 1
+      inv_val := one_mul 1 }
 
 theorem val_mul : (↑(a * b) : α) = a * b :=
   sorry
