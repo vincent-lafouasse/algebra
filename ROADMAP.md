@@ -346,7 +346,8 @@ and `Rat` stay the library's ℤ and ℚ; each construction ends in `≃` with c
 - **Placement** (settled; revisit if the scope widens past algebra): the type in
   `Core/Basic/Real/Basic`, its algebraic instances in `Algebra` (departure: Mathlib has both in
   `Basic/Real/Basic`). Core imports no `Algebra`, so the construction rests on concrete `Rat`
-  lemmas, not on `Field ℚ`.
+  lemmas, not on `Field ℚ`. If ℝ's basic properties need `Field`, ℝ moves to `Algebra`
+  (Mathlib's order), and the metric tower with it.
 
 The Tao repo builds its own ℝ; a link between the two is optional.
 
@@ -387,9 +388,10 @@ lattice of topologies and the discrete topology ○ (`Core/Topology/Order`), com
 `Core`: beyond it is the analysis library. Filters and limits: see Decisions pending. "Discrete subgroups of ℝⁿ are lattices" ⇒ ℝ's metric; crystallography
 avoids it with algebraic lattices (`Applications`).
 
-**Metric tower** (in `Core`, ⇒ ℝ): Mathlib builds it bottom-up, `TopologicalSpace` →
-`UniformSpace` → `MetricSpace` → `NormedAddCommGroup` → `NormedSpace` → `InnerProductSpace`
-(over `RCLike`). The norm forces ℝ (`√⟨x, x⟩`); the algebraic forms of the fast track do not.
+**Metric tower** (in `Core`, ⇒ ℝ; follows ℝ to `Algebra` if it moves): Mathlib builds it
+bottom-up, `TopologicalSpace` → `UniformSpace` → `MetricSpace` → `NormedAddCommGroup` →
+`NormedSpace` → `InnerProductSpace` (over `RCLike`). The norm forces ℝ (`√⟨x, x⟩`); the
+algebraic forms of the fast track do not.
 
 ---
 
@@ -521,7 +523,7 @@ path Mathlib does not give it is not. These wait until the target module is in s
 - **Library boundaries**: `Algebra` is anything algebra (Mathlib's `Algebra`, `GroupTheory`,
   later `RepresentationTheory`), `Core` is the rest: a definition by complement, and a
   translocation of whole Mathlib directories. Revisit when another root library (`Analysis`)
-  exists.
+  exists. The import chain itself is settled (`.claude/CLAUDE.md`).
 
 - **Filters and limits in `Core`**: limits as filters are order theory, not ε; `Algebra`'s scope
   line excludes limits. Decide with topology.

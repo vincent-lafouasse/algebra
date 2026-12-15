@@ -16,10 +16,13 @@ The library has two layers, on top of a meta-Lean library.
   It is empty so far.
 - **`Core`** holds what the algebra needs that is not algebra itself: functions and
   bijections, sets and images, quotients, and order theory up to complete lattices and
-  Boolean algebras. It imports only Lean's core, and `ℕ` and `ℤ` enter it as linear orders.
+  Boolean algebras. It imports only `Base` and Lean's core, and `ℕ` and `ℤ` enter it as
+  linear orders.
 - **`Algebra`** builds groups on top of `Core`. It runs from semigroups and monoids
   through subgroups, cosets, quotient groups and the isomorphism theorems, then on to
   group actions, conjugation and ordered monoids.
+
+Imports go one way, `Base → Core → Algebra`, then the applications.
 
 Next to these:
 
