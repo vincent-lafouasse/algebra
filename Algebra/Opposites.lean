@@ -89,7 +89,8 @@ instance instSubsingleton [Subsingleton α] : Subsingleton αᵐᵒᵖ :=
   Subsingleton.intro λ x y => unop_inj.mp (h (unop x) (unop y))
 
 instance instUnique [Unique α] : Unique αᵐᵒᵖ :=
-  sorry
+  let ⟨⟨dflt⟩, h⟩ := ‹Unique α›
+  Unique.mk ⟨op dflt⟩ λ x => unop_inj.mp (h (unop x))
 
 instance instIsEmpty [IsEmpty α] : IsEmpty αᵐᵒᵖ :=
   sorry
