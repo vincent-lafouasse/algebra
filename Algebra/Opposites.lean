@@ -93,7 +93,8 @@ instance instUnique [Unique α] : Unique αᵐᵒᵖ :=
   Unique.mk ⟨op dflt⟩ λ x => unop_inj.mp (h (unop x))
 
 instance instIsEmpty [IsEmpty α] : IsEmpty αᵐᵒᵖ :=
-  sorry
+  let ⟨h⟩ := ‹IsEmpty α›
+  IsEmpty.mk λ x => h (unop x)
 
 instance instDecidableEq [DecidableEq α] : DecidableEq αᵐᵒᵖ :=
   sorry
