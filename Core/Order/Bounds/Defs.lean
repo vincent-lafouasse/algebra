@@ -90,11 +90,17 @@ theorem isGLB_def : IsGLB s a ↔ IsGreatest (lowerBounds s) a :=
 
 -- every element of `s` lies below some element of `t`
 def IsCofinalFor [LE α] (s t : Set α) : Prop :=
-  sorry
+  ∀ x ∈ s, ∃ y ∈ t, x ≤ y
 
 -- every element of `s` lies above some element of `t`
 def IsCoinitialFor [LE α] (s t : Set α) : Prop :=
-  sorry
+  ∀ x ∈ s, ∃ y ∈ t, y ≤ x
+
+theorem isCofinalFor_def {t : Set α} : IsCofinalFor s t ↔ ∀ ⦃a⦄, a ∈ s → ∃ b ∈ t, a ≤ b :=
+  Iff.rfl
+
+theorem isCoinitialFor_def {t : Set α} : IsCoinitialFor s t ↔ ∀ ⦃a⦄, a ∈ s → ∃ b ∈ t, b ≤ a :=
+  Iff.rfl
 
 -- `s` reaches above every element
 def IsCofinal [LE α] (s : Set α) : Prop :=
@@ -102,12 +108,6 @@ def IsCofinal [LE α] (s : Set α) : Prop :=
 
 -- `s` reaches below every element
 def IsCoinitial [LE α] (s : Set α) : Prop :=
-  sorry
-
-theorem isCofinalFor_def {t : Set α} : IsCofinalFor s t ↔ ∀ ⦃a⦄, a ∈ s → ∃ b ∈ t, a ≤ b :=
-  sorry
-
-theorem isCoinitialFor_def {t : Set α} : IsCoinitialFor s t ↔ ∀ ⦃a⦄, a ∈ s → ∃ b ∈ t, b ≤ a :=
   sorry
 
 theorem isCofinal_def : IsCofinal s ↔ ∀ x, ∃ y ∈ s, x ≤ y :=
