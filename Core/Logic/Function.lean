@@ -269,8 +269,7 @@ theorem RightInverse.leftInverse (h : Function.RightInverse g f) : Function.Left
   sorry
 
 theorem LeftInverse.surjective {f : α → β} {g : β → α} (h : Function.LeftInverse f g) :
-    Function.Surjective f :=
-  sorry
+    Function.Surjective f := λ y => Exists.intro (g y) (h y)
 
 theorem RightInverse.injective {f : α → β} {g : β → α} (h : Function.RightInverse f g) :
     Function.Injective f :=
