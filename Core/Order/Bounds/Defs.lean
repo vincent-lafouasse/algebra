@@ -29,10 +29,10 @@ export InfSet (sInf)
 variable {α : Type u} [LE α] {s : Set α} {a : α}
 
 def upperBounds [LE α] (s : Set α) : Set α :=
-  {maj : α | ∀ x ∈ s, x ≤ maj}
+  {mj : α | ∀ x ∈ s, x ≤ mj}
 
 def lowerBounds [LE α] (s : Set α) : Set α :=
-  {min : α | ∀ x ∈ s, min ≤ x}
+  {mn : α | ∀ x ∈ s, mn ≤ x}
 
 -- (Mathlib: `Order/Bounds/Basic.lean`)
 theorem mem_upperBounds : a ∈ upperBounds s ↔ ∀ x ∈ s, x ≤ a :=
