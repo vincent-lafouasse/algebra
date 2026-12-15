@@ -98,14 +98,17 @@ theorem inv_mul : (↑a⁻¹ * a : α) = 1 :=
 theorem mul_inv : (a * ↑a⁻¹ : α) = 1 :=
   a.val_inv
 
-instance instMonoid : Monoid αˣ :=
-  { mul_assoc := sorry, one_mul := sorry, mul_one := sorry }
+instance instMonoid : Monoid αˣ where
+  mul_assoc a b c := sorry
+  one_mul x := sorry
+  mul_one x := sorry
 
-instance instGroup : Group αˣ :=
-  { inv_mul_cancel := sorry, mul_inv_cancel := sorry }
+instance instGroup : Group αˣ where
+  inv_mul_cancel x := sorry
+  mul_inv_cancel x := sorry
 
-instance instCommGroupUnits {α : Type u} [CommMonoid α] : CommGroup αˣ :=
-  { mul_comm := sorry }
+instance instCommGroupUnits {α : Type u} [CommMonoid α] : CommGroup αˣ where
+  mul_comm a b := sorry
 
 theorem mk_val (u : αˣ) (y : α) (h₁ : (u : α) * y = 1) (h₂ : y * u = 1) : mk (u : α) y h₁ h₂ = u :=
   sorry
