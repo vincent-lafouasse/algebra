@@ -51,8 +51,9 @@ before and after (no proved declaration lost or newly conditional unless intende
 ## Lean conventions and pitfalls
 
 - **Root twins and dot notation.** `My.Setoid`, `My.Quot`, … have root-namespace twins; dot
-  notation on them looks in the root namespace. Write `Setoid.comap f r`, `Quot.out q`,
-  `classes r`, with a comment (`a.out` on `G ⧸ H` finds no root `Quot.out`). Inside
+  notation on them looks in the root namespace. Write `Setoid.comap f r`, `classes r`, with a
+  comment, or add a root alias: `export My.Quot (out)` inside a root `namespace Quot` (end of
+  `Core/Data/Quot`) makes `q.out` work, also on `G ⧸ H`, without a new declaration. Inside
   `namespace X`, a short name may resolve to `X.name` (this made `MulAut.conj_apply_eq_conj` a
   tautology until written `My.conj`).
 - **Coercions are plain `CoeFun` instances**, unfolded at elaboration: `⇑e` *is* `e.toFun`.
