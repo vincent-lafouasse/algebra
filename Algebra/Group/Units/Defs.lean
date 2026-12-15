@@ -106,11 +106,11 @@ instance instMonoid : Monoid αˣ where
   one_mul x := by
     apply Units.ext
     rw [val_mul, val_one]
-    exact Monoid.one_mul x.val
+    exact one_mul x.val
   mul_one x := by
     apply Units.ext
     rw [val_mul, val_one]
-    exact Monoid.mul_one x.val
+    exact mul_one x.val
 
 instance instGroup : Group αˣ where
   inv_mul_cancel x := by
