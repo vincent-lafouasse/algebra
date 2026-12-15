@@ -63,10 +63,10 @@ theorem unop_surjective : Function.Surjective (unop : αᵐᵒᵖ → α) :=
   Function.LeftInverse.surjective unop_op
 
 theorem op_bijective : Function.Bijective (op : α → αᵐᵒᵖ) :=
-  sorry
+  ⟨op_injective, op_surjective⟩
 
 theorem unop_bijective : Function.Bijective (unop : αᵐᵒᵖ → α) :=
-  sorry
+  ⟨unop_injective, unop_surjective⟩
 
 -- a statement about every element of `αᵐᵒᵖ` is one about every `op a`
 theorem «forall» {p : αᵐᵒᵖ → Prop} : (∀ a, p a) ↔ ∀ a, p (op a) :=
