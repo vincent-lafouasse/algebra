@@ -100,8 +100,8 @@ instance instOne [One α] : One αᵐᵒᵖ where
 instance instMul [Mul α] : Mul αᵐᵒᵖ where
   mul x y := op (unop y * unop x)
 
-instance instInv [Inv α] : Inv αᵐᵒᵖ :=
-  sorry
+instance instInv [Inv α] : Inv αᵐᵒᵖ where
+  inv x := op (unop x)⁻¹
 
 theorem op_one [One α] : op (1 : α) = 1 :=
   sorry
