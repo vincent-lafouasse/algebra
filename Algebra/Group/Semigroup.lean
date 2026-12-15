@@ -108,8 +108,8 @@ theorem CommMagma.left_mul_eq_right_mul (G : Type u) [CommMagma G] (a : G) : (a 
   funext x
   rw [mul_comm]
 
-instance CommMagma.to_isCommutative {G : Type u} [CommMagma G] : IsMulCommutative G :=
-  sorry
+instance CommMagma.to_isCommutative {G : Type u} [CommMagma G] : IsMulCommutative G where
+  is_comm := { comm := mul_comm }
 
 -- in a commutative magma one side of regularity gives the other
 theorem isLeftRegular_iff_isRegular {G : Type u} [CommMagma G] {a : G} :
