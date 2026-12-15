@@ -16,6 +16,8 @@ commit, Mathlib fidelity, house style) is in the auto-loaded memory.
   ShadowRealm section.
 - `.claude/stub-survey.md` (+ `.claude/stub-survey/` tools): the Mathlib stub survey and the
   departure sweep: conventions, tools, logs, for rerunning.
+- `.claude/tag-audit.md` (+ `.claude/tag-audit/` tools): checks that each declaration names the
+  Mathlib file it lives in when that is another module (per-declaration tags, header citations).
 - `ShadowRealm/`: all-stub modules nothing imports, same paths as the main tree, not built.
 - `references.bib`, `local_ref/`: bibliography and local reference material.
 - Mathlib source cache: `~/.cache/mathlib4-src/Mathlib`.
