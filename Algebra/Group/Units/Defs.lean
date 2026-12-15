@@ -64,7 +64,12 @@ theorem val_inj {a b : αˣ} : (a : α) = b ↔ a = b := by
 instance : Mul αˣ where
   mul := λ ⟨aᵥ, aᵢ, ha, ha'⟩ ⟨bᵥ, bᵢ, hb, hb'⟩ => by
     apply Units.mk (aᵥ * bᵥ) (bᵢ * aᵢ)
-    case inv_val => sorry
+    case inv_val => calc
+      (bᵢ * aᵢ) * (aᵥ * bᵥ)
+      _ = bᵢ * (aᵢ * aᵥ) * bᵥ := by simp only [mul_assoc]
+      _ = bᵢ * 1 * bᵥ := by rw [ha']
+      _ = bᵢ * bᵥ := by rw [mul_one]
+      _ = 1 := hb'
     case val_inv => sorry
 
 instance : One αˣ :=
