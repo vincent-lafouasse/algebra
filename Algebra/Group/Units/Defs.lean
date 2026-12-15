@@ -37,8 +37,20 @@ instance instInv : Inv αˣ where
 theorem val_mk (a : α) (b h₁ h₂) : ↑(Units.mk a b h₁ h₂) = a :=
   rfl
 
-theorem val_injective : Function.Injective (val : αˣ → α) :=
-  sorry
+theorem inv_eq_of_val_eq (h : a.val = b.val) : a.inv = b.inv := calc
+    a.inv
+    _ = a.inv * 1 := MulOneClass.mul_one a.inv |> Eq.symm
+    _ = a.inv * (b.val * b.inv) := by rw [val_inv]
+    _ = a.inv * (a.val * b.inv) := by rw [h]
+    _ = (a.inv * a.val) * b.inv := by simp only [mul_assoc]
+    _ = 1 * b.inv := by rw [inv_val]
+    _ = b.inv := Monoid.one_mul b.inv
+
+theorem val_injective : Function.Injective (val : αˣ → α) := by
+  intro ⟨aᵥ, aᵢ, ha, ha'⟩ ⟨bᵥ, bᵢ, hb, hb'⟩ h_val
+  have h_inv : aᵢ = bᵢ := inv_eq_of_val_eq h_val
+  subst h_val h_inv
+  rfl
 
 theorem ext {u v : αˣ} (huv : u.val = v.val) : u = v :=
   sorry
