@@ -24,8 +24,8 @@ namespace Units
 
 variable {α : Type u} [Monoid α] {a b : αˣ}
 
-instance : CoeHead αˣ α :=
-  sorry
+instance : CoeHead αˣ α where
+  coe := Units.val
 
 instance instInv : Inv αˣ :=
   sorry
