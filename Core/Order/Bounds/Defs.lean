@@ -73,18 +73,18 @@ theorem isGreatest_def : IsGreatest s a ↔ a ∈ s ∧ a ∈ upperBounds s :=
 
 -- the least upper bound
 def IsLUB [LE α] (s : Set α) : α → Prop :=
-  sorry
+  IsLeast (upperBounds s)
 
 def IsGLB [LE α] (s : Set α) : α → Prop :=
-  sorry
+  IsGreatest (lowerBounds s)
 
 -- (not in Mathlib, where the definition unfolds)
 theorem isLUB_def : IsLUB s a ↔ IsLeast (upperBounds s) a :=
-  sorry
+  Iff.rfl
 
 -- (not in Mathlib, where the definition unfolds)
 theorem isGLB_def : IsGLB s a ↔ IsGreatest (lowerBounds s) a :=
-  sorry
+  Iff.rfl
 
 /-! ### Cofinal and coinitial sets -/
 
