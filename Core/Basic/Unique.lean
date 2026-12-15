@@ -117,8 +117,7 @@ theorem eq_const_of_subsingleton {β : Sort v} [Subsingleton α] (f : α → β)
     f = Function.const α (f a) :=
   sorry
 
-theorem eq_const_of_unique {β : Sort v} [Unique α] (f : α → β) :
-    f = Function.const α (f default) :=
+theorem eq_const_of_unique {β : Sort v} [Unique α] (f : α → β) : f = Function.const α (f default) :=
   sorry
 
 theorem heq_const_of_unique [Unique α] {β : α → Sort v} (f : ∀ a, β a) :
@@ -164,8 +163,7 @@ variable {ι : Sort u} {α : ι → Sort v}
 def uniqueElim [Unique ι] (x : α (default : ι)) (i : ι) : α i :=
   sorry
 
-theorem uniqueElim_default {_ : Unique ι} (x : α (default : ι)) :
-    uniqueElim x (default : ι) = x :=
+theorem uniqueElim_default {_ : Unique ι} (x : α (default : ι)) : uniqueElim x (default : ι) = x :=
   sorry
 
 theorem uniqueElim_const {β : Sort w} {_ : Unique ι} (x : β) (i : ι) :
