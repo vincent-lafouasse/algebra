@@ -6,7 +6,7 @@ Mathlib: `Mathlib/Algebra/Group/Equiv/Defs.lean`.
 
 An isomorphism is a bijection `G ≃ H` (with its inverse as data) that preserves `*`.
 Mathlib writes `structure MulEquiv extends G ≃ H, MulHom G H`; here it extends `G ≃ H` only.
-(Extending our `MonoidHom` would add a `map_one'` field, which follows from `map_mul'`: that
+(Extending `MonoidHom` would add a `map_one'` field, which follows from `map_mul'`: that
 is why Mathlib extends `MulHom`, the hom without it, which is not defined here.) -/
 
 universe u v w x

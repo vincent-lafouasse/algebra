@@ -22,7 +22,7 @@ checked and documented before the next.
   hierarchy, deprecated names, `to_dual` aliases (`LE.le.ge`, …).
 - Each batch: `lake build`, `python3 scripts/check.py`, update `.claude/files.md` rows; new files
   also get a `ROADMAP.md` row. Layout mismatches go to ROADMAP "Layout: deferred
-  translocations" (or are fixed when nothing blocks them, after asking).
+  translocations" (or are fixed when nothing blocks them).
 - Moving declarations: verbatim; afterwards compare non-`sorry` declaration bodies against
   HEAD (none gained; a proof lost to a realignment, e.g. lowering a class, is listed).
 

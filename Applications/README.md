@@ -17,7 +17,7 @@ The applications serve three purposes:
 2. **Showing objects.** Computing and displaying what the library defines, for example by
    `#eval`-ing a character table, the Cayley table of `D₄` or the conjugacy classes of `S₄`.
    This requires computable definitions (`DecidablePred`, `Finset`, no `Classical.choice`). That
-   decision gets made at the first such application.
+   is decided at the first such application.
 3. **Testing the library.** Using it on concrete objects shows whether it works, and shows up
    missing lemmas, awkward statements and instances that fail to fire.
 

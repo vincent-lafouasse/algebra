@@ -164,8 +164,8 @@ variable {G : Type u} [Group G]
 /-! #### Right multiplication, as a left action of `Gᵐᵒᵖ`
 
 (Mathlib: `Monoid.toOppositeMulAction` in `…/Action/Opposite.lean`.) `op a • b = b * a`. Through
-`MulAction.toPermHom Gᵐᵒᵖ G`, right translation becomes a hom, which is what
-`Equiv.mulRight_mul`'s reversed order was asking for. -/
+`MulAction.toPermHom Gᵐᵒᵖ G`, right translation becomes a hom; this accounts for the reversed
+order in `Equiv.mulRight_mul`. -/
 
 instance Monoid.toOppositeMulAction {α : Type u} [Monoid α] : MulAction αᵐᵒᵖ α :=
   sorry
