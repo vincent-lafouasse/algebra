@@ -70,10 +70,10 @@ theorem unop_bijective : Function.Bijective (unop : αᵐᵒᵖ → α) :=
 
 -- a statement about every element of `αᵐᵒᵖ` is one about every `op a`
 theorem «forall» {p : αᵐᵒᵖ → Prop} : (∀ a : αᵐᵒᵖ, p a) ↔ ∀ a : α, p (op a) :=
-  sorry
+  Iff.intro (λ h a => h (op a)) (λ h a => h (unop a))
 
 theorem «exists» {p : αᵐᵒᵖ → Prop} : (∃ a : αᵐᵒᵖ, p a) ↔ ∃ a : α, p (op a) :=
-  sorry
+  Iff.intro (λ ⟨a, ha⟩ => ⟨unop a, ha⟩) (λ ⟨a, ha⟩ => ⟨op a, ha⟩)
 
 instance instNontrivial [Nontrivial α] : Nontrivial αᵐᵒᵖ :=
   sorry
