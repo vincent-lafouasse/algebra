@@ -23,14 +23,14 @@ def Monotone (f : α → β) : Prop :=
 def Antitone (f : α → β) : Prop :=
   ∀ ⦃a b⦄, a ≤ b → f b ≤ f a
 
-def StrictMono (f : α → β) : Prop :=
+def StrictMono [Preorder α] [Preorder β] (f : α → β) : Prop :=
   sorry
 
 -- (not in Mathlib, where the definition unfolds)
 theorem strictMono_def {f : α → β} : StrictMono f ↔ ∀ ⦃a b⦄, a < b → f a < f b :=
   sorry
 
-def StrictAnti (f : α → β) : Prop :=
+def StrictAnti [Preorder α] [Preorder β] (f : α → β) : Prop :=
   sorry
 
 theorem strictAnti_def {f : α → β} : StrictAnti f ↔ ∀ ⦃a b⦄, a < b → f b < f a :=
@@ -41,16 +41,16 @@ theorem strictAnti_def {f : α → β} : StrictAnti f ↔ ∀ ⦃a b⦄, a < b �
 `MonotoneOn f s`: monotone for comparisons between points of `s` only. The `_def` lemmas are
 the interface (not in Mathlib, where the definitions unfold). -/
 
-def MonotoneOn (f : α → β) (s : Set α) : Prop :=
+def MonotoneOn [Preorder α] [Preorder β] (f : α → β) (s : Set α) : Prop :=
   sorry
 
-def AntitoneOn (f : α → β) (s : Set α) : Prop :=
+def AntitoneOn [Preorder α] [Preorder β] (f : α → β) (s : Set α) : Prop :=
   sorry
 
-def StrictMonoOn (f : α → β) (s : Set α) : Prop :=
+def StrictMonoOn [Preorder α] [Preorder β] (f : α → β) (s : Set α) : Prop :=
   sorry
 
-def StrictAntiOn (f : α → β) (s : Set α) : Prop :=
+def StrictAntiOn [Preorder α] [Preorder β] (f : α → β) (s : Set α) : Prop :=
   sorry
 
 theorem monotoneOn_def {f : α → β} {s : Set α} :

@@ -84,7 +84,7 @@ theorem orbitRel_apply {a b : α} : orbitRel G α a b ↔ a ∈ orbit G b :=
 
 variable (G)
 
-def stabilizer (a : α) : Subgroup G where
+def stabilizer [MulAction G α] (a : α) : Subgroup G where
   carrier := sorry
   mul_mem' := sorry
   one_mem' := sorry
@@ -105,7 +105,7 @@ theorem mem_fixedPoints {a : α} : a ∈ fixedPoints G α ↔ ∀ g : G, g • a
 
 variable (α) in
 -- the points that `m` fixes
-def fixedBy (m : G) : Set α :=
+def fixedBy [Group G] [MulAction G α] (m : G) : Set α :=
   sorry
 
 theorem mem_fixedBy {m : G} {a : α} : a ∈ fixedBy α m ↔ m • a = a :=

@@ -22,7 +22,7 @@ namespace Set
 
 variable {α : Type u} [Mul α] {s t s₁ s₂ t₁ t₂ : Set α} {a b : α}
 
-instance mul : Mul (Set α) :=
+instance mul [Mul α] : Mul (Set α) :=
   sorry
 
 theorem mem_mul : a ∈ s * t ↔ ∃ x ∈ s, ∃ y ∈ t, x * y = a :=
@@ -103,7 +103,7 @@ section Inv
 variable {α : Type u} [Inv α] {s t : Set α} {a : α}
 
 -- the inverses of the elements of `s`
-protected instance inv : Inv (Set α) :=
+protected instance inv [Inv α] : Inv (Set α) :=
   sorry
 
 theorem mem_inv : a ∈ s⁻¹ ↔ a⁻¹ ∈ s :=
@@ -189,7 +189,7 @@ section One
 variable {α : Type u} [One α] {s : Set α} {a : α}
 
 -- the singleton `{1}`
-protected instance one : One (Set α) :=
+protected instance one [One α] : One (Set α) :=
   sorry
 
 theorem mem_one : a ∈ (1 : Set α) ↔ a = 1 :=
@@ -217,7 +217,7 @@ section SMul
 variable {α : Type u} {β : Type v} [SMul α β] {t : Set β} {a : α} {b x : β}
 
 -- (Mathlib: a `protected def`, made a `scoped instance` in `Pointwise`)
-instance smulSet : SMul α (Set β) :=
+instance smulSet [SMul α β] : SMul α (Set β) :=
   sorry
 
 theorem image_smul : (λ x => a • x) '' t = a • t :=

@@ -49,7 +49,7 @@ section
 
 variable {α : Sort u} [Unique α]
 
-instance (priority := 100) : Inhabited α :=
+instance (priority := 100) [Unique α] : Inhabited α :=
   sorry
 
 theorem eq_default (a : α) : a = default :=

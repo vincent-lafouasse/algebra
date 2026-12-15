@@ -47,16 +47,16 @@ section LE
 
 variable [LE α]
 
-def IsMax (a : α) : Prop :=
+def IsMax [LE α] (a : α) : Prop :=
   sorry
 
-def IsMin (a : α) : Prop :=
+def IsMin [LE α] (a : α) : Prop :=
   sorry
 
-def IsTop (a : α) : Prop :=
+def IsTop [LE α] (a : α) : Prop :=
   sorry
 
-def IsBot (a : α) : Prop :=
+def IsBot [LE α] (a : α) : Prop :=
   sorry
 
 -- (not in Mathlib, where the definition unfolds)
@@ -71,11 +71,11 @@ theorem IsTop.isMax {a : α} (h : IsTop a) : IsMax a :=
   sorry
 
 -- (Mathlib: `Order/Defs/Unbundled.lean`)
-def Maximal (P : α → Prop) (x : α) : Prop :=
+def Maximal [LE α] (P : α → Prop) (x : α) : Prop :=
   sorry
 
 -- (Mathlib: `Order/Defs/Unbundled.lean`)
-def Minimal (P : α → Prop) (x : α) : Prop :=
+def Minimal [LE α] (P : α → Prop) (x : α) : Prop :=
   sorry
 
 -- (not in Mathlib, where the definition unfolds)

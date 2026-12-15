@@ -26,12 +26,12 @@ class InfSet (α : Type u) where
 
 export SupSet (sSup)
 export InfSet (sInf)
-variable {α : Type u} [Preorder α] {s : Set α} {a : α}
+variable {α : Type u} [LE α] {s : Set α} {a : α}
 
-def upperBounds (s : Set α) : Set α :=
+def upperBounds [LE α] (s : Set α) : Set α :=
   sorry
 
-def lowerBounds (s : Set α) : Set α :=
+def lowerBounds [LE α] (s : Set α) : Set α :=
   sorry
 
 -- (Mathlib: `Order/Bounds/Basic.lean`)
@@ -42,10 +42,10 @@ theorem mem_upperBounds : a ∈ upperBounds s ↔ ∀ x ∈ s, x ≤ a :=
 theorem mem_lowerBounds : a ∈ lowerBounds s ↔ ∀ x ∈ s, a ≤ x :=
   sorry
 
-def BddAbove (s : Set α) : Prop :=
+def BddAbove [LE α] (s : Set α) : Prop :=
   sorry
 
-def BddBelow (s : Set α) : Prop :=
+def BddBelow [LE α] (s : Set α) : Prop :=
   sorry
 
 -- (Mathlib: `Order/Bounds/Basic.lean`)
@@ -57,17 +57,17 @@ theorem bddBelow_def : BddBelow s ↔ ∃ x, ∀ y ∈ s, x ≤ y :=
   sorry
 
 -- `a` is in `s` and below everything in `s`
-def IsLeast (s : Set α) (a : α) : Prop :=
+def IsLeast [LE α] (s : Set α) (a : α) : Prop :=
   sorry
 
-def IsGreatest (s : Set α) (a : α) : Prop :=
+def IsGreatest [LE α] (s : Set α) (a : α) : Prop :=
   sorry
 
 -- the least upper bound
-def IsLUB (s : Set α) : α → Prop :=
+def IsLUB [LE α] (s : Set α) : α → Prop :=
   sorry
 
-def IsGLB (s : Set α) : α → Prop :=
+def IsGLB [LE α] (s : Set α) : α → Prop :=
   sorry
 
 -- (not in Mathlib, where the definition unfolds)
@@ -89,19 +89,19 @@ theorem isGLB_def : IsGLB s a ↔ IsGreatest (lowerBounds s) a :=
 /-! ### Cofinal and coinitial sets -/
 
 -- every element of `s` lies below some element of `t`
-def IsCofinalFor (s t : Set α) : Prop :=
+def IsCofinalFor [LE α] (s t : Set α) : Prop :=
   sorry
 
 -- every element of `s` lies above some element of `t`
-def IsCoinitialFor (s t : Set α) : Prop :=
+def IsCoinitialFor [LE α] (s t : Set α) : Prop :=
   sorry
 
 -- `s` reaches above every element
-def IsCofinal (s : Set α) : Prop :=
+def IsCofinal [LE α] (s : Set α) : Prop :=
   sorry
 
 -- `s` reaches below every element
-def IsCoinitial (s : Set α) : Prop :=
+def IsCoinitial [LE α] (s : Set α) : Prop :=
   sorry
 
 theorem isCofinalFor_def {t : Set α} : IsCofinalFor s t ↔ ∀ ⦃a⦄, a ∈ s → ∃ b ∈ t, a ≤ b :=

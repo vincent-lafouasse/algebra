@@ -129,7 +129,7 @@ namespace MulAction
 variable {G : Type u} {α : Type v} [Group G] [MulAction G α]
 
 /-- `g`, seen as a permutation of `α`. -/
-def toPerm (g : G) : Equiv.Perm α :=
+def toPerm [Group G] [MulAction G α] (g : G) : Equiv.Perm α :=
   sorry
 
 theorem toPerm_injective [FaithfulSMul G α] :
@@ -139,7 +139,7 @@ theorem toPerm_injective [FaithfulSMul G α] :
 variable (G α)
 
 /-- `toPerm` as a hom: `one_smul` and `mul_smul`, read as equations of permutations. -/
-def toPermHom : G →* Equiv.Perm α :=
+def toPermHom [MulAction G α] : G →* Equiv.Perm α :=
   sorry
 
 theorem coe_toPermHom : (MulAction.toPermHom G α : G → Equiv.Perm α) = MulAction.toPerm :=

@@ -20,7 +20,7 @@ namespace Set
 
 variable {α : Type u} [Preorder α]
 
-def Ioi (a : α) : Set α :=
+def Ioi [Preorder α] (a : α) : Set α :=
   sorry
 
 theorem mem_Ioi {a x : α} : x ∈ Ioi a ↔ a < x :=
@@ -29,7 +29,7 @@ theorem mem_Ioi {a x : α} : x ∈ Ioi a ↔ a < x :=
 theorem Ioi_def (a : α) : {x | a < x} = Ioi a :=
   sorry
 
-def Ici (a : α) : Set α :=
+def Ici [Preorder α] (a : α) : Set α :=
   sorry
 
 theorem mem_Ici {a x : α} : x ∈ Ici a ↔ a ≤ x :=
@@ -38,7 +38,7 @@ theorem mem_Ici {a x : α} : x ∈ Ici a ↔ a ≤ x :=
 theorem Ici_def (a : α) : {x | a ≤ x} = Ici a :=
   sorry
 
-def Iio (b : α) : Set α :=
+def Iio [Preorder α] (b : α) : Set α :=
   sorry
 
 theorem mem_Iio {b x : α} : x ∈ Iio b ↔ x < b :=
@@ -47,7 +47,7 @@ theorem mem_Iio {b x : α} : x ∈ Iio b ↔ x < b :=
 theorem Iio_def (a : α) : {x | x < a} = Iio a :=
   sorry
 
-def Iic (b : α) : Set α :=
+def Iic [Preorder α] (b : α) : Set α :=
   sorry
 
 theorem mem_Iic {b x : α} : x ∈ Iic b ↔ x ≤ b :=
@@ -56,7 +56,7 @@ theorem mem_Iic {b x : α} : x ∈ Iic b ↔ x ≤ b :=
 theorem Iic_def (b : α) : {x | x ≤ b} = Iic b :=
   sorry
 
-def Ioo (a b : α) : Set α :=
+def Ioo [Preorder α] (a b : α) : Set α :=
   sorry
 
 theorem mem_Ioo {a b x : α} : x ∈ Ioo a b ↔ a < x ∧ x < b :=
@@ -65,7 +65,7 @@ theorem mem_Ioo {a b x : α} : x ∈ Ioo a b ↔ a < x ∧ x < b :=
 theorem Ioo_def (a b : α) : {x | a < x ∧ x < b} = Ioo a b :=
   sorry
 
-def Ico (a b : α) : Set α :=
+def Ico [Preorder α] (a b : α) : Set α :=
   sorry
 
 theorem mem_Ico {a b x : α} : x ∈ Ico a b ↔ a ≤ x ∧ x < b :=
@@ -74,7 +74,7 @@ theorem mem_Ico {a b x : α} : x ∈ Ico a b ↔ a ≤ x ∧ x < b :=
 theorem Ico_def (a b : α) : {x | a ≤ x ∧ x < b} = Ico a b :=
   sorry
 
-def Ioc (a b : α) : Set α :=
+def Ioc [Preorder α] (a b : α) : Set α :=
   sorry
 
 theorem mem_Ioc {a b x : α} : x ∈ Ioc a b ↔ a < x ∧ x ≤ b :=
@@ -85,7 +85,7 @@ theorem Ioc_def (a b : α) : {x | a < x ∧ x ≤ b} = Ioc a b :=
 
 -- the closed interval `[a, b]`: the diamond isomorphism (`Order/ModularLattice`) is between two
 -- of these
-def Icc (a b : α) : Set α :=
+def Icc [Preorder α] (a b : α) : Set α :=
   sorry
 
 theorem mem_Icc {a b x : α} : x ∈ Icc a b ↔ a ≤ x ∧ x ≤ b :=
