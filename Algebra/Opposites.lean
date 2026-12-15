@@ -76,7 +76,9 @@ theorem «exists» {p : αᵐᵒᵖ → Prop} : (∃ a : αᵐᵒᵖ, p a) ↔ �
   Iff.intro (λ ⟨a, ha⟩ => ⟨unop a, ha⟩) (λ ⟨a, ha⟩ => ⟨op a, ha⟩)
 
 instance instNontrivial [Nontrivial α] : Nontrivial αᵐᵒᵖ :=
-  sorry
+  let ⟨x, y, he⟩ := ‹Nontrivial α›
+  have he' := λ h => he (op_inj.mp h)
+  ⟨op x, op y, he'⟩
 
 instance instInhabited [Inhabited α] : Inhabited αᵐᵒᵖ :=
   sorry
