@@ -70,14 +70,15 @@ theorem mem_orbit_trans {a b c : α} (hab : a ∈ orbit G b) (hbc : b ∈ orbit 
 variable (G α)
 
 -- `a ~ b` when `a ∈ orbit G b`
-def orbitRel : Setoid α where
+-- (binders spelled out: a `sorry` body uses no section variable, and `Setoid α` names only `α`)
+def orbitRel (G : Type u) (α : Type v) [Group G] [MulAction G α] : Setoid α where
   r a b := sorry
   iseqv := sorry
 
 variable {G α}
 
--- theorem orbitRel_apply {a b : α} : (orbitRel G α).r a b ↔ a ∈ orbit G b :=
--- sorry
+theorem orbitRel_apply {a b : α} : orbitRel G α a b ↔ a ∈ orbit G b :=
+  sorry
 
 /-! ### Stabilizers -/
 
