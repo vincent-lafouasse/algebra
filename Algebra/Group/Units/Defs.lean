@@ -38,7 +38,8 @@ theorem val_mk (a : α) (b h₁ h₂) : ↑(Units.mk a b h₁ h₂) = a :=
   rfl
 
 -- private lemma perhaps
-theorem inv_eq_of_val_eq (h : a.val = b.val) : a.inv = b.inv := calc
+theorem inv_eq_of_val_eq (h : a.val = b.val) : a.inv = b.inv :=
+  calc
     a.inv
     _ = a.inv * 1 := mul_one a.inv |> Eq.symm
     _ = a.inv * (b.val * b.inv) := by rw [val_inv]
@@ -64,14 +65,16 @@ theorem val_inj {a b : αˣ} : (a : α) = b ↔ a = b := by
 instance : Mul αˣ where
   mul := λ ⟨aᵥ, aᵢ, haiv, havi⟩ ⟨bᵥ, bᵢ, hbiv, hbvi⟩ => by
     apply Units.mk (aᵥ * bᵥ) (bᵢ * aᵢ)
-    case inv_val => calc
-      (bᵢ * aᵢ) * (aᵥ * bᵥ)
-      _ = bᵢ * (aᵢ * aᵥ) * bᵥ := by simp only [mul_assoc]
-      _ = 1 := by rw [havi, mul_one, hbvi]
-    case val_inv => calc
-      (aᵥ * bᵥ) * (bᵢ * aᵢ)
-      _ = aᵥ * (bᵥ * bᵢ) * aᵢ := by simp only [mul_assoc]
-      _ = 1 := by rw [hbiv, mul_one, haiv]
+    case inv_val =>
+      calc
+        (bᵢ * aᵢ) * (aᵥ * bᵥ)
+        _ = bᵢ * (aᵢ * aᵥ) * bᵥ := by simp only [mul_assoc]
+        _ = 1 := by rw [havi, mul_one, hbvi]
+    case val_inv =>
+      calc
+        (aᵥ * bᵥ) * (bᵢ * aᵢ)
+        _ = aᵥ * (bᵥ * bᵢ) * aᵢ := by simp only [mul_assoc]
+        _ = 1 := by rw [hbiv, mul_one, haiv]
 
 instance : One αˣ :=
   sorry
