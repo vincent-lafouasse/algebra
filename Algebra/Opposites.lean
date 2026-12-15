@@ -51,10 +51,10 @@ def opEquiv : α ≃ αᵐᵒᵖ where
   right_inv := op_unop
 
 theorem op_comp_unop : (op : α → αᵐᵒᵖ) ∘ unop = id :=
-  sorry
+  rfl
 
 theorem unop_comp_op : (unop : αᵐᵒᵖ → α) ∘ op = id :=
-  sorry
+  rfl
 
 theorem op_bijective : Function.Bijective (op : α → αᵐᵒᵖ) :=
   sorry
