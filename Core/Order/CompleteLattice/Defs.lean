@@ -86,7 +86,7 @@ section CompleteSemilatticeInf
 variable {α : Type u} {ι : Sort v} [CompleteSemilatticeInf α] {s t : Set α} {a b : α}
 
 theorem isGLB_sInf (s : Set α) : IsGLB s (sInf s) :=
-  sorry
+  CompleteSemilatticeInf.isGLB_sInf s
 
 theorem sInf_le (h : a ∈ s) : sInf s ≤ a :=
   sorry
