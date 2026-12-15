@@ -93,8 +93,8 @@ instance instIsEmpty [IsEmpty α] : IsEmpty αᵐᵒᵖ :=
 instance instDecidableEq [DecidableEq α] : DecidableEq αᵐᵒᵖ :=
   sorry
 
-instance instOne [One α] : One αᵐᵒᵖ :=
-  sorry
+instance instOne [One α] : One αᵐᵒᵖ where
+  one := op (1 : α)
 
 -- the multiplication reversed
 instance instMul [Mul α] : Mul αᵐᵒᵖ :=
