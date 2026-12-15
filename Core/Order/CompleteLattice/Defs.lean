@@ -89,10 +89,12 @@ theorem isGLB_sInf (s : Set α) : IsGLB s (sInf s) :=
   CompleteSemilatticeInf.isGLB_sInf s
 
 theorem sInf_le (h : a ∈ s) : sInf s ≤ a :=
-  sorry
+  have ⟨hs, _⟩ := isGLB_sInf s
+  hs a h
 
 theorem le_sInf (h : ∀ b ∈ s, a ≤ b) : a ≤ sInf s :=
-  sorry
+  have ⟨_, hs⟩ := isGLB_sInf s
+  hs a h
 
 theorem isGLB_iff_sInf_eq : IsGLB s a ↔ sInf s = a :=
   sorry
