@@ -34,11 +34,9 @@ theorem unop_op (x : α) : unop (op x) = x :=
 theorem op_unop (x : αᵐᵒᵖ) : op (unop x) = x :=
   rfl
 
-theorem op_injective : Function.Injective (op : α → αᵐᵒᵖ) :=
-  sorry
+theorem op_injective : Function.Injective (op : α → αᵐᵒᵖ) := λ _ _ he => congrArg unop he
 
-theorem unop_injective : Function.Injective (unop : αᵐᵒᵖ → α) :=
-  sorry
+theorem unop_injective : Function.Injective (unop : αᵐᵒᵖ → α) := λ _ _ he => congrArg op he
 
 theorem op_inj {x y : α} : op x = op y ↔ x = y :=
   sorry
