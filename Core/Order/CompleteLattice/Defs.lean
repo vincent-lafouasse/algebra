@@ -42,7 +42,12 @@ theorem le_sSup (h : a ∈ s) : a ≤ sSup s :=
   hs a h
 
 theorem sSup_le (h : ∀ b ∈ s, b ≤ a) : sSup s ≤ a :=
-  sorry
+  -- h says a is an upperBound of s; sSup s is definitionally the Least of those
+  -- specifically:
+  -- h : a ∈ upperBounds s
+  -- hs : ∀ u ∈ (upperBounds s), (sSup s) ≤ u
+  have ⟨_, hs⟩ := isLUB_sSup s
+  hs a h
 
 theorem isLUB_iff_sSup_eq : IsLUB s a ↔ sSup s = a :=
   sorry
