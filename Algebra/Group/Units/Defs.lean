@@ -48,7 +48,7 @@ theorem inv_eq_of_val_eq (h : a.val = b.val) : a.inv = b.inv := calc
     _ = b.inv := Monoid.one_mul b.inv
 
 theorem val_injective : Function.Injective (val : αˣ → α) := by
-  intro ⟨aᵥ, aᵢ, ha, ha'⟩ ⟨bᵥ, bᵢ, hb, hb'⟩ h_val
+  intro ⟨aᵥ, aᵢ, _, _⟩ ⟨bᵥ, bᵢ, _, _⟩ h_val
   have h_inv : aᵢ = bᵢ := inv_eq_of_val_eq h_val
   subst h_val h_inv
   rfl
