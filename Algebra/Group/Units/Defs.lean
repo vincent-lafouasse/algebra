@@ -27,11 +27,15 @@ variable {α : Type u} [Monoid α] {a b : αˣ}
 instance : CoeHead αˣ α where
   coe := Units.val
 
-instance instInv : Inv αˣ :=
-  sorry
+instance instInv : Inv αˣ where
+  inv u :=
+    { val := u.inv
+      inv := u.val
+      val_inv := u.inv_val
+      inv_val := u.val_inv }
 
 theorem val_mk (a : α) (b h₁ h₂) : ↑(Units.mk a b h₁ h₂) = a :=
-  sorry
+  rfl
 
 theorem val_injective : Function.Injective (val : αˣ → α) :=
   sorry
