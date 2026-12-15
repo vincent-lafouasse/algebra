@@ -49,8 +49,15 @@ theorem sSup_le (h : ∀ b ∈ s, b ≤ a) : sSup s ≤ a :=
   have ⟨_, hs⟩ := isLUB_sSup s
   hs a h
 
-theorem isLUB_iff_sSup_eq : IsLUB s a ↔ sSup s = a :=
-  sorry
+theorem isLUB_iff_sSup_eq : IsLUB s a ↔ sSup s = a := by
+  apply Iff.intro
+  case mp =>
+    intro ⟨ha_up, ha_least⟩
+    apply le_antisymm (sSup_le ha_up)
+    sorry
+  case mpr =>
+    intro h_isSup
+    sorry
 
 theorem sSup_mem_upperBounds : sSup s ∈ upperBounds s :=
   sorry
