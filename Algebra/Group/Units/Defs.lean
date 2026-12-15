@@ -62,14 +62,14 @@ theorem val_inj {a b : αˣ} : (a : α) = b ↔ a = b := by
   case mpr => exact λ he => congrArg Units.val he
 
 instance : Mul αˣ where
-  mul := λ ⟨aᵥ, aᵢ, ha, ha'⟩ ⟨bᵥ, bᵢ, hb, hb'⟩ => by
+  mul := λ ⟨aᵥ, aᵢ, haiv, havi⟩ ⟨bᵥ, bᵢ, hbiv, hbvi⟩ => by
     apply Units.mk (aᵥ * bᵥ) (bᵢ * aᵢ)
     case inv_val => calc
       (bᵢ * aᵢ) * (aᵥ * bᵥ)
       _ = bᵢ * (aᵢ * aᵥ) * bᵥ := by simp only [mul_assoc]
-      _ = bᵢ * 1 * bᵥ := by rw [ha']
+      _ = bᵢ * 1 * bᵥ := by rw [havi]
       _ = bᵢ * bᵥ := by rw [mul_one]
-      _ = 1 := hb'
+      _ = 1 := hbvi
     case val_inv => sorry
 
 instance : One αˣ :=
