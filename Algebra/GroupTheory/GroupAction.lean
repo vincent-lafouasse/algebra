@@ -97,18 +97,20 @@ theorem mem_stabilizer_iff {a : α} {g : G} : g ∈ stabilizer G a ↔ g • a =
 
 /-- The points that every element fixes (Mathlib: `MulAction.fixedPoints`). For conjugation
 these are the central elements (`ConjAct.fixedPoints_eq_center`). -/
-def fixedPoints (G : Type u) (α : Type v) [Group G] [MulAction G α] : Set α :=
+def fixedPoints (M : Type u) (α : Type v) [Monoid M] [MulAction M α] : Set α :=
   sorry
 
-theorem mem_fixedPoints {a : α} : a ∈ fixedPoints G α ↔ ∀ g : G, g • a = a :=
+theorem mem_fixedPoints {M : Type u} [Monoid M] [MulAction M α] {a : α} :
+    a ∈ fixedPoints M α ↔ ∀ m : M, m • a = a :=
   sorry
 
 variable (α) in
 -- the points that `m` fixes
-def fixedBy [Group G] [MulAction G α] (m : G) : Set α :=
+def fixedBy {M : Type u} [Monoid M] [MulAction M α] (m : M) : Set α :=
   sorry
 
-theorem mem_fixedBy {m : G} {a : α} : a ∈ fixedBy α m ↔ m • a = a :=
+theorem mem_fixedBy {M : Type u} [Monoid M] [MulAction M α] {m : M} {a : α} :
+    a ∈ fixedBy α m ↔ m • a = a :=
   sorry
 
 /-! ### Orbit–stabilizer -/
