@@ -122,10 +122,10 @@ theorem unop_inv [Inv α] (x : αᵐᵒᵖ) : unop x⁻¹ = (unop x)⁻¹ :=
   rfl
 
 theorem unop_eq_one_iff [One α] (a : αᵐᵒᵖ) : a.unop = 1 ↔ a = 1 :=
-  sorry
+  unop_inj
 
 theorem op_eq_one_iff [One α] (a : α) : op a = 1 ↔ a = 1 :=
-  sorry
+  op_inj
 
 end MulOpposite
 
