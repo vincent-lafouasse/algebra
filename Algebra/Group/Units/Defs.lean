@@ -113,8 +113,14 @@ instance instMonoid : Monoid αˣ where
     exact Monoid.mul_one x.val
 
 instance instGroup : Group αˣ where
-  inv_mul_cancel := λ ⟨aᵥ, aᵢ, haiv, havi⟩ => sorry
-  mul_inv_cancel := λ ⟨aᵥ, aᵢ, haiv, havi⟩ => sorry
+  inv_mul_cancel x := by
+    apply Units.ext
+    rw [val_mul, inv_mul]
+    exact Eq.symm val_one
+  mul_inv_cancel x := by
+    apply Units.ext
+    rw [val_mul, mul_inv]
+    exact Eq.symm val_one
 
 instance instCommGroupUnits {α : Type u} [CommMonoid α] : CommGroup αˣ where
   mul_comm := λ ⟨aᵥ, aᵢ, haiv, havi⟩ ⟨bᵥ, bᵢ, hbiv, hbvi⟩ => sorry
