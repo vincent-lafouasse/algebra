@@ -104,16 +104,16 @@ theorem isCoinitialFor_def {t : Set α} : IsCoinitialFor s t ↔ ∀ ⦃a⦄, a 
 
 -- `s` reaches above every element
 def IsCofinal [LE α] (s : Set α) : Prop :=
-  sorry
+  ∀ x, ∃ y ∈ s, x ≤ y
 
 -- `s` reaches below every element
 def IsCoinitial [LE α] (s : Set α) : Prop :=
-  sorry
+  ∀ x, ∃ y ∈ s, y ≤ x
 
 theorem isCofinal_def : IsCofinal s ↔ ∀ x, ∃ y ∈ s, x ≤ y :=
-  sorry
+  Iff.rfl
 
 theorem isCoinitial_def : IsCoinitial s ↔ ∀ x, ∃ y ∈ s, y ≤ x :=
-  sorry
+  Iff.rfl
 
 end My
