@@ -44,9 +44,11 @@ theorem op_inj {x y : α} : op x = op y ↔ x = y :=
 theorem unop_inj {x y : αᵐᵒᵖ} : unop x = unop y ↔ x = y :=
   Iff.intro (congrArg op) (congrArg unop)
 
-/-- `op`, as a bijection. -/
-def opEquiv : α ≃ αᵐᵒᵖ :=
-  sorry
+def opEquiv : α ≃ αᵐᵒᵖ where
+  toFun := op
+  invFun := unop
+  left_inv := unop_op
+  right_inv := op_unop
 
 theorem op_comp_unop : (op : α → αᵐᵒᵖ) ∘ unop = id :=
   sorry
