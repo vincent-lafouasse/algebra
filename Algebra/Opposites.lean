@@ -98,8 +98,10 @@ instance instIsEmpty [IsEmpty α] : IsEmpty αᵐᵒᵖ :=
 
 instance instDecidableEq [DecidableEq α] : DecidableEq αᵐᵒᵖ := by
   intro x y
-  have dcd := ‹DecidableEq α› (unop x) (unop y)
-  sorry
+  have ⟨b, r⟩ := ‹DecidableEq α› (unop x) (unop y)
+  apply Decidable.intro b
+  rw [unop_inj] at r
+  exact r
 
 instance instOne [One α] : One αᵐᵒᵖ where
   one := op (1 : α)
