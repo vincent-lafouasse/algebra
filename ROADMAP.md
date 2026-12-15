@@ -344,6 +344,10 @@ and `Rat` stay the library's ℤ and ℚ; each construction ends in `≃` with c
   `(ℚ>0, ·)` is free abelian on the primes; a subgroup of `(ℝ, +)` is cyclic or dense.
 - **Stage 2b, rings and fields** (⇒ 9): ℝ is a **complete** ordered field, and **any two complete
   ordered fields are isomorphic**; then ℂ, and the fundamental theorem of algebra (12).
+- **Placement** (settled; revisit if the scope widens past algebra): the type in
+  `Core/Basic/Real/Basic`, its algebraic instances in `Algebra` (departure: Mathlib has both in
+  `Basic/Real/Basic`). Core imports no `Algebra`, so the construction rests on concrete `Rat`
+  lemmas, not on `Field ℚ`.
 
 The Tao repo builds its own ℝ; a link between the two is optional.
 
@@ -528,8 +532,6 @@ path Mathlib does not give it is not. These wait until the target module is in s
 - **`npow`, `zpow`, `div` as fields** (Mathlib's forgetful inheritance), so that core's
   operations (`Nat.pow`, `Int.sub`, `Rat.div`) plug into `My` instances. Trigger: ℤ → ℚ → ℝ
   stage 2a. `div` goes last, after `to_additive`.
-- **Where ℚ and ℝ live**: in Core, with Algebra adding the instances (as core does for `Rat`), or
-  after the algebra (Mathlib). Settle before ℤ → ℚ → ℝ builds ℝ.
 - **Power laws from the universal property of ℕ and ℤ**: prove `pow_add` and `zpow_add` (powers
   form a hom), plus uniqueness (`MonoidHom.ext_mnat`, `ext_mint`); most other laws are then "two
   homs agree at 1". Mathlib: `powersHom`, `zpowersHom`. ⇒ `Multiplicative ℤ`
