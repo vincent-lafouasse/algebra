@@ -104,22 +104,22 @@ instance instInv [Inv α] : Inv αᵐᵒᵖ where
   inv x := op (unop x)⁻¹
 
 theorem op_one [One α] : op (1 : α) = 1 :=
-  sorry
+  rfl
 
 theorem unop_one [One α] : unop (1 : αᵐᵒᵖ) = 1 :=
-  sorry
+  rfl
 
 theorem op_mul [Mul α] (x y : α) : op (x * y) = op y * op x :=
-  sorry
+  rfl
 
 theorem unop_mul [Mul α] (x y : αᵐᵒᵖ) : unop (x * y) = unop y * unop x :=
-  sorry
+  rfl
 
 theorem op_inv [Inv α] (x : α) : op x⁻¹ = (op x)⁻¹ :=
-  sorry
+  rfl
 
 theorem unop_inv [Inv α] (x : αᵐᵒᵖ) : unop x⁻¹ = (unop x)⁻¹ :=
-  sorry
+  rfl
 
 theorem unop_eq_one_iff [One α] (a : αᵐᵒᵖ) : a.unop = 1 ↔ a = 1 :=
   sorry
