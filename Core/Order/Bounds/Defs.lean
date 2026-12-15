@@ -17,7 +17,7 @@ universe u
 
 namespace My
 
--- the operations of a complete lattice (Mathlib: here too)
+-- the operations of a complete lattice
 class SupSet (α : Type u) where
   sSup : Set α → α
 
