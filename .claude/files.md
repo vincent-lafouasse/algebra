@@ -23,7 +23,7 @@ The README only describes the libraries at directory level.
 | `Core/Basic/ExistsUnique.lean` | `∃! x, p x` and `∃! x ∈ s, p x` (core has no `∃!`) | `Basic/ExistsUnique` |
 | `Core/Data/Set/Image.lean` | lemmas on images, preimages and ranges, `image_subset_iff`, `Set.image_preimage` | `Data/Set/Image`, `Data/Set/Lattice/Image` |
 | `Core/Data/Set/Lattice.lean` | `Set α` as a complete lattice (`⊔ = ∪`, `⊤ = univ`, …) | `Data/Set/Basic`, `Data/Set/BooleanAlgebra` (layered here) |
-| `Core/Order/SetNotation.lean` | `sSup`, `sInf` on sets; `⋃₀`, `⋂₀` | `Order/SetNotation` |
+| `Core/Order/SetNotation.lean` | `iSup`/`iInf` (`⨆`, `⨅`); `sSup`, `sInf` on sets; `⋃₀`, `⋂₀`; `iUnion`/`iInter` (`⋃ i`, `⋂ i`) | `Order/SetNotation` |
 | `Core/Order/BooleanAlgebra/Set.lean` | `Set α` as a Boolean algebra; complement lemmas, De Morgan for sets | `Order/BooleanAlgebra/Set` |
 | `Core/Data/Set/Disjoint.lean` | `Set.disjoint_left`: disjoint sets share no element; `∪`/`∩` and `Disjoint` | `Data/Set/Disjoint` |
 | `Core/Data/Set/Function.lean` | `MapsTo`, `InjOn`, `SurjOn`, `BijOn`, `EqOn`, `InvOn`, `BijOn.equiv`; monotonicity, `∅`, `id` | `Data/Set/Function` |
@@ -43,7 +43,8 @@ The README only describes the libraries at directory level.
 | `Core/Order/Defs/Lattice.lean` | `SemilatticeSup`, `SemilatticeInf`, `Lattice`, `DistribLattice` | `Order/Defs/Lattice` |
 | `Core/Order/BooleanAlgebra/Defs.lean` | `GeneralizedBooleanAlgebra`, `BooleanAlgebra`: complements `xᶜ`, `isCompl_compl`, De Morgan | `Order/BooleanAlgebra/{Defs,Basic}`, `Order/Heyting/Basic` |
 | `Core/Order/BooleanAlgebra/Basic.lean` | `GeneralizedBooleanAlgebra.toOrderBot`; `\` against `⊓`, `⊔`, `Disjoint`; complement lemmas (`compl_eq_iff_isCompl`, `compl_le_self`, …) | `Order/BooleanAlgebra/Basic` |
-| `Core/Order/CompleteLattice/Defs.lean` | `CompleteSemilatticeSup`/`Inf` (`isLUB_sSup`, `isGLB_sInf` as fields), `CompleteLattice`; `sSup_le_sSup` and duals | `Order/CompleteLattice/Defs` |
+| `Core/Order/CompleteLattice/Defs.lean` | `CompleteSemilatticeSup`/`Inf` (`isLUB_sSup`, `isGLB_sInf` as fields), `CompleteLattice`; `sSup_le_sSup`, `le_iSup_iff` and duals | `Order/CompleteLattice/Defs` |
+| `Core/Order/CompleteLattice/Basic.lean` | indexed `⨆`/`⨅` in complete lattices: `le_iSup`, `iSup_le`, `iSup_mono`, `iSup_comm`, `iSup_sup_eq` and duals | `Order/CompleteLattice/Basic` |
 | `Core/Order/Max.lean` | `IsMax`, `IsTop`, `NoMaxOrder`, `NoTopOrder` and duals; `Maximal`, `Minimal` (over `LE`) | `Order/Max`, `Order/Defs/Unbundled` (`Maximal`, deferred) |
 | `Core/Order/Minimal.lean` | lemmas on `Minimal`/`Maximal`: through `<`, uniqueness, `IsLeast`, `Icc`, sets by inclusion | `Order/Minimal` |
 | `Core/Order/Antichain.lean` | `IsAntichain r s`: pairwise unrelated; maximal elements form an antichain; `IsStrongAntichain` | `Order/Antichain` |

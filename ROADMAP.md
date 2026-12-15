@@ -243,6 +243,7 @@ PartialOrder ─ Monotone ─ GaloisConnection ─┬─ GaloisInsertion ─ Sub
 
 - Done ✓: `PartialOrder`, `Lattice`, `BoundedOrder` (`OrderTop`, `OrderBot`), `Setoid/Basic`. The rest is ○.
 - `ClosureOperator` ⇒ `OrderHom`, `GaloisConnection`.
+- `CompleteLattice/Basic` ○ ⇒ `CompleteLattice`, `iSup`/`iInf` (`Order/SetNotation`): the indexed API.
 - `FixedPoints` ⇒ `CompleteLattice` (instance stubs), `OrderHom`, bounds.
   → `Core/Logic/SchroederBernstein` (Mathlib proves Schröder–Bernstein with `lfp`).
 - `Zorn` ⇒ bounds, `IsMax`, `Set.Pairwise`, `Classical.choice`. Needed later (hard) by: every vector
@@ -457,8 +458,9 @@ Mathlib statements skipped until what they are about exists here.
 - `Option` ⇒ `Equiv.optionCongr` and friends.
 - `Nat.iterate` (`f^[n]`) ⇒ `Function.Commute.iterate_*`, `Perm` powers as iterates.
 - `insert`, `{a, b}` on sets ⇒ the `Set.insert` and pair lemmas.
-- Indexed `⋃ i`, `⋂ i`, `⨆ i`, `⨅ i` (`Order/SetNotation`) ⇒ `Set.iUnion` lemmas, `isOpen_iUnion`,
-  the indexed `CompleteLattice` API (`le_iSup`, `iSup_le`, …), `Subgroup.iSup_eq_closure`.
+- Indexed `⋃ i`, `⋂ i`, `⨆ i`, `⨅ i` (stubbed in `Order/SetNotation`; no bounded binders) ⇒
+  `Set.iUnion` lemmas, `isOpen_iUnion`, the indexed `CompleteLattice` API (`le_iSup`,
+  `iSup_le`, …), `Subgroup.iSup_eq_closure`: ready to stub.
 - `Pi` and `Prod` orders ⇒ `r ≤ p` on relations (`Relation`, `Setoid` stubs state it as
   `∀ x y`), monotone families.
 - `Pi` instances (`1`, `*` on functions) ⇒ `MulExact.comp_eq_one` as `g.comp f = 1` (stated

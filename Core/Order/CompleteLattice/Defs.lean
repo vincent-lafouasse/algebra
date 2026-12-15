@@ -1,6 +1,7 @@
 import Core.Order.BoundedOrder
 import Core.Order.Bounds.Defs
 import Core.Data.Set
+import Core.Order.SetNotation
 
 /-! # Complete lattices
 
@@ -16,10 +17,10 @@ A complete semilattice has only one of the two: `sSup s` is a least upper bound 
 complete lattice has both, a lattice structure and `⊤`, `⊥`. Mathlib states each `sInf` lemma
 as the dual of an `sSup` one (`@[to_dual]`); here both are spelled out.
 
-Not here: `iSup`/`iInf` (ROADMAP, deferred stubs), the `OrderDual` instances, and
-`CompleteLinearOrder` with its `<` lemmas (`lt_sSup_iff`; ⇒ `BiheytingAlgebra`). -/
+Not here: the indexed API beyond `le_iSup_iff` (`CompleteLattice/Basic`), the `OrderDual`
+instances, and `CompleteLinearOrder` with its `<` lemmas (`lt_sSup_iff`; ⇒ `BiheytingAlgebra`). -/
 
-universe u
+universe u v
 
 namespace My
 
@@ -31,7 +32,7 @@ class CompleteSemilatticeInf (α : Type u) extends PartialOrder α, InfSet α wh
 
 section CompleteSemilatticeSup
 
-variable {α : Type u} [CompleteSemilatticeSup α] {s t : Set α} {a b : α}
+variable {α : Type u} {ι : Sort v} [CompleteSemilatticeSup α] {s t : Set α} {a b : α}
 
 theorem isLUB_sSup (s : Set α) : IsLUB s (sSup s) :=
   CompleteSemilatticeSup.isLUB_sSup s
@@ -61,11 +62,14 @@ theorem sSup_le_iff : sSup s ≤ a ↔ ∀ b ∈ s, b ≤ a :=
 theorem le_sSup_iff : a ≤ sSup s ↔ ∀ b ∈ upperBounds s, a ≤ b :=
   sorry
 
+theorem le_iSup_iff {s : ι → α} : a ≤ iSup s ↔ ∀ b, (∀ i, s i ≤ b) → a ≤ b :=
+  sorry
+
 end CompleteSemilatticeSup
 
 section CompleteSemilatticeInf
 
-variable {α : Type u} [CompleteSemilatticeInf α] {s t : Set α} {a b : α}
+variable {α : Type u} {ι : Sort v} [CompleteSemilatticeInf α] {s t : Set α} {a b : α}
 
 theorem isGLB_sInf (s : Set α) : IsGLB s (sInf s) :=
   sorry
@@ -92,6 +96,9 @@ theorem le_sInf_iff : a ≤ sInf s ↔ ∀ b ∈ s, a ≤ b :=
   flip Iff.intro le_sInf λ h _b hb => le_trans h (sInf_le hb)
 
 theorem sInf_le_iff : sInf s ≤ a ↔ ∀ b ∈ lowerBounds s, b ≤ a :=
+  sorry
+
+theorem iInf_le_iff {s : ι → α} : iInf s ≤ a ↔ ∀ b, (∀ i, b ≤ s i) → b ≤ a :=
   sorry
 
 end CompleteSemilatticeInf

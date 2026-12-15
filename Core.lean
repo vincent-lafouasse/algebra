@@ -22,6 +22,7 @@ import Core.Order.Interval.Set.Defs
 import Core.Order.Hom.Basic
 import Core.Order.Defs.Lattice
 import Core.Order.BoundedOrder
+import Core.Order.CompleteLattice.Basic
 import Core.Order.CompleteLattice.Defs
 import Core.Basic.Nontrivial.Defs
 import Core.Basic.IsEmpty.Defs
