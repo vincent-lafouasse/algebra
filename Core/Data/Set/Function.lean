@@ -27,37 +27,47 @@ namespace Set
 
 variable {α : Type u} {β : Type v} {γ : Type w}
 
+-- (Mathlib: `Data/Set/Operations.lean`)
 def MapsTo (f : α → β) (s : Set α) (t : Set β) : Prop :=
   ∀ ⦃x⦄, x ∈ s → f x ∈ t
 
+-- (Mathlib: `Data/Set/Operations.lean`)
 def InjOn (f : α → β) (s : Set α) : Prop :=
   ∀ ⦃a₁⦄, a₁ ∈ s → ∀ ⦃a₂⦄, a₂ ∈ s → f a₁ = f a₂ → a₁ = a₂
 
+-- (Mathlib: `Data/Set/Operations.lean`)
 def SurjOn (f : α → β) (s : Set α) (t : Set β) : Prop :=
   t ⊆ f '' s
 
+-- (Mathlib: `Data/Set/Operations.lean`)
 def BijOn (f : α → β) (s : Set α) (t : Set β) : Prop :=
   MapsTo f s t ∧ InjOn f s ∧ SurjOn f s t
 
+-- (Mathlib: `Data/Set/Operations.lean`)
 def EqOn (f₁ f₂ : α → β) (s : Set α) : Prop :=
   ∀ ⦃x⦄, x ∈ s → f₁ x = f₂ x
 
 -- `f'` undoes `f` on `s`
+-- (Mathlib: `Data/Set/Operations.lean`)
 def LeftInvOn (f' : β → α) (f : α → β) (s : Set α) : Prop :=
   ∀ ⦃x⦄, x ∈ s → f' (f x) = x
 
 -- `f'` is undone by `f` on `t`
+-- (Mathlib: `Data/Set/Operations.lean`)
 abbrev RightInvOn (f' : β → α) (f : α → β) (t : Set β) : Prop :=
   LeftInvOn f f' t
 
+-- (Mathlib: `Data/Set/Operations.lean`)
 def InvOn (g : β → α) (f : α → β) (s : Set α) (t : Set β) : Prop :=
   LeftInvOn g f s ∧ RightInvOn g f t
 
 /-! ### `MapsTo` -/
 
+-- (Mathlib: `Data/Set/Operations.lean`)
 theorem mapsTo_image (f : α → β) (s : Set α) : MapsTo f s (f '' s) :=
   sorry
 
+-- (Mathlib: `Data/Set/Operations.lean`)
 theorem mapsTo_preimage (f : α → β) (t : Set β) : MapsTo f (f ⁻¹' t) t :=
   sorry
 
@@ -70,10 +80,12 @@ theorem MapsTo.comp {g : β → γ} {f : α → β} {s : Set α} {t : Set β} {p
   sorry
 
 /-- `f`, seen as a function `↥s → ↥t`. -/
+-- (Mathlib: `Data/Set/Operations.lean`)
 def MapsTo.restrict (f : α → β) (s : Set α) (t : Set β) (h : MapsTo f s t) : s → t := λ x =>
   ⟨f x.val, h x.property⟩
 
 -- (Mathlib: `MapsTo.val_restrict_apply`)
+-- (Mathlib: `Data/Set/Restrict.lean`)
 theorem MapsTo.val_restrict_apply {f : α → β} {s : Set α} {t : Set β} (h : MapsTo f s t) (x : s) :
     (MapsTo.restrict f s t h x).val = f x.val :=
   sorry
@@ -126,6 +138,7 @@ theorem InvOn.bijOn {f : α → β} {f' : β → α} {s : Set α} {t : Set β} (
   sorry
 
 /-- A bijection between sets is a bijection between their types. -/
+-- (Mathlib: `Logic/Equiv/Set.lean`)
 noncomputable def BijOn.equiv (f : α → β) {s : Set α} {t : Set β} (h : BijOn f s t) : s ≃ t :=
   sorry
 

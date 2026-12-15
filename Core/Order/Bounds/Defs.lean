@@ -35,9 +35,11 @@ def upperBounds (s : Set α) : Set α :=
 def lowerBounds (s : Set α) : Set α :=
   sorry
 
+-- (Mathlib: `Order/Bounds/Basic.lean`)
 theorem mem_upperBounds : a ∈ upperBounds s ↔ ∀ x ∈ s, x ≤ a :=
   sorry
 
+-- (Mathlib: `Order/Bounds/Basic.lean`)
 theorem mem_lowerBounds : a ∈ lowerBounds s ↔ ∀ x ∈ s, a ≤ x :=
   sorry
 
@@ -47,9 +49,11 @@ def BddAbove (s : Set α) : Prop :=
 def BddBelow (s : Set α) : Prop :=
   sorry
 
+-- (Mathlib: `Order/Bounds/Basic.lean`)
 theorem bddAbove_def : BddAbove s ↔ ∃ x, ∀ y ∈ s, y ≤ x :=
   sorry
 
+-- (Mathlib: `Order/Bounds/Basic.lean`)
 theorem bddBelow_def : BddBelow s ↔ ∃ x, ∀ y ∈ s, x ≤ y :=
   sorry
 

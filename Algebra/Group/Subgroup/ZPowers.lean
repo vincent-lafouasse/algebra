@@ -47,11 +47,12 @@ theorem coe_zpowers (g : G) : (zpowers g : Set G) = Set.range (g ^ · : ℤ → 
 theorem npow_mem_zpowers (g : G) (k : ℕ) : g ^ k ∈ zpowers g :=
   sorry
 
--- Mathlib: `⟨x ^ m, m, rfl⟩`, where membership unfolds; as the next one
+-- Mathlib: `⟨x ^ m, m, rfl⟩`, where membership unfolds
 theorem forall_zpowers {x : G} {p : zpowers x → Prop} :
     (∀ g, p g) ↔ ∀ m : ℤ, p ⟨x ^ m, zpow_mem_zpowers x m⟩ :=
   sorry
 
+-- Mathlib: `⟨x ^ m, m, rfl⟩`, where membership unfolds
 theorem exists_zpowers {x : G} {p : zpowers x → Prop} :
     (∃ g, p g) ↔ ∃ m : ℤ, p ⟨x ^ m, zpow_mem_zpowers x m⟩ :=
   sorry

@@ -3,7 +3,8 @@ import Algebra.Group.Opposite
 /-! # Group actions
 
 Mathlib: `Mathlib/Algebra/Group/Action/Defs.lean` (`MulAction`, `smul_smul`, …), with
-`…/Action/Basic.lean`, `…/Action/End.lean`, `…/Action/Faithful.lean`, `…/Action/Opposite.lean`
+`Mathlib/Algebra/Group/Action/Basic.lean`, `Mathlib/Algebra/Group/Action/End.lean`,
+`Mathlib/Algebra/Group/Action/Faithful.lean`, `Mathlib/Algebra/Group/Action/Opposite.lean`
 flattened in.
 
 An action of `G` on a type `α` is an operation `g • a : α` (core's `SMul`) with

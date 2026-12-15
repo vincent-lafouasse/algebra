@@ -49,21 +49,26 @@ namespace Set
 
 variable {t : Set G} {a b : G}
 
+-- (Mathlib: `Algebra/Group/Pointwise/Set/Basic.lean`)
 theorem image_mul_left : (a * ·) '' t = (a⁻¹ * ·) ⁻¹' t :=
   Equiv.image_eq_preimage_symm (Equiv.mulLeft a) t
 
+-- (Mathlib: `Algebra/Group/Pointwise/Set/Basic.lean`)
 theorem image_mul_left' : (a⁻¹ * ·) '' t = (a * ·) ⁻¹' t := by
   rw [image_mul_left]
   rw [inv_inv]
 
+-- (Mathlib: `Algebra/Group/Pointwise/Set/Basic.lean`)
 theorem image_mul_right : (· * b) '' t = (· * b⁻¹) ⁻¹' t :=
   Equiv.image_eq_preimage_symm (Equiv.mulRight b) t
 
+-- (Mathlib: `Algebra/Group/Pointwise/Set/Basic.lean`)
 theorem image_mul_right' : (· * b⁻¹) '' t = (· * b) ⁻¹' t := by
   rw [image_mul_right]
   rw [inv_inv]
 
 -- the one `x` with `a * x = b`
+-- (Mathlib: `Algebra/Group/Pointwise/Set/Basic.lean`)
 theorem preimage_mul_left_singleton : (a * ·) ⁻¹' {b} = {a⁻¹ * b} := by
   apply Set.ext
   intro x
@@ -72,6 +77,7 @@ theorem preimage_mul_left_singleton : (a * ·) ⁻¹' {b} = {a⁻¹ * b} := by
   rw [mem_singleton_iff]
   rw [eq_inv_mul_iff_mul_eq]
 
+-- (Mathlib: `Algebra/Group/Pointwise/Set/Basic.lean`)
 theorem preimage_mul_right_singleton : (· * a) ⁻¹' {b} = {b * a⁻¹} := by
   apply Set.ext
   intro x

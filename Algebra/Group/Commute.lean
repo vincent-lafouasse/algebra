@@ -12,10 +12,12 @@ universe u v
 
 namespace My
 
+-- (Mathlib: `Algebra/Group/Semigroup.lean`)
 @[irreducible]
 def Commute {S : Type u} [Mul S] (a b : S) : Prop :=
   SemiconjBy a b b
 
+-- (Mathlib: `Algebra/Group/Semigroup.lean`)
 theorem commute_iff_eq {S : Type u} [Mul S] (a b : S) : Commute a b ↔ a * b = b * a := by
   unfold Commute
   rfl
@@ -26,6 +28,7 @@ section Mul
 
 variable {S : Type u} [Mul S] {a b : S}
 
+-- (Mathlib: `Algebra/Group/Semigroup.lean`)
 protected theorem eq (h : Commute a b) : a * b = b * a :=
   (commute_iff_eq a b).1 h
 

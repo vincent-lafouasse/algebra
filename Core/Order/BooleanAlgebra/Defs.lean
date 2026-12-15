@@ -38,20 +38,25 @@ variable {α : Type u} [BooleanAlgebra α] {x y : α}
 
 /-! ### The complement laws -/
 
+-- (Mathlib: `Order/Heyting/Basic.lean`)
 theorem inf_compl_eq_bot : x ⊓ xᶜ = ⊥ :=
   le_antisymm (BooleanAlgebra.inf_compl_le_bot x) bot_le
 
+-- (Mathlib: `Order/Heyting/Basic.lean`)
 theorem compl_inf_eq_bot : xᶜ ⊓ x = ⊥ := by
   rw [@inf_comm]
   exact inf_compl_eq_bot
 
+-- (Mathlib: `Order/BooleanAlgebra/Basic.lean`)
 theorem sup_compl_eq_top : x ⊔ xᶜ = ⊤ :=
   le_antisymm le_top (BooleanAlgebra.top_le_sup_compl x)
 
+-- (Mathlib: `Order/BooleanAlgebra/Basic.lean`)
 theorem compl_sup_eq_top : xᶜ ⊔ x = ⊤ := by
   rw [@sup_comm]
   exact sup_compl_eq_top
 
+-- (Mathlib: `Order/BooleanAlgebra/Basic.lean`)
 theorem sdiff_eq : x \ y = x ⊓ yᶜ :=
   BooleanAlgebra.sdiff_eq x y
 
@@ -64,9 +69,11 @@ and the codisjoint half is the co-Heyting `codisjoint_hnot_left`/`_right`, with 
 Boolean algebra. Once Heyting and co-Heyting algebras are in, these become instances of those
 lemmas. -/
 
+-- (Mathlib: `Order/Heyting/Basic.lean`)
 theorem disjoint_compl_left : Disjoint xᶜ x :=
   disjoint_iff.mpr compl_inf_eq_bot
 
+-- (Mathlib: `Order/Heyting/Basic.lean`)
 theorem disjoint_compl_right : Disjoint x xᶜ :=
   disjoint_comm.mp disjoint_compl_left
 
@@ -84,11 +91,13 @@ theorem isCompl_compl : IsCompl x xᶜ :=
 
 `Mathlib/Order/Heyting/Basic.lean` -/
 
+-- (Mathlib: `Order/Heyting/Basic.lean`)
 theorem le_compl_iff_disjoint_right {a b : α} : a ≤ bᶜ ↔ Disjoint a b := by
   apply Iff.intro
   · exact λ h => Disjoint.mono_left h disjoint_compl_left
   · exact λ hd => Disjoint.le_of_codisjoint hd codisjoint_compl_right
 
+-- (Mathlib: `Order/Heyting/Basic.lean`)
 theorem le_compl_iff_disjoint_left {a b : α} : a ≤ bᶜ ↔ Disjoint b a := by
   rw [disjoint_comm]
   exact le_compl_iff_disjoint_right
@@ -99,6 +108,7 @@ theorem codisjoint_iff_compl_le_right : Codisjoint x y ↔ xᶜ ≤ y := by
   · exact λ hd => Disjoint.le_of_codisjoint disjoint_compl_left hd
   · exact λ h => Codisjoint.mono_right h codisjoint_compl_right
 
+-- (Mathlib: `Order/BooleanAlgebra/Basic.lean`)
 theorem codisjoint_iff_compl_le_left : Codisjoint x y ↔ yᶜ ≤ x := by
   rw [codisjoint_comm]
   exact codisjoint_iff_compl_le_right
@@ -115,37 +125,45 @@ theorem IsCompl.compl_eq {a b : α} (h : IsCompl a b) : aᶜ = b := by
 theorem compl_unique {a b : α} (h₀ : a ⊓ b = ⊥) (h₁ : a ⊔ b = ⊤) : aᶜ = b :=
   IsCompl.compl_eq <| IsCompl.of_eq h₀ h₁
 
+-- (Mathlib: `Order/BooleanAlgebra/Basic.lean`)
 theorem compl_compl (x : α) : xᶜᶜ = x :=
   compl_unique compl_inf_eq_bot compl_sup_eq_top
 
+-- (Mathlib: `Order/Heyting/Basic.lean`)
 theorem compl_bot : (⊥ : α)ᶜ = ⊤ := by
   have h : (⊥ : α)ᶜ ⊔ ⊥ = ⊤ := compl_sup_eq_top
   rw [sup_bot_eq] at h
   exact h
 
+-- (Mathlib: `Order/Heyting/Basic.lean`)
 theorem compl_top : (⊤ : α)ᶜ = ⊥ := by
   have h : (⊥ : α)ᶜ = ⊤ := compl_bot
   replace h := congrArg compl h
   rw [compl_compl] at h
   exact Eq.symm h
 
+-- (Mathlib: `Order/BooleanAlgebra/Basic.lean`)
 theorem compl_involutive : Function.Involutive (compl : α → α) :=
   compl_compl
 
+-- (Mathlib: `Order/BooleanAlgebra/Basic.lean`)
 theorem compl_injective : Function.Injective (compl : α → α) :=
   Function.Involutive.injective compl_involutive
 
+-- (Mathlib: `Order/BooleanAlgebra/Basic.lean`)
 theorem compl_inj_iff : xᶜ = yᶜ ↔ x = y := by
   apply Iff.intro
   exact λ h => compl_injective h
   exact λ h => congrArg compl h
 
+-- (Mathlib: `Order/Heyting/Basic.lean`)
 theorem compl_le_compl (h : x ≤ y) : yᶜ ≤ xᶜ := by
   rw [@le_compl_iff_disjoint_left]
   rw [← @le_compl_iff_disjoint_right]
   rw [@compl_compl]
   exact h
 
+-- (Mathlib: `Order/BooleanAlgebra/Basic.lean`)
 theorem compl_le_compl_iff_le : yᶜ ≤ xᶜ ↔ x ≤ y := by
   refine Iff.intro ?_ compl_le_compl
   intro h
@@ -153,6 +171,7 @@ theorem compl_le_compl_iff_le : yᶜ ≤ xᶜ ↔ x ≤ y := by
   rw [compl_compl, compl_compl] at h
   exact h
 
+-- (Mathlib: `Order/BooleanAlgebra/Basic.lean`)
 theorem compl_le_iff_compl_le : xᶜ ≤ y ↔ yᶜ ≤ x := by
   rw [← @codisjoint_iff_compl_le_left]
   rw [← @codisjoint_iff_compl_le_left]
@@ -160,6 +179,7 @@ theorem compl_le_iff_compl_le : xᶜ ≤ y ↔ yᶜ ≤ x := by
 
 /-! ### De Morgan -/
 
+-- (Mathlib: `Order/Heyting/Basic.lean`)
 theorem compl_sup : (x ⊔ y)ᶜ = xᶜ ⊓ yᶜ := by
   apply IsCompl.compl_eq
   apply IsCompl.mk
@@ -170,6 +190,7 @@ theorem compl_sup : (x ⊔ y)ᶜ = xᶜ ⊓ yᶜ := by
     have hy : Codisjoint (x ⊔ y) yᶜ := Codisjoint.mono_left le_sup_right codisjoint_compl_right
     exact Codisjoint.inf_right hx hy
 
+-- (Mathlib: `Order/BooleanAlgebra/Basic.lean`)
 theorem compl_inf : (x ⊓ y)ᶜ = xᶜ ⊔ yᶜ :=
   calc
     (x ⊓ y)ᶜ

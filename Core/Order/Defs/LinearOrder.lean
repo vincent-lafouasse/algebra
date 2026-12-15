@@ -161,6 +161,7 @@ theorem max_assoc (a b c : α) : max (max a b) c = max a (max b c) :=
 theorem min_left_comm (a b c : α) : min a (min b c) = min b (min a c) :=
   sorry
 
+-- (Mathlib: `Order/MinMax.lean`)
 theorem max_left_comm (a b c : α) : max a (max b c) = max b (max a c) :=
   sorry
 

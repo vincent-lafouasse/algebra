@@ -68,6 +68,7 @@ end Group
 
 /-! ### Finite cancellative monoids are groups -/
 
+-- (Mathlib: `GroupTheory/OrderOfElement.lean`)
 @[instance_reducible]
 noncomputable def RightCancelMonoid.groupOfFinite {H : Type u} [RightCancelMonoid H] [Finite H] :
     Group H :=

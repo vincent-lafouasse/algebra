@@ -150,6 +150,7 @@ statement of `GaloisConnection (image f) (preimage f)`, `⊆` being `≤` on set
 `subset_preimage_image` is `le_u_l`, `image_preimage_subset` is `l_u_le`, and `image_mono`,
 `preimage_mono` are `monotone_l`, `monotone_u`. -/
 
+-- (Mathlib: `Data/Set/Lattice/Image.lean`)
 protected theorem image_preimage : GaloisConnection (image f) (preimage f) := λ _s _t =>
   image_subset_iff
 

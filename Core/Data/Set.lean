@@ -3,7 +3,8 @@ import Core.Order.Notation
 
 /-! # Sets
 
-Mathlib: `Mathlib/Data/Set/Defs.lean`, `Mathlib/Data/Set/Basic.lean`.
+Mathlib: `Mathlib/Data/Set/Defs.lean`, `Mathlib/Data/Set/Basic.lean`, with
+`Mathlib/Data/Set/Operations.lean` and `Mathlib/Data/Set/Insert.lean` flattened in.
 
 A set of elements of `α` is a predicate on `α`, wrapped in a structure: `Set.ofPred p` builds
 one, and the field `s.Mem` gets the predicate back. Being a structure (not `def Set := α → Prop`),
@@ -102,6 +103,7 @@ theorem mem_empty_iff_false (x : α) : x ∈ (∅ : Set α) ↔ False :=
 (the same move as `↥H` for a subgroup). -/
 
 -- (Mathlib: `Set.Elem`, with the same coercion)
+-- (Mathlib: `Data/Set/CoeSort.lean`)
 @[coe, reducible]
 def Elem (s : Set α) : Type u :=
   { x // x ∈ s }
@@ -193,6 +195,7 @@ theorem union_comm (s t : Set α) : s ∪ t = t ∪ s := by
   rw [mem_union]
   rw [Or.comm]
 
+-- (Mathlib: `Order/BooleanAlgebra/Set.lean`)
 theorem sdiff_subset {s t : Set α} : s \ t ⊆ s := λ x h =>
   h |> (x |> mem_sdiff |> Iff.mp) |> And.left
 

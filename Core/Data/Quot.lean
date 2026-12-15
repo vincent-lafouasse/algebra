@@ -256,10 +256,12 @@ end Quot
 
 open My.Relation
 
+-- (Mathlib: `Logic/Relation.lean`)
 theorem Quot.eqvGen_exact {α : Type u} {r : α → α → Prop} {a b : α}
     (H : Quot.mk r a = Quot.mk r b) : EqvGen r a b :=
   sorry
 
+-- (Mathlib: `Logic/Relation.lean`)
 theorem Quot.eqvGen_sound {α : Type u} {r : α → α → Prop} {a b : α} (H : EqvGen r a b) :
     Quot.mk r a = Quot.mk r b :=
   sorry

@@ -55,11 +55,12 @@ section Hom
 
 variable {H : Type v} [Group H]
 
--- Mathlib: `{F} [FunLike F G H] [MonoidHomClass F G H] {f : F}`, as the next one
+-- Mathlib: `{F} [FunLike F G H] [MonoidHomClass F G H] {f : F}`
 theorem map_center_le_center {f : G →* H} (hf : Function.Surjective f) :
     map f (center G) ≤ center H :=
   sorry
 
+-- Mathlib: `{F} [FunLike F G H] [MonoidHomClass F G H] {f : F}`
 theorem comap_center_le_center {f : G →* H} (hf : Function.Injective f) :
     comap f (center H) ≤ center G :=
   sorry

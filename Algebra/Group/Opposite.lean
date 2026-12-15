@@ -84,9 +84,11 @@ section Group
 
 variable [Group α]
 
+-- (Mathlib: over `[DivInvMonoid α]`, not here)
 theorem op_zpow (x : α) (z : ℤ) : op (x ^ z) = op x ^ z :=
   sorry
 
+-- (Mathlib: over `[DivInvMonoid α]`, not here)
 theorem unop_zpow (x : αᵐᵒᵖ) (z : ℤ) : unop (x ^ z) = unop x ^ z :=
   sorry
 

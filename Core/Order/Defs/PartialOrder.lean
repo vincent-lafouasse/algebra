@@ -41,6 +41,7 @@ theorem le_of_eq (hab : a = b) : a ≤ b := by
   exact le_refl a
 
 -- (Mathlib: `Eq.le`, `Eq.ge`)
+-- (Mathlib: `Order/Basic.lean`)
 theorem Eq.le (hab : a = b) : a ≤ b :=
   le_of_eq hab
 

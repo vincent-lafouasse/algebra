@@ -124,16 +124,19 @@ section Group
 
 variable {G : Type u} [Group G] {s t : Set G} {a : G}
 
--- Mathlib: `[InvolutiveInv α]`, as the next three
+-- Mathlib: `[InvolutiveInv α]`
 theorem inv_mem_inv : a⁻¹ ∈ s⁻¹ ↔ a ∈ s :=
   sorry
 
+-- Mathlib: `[InvolutiveInv α]`
 theorem inv_subset_inv : s⁻¹ ⊆ t⁻¹ ↔ s ⊆ t :=
   sorry
 
+-- Mathlib: `[InvolutiveInv α]`
 theorem inv_subset : s⁻¹ ⊆ t ↔ s ⊆ t⁻¹ :=
   sorry
 
+-- Mathlib: `[InvolutiveInv α]`
 theorem inv_singleton (a : G) : ({a} : Set G)⁻¹ = {a⁻¹} :=
   sorry
 
