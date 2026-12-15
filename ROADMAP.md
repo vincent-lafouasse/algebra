@@ -11,6 +11,11 @@ their ○ entries below still apply.
 **Prerequisites:** ⇒ *hard*: the statement or the proof cannot be written without it.
 → *soft*: motivation, an analogy or a shortcut; optional.
 
+**Libraries:** `Algebra` is anything algebra (Mathlib's `Algebra`, `GroupTheory`, later
+`RepresentationTheory`), `Core` is the rest: a definition by complement, and a translocation of
+whole Mathlib directories. Imports go `Base → Core → Algebra → Applications`. Both settled;
+revisit when another root library (`Analysis`) exists.
+
 ---
 
 ## The main line
@@ -397,11 +402,8 @@ algebraic forms of the fast track do not.
   - ⇒ `DivInvMonoid` ·, then `Group/Pow` splits into Mathlib's files, as its comments record.
 - **`to_dual`** (·): Mathlib's order-duality twin of `to_additive`. Alternative without
   metaprogramming: `OrderDual`. Meanwhile the `inf`/`bot` halves are proved by hand.
-- **`to_set_notation`** (·): Mathlib's `Tactic/SetNotationForOrder.lean`. On a type tagged
-  `@[use_set_notation_for_order]` (`Set`), `⊆` elaborates to `≤` and `≤` prints as `⊆`; the
-  attribute then names the `⊆` version of an order lemma (`le_of_eq` → `subset_of_eq`, `Eq.le` →
-  `Eq.subset`, `le_trans` → `subset_trans`). Here `⊆` is its own relation, equal to `≤` by
-  definition, so the order lemmas apply to sets as they are.
+- **`to_set_notation`** (·): Mathlib's `Tactic/SetNotationForOrder.lean`, the `⊆` names of order
+  lemmas on `Set`. Here `⊆` is its own relation, equal to `≤` by definition.
 
 ### Normalisation tactics
 
@@ -506,11 +508,6 @@ path Mathlib does not give it is not. These wait until the target module is in s
   `Pointwise` in Mathlib.
 
 ## Decisions pending
-
-- **Library boundaries**: `Algebra` is anything algebra (Mathlib's `Algebra`, `GroupTheory`,
-  later `RepresentationTheory`), `Core` is the rest: a definition by complement, and a
-  translocation of whole Mathlib directories. Revisit when another root library (`Analysis`)
-  exists. The import chain itself is settled (`.claude/CLAUDE.md`).
 
 - **Filters and limits in `Core`**: limits as filters are order theory, not ε; `Algebra`'s scope
   line excludes limits. Decide with topology.
