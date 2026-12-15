@@ -6,3 +6,5 @@
   `.claude/files.md`. Statuses in ROADMAP stay coarse; `check.py` has the numbers.
 - Bringing a file back from `ShadowRealm/` moves its row from the ShadowRealm section of
   `.claude/files.md` to the main table.
+- `.claude/HANDOFF.md`: state of the repository and the working arrangement at the last handoff;
+  read it first in a new session.
