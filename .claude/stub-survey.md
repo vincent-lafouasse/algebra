@@ -84,3 +84,35 @@ checked and documented before the next.
   "Deferred stubs: missing infrastructure", deprecated names and `to_dual` aliases.
 - Skipped for missing infrastructure: recorded in ROADMAP "Deferred stubs: missing
   infrastructure".
+
+## More tools
+
+- `sig2.py MATHLIB_REL_PATH name…`: like `sig.py`, but resolves names declared inside
+  `namespace` blocks, e.g.
+  `python3 -I .claude/stub-survey/sig2.py Algebra/Group/Opposite MulOpposite.op_pow`.
+- An ad-hoc extractor (not kept) turned a whole Mathlib file into stubs: section/variable
+  skeleton, statements cut at `:=`, `lemma` → `theorem`, `fun` → `λ`, aliases restated in full
+  with `(Mathlib: alias of …)`, existing names skipped. Rebuild it for another whole-file job;
+  check the result for missing classes and empty sections.
+- Class comparison per declaration (used for `Order/Max`, `Order/Minimal`): scan Mathlib and repo
+  files, tracking `section`/`namespace` and `variable [C α]`, and print declarations whose order
+  classes differ. `to_dual`-generated names have no Mathlib source line: compare their primal.
+
+## Departure sweep (2026-12-15)
+
+Audit of every comment in `Core/` and `Algebra/` that marks a departure from Mathlib
+(`(not in Mathlib …)`, `Mathlib: …`, path pointers `→ X/Y`, header paragraphs that state a
+departure), one comment block as the unit. Each classified: **reason gone** (the missing piece
+now exists), **stale** (no longer describes the code), **unclear** (no reason recorded; often a
+class restricted beyond Mathlib's), **justified** (grouped by reason). `Algebra/Group/Pow.lean`
+was excluded (every declaration already carries its Mathlib path).
+
+Result at `fcfe854`: 298 comments in 75 files; 12 reason gone, 14 unclear, 0 stale, 272
+justified. Acted on in the following session: classes lowered to Mathlib's (`Group/Conj`,
+`MulAction`, `MonoidHom`, `IsMax`/`Maximal`, `CommSemigroup` lemmas, `IsMulCommutative`,
+`GeneralizedBooleanAlgebra`), `αᵐᵒᵖ` instances moved to `Algebra/Opposites`, `Commute` as
+`SemiconjBy a b b`, `Set.range` over `Sort`, missing instances stubbed. Lowering a class is
+done even when it costs proofs (each lost proof listed). Not ready → ROADMAP "Deferred stubs";
+coset `•` → ROADMAP "Open threads".
+
+Rerun when a batch of infrastructure lands: grep the comments, classify, report, then act.

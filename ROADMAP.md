@@ -507,6 +507,16 @@ path Mathlib does not give it is not. These wait until the target module is in s
 - `Subgroup/Ker`: `Subgroup.map_top_of_surjective` → `Subgroup/Map`. Its proof goes through
   `MonoidHom.range_eq_map` (`Subgroup/Ker`); Mathlib's does not.
 
+## Open threads
+
+- Coset `•`: Mathlib's `Set.smulSet [SMul α β] : SMul α (Set β)` (`Pointwise/Set/Scalar`) in
+  place of `Set.smulSet`/`Set.opSmulSet` over `[Mul α]`; changes the definition behind every
+  coset.
+- `αᵐᵒᵖ` monoid structure (`instSemigroup`, `instMonoid`, …, `Algebra/Group/Opposite`) ⇒ `op_pow`
+  over `Monoid`, `Monoid.toOppositeMulAction` over `Monoid`.
+- `Pointwise/Set`: `s⁻¹` and `1 : Set α` are global instances here, scoped to `Pointwise` in
+  Mathlib.
+
 ## Decisions pending
 
 - **Library boundaries**: `Algebra` is anything algebra (Mathlib's `Algebra`, `GroupTheory`,
