@@ -140,23 +140,17 @@ subgroup instance is a TODO.
   polynomials over `𝔽_q` (Möbius), Berlekamp; rational functions `K(X)`
   (the fraction field, one construction with ℚ from ℤ), **partial fractions**, **Lüroth**
   (optional).
-- 13: representation theory: `Representation k G V := G →* (V →ₗ[k] V)`, Schur, **Maschke**
-  (⇒ `|G|` invertible in `k`, division), **Burnside's `pᵃqᵇ`**. Characters: `χ(g) = tr ρ(g)`,
-  class functions, **orthonormality** (`char_orthonormal`; ⇒ `k` algebraically closed, char 0),
-  #irreducibles = #conjugacy classes, `Σ (dim)² = |G|` (⇒ 6); the character table of `S₄`;
-  Molien's theorem; Burnside: finite exponent in `GLₙ(ℂ)` ⇒ finite. → point groups, molecule
-  symmetry (`Applications`). Compact groups (`SO(3)`, `SU(2)`): `Σ` becomes the Haar integral
-  (Peter–Weyl) ⇒ measure theory, the analysis library; their finite-dimensional representations
-  stay reachable through `sl₂` (14). Duality of finite abelian groups: `Ĝ = G →* S¹` (or `μₙ`),
-  `Ĝ ≅ G`, `G ≅ Ĝ̂` canonically. General Pontryagin duality (`PontryaginDual`) ⇒ Haar measure, the
-  analysis library.
+- 13: representation theory: Schur, **Maschke** (⇒ `|G|` invertible in `k`, division),
+  **Burnside's `pᵃqᵇ`**; characters, **orthonormality** (⇒ `k` algebraically closed, char 0,
+  6); the character table of `S₄`; Molien; Burnside on `GLₙ(ℂ)`. → point groups, molecule
+  symmetry (`Applications`). Duality of finite abelian groups. Compact groups, Pontryagin
+  duality ⇒ Haar measure (the analysis library).
 - 12 →: profinite groups, infinite Galois theory (the Krull topology, open subgroups of finite
   index) ⇒ topology (Set theory and topology, below).
-- 14: **Engel**, **Lie**, Cartan's criterion. Out of scope for `Algebra`: limits,
-  ε proofs, analytic differentiation (Lie groups); formal derivatives stay. ℝ lives in `Core`.
-  Earlier entry, ⇒ 9 only: `LieRing` (no scalars), `LieAlgebra` over a commutative ring, every
-  ring a Lie ring (`LieRing.ofAssociativeRing`). From groups: Hall–Witt ↔ Jacobi; the Lie ring of
-  the lower central series (Lazard) (⇒ `Commutator`, nilpotent groups).
+- 14: **Engel**, **Lie**, Cartan's criterion. Out of scope for `Algebra`: limits, ε proofs,
+  analytic differentiation (Lie groups); formal derivatives stay. Earlier entry, ⇒ 9 only:
+  `LieRing`, `LieAlgebra`; Hall–Witt ↔ Jacobi, Lazard's Lie ring (⇒ `Commutator`, nilpotent
+  groups).
 - Off the main line: **Nielsen–Schreier**, **Schur–Zassenhaus**.
 
 ---
@@ -381,12 +375,11 @@ Rings: anticommutator `ab + ba`, `CliffordAlgebra` ·, exterior algebra ·, Jord
 fixed-point theorem); countability (`ℕ × ℕ ≃ ℕ`, ℚ countable, **ℝ uncountable**); **Zermelo's
 well-ordering theorem** (⇒ Zorn).
 
-**Topology** (in `Core`; set theory and order, no ε): `TopologicalSpace` as open sets ○
-(`Core/Topology/Defs/Basic` ⇒ `⋃₀` in `Core/Order/SetNotation`), interior and closure ○
-(`Core/Topology/Closure`), continuity ○ (`Core/Topology/Continuous`), the
-lattice of topologies and the discrete topology ○ (`Core/Topology/Order`), compactness (finite subcovers), topological groups. A cap of
-`Core`: beyond it is the analysis library. Filters and limits: see Decisions pending. "Discrete subgroups of ℝⁿ are lattices" ⇒ ℝ's metric; crystallography
-avoids it with algebraic lattices (`Applications`).
+**Topology** (in `Core`; set theory and order, no ε): open sets ○ (`Core/Topology/Defs/Basic`),
+interior and closure ○ (`Core/Topology/Closure`), continuity ○ (`Core/Topology/Continuous`), the
+lattice of topologies ○ (`Core/Topology/Order`); compactness, topological groups. A cap of
+`Core`: beyond it is the analysis library. Filters and limits: see Decisions pending. Discrete
+subgroups of ℝⁿ ⇒ ℝ's metric; crystallography uses algebraic lattices (`Applications`).
 
 **Metric tower** (in `Core`, ⇒ ℝ; follows ℝ to `Algebra` if it moves): Mathlib builds it
 bottom-up, `TopologicalSpace` → `UniformSpace` → `MetricSpace` → `NormedAddCommGroup` →
@@ -399,17 +392,11 @@ algebraic forms of the fast track do not.
 
 ### `to_additive`, `to_dual`, `to_set_notation`
 
-- **`to_additive`** (·): halves every additive copy. Needed in practice before rings. `/` and
-  `div` lemmas wait for it. Lives in `Base`. Scope, in order: translate a theorem's `Expr`s through a
-  constant dictionary and `addDecl` it; generate names (`mul_one` → `add_zero`, plus overrides);
-  the attribute and a persistent environment extension; argument reorders (`x ^ n` ↔ `n • x`);
-  classes and structures (`AddMonoid` from `Monoid`); constants left untranslated.
-  - ⇒ `DivInvMonoid` ·, then `Group/Pow` is split into Mathlib's files (`Group/Monoid`,
-    `…/DivInvMonoid`, `…/Basic`, `…/Commute/Defs`, `…/Commute/Basic`), as its comments record.
-- **`to_dual`** (·): Mathlib's order-duality twin of `to_additive` (same machinery): `sup` ↔ `inf`,
-  `⊤` ↔ `⊥`, `≤` flipped (a reorder on `LE.le`). Names mostly given explicitly
-  (`le_sup_left` ↔ `inf_le_left`), plus self-dual and existing pairs. Alternative without
-  metaprogramming: `OrderDual`. The `inf`/`bot` halves are proved by hand.
+- **`to_additive`** (·): halves every additive copy. Needed before rings; `/` and `div` lemmas
+  wait for it. Lives in `Base`.
+  - ⇒ `DivInvMonoid` ·, then `Group/Pow` splits into Mathlib's files, as its comments record.
+- **`to_dual`** (·): Mathlib's order-duality twin of `to_additive`. Alternative without
+  metaprogramming: `OrderDual`. Meanwhile the `inf`/`bot` halves are proved by hand.
 - **`to_set_notation`** (·): Mathlib's `Tactic/SetNotationForOrder.lean`. On a type tagged
   `@[use_set_notation_for_order]` (`Set`), `⊆` elaborates to `≤` and `≤` prints as `⊆`; the
   attribute then names the `⊆` version of an order lemma (`le_of_eq` → `subset_of_eq`, `Eq.le` →
