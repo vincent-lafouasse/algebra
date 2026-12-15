@@ -57,6 +57,8 @@ Live files in the same areas that belong elsewhere, so they don't hold 0 open:
   `Order/Minimal`, `Order/Bounds/Defs`, `Order/Bounds/Basic`, `BooleanAlgebra/Basic`,
   `Order/Disjoint`, `Interval/Set/Defs`, `Logic/Pairwise`
 - double cosets: `Group/Pointwise/Set`
+- instances on `αᵐᵒᵖ` (`Algebra/Opposites`): `Basic/IsEmpty/Defs`, `Basic/Unique` (⇒
+  `Basic/IsEmpty/Defs`, `ExistsUnique`, `Logic/Function`)
 - no consumer yet: `Set/Function` (`MapsTo`, `InjOn`, `BijOn`), `Logic/Function/Conjugate`,
   `Setoid/Partition`
 
@@ -475,9 +477,8 @@ Mathlib statements skipped until what they are about exists here.
   `Monoid/Unbundled/Defs`.
 - `IsBotOneClass` (`Algebra/Order/IsBotOne`) ⇒ `one_lt_mul_of_left` and its siblings.
 - `cmp` on `My.LinearOrder` ⇒ `cmp_mul_left`, `cmp_mul_right`.
-- `Unique`, `IsEmpty` ⇒ `MulOpposite.instUnique`, `MulOpposite.instIsEmpty`.
-- `CompleteSemilatticeSup`, `CompleteSemilatticeInf` ⇒ `CompleteLattice` as Mathlib's (extending
-  them, fields through `IsLUB`/`IsGLB`); every `CompleteLattice` instance changes.
+- `DivInvMonoid` ⇒ `MulOpposite.op_zpow`, `unop_zpow` over `[DivInvMonoid α]` (stated for
+  `[Group α]`).
 
 ## Layout: deferred translocations
 
@@ -495,8 +496,8 @@ path Mathlib does not give it is not. These wait until the target module is in s
   (`Order/BooleanAlgebra/Set`), which sets need long before their Boolean algebra.
 - `Algebra/Group/Basic`: `conj_mul`, `conj_inv`, `conj_injective` → `Group/Conj`. Import cycle:
   `Group/End` (`MulAut.conj`) uses them and `Group/Conj` imports `Group/End`.
-- `Order/Max`: `Maximal`, `Minimal`, `maximal_def`, `minimal_def`, `Minimal.prop`,
-  `Minimal.le_of_le` and duals → `Order/Defs/Unbundled` (the other lemmas are in `Order/Minimal`)
+- `Order/Max`: `Maximal`, `Minimal`, `Minimal.prop`, `Minimal.le_of_le` and duals →
+  `Order/Defs/Unbundled` (the other lemmas are in `Order/Minimal`)
   ⇒ bringing `Order/Defs/Unbundled` back from `ShadowRealm/`.
 - `Data/Set/Lattice`: the layered order instances on sets (`Lattice`, `OrderTop`, `OrderBot`,
   `CompleteLattice`, `DistribLattice`) and `sup_eq_union`, …; Mathlib has one `BooleanAlgebra`
@@ -504,18 +505,17 @@ path Mathlib does not give it is not. These wait until the target module is in s
   and the `_eq_` lemmas in `Data/Set/Basic`, which here comes first.
 - `Subgroup/Basic`: `MonoidHom.normal_ker` → `Subgroup/Ker`. Its proof goes through
   `normal_comap` (`Subgroup/Basic`); Mathlib's is direct.
+- `GroupTheory/Coset`: the translating-sets lemmas (`Set.image_mul_left`, `image_mul_right` and
+  primes, `preimage_mul_left_singleton`, `preimage_mul_right_singleton`) →
+  `Algebra/Group/Pointwise/Set`. Nothing blocks it; the proofs use `Equiv.mulLeft`/`mulRight`
+  (`Group/Units/Equiv`), which the target would import.
 - `Subgroup/Ker`: `Subgroup.map_top_of_surjective` → `Subgroup/Map`. Its proof goes through
   `MonoidHom.range_eq_map` (`Subgroup/Ker`); Mathlib's does not.
 
 ## Open threads
 
-- Coset `•`: Mathlib's `Set.smulSet [SMul α β] : SMul α (Set β)` (`Pointwise/Set/Scalar`) in
-  place of `Set.smulSet`/`Set.opSmulSet` over `[Mul α]`; changes the definition behind every
-  coset.
-- `αᵐᵒᵖ` monoid structure (`instSemigroup`, `instMonoid`, …, `Algebra/Group/Opposite`) ⇒ `op_pow`
-  over `Monoid`, `Monoid.toOppositeMulAction` over `Monoid`.
-- `Pointwise/Set`: `s⁻¹` and `1 : Set α` are global instances here, scoped to `Pointwise` in
-  Mathlib.
+- `Pointwise/Set`: `s * t`, `s⁻¹`, `1 : Set α` and `a • t` are global instances here, scoped to
+  `Pointwise` in Mathlib.
 
 ## Decisions pending
 

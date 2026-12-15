@@ -20,25 +20,69 @@ namespace MulOpposite
 
 variable {α : Type u}
 
-/-! ### The group structure: multiplication reversed -/
+/-! ### Multiplicative structures: multiplication reversed
 
-instance instGroup [Group α] : Group αᵐᵒᵖ :=
+`*`, `1`, `⁻¹` are those of `Algebra/Opposites`; each instance below adds only the laws. -/
+
+instance instIsRightCancelMul [Mul α] [IsLeftCancelMul α] : IsRightCancelMul αᵐᵒᵖ :=
   sorry
 
-instance instCommGroup [CommGroup α] : CommGroup αᵐᵒᵖ :=
+instance instIsLeftCancelMul [Mul α] [IsRightCancelMul α] : IsLeftCancelMul αᵐᵒᵖ :=
   sorry
 
--- Mathlib: `[Monoid α]` for `op_pow`, `unop_pow`, `[DivInvMonoid α]` for `op_zpow`, `unop_zpow`;
--- here `αᵐᵒᵖ` is a monoid only through `instGroup`
-section Group
+instance instIsCancelMul [Mul α] [IsCancelMul α] : IsCancelMul αᵐᵒᵖ :=
+  sorry
 
-variable [Group α]
+instance instSemigroup [Semigroup α] : Semigroup αᵐᵒᵖ where
+  mul_assoc := sorry
+
+instance instLeftCancelSemigroup [RightCancelSemigroup α] : LeftCancelSemigroup αᵐᵒᵖ where
+
+instance instRightCancelSemigroup [LeftCancelSemigroup α] : RightCancelSemigroup αᵐᵒᵖ where
+
+instance instCommMagma [CommMagma α] : CommMagma αᵐᵒᵖ where
+  mul_comm := sorry
+
+instance instCommSemigroup [CommSemigroup α] : CommSemigroup αᵐᵒᵖ where
+
+instance instMulOneClass [MulOneClass α] : MulOneClass αᵐᵒᵖ where
+  one_mul := sorry
+  mul_one := sorry
+
+instance instMonoid [Monoid α] : Monoid αᵐᵒᵖ where
+
+instance instLeftCancelMonoid [RightCancelMonoid α] : LeftCancelMonoid αᵐᵒᵖ where
+
+instance instRightCancelMonoid [LeftCancelMonoid α] : RightCancelMonoid αᵐᵒᵖ where
+
+instance instCancelMonoid [CancelMonoid α] : CancelMonoid αᵐᵒᵖ where
+
+instance instCommMonoid [CommMonoid α] : CommMonoid αᵐᵒᵖ where
+
+instance instCancelCommMonoid [CancelCommMonoid α] : CancelCommMonoid αᵐᵒᵖ where
+
+instance instGroup [Group α] : Group αᵐᵒᵖ where
+  inv_mul_cancel := sorry
+  mul_inv_cancel := sorry
+
+instance instCommGroup [CommGroup α] : CommGroup αᵐᵒᵖ where
+
+section Monoid
+
+variable [Monoid α]
 
 theorem op_pow (x : α) (n : ℕ) : op (x ^ n) = op x ^ n :=
   sorry
 
 theorem unop_pow (x : αᵐᵒᵖ) (n : ℕ) : unop (x ^ n) = unop x ^ n :=
   sorry
+
+end Monoid
+
+-- Mathlib: `[DivInvMonoid α]` (not here)
+section Group
+
+variable [Group α]
 
 theorem op_zpow (x : α) (z : ℤ) : op (x ^ z) = op x ^ z :=
   sorry

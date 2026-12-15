@@ -244,7 +244,7 @@ theorem lift₂_mk (f : α → β → γ) (hr : ∀ a b₁ b₂, s b₁ b₂ →
 noncomputable def out (q : Quot r) : α :=
   sorry
 
--- (Mathlib: `q.out`; dot notation would look in the root `Quot` namespace)
+-- (Mathlib: `q.out`; the alias that lets dot notation find it is at the end of this file)
 theorem out_eq (q : Quot r) : Quot.mk r (Quot.out q) = q :=
   sorry
 
@@ -273,3 +273,21 @@ theorem Equivalence.quot_mk_eq_iff {α : Type u} {r : α → α → Prop} (h : E
   sorry
 
 end My
+
+/-! ### `q.out` on core's quotients
+
+Dot notation on `q : Quot r` or `q : Quotient s` looks in the root `Quot`, `Quotient`
+namespaces. These aliases (no new declarations) let `q.out` find `My.Quot.out` and
+`My.Quotient.out`, as in Mathlib. -/
+
+namespace Quot
+
+export My.Quot (out)
+
+end Quot
+
+namespace Quotient
+
+export My.Quotient (out)
+
+end Quotient

@@ -187,10 +187,8 @@ instance completeLattice : CompleteLattice (Setoid α) where
   le_top := sorry
   bot := sorry
   bot_le := sorry
-  le_sSup := sorry
-  sSup_le := sorry
-  sInf_le := sorry
-  le_sInf := sorry
+  isLUB_sSup := sorry
+  isGLB_sInf := sorry
 
 theorem le_def {r s : Setoid α} : r ≤ s ↔ ∀ {x y}, r x y → s x y :=
   sorry

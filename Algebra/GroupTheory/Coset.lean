@@ -3,15 +3,17 @@ import Core.Data.Quot
 import Algebra.Group.Opposite
 import Algebra.Group.Subgroup.Basic
 import Core.Logic.Equiv.Set
+import Algebra.Group.Pointwise.Set
+import Algebra.Group.Action
 
 /-! # Cosets
 
 Mathlib: `Mathlib/GroupTheory/Coset/Defs.lean`, `Mathlib/GroupTheory/Coset/Basic.lean`,
-`Mathlib/Algebra/Group/Pointwise/Set/Basic.lean` (for `a • s`).
+`Mathlib/Algebra/Group/Pointwise/Set/Basic.lean` (translating sets).
 
 The left coset `aH` is written `a • (H : Set G)`: the set `a • s = {a * y | y ∈ s}`. The right
-coset `Ha` is written `op a • (H : Set G)`, an action of `Gᵐᵒᵖ`: the set `{y * a | y ∈ s}`.
-(Mathlib only turns on `a • s` for sets after `open Pointwise`.)
+coset `Ha` is written `op a • (H : Set G)`, an action of `Gᵐᵒᵖ`: the set `{y * a | y ∈ s}`. Both
+are the pointwise `•` on sets (`Algebra/Group/Pointwise/Set`).
 
 The two decompositions of `G` agree exactly when `H` is normal (`normal_iff_eq_cosets`): Galois's
 *décomposition propre*, the first notion in his letter to Chevalier.
@@ -25,28 +27,13 @@ universe u
 
 namespace My
 
-/-! ### `a • s` -/
+/-! ### `a • s` and `op a • s` (not in Mathlib: there `Set.image_smul`, `Set.mem_smul_set`,
+`op_smul_eq_mul`) -/
 
-instance Set.smulSet {α : Type u} [Mul α] : SMul α (Set α) :=
-  SMul.mk λ a s => {x | ∃ y, y ∈ s ∧ a * y = x}
-
-theorem Set.mem_smul_set {α : Type u} [Mul α] {a : α} {s : Set α} {x : α} :
-    x ∈ a • s ↔ ∃ y ∈ s, a * y = x :=
-  Iff.rfl
-
--- `a • s` is the image of `s` under left translation by `a` (Mathlib: `Set.image_smul`,
--- `(a • ·) '' t = a • t`, for any action; here `•` on sets is defined through `*`)
 theorem Set.image_mul_left_eq_smul_set {α : Type u} [Mul α] {a : α} {s : Set α} :
     (a * ·) '' s = a • s :=
-  rfl
-
-/-! ### `op a • s` -/
-
--- (Mathlib: the pointwise action on sets, for the action of `αᵐᵒᵖ` on `α`)
-instance Set.opSmulSet {α : Type u} [Mul α] : SMul αᵐᵒᵖ (Set α) :=
   sorry
 
--- (not in Mathlib: there `Set.mem_smul_set` and `op_smul_eq_mul`)
 theorem Set.mem_op_smul_set {α : Type u} [Mul α] {a : α} {s : Set α} {x : α} :
     x ∈ MulOpposite.op a • s ↔ ∃ y ∈ s, y * a = x :=
   sorry
@@ -95,11 +82,8 @@ theorem preimage_mul_right_singleton : (· * a) ⁻¹' {b} = {b * a⁻¹} := by
 
 end Set
 
-theorem leftCoset_eq_image_mul_left {s : Set G} : a • s = (a * ·) '' s := by
-  apply Set.ext
-  intro x
-  rw [Set.mem_smul_set]
-  rw [Set.mem_image]
+theorem leftCoset_eq_image_mul_left {s : Set G} : a • s = (a * ·) '' s :=
+  sorry
 
 theorem mem_leftCoset_iff {s : Set G} {x : G} (a : G) : x ∈ a • s ↔ a⁻¹ * x ∈ s := by
   rw [leftCoset_eq_image_mul_left]
@@ -305,8 +289,7 @@ theorem preimage_mk_one (N : Subgroup G) : mk ⁻¹' {(mk : G → G ⧸ N) 1} = 
 theorem mk_eq_one_iff {a : G} : (a : G ⧸ H) = ((1 : G) : G ⧸ H) ↔ a ∈ H :=
   sorry
 
--- (Mathlib: `a.out`; `G ⧸ H` unfolds to core's `Quot`, and dot notation finds no root `Quot.out`)
-theorem out_eq' (a : G ⧸ H) : mk (Quotient.out a) = a :=
+theorem out_eq' (a : G ⧸ H) : mk a.out = a :=
   sorry
 
 theorem out_mem_iff {a : G ⧸ H} : Quotient.out a ∈ H ↔ a = ((1 : G) : G ⧸ H) :=

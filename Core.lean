@@ -24,6 +24,8 @@ import Core.Order.Lattice
 import Core.Order.BoundedOrder
 import Core.Order.CompleteLattice.Defs
 import Core.Basic.Nontrivial.Defs
+import Core.Basic.IsEmpty.Defs
+import Core.Basic.Unique
 import Core.Data.Fin.Pigeonhole
 import Core.Data.Fin.Embedding
 import Core.Basic.Finite.Defs

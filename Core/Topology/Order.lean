@@ -56,10 +56,8 @@ instance : CompleteLattice (TopologicalSpace α) where
   le_top := sorry
   bot := sorry
   bot_le := sorry
-  le_sSup := sorry
-  sSup_le := sorry
-  sInf_le := sorry
-  le_sInf := sorry
+  isLUB_sSup := sorry
+  isGLB_sInf := sorry
 
 theorem le_generateFrom_iff_subset_isOpen {g : Set (Set α)} {t : TopologicalSpace α} :
     t ≤ generateFrom g ↔ g ⊆ {s | IsOpen[t] s} :=

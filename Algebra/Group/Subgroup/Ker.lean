@@ -280,7 +280,8 @@ theorem map_comap_eq_self_of_surjective {f : G →* N} (hf : Function.Surjective
   rw [MonoidHom.range_eq_top.mpr hf]
   exact top_inf_eq H
 
--- a surjective hom maps the whole group onto the whole group
+-- a surjective hom maps the whole group onto the whole group (Mathlib:
+-- `Algebra/Group/Subgroup/Map.lean`, with a proof not through `MonoidHom.range_eq_map`)
 theorem map_top_of_surjective (f : G →* N) (h : Function.Surjective f) : map f ⊤ = ⊤ := by
   rw [← MonoidHom.range_eq_map]
   exact MonoidHom.range_eq_top.mpr h

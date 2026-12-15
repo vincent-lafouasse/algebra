@@ -1,5 +1,6 @@
 import Core.Logic.Equiv
 import Core.Basic.Nontrivial.Defs
+import Core.Basic.Unique
 
 /-! # The opposite type `αᵐᵒᵖ`
 
@@ -11,8 +12,8 @@ carried over; the group structure is in `Algebra/Group/Opposite`.
 
 Mathlib defines `MulOpposite α` as a `def` over a one-field structure, with `op` and `unop`
 as `def`s; here it is the structure itself, with constructor `op` and field `unop` (not in
-Mathlib). Not here: `AddOpposite` (⇒ `to_additive`), `instUnique` (⇒ `Unique`), `instIsEmpty`
-(⇒ `IsEmpty`), the additive instances (`Zero`, `Add`, `Sub`, `Neg`, …) and `SMul`. -/
+Mathlib). Not here: `AddOpposite` (⇒ `to_additive`), the additive instances (`Zero`, `Add`,
+`Sub`, `Neg`, …) and `SMul`. -/
 
 universe u
 
@@ -81,6 +82,12 @@ instance instInhabited [Inhabited α] : Inhabited αᵐᵒᵖ :=
   sorry
 
 instance instSubsingleton [Subsingleton α] : Subsingleton αᵐᵒᵖ :=
+  sorry
+
+instance instUnique [Unique α] : Unique αᵐᵒᵖ :=
+  sorry
+
+instance instIsEmpty [IsEmpty α] : IsEmpty αᵐᵒᵖ :=
   sorry
 
 instance instDecidableEq [DecidableEq α] : DecidableEq αᵐᵒᵖ :=

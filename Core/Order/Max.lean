@@ -59,21 +59,26 @@ def IsTop (a : α) : Prop :=
 def IsBot (a : α) : Prop :=
   sorry
 
+-- (not in Mathlib, where the definition unfolds)
 theorem isMax_def {a : α} : IsMax a ↔ ∀ ⦃b⦄, a ≤ b → b ≤ a :=
   sorry
 
+-- (not in Mathlib, where the definition unfolds)
 theorem isTop_def {a : α} : IsTop a ↔ ∀ b, b ≤ a :=
   sorry
 
 theorem IsTop.isMax {a : α} (h : IsTop a) : IsMax a :=
   sorry
 
+-- (Mathlib: `Order/Defs/Unbundled.lean`)
 def Maximal (P : α → Prop) (x : α) : Prop :=
   sorry
 
+-- (Mathlib: `Order/Defs/Unbundled.lean`)
 def Minimal (P : α → Prop) (x : α) : Prop :=
   sorry
 
+-- (not in Mathlib, where the definition unfolds)
 theorem maximal_def {P : α → Prop} {x : α} : Maximal P x ↔ P x ∧ ∀ ⦃y⦄, P y → x ≤ y → y ≤ x :=
   sorry
 
@@ -89,18 +94,21 @@ theorem isBot_def {a : α} : IsBot a ↔ ∀ b, a ≤ b :=
 theorem minimal_def {P : α → Prop} {x : α} : Minimal P x ↔ P x ∧ ∀ ⦃y⦄, P y → y ≤ x → x ≤ y :=
   sorry
 
--- Mathlib: `Order/Defs/Unbundled.lean`, with the definitions
+-- (Mathlib: `Order/Defs/Unbundled.lean`)
 theorem Minimal.prop {P : α → Prop} {x : α} (h : Minimal P x) : P x :=
   sorry
 
+-- (Mathlib: `Order/Defs/Unbundled.lean`)
 theorem Maximal.prop {P : α → Prop} {x : α} (h : Maximal P x) : P x :=
   sorry
 
+-- (Mathlib: `Order/Defs/Unbundled.lean`)
 theorem Minimal.le_of_le {P : α → Prop} {x y : α} (h : Minimal P x) (hy : P y) (hle : y ≤ x) :
     x ≤ y :=
   sorry
 
 -- (Mathlib's name, from `to_dual`)
+-- (Mathlib: `Order/Defs/Unbundled.lean`)
 theorem Maximal.le_of_ge {P : α → Prop} {x y : α} (h : Maximal P x) (hy : P y) (hge : x ≤ y) :
     y ≤ x :=
   sorry

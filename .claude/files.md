@@ -13,6 +13,8 @@ The README only describes the libraries at directory level.
 | `Core/Logic/Relation.lean` | `ReflTransGen` (cases, `head_induction_on`), `EqvGen`, `Join` (`Std.Symm`, `Std.Refl` instances), `church_rosser` | `Logic/Relation` |
 | `Core/Logic/Pairwise.lean` | `Pairwise r`, `Set.Pairwise` | `Logic/Pairwise` |
 | `Core/Basic/Nontrivial/Defs.lean` | `Nontrivial α`: two distinct elements | `Basic/Nontrivial/Defs` |
+| `Core/Basic/IsEmpty/Defs.lean` | `IsEmpty α`: no elements; instances for `False`, `Fin 0`, products, sums, subtypes, quotients; `isEmptyElim` | `Basic/IsEmpty/Defs` |
+| `Core/Basic/Unique.lean` | `Unique α`: exactly one term, `default`; `Unique.mk'`, `∃!` and subsingleton forms, `Pi`, `Option`, `Subtype`, `Fin 1` instances | `Basic/Unique` |
 | `Core/Basic/Finite/Defs.lean` | `Finite α` (in bijection with some `Fin n`), `Infinite α`, `Set.Finite`, `Set.Infinite` | `Basic/Finite/Defs` |
 | `Core/Data/Fin/Pigeonhole.lean` | pigeonhole: `le_of_injective`, `le_of_surjective` | `Data/Fin/Pigeonhole` |
 | `Core/Data/Fin/Embedding.lean` | `Fin m ≃ Fin n` forces `m = n` | `Data/Fin/Embedding` |
@@ -41,7 +43,7 @@ The README only describes the libraries at directory level.
 | `Core/Order/Lattice.lean` | `SemilatticeSup`, `SemilatticeInf`, `Lattice`, `DistribLattice` | `Order/Defs/Lattice` |
 | `Core/Order/BooleanAlgebra/Defs.lean` | `GeneralizedBooleanAlgebra`, `BooleanAlgebra`: complements `xᶜ`, `isCompl_compl`, De Morgan | `Order/BooleanAlgebra/{Defs,Basic}`, `Order/Heyting/Basic` |
 | `Core/Order/BooleanAlgebra/Basic.lean` | `GeneralizedBooleanAlgebra.toOrderBot`; `\` against `⊓`, `⊔`, `Disjoint`; complement lemmas (`compl_eq_iff_isCompl`, `compl_le_self`, …) | `Order/BooleanAlgebra/Basic` |
-| `Core/Order/CompleteLattice/Defs.lean` | `CompleteLattice`; `isLUB_sSup`, `sSup_le_sSup` and duals | `Order/CompleteLattice/Defs` |
+| `Core/Order/CompleteLattice/Defs.lean` | `CompleteSemilatticeSup`/`Inf` (`isLUB_sSup`, `isGLB_sInf` as fields), `CompleteLattice`; `sSup_le_sSup` and duals | `Order/CompleteLattice/Defs` |
 | `Core/Order/Max.lean` | `IsMax`, `IsTop`, `NoMaxOrder`, `NoTopOrder` and duals; `Maximal`, `Minimal` (over `LE`) | `Order/Max`, `Order/Defs/Unbundled` (`Maximal`, deferred) |
 | `Core/Order/Minimal.lean` | lemmas on `Minimal`/`Maximal`: through `<`, uniqueness, `IsLeast`, `Icc`, sets by inclusion | `Order/Minimal` |
 | `Core/Order/Antichain.lean` | `IsAntichain r s`: pairwise unrelated; maximal elements form an antichain; `IsStrongAntichain` | `Order/Antichain` |
@@ -69,19 +71,19 @@ The README only describes the libraries at directory level.
 | `Algebra/Group/Pow.lean` | `g ^ n` (Nat and Int); split pending | none; spread over `Group/Monoid`, `…/DivInvMonoid`, `…/Basic`, `…/Commute/Defs`, `…/Commute/Basic` |
 | `Algebra/Group/Hom.lean` | monoid homomorphisms `M →* N` over `MulOneClass` (`map_pow` for monoids; `map_inv`, `mk'` for groups), `copy`, `inverse`, the trivial hom `1`, cancelling surjections and injections | `Algebra/Group/Hom/Defs` |
 | `Algebra/Group/Equiv.lean` | isomorphisms `G ≃* H`; moving `e`, `e.symm` across equations; `MonoidHom.toMulEquiv` from two inverse homs | `Algebra/Group/Equiv/Defs` |
-| `Algebra/Opposites.lean` | the type `αᵐᵒᵖ`, `op`, `unop`; `Nontrivial`, `Inhabited`, `Subsingleton`, `DecidableEq`; `1`, `*` (reversed), `⁻¹`, `op_mul`, `op_one`, `op_inv` | `Algebra/Opposites` |
-| `Algebra/Group/Opposite.lean` | the opposite group `Gᵐᵒᵖ`, `CommGroup`; powers, `SemiconjBy.op`, `Commute.op` | `Algebra/Group/Opposite` |
+| `Algebra/Opposites.lean` | the type `αᵐᵒᵖ`, `op`, `unop`; `Nontrivial`, `Inhabited`, `Subsingleton`, `Unique`, `IsEmpty`, `DecidableEq`; `1`, `*` (reversed), `⁻¹`, `op_mul`, `op_one`, `op_inv` | `Algebra/Opposites` |
+| `Algebra/Group/Opposite.lean` | `αᵐᵒᵖ` as a semigroup, monoid (cancellative, commutative), group; powers, `SemiconjBy.op`, `Commute.op` | `Algebra/Group/Opposite` |
 | `Algebra/Notation/Bracket.lean` | the notation `⁅x, y⁆` | `Algebra/Notation/Bracket` |
 | `Algebra/Group/Units/Defs.lean` | units `Mˣ`, a group; `IsUnit`, `IsUnit.unit` | `Algebra/Group/Units/Defs` |
 | `Algebra/Group/Units/Equiv.lean` | translations `Equiv.mulLeft`/`mulRight`, `Group.mulLeft_bijective`; `toUnits`, `Units.mulLeft`/`mulRight` | `Algebra/Group/Units/Equiv` |
 | `Algebra/Group/End.lean` | the group `Perm α`, how translations compose, `MulAut G`, `MulAut.conj`; powers fixing points, `subtypePerm`, `MulAut.toPerm` | `Algebra/Group/End` |
 | `Algebra/Group/Conj.lean` | `IsConj`, `ConjClasses`, `conjugatesOf` (monoids); `isConj_iff`, `conj` (groups) | `Algebra/Group/Conj` |
-| `Algebra/Group/Pointwise/Set.lean` | products of sets `s * t`, `s⁻¹`, `1 = {1}`; emptiness, singletons, `∪`/`∩` | `Algebra/Group/Pointwise/Set/Basic` |
+| `Algebra/Group/Pointwise/Set.lean` | products of sets `s * t`, `s⁻¹`, `1 = {1}`; emptiness, singletons, `∪`/`∩`; `a • t` for any `SMul α β` | `Algebra/Group/Pointwise/Set/{Basic,Scalar}` |
 | `Algebra/Group/Action.lean` | `•` from `*` (`smul_eq_mul`, `Mul.toSMulMulOpposite`), `MulAction` over a monoid, `FaithfulSMul`, `toPerm`, `toPermHom`; a monoid on itself, `Gᵐᵒᵖ` on `G`, `MulAut G` on `G`; `SMulCommClass`, `IsScalarTower` | `Algebra/Group/Action/{Defs,Basic,End,Faithful,Opposite}` |
 | `Algebra/Group/Subgroup/` | `Subgroup`, `≤`, `⊥ ⊤ ⊓ ⊔`, `closure`, `Subgroup.gi`, the complete lattice, `ker`, `range`, `map`, `comap`, `subgroupOf`, `inclusion`, `eqLocus`, `ofInjective`, `zpowers`, `Normal`, `normalizer`, `normalClosure`, `H * N`, actions of subgroups | `Algebra/Group/Subgroup/` |
 | `Algebra/GroupTheory/Subgroup/Center.lean` | `center G`; image and preimage under homs | `GroupTheory/Subgroup/Center` |
 | `Algebra/GroupTheory/Subgroup/Centralizer.lean` | `centralizer s`; antitone, `≤ normalizer` | `GroupTheory/Subgroup/Centralizer` |
-| `Algebra/GroupTheory/Coset.lean` | `a • s` and `op a • s`, translating sets, left and right cosets, normal iff they agree, `leftRel`, `G ⧸ H` as the set of left cosets (`QuotientGroup.mk`, `eq`, `induction_on`), `G ≃ (G ⧸ H) × H` | `GroupTheory/Coset/{Defs,Basic}`, `Algebra/Group/Pointwise/Set/Basic` |
+| `Algebra/GroupTheory/Coset.lean` | `a • s` and `op a • s` read through `*`, translating sets, left and right cosets, normal iff they agree, `leftRel`, `G ⧸ H` as the set of left cosets (`QuotientGroup.mk`, `eq`, `induction_on`), `G ≃ (G ⧸ H) × H` | `GroupTheory/Coset/{Defs,Basic}`, `Algebra/Group/Pointwise/Set/Basic` |
 | `Algebra/Exact/Basic.lean` | exact pairs `Function.MulExact`; `ker g = range f`; composites are `1` | `Algebra/Exact/Basic` |
 | `Algebra/Quotient.lean` | the notation `A ⧸ b` (`HasQuotient`) | `Algebra/Quotient` |
 | `Algebra/GroupTheory/QuotientGroup/` | `G ⧸ N` as a group (commutative for `G` commutative), `lift`, `map`, `congr`, `G ⧸ ⊥ ≃* G`, the three isomorphism theorems, the correspondence theorem | `GroupTheory/QuotientGroup/{Defs,Basic}` |

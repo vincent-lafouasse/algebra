@@ -62,13 +62,8 @@ instance : OrderBot (Set α) where
   bot_le _ _ hs := False.elim hs
 
 instance : CompleteLattice (Set α) where
-  le_sSup S s hS x hs := by exists s
-  sSup_le S s h x := λ ⟨u, ⟨huS, hxu⟩⟩ => (h u huS) hxu
-  sInf_le S s hS x hinf := by
-    apply hinf; exact hS
-  le_sInf S s h x hs u hS :=
-    have h := h u hS
-    h hs
+  isLUB_sSup := sorry
+  isGLB_sInf := sorry
 
 instance : DistribLattice (Set α) where
   le_sup_inf _ _ _ _ := λ ⟨hst, hsu⟩ =>

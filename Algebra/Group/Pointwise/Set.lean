@@ -3,12 +3,15 @@ import Algebra.Group.Defs
 
 /-! # Products of sets
 
-Mathlib: `Mathlib/Algebra/Group/Pointwise/Set/Basic.lean` (`Set.mul`, `Set.mem_mul`).
+Mathlib: `Mathlib/Algebra/Group/Pointwise/Set/Basic.lean` (`Set.mul`, `Set.mem_mul`),
+`Mathlib/Algebra/Group/Pointwise/Set/Scalar.lean` (`Set.smulSet`).
 
-`s * t = {x * y | x ∈ s, y ∈ t}`. Mathlib only turns it on after `open Pointwise` (it is a
-`scoped` instance there); here it is global, like `a • s` in `Coset.lean`. -/
+`s * t = {x * y | x ∈ s, y ∈ t}`, and `a • t = {a • y | y ∈ t}` for any `SMul α β`: with `*` as
+`•` this is the left coset `a • (H : Set G)`, with the action of `Gᵐᵒᵖ` the right coset
+`op a • (H : Set G)`. Mathlib only turns these on after `open Pointwise` (they are `scoped`
+instances there); here they are global. -/
 
-universe u
+universe u v
 
 namespace My
 
@@ -169,6 +172,25 @@ theorem subset_one_iff_eq : s ⊆ 1 ↔ s = ∅ ∨ s = 1 :=
   sorry
 
 end One
+
+section SMul
+
+variable {α : Type u} {β : Type v} [SMul α β] {t : Set β} {a : α} {b x : β}
+
+-- (Mathlib: a `protected def`, made a `scoped instance` in `Pointwise`)
+instance smulSet : SMul α (Set β) :=
+  sorry
+
+theorem image_smul : (λ x => a • x) '' t = a • t :=
+  sorry
+
+theorem mem_smul_set : x ∈ a • t ↔ ∃ y, y ∈ t ∧ a • y = x :=
+  sorry
+
+theorem smul_mem_smul_set : b ∈ t → a • b ∈ a • t :=
+  sorry
+
+end SMul
 
 end Set
 

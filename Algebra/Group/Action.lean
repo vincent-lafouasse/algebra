@@ -166,8 +166,7 @@ variable {G : Type u} [Group G]
 `MulAction.toPermHom Gᵐᵒᵖ G`, right translation becomes a hom, which is what
 `Equiv.mulRight_mul`'s reversed order was asking for. -/
 
--- Mathlib: `[Monoid G]`; `Gᵐᵒᵖ` is a monoid here only through `MulOpposite.instGroup`
-instance Monoid.toOppositeMulAction : MulAction Gᵐᵒᵖ G :=
+instance Monoid.toOppositeMulAction {α : Type u} [Monoid α] : MulAction αᵐᵒᵖ α :=
   sorry
 
 -- automorphisms act on `G` by evaluation (Mathlib: `MulAut.applyMulAction`)
